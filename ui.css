@@ -747,7 +747,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .battle-board .slot, .battle-board .panel { height: clamp(44px, 9.5dvh, 56px); }
 }
 
-.quest-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.quest-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .quest-tabs button[aria-pressed="true"] {
   border-color: var(--gold);
   color: #ffe4ad;
@@ -785,3 +785,12 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   font-size: .68rem;
   line-height: 1.25;
 }
+
+.quest-tabs button { padding-inline: 4px; }
+.raid-warning {
+  display: block;
+  color: #ffcfad;
+  font-size: .68rem;
+  line-height: 1.25;
+}
+.raid-enemy-art img { object-fit: cover; object-position: center top; }

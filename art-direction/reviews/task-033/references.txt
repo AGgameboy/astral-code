@@ -1,0 +1,3 @@
+art/featured/guardian.webp
+art/featured/aster.webp
+art/featured/noctis.webp
