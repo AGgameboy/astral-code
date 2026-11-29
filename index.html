@@ -1,6 +1,13 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.5"></head><body><div id="app"><header id="head"></header><main id="main"></main></div><script>
+</style><link rel="stylesheet" href="ui.css?v=0.1.6"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+  <h2 id="battle-menu-title">戦闘メニュー</h2>
+  <label><input type="checkbox" id="reduce-effects"> 演出を控えめにする</label>
+  <button onclick="resumeBattle()" autofocus>戦闘を再開</button>
+  <button onclick="go('stage')">撤退してクエストへ</button>
+  <button onclick="go('home')">撤退してホームへ</button>
+  <p class="small">途中の戦闘は終了します。保存済みの進行は引き継がれます。</p>
+</dialog></div><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -26,7 +33,7 @@ function selectPlayer(value) {
   S = loadSave();
   render();
 }
-const VERSION = '0.1.5';
+const VERSION = '0.1.6';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -85,6 +92,7 @@ function enemyArt(n, featured = false) {
   return `<img src="${src}" alt="${enemyNames[id]}" draggable="false">`;
 }
 function go(target) {
+  if ($('battle-menu').open) $('battle-menu').close();
   clearInterval(timer);
   clearDrag();
   selected = null;
@@ -181,12 +189,61 @@ function skipSummon() {
   const reveal = main.querySelector('.summon-reveal');
   if (reveal) reveal.classList.add('skip-reveal');
 }
-function rand(){return Math.floor(Math.random()*7)}function start(n){screen='battle';main.className='battle-screen';let max=S.party.reduce((a,id)=>a+units[id].hp,0);B={n,max,hp:max,enemy:350+n*95+(n%5===0?500:0),turn:1,hand:Array.from({length:5},rand),slots:Array.from({length:5},()=>[]),end:0,log:'隣り合う同じ属性をなぞると、まとめて運べます',used:[],guard:0};B.emax=B.enemy;renderBattle()}function renderBattle(effect = {}){renderHeader();main.innerHTML=`<div class="line"><b>STAGE ${B.n}　TURN ${B.turn}</b><button onclick="go('stage')">撤退</button></div><div class="enemy enemy-art ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
+function rand(){return Math.floor(Math.random()*7)}function start(n){screen='battle';main.className='battle-screen';let max=S.party.reduce((a,id)=>a+units[id].hp,0);B={n,max,hp:max,enemy:350+n*95+(n%5===0?500:0),turn:1,hand:Array.from({length:5},rand),slots:Array.from({length:5},()=>[]),end:0,log:'隣り合う同じ属性をなぞると、まとめて運べます',used:[],guard:0};B.emax=B.enemy;renderBattle()}function renderBattle(effect = {}){renderHeader();main.innerHTML=`<div class="line"><b>STAGE ${B.n}　TURN ${B.turn}</b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div><div class="enemy enemy-art ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
     ${enemyArt(B.n, true)}
     ${effect.damage ? `<span class="strike-trail" aria-hidden="true"></span><strong class="damage-number">−${effect.damage}</strong>` : ''}
     ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
-  </div><div class="line"><span>敵 HP ${Math.max(0,B.enemy)}</span><span>攻撃まで ${2-(B.turn-1)%2}</span></div><div class="bar"><i style="width:${100*Math.max(0,B.enemy)/B.emax}%;background:#d35a75"></i></div><div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">${S.party.map(id=>{let u=units[id];return `<button class="${effect.actors?.includes(id) ? 'unit-action' : ''}" onclick="active(${id})" ${B.finished||B.turn<3||B.used.includes(id)||B.end?'disabled':''}>${art(u)}<br>${u.n}<br>AS ${B.used.includes(id)?'済':B.turn>=3?'READY':3-B.turn}</button>`}).join('')}</div><div class="battle-hp">HP ${Math.max(0,B.hp)} / ${B.max} ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''} ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}</div><div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div><div class="line"><b>TIME <span id="clock">${B.end?Math.max(0,(B.end-performance.now())/1000).toFixed(2):'5.00'}</span></b><button ${B.finished ? 'disabled' : ''} onclick="resolve()">確定</button></div><div class="slots">${B.slots.map((s,i)=>`<div class="slot" data-slot="${i}" onclick="placeSelected(${i})">${s.map(e=>`<span class="dot" style="background:${C[e]}">${elementIcon(e)}</span>`).join('')||'＋'}</div>`).join('')}</div><div class="hand">${B.hand.map((e,i)=>`<div class="panel" data-hand="${i}" style="background:${C[e]};outline:${selected===i?'2px solid white':'none'}">${elementIcon(e)}</div>`).join('')}</div><div class="log">${B.log}</div>`}function begin(){if(B.end)return;B.end=performance.now()+5000+(S.party.some(id=>units[id].a==='時間拡張')?1000:0);timer=setInterval(()=>{if(!B)return;let left=B.end-performance.now();if(left<=0)resolve();else if($('clock'))$('clock').textContent=(left/1000).toFixed(2)},40)}function place(indices, slot) {
-  if (!B || B.finished || B.slots[slot].length + indices.length > 5) return false;
+  </div><div class="line"><span>敵 HP ${Math.max(0,B.enemy)}</span><span>攻撃まで ${2-(B.turn-1)%2}</span></div><div class="bar"><i style="width:${100*Math.max(0,B.enemy)/B.emax}%;background:#d35a75"></i></div><div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">${S.party.map(id=>{let u=units[id];return `<button class="${effect.actors?.includes(id) ? 'unit-action' : ''}" onclick="active(${id})" ${B.finished||B.turn<3||B.used.includes(id)||B.end?'disabled':''}>${art(u)}<br>${u.n}<br>AS ${B.used.includes(id)?'済':B.turn>=3?'READY':3-B.turn}</button>`}).join('')}</div><div class="battle-hp">HP ${Math.max(0,B.hp)} / ${B.max} ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''} ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}</div><div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div><div class="line"><b>TIME <span id="clock">${B.end?Math.max(0,(B.end-performance.now())/1000).toFixed(2):'5.00'}</span></b><button ${B.finished ? 'disabled' : ''} onclick="resolve()">確定</button></div><div class="slots">${B.slots.map((s,i)=>`<div class="slot" data-slot="${i}" onclick="placeSelected(${i})">${s.map(e=>`<span class="dot" style="background:${C[e]}">${elementIcon(e)}</span>`).join('')||'＋'}</div>`).join('')}</div><div class="hand">${B.hand.map((e,i)=>`<div class="panel" data-hand="${i}" style="background:${C[e]};outline:${selected===i?'2px solid white':'none'}">${elementIcon(e)}</div>`).join('')}</div><div class="log">${B.log}</div>`}function runBattleClock() {
+  timer = setInterval(() => {
+    if (!B || B.paused) return;
+    const left = B.end - performance.now();
+    if (left <= 0) resolve();
+    else if ($('clock')) $('clock').textContent = (left / 1000).toFixed(2);
+  }, 40);
+}
+function begin() {
+  if (B.end) return;
+  B.end = performance.now() + 5000 + (S.party.some(id => units[id].a === '時間拡張') ? 1000 : 0);
+  runBattleClock();
+}
+function pauseBattle() {
+  if (!B || B.paused || B.finished) return;
+  B.paused = true;
+  B.remaining = B.end ? Math.max(0, B.end - performance.now()) : null;
+  clearInterval(timer);
+  clearDrag();
+  if (B.remaining !== null) $('clock').textContent = (B.remaining / 1000).toFixed(2);
+  $('battle-menu').showModal();
+}
+function resumeBattle() {
+  if (!B?.paused) return;
+  $('battle-menu').close();
+  B.paused = false;
+  if (B.remaining !== null) {
+    B.end = performance.now() + B.remaining;
+    runBattleClock();
+  }
+  renderBattle();
+}
+const effectControl = $('reduce-effects');
+try { effectControl.checked = localStorage.getItem('astralReduceEffects') === '1'; } catch {}
+$('app').classList.toggle('reduce-effects', effectControl.checked);
+effectControl.onchange = () => {
+  $('app').classList.toggle('reduce-effects', effectControl.checked);
+  try { localStorage.setItem('astralReduceEffects', effectControl.checked ? '1' : '0'); } catch {}
+};
+$('battle-menu').addEventListener('cancel', event => {
+  event.preventDefault();
+  resumeBattle();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.repeat && B && !$('battle-menu').open) {
+    event.preventDefault();
+    pauseBattle();
+  }
+});
+function place(indices, slot) {
+  if (!B || B.paused || B.finished || B.slots[slot].length + indices.length > 5) return false;
   begin();
   B.slots[slot].push(...indices.map(index => B.hand[index]));
   indices.forEach(index => { B.hand[index] = rand(); });
@@ -217,7 +274,7 @@ function updateGhost(event) {
 }
 document.addEventListener('pointerdown', event => {
   const panel = event.target.closest('[data-hand]');
-  if (!panel || !B || B.finished || drag || event.button !== 0) return;
+  if (!panel || !B || B.paused || B.finished || drag || event.button !== 0) return;
   event.preventDefault();
   const ghost = document.createElement('div');
   ghost.className = 'ghost';
@@ -254,7 +311,7 @@ window.addEventListener('blur', clearDrag);
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
 function active(id) {
-  if (!B || B.finished || drag || B.end || B.turn < 3 || B.used.includes(id)) return;
+  if (!B || B.paused || B.finished || drag || B.end || B.turn < 3 || B.used.includes(id)) return;
   const u = units[id];
   const effect = { actors: [id], element: u.e, skill: u.skill };
   B.used.push(id);
@@ -274,7 +331,7 @@ function active(id) {
   else renderBattle(effect);
 }
 function resolve() {
-  if (!B || B.finished) return;
+  if (!B || B.paused || B.finished) return;
   clearInterval(timer);
   clearDrag();
   const actors = new Set();
@@ -328,7 +385,7 @@ function finish(win, effect) {
     save();
   }
   renderBattle(effect);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = effectControl.checked || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => {
     if (B !== battle) return;
     B = null;

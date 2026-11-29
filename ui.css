@@ -444,3 +444,16 @@ main > h2 {
   .damage-number, .skill-banner, .heal-number, .hit-number { animation: none; }
   .summon-flash, .strike-trail { display: none; }
 }
+
+#battle-menu {
+  width: min(360px, calc(100vw - 24px));
+  color: #fae7c2;
+  background: #21182e;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 16px;
+}
+#battle-menu[open] { display: grid; gap: 10px; }
+#battle-menu::backdrop { background: #100d1bbb; }
+.reduce-effects *, .reduce-effects *::before, .reduce-effects *::after { animation: none !important; }
+.reduce-effects .summon-flash, .reduce-effects .strike-trail { display: none; }
