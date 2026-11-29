@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.23-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.24-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -146,7 +146,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.23-test';
+const VERSION = '0.1.24-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -564,24 +564,47 @@ const raidQuests = [
   {rank:'絶級', hp:11500, hit:480, interval:2, burst:900, cycle:2},
 ].map(quest => ({...quest, title:'炎獄竜ヴァルガス', element:0}));
 const raidApproaches = [[0], [2, 0], [0, 2], [2, 0, 4], [0, 2, 4, 5], [2, 0, 5, 4]];
+function enemyStrength(quest, hpBonus, hitBonus) {
+  return {...quest, hp:Math.round(quest.hp * (1 + hpBonus)), hit:Math.round(quest.hit * (1 + hitBonus))};
+}
+function raidDifficultyProgress(n) {
+  return ((n - 1) / (raidQuests.length - 1)) ** 4;
+}
+function raidBossFor(n) {
+  const boss = raidQuests[n - 1];
+  if (!boss) return null;
+  const progress = raidDifficultyProgress(n);
+  const hitBonus = 2.7 * progress;
+  return {...enemyStrength(boss, 5.2 * progress, hitBonus),
+    burst:Math.round(boss.burst * (1 + hitBonus))};
+}
 function raidWaves(n) {
   const boss = raidQuests[n - 1];
-  const vanguard = raidApproaches[n - 1].map(art => ({
+  const progress = raidDifficultyProgress(n);
+  const vanguard = raidApproaches[n - 1].map(art => enemyStrength({
     title:enemyNames[art], art, element:art, interval:3,
     hp:Math.round(boss.hp * .09), hit:Math.round(boss.hit * .35),
-  }));
-  return [...vanguard, boss];
+  }, 5.2 * .45 * progress, 2.7 * progress));
+  return [...vanguard, raidBossFor(n)];
 }
 let questMode = 'normal';
 function questFor(n, mode) {
   if (!Number.isInteger(n) || n < 1) return null;
-  if (mode === 'event') return eventQuests[n - 1];
-  if (mode === 'raid') return raidQuests[n - 1];
+  if (mode === 'raid') return raidBossFor(n);
+  if (mode === 'event') {
+    const quest = eventQuests[n - 1];
+    const progress = (n - 1) / (eventQuests.length - 1);
+    return quest && enemyStrength(quest, .12 * progress, .06 * progress);
+  }
   if (n > normalLimit) return null;
   const boss = n % 5 === 0;
   const art = enemyIndex(n);
-  return {title:enemyNames[art], art, element:normalEnemyElements[n - 1], hp:Math.round((365 + n * 105 + (boss ? 600 : 0)) * (1 + (n-1) / 90)),
-    hit:Math.round(110 + n * 22 + (boss ? 35 : 0)), interval:2};
+  const progress = Math.max(0, (n - 5) / (normalLimit - 5));
+  return enemyStrength({
+    title:enemyNames[art], art, element:normalEnemyElements[n - 1],
+    hp:Math.round((365 + n * 105 + (boss ? 600 : 0)) * (1 + (n-1) / 90)),
+    hit:Math.round(110 + n * 22 + (boss ? 35 : 0)), interval:2,
+  }, .12 * progress, .06 * progress);
 }
 function eventFrontier() {
   return Math.min(eventQuests.length, (S.eventCleared || 0) + 1);
