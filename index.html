@@ -9,6 +9,20 @@
 </fieldset>
   <label><input type="checkbox" id="reduce-effects"> 演出を控えめにする</label>
   <button id="resume-battle" onclick="resumeBattle()" autofocus>戦闘を再開</button>
+  <details id="developer-settings" hidden>
+    <summary>開発者用</summary>
+    <form id="developer-unlock">
+      <label for="developer-pin">パスワード</label>
+      <input id="developer-pin" type="password" inputmode="numeric" autocomplete="off" required>
+      <button type="submit">解除</button>
+    </form>
+    <div id="developer-tools" hidden>
+      <p class="small">補充はテスト用セーブに反映されます。</p>
+      <button type="button" onclick="refillTestFunds()">補充 G100,000・星石10,000</button>
+      <button type="button" onclick="exitTestMode()">通常セーブに戻る</button>
+    </div>
+    <p id="developer-status" class="small" role="status"></p>
+  </details>
   <button id="close-settings" onclick="$('battle-menu').close()" hidden>閉じる</button>
   <div class="battle-menu-actions">
   <button onclick="go('stage')">撤退してクエストへ</button>
@@ -23,7 +37,8 @@ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣�
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
 const units=names.flatMap((ns,e)=>ns.map((n,r)=>({id:e*4+r,e,r:r+3,n,a:abilities[e][r],atk:85+r*42,hp:250+r*100,skill:['紅蓮斬','潮流の祈り','疾風連矢','聖域展開','月蝕の呪い','世界再構築'][e]})));
 const fresh=()=>({gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],levels:{},stage:1,pity:0});
-const testMode = new URLSearchParams(location.search).get('test') === '1';
+let testMode = false;
+const DEVELOPER_PIN = '2718';
 const saveKeys = ['astralSave', 'astralSave.player2'];
 let player = 0;
 try { player = localStorage.getItem('astralPlayer') === '1' ? 1 : 0; } catch {}
@@ -58,7 +73,39 @@ function refillTestFunds() {
   S.gem += 10000;
   save();
   renderHeader();
+  $('developer-status').textContent = `補充しました。ゴールド ${S.gold.toLocaleString('ja-JP')}・星石 ${S.gem.toLocaleString('ja-JP')}`;
 }
+function updateDeveloperSettings() {
+  $('developer-unlock').hidden = testMode;
+  $('developer-tools').hidden = !testMode;
+  $('developer-status').textContent = '';
+}
+function exitTestMode() {
+  if (!testMode || screen !== 'home') return;
+  testMode = false;
+  try { player = localStorage.getItem('astralPlayer') === '1' ? 1 : 0; } catch {}
+  S = loadSave();
+  render();
+  updateDeveloperSettings();
+  $('developer-pin').focus();
+}
+$('developer-unlock').addEventListener('submit', event => {
+  event.preventDefault();
+  if (screen !== 'home' || !$('battle-menu').open || testMode) return;
+  const input = $('developer-pin');
+  const valid = input.value.trim() === DEVELOPER_PIN;
+  input.value = '';
+  if (!valid) {
+    $('developer-status').textContent = 'パスワードが違います。';
+    input.focus();
+    return;
+  }
+  testMode = true;
+  S = loadSave();
+  render();
+  updateDeveloperSettings();
+  $('developer-tools').querySelector('button').focus();
+});
 const VERSION = '0.1.10';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
@@ -81,8 +128,7 @@ function renderHome() {
       <p>神代文明の残響</p>
       <h1 id="home-title">ASTRAL<br>CODE</h1>
       <span>Ver.${VERSION}</span><button class="home-settings" onclick="showGameSettings(false)">設定</button>
-      ${testMode ? `<div class="test-controls"><button onclick="refillTestFunds()">補充 G100,000・星石10,000</button>
-        <a href="./">通常版へ戻る</a></div>` : ''}
+
     </div>
     <div class="home-menu" role="group" aria-label="メインメニュー">
       ${destinations.map(({ key, label, symbol, caption }) => `<button onclick="go('${key}')">
@@ -391,6 +437,10 @@ function showGameSettings(inBattle) {
   dialog.classList.toggle('home-settings-menu', !inBattle);
   $('resume-battle').hidden = !inBattle;
   $('close-settings').hidden = inBattle;
+  $('developer-settings').hidden = inBattle;
+  $('developer-settings').open = !inBattle && testMode;
+  $('developer-pin').value = '';
+  updateDeveloperSettings();
   dialog.showModal();
 }
 function resumeBattle() {
