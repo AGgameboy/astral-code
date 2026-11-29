@@ -457,3 +457,11 @@ main > h2 {
 #battle-menu::backdrop { background: #100d1bbb; }
 .reduce-effects *, .reduce-effects *::before, .reduce-effects *::after { animation: none !important; }
 .reduce-effects .summon-flash, .reduce-effects .strike-trail { display: none; }
+
+.audio-settings { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; margin: 0; }
+.audio-settings label { font-size: .85rem; }
+.audio-settings input { width: 100%; min-width: 0; accent-color: #d4b37a; }
+
+.battle-menu-actions { display: grid; gap: 8px; }
+.home-settings-menu .battle-menu-actions { display: none; }
+.home-settings { display: block; margin-top: 8px; padding: 6px 14px; }
