@@ -83,9 +83,12 @@ try { player = localStorage.getItem('astralPlayer') === '1' ? 1 : 0; } catch {}
 function activeSaveKey() {
   return saveKeys[player] + (testMode ? '.test' : '');
 }
+let savedSnapshot;
 function loadSave() {
+  savedSnapshot = undefined;
   try {
-    const state = JSON.parse(localStorage.getItem(activeSaveKey())) ||
+    savedSnapshot = localStorage.getItem(activeSaveKey());
+    const state = JSON.parse(savedSnapshot) ||
       (testMode && JSON.parse(localStorage.getItem(saveKeys[player]))) || fresh();
     state.party = Array.from({length:5}, (_, slot) => state.party[slot] ?? null);
     return state;
@@ -94,10 +97,23 @@ function loadSave() {
 let S = loadSave();
 let screen='home',partySlot=null,B=null,timer=null,drag=null,selected=null;
 const $=id=>document.getElementById(id),main=$('main');
-function save() {
-  try { localStorage.setItem(activeSaveKey(), JSON.stringify(S)); }
-  catch { alert('この端末にセーブできませんでした。ブラウザの保存設定を確認してください。'); }
+function writeSave(state) {
+  try {
+    const key = activeSaveKey();
+    if (localStorage.getItem(key) !== savedSnapshot) {
+      alert('別のタブでセーブが更新されました。再読み込みしてから操作してください。');
+      return false;
+    }
+    const next = JSON.stringify(state);
+    localStorage.setItem(key, next);
+    savedSnapshot = next;
+    return true;
+  } catch {
+    alert('この端末にセーブできませんでした。ブラウザの保存設定を確認してください。');
+    return false;
+  }
 }
+function save() { writeSave(S); }
 function selectPlayer(value) {
   if (screen !== 'home') return;
   player = value === '1' ? 1 : 0;
@@ -486,30 +502,51 @@ function detail(id) {
     <div class="detail-actions"><button ${!S.owned[id] ? 'disabled' : ''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
 }
 function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){if(S.gold<200)return alert('ゴールド不足');if((S.levels[id]||1)>=50)return;S.gold-=200;S.levels[id]=(S.levels[id]||1)+1;save();renderHeader();detail(id)}function commitSummon(next) {
-  try {
-    localStorage.setItem(activeSaveKey(), JSON.stringify(next));
-  } catch {
-    alert('召喚の状態を保存できませんでした。ブラウザの保存設定を確認してください。');
-    return false;
-  }
+  if (!writeSave(next)) return false;
   S = next;
   return true;
 }
+let summonBusy = false;
+async function withSummonLock(action) {
+  if (summonBusy) return;
+  if (!navigator.locks) {
+    alert('このブラウザでは召喚セーブの排他制御を利用できません。');
+    return;
+  }
+  const key = activeSaveKey(), state = S, expectedScreen = screen;
+  summonBusy = true;
+  try {
+    await navigator.locks.request(`astral-summon:${key}`, {ifAvailable:true}, lock => {
+      if (key !== activeSaveKey() || state !== S || expectedScreen !== screen) return;
+      if (!lock || localStorage.getItem(key) !== savedSnapshot) {
+        alert('別のタブで召喚中か、セーブが更新されています。再読み込みしてから操作してください。');
+        return;
+      }
+      action();
+    });
+  } catch {
+    alert('召喚セーブを確認できませんでした。ブラウザの保存設定を確認してください。');
+  } finally {
+    summonBusy = false;
+  }
+}
 function pull(count) {
   if (screen !== 'gacha' || S.summon || ![1, 10].includes(count)) return;
-  if (S.gem < count * 100) return alert('石が不足しています');
-  const next = {...S, gem:S.gem - count * 100, owned:{...S.owned}};
-  next.summon = Array.from({length:count}, () => {
-    const chance = Math.random();
-    const rank = ++next.pity >= 100 ? 6 : drawRank(chance);
-    if (rank === 6) next.pity = 0;
-    const pool = summonPools.get(rank);
-    const {id} = pool[Math.floor(Math.random() * pool.length)];
-    const first = !next.owned[id];
-    next.owned[id] = (next.owned[id] || 0) + 1;
-    return {id, first, opened:false};
+  return withSummonLock(() => {
+    if (S.gem < count * 100) return alert('石が不足しています');
+    const next = {...S, gem:S.gem - count * 100, owned:{...S.owned}};
+    next.summon = Array.from({length:count}, () => {
+      const chance = Math.random();
+      const rank = ++next.pity >= 100 ? 6 : drawRank(chance);
+      if (rank === 6) next.pity = 0;
+      const pool = summonPools.get(rank);
+      const {id} = pool[Math.floor(Math.random() * pool.length)];
+      const first = !next.owned[id];
+      next.owned[id] = (next.owned[id] || 0) + 1;
+      return {id, first, opened:false};
+    });
+    if (commitSummon(next)) go('summon-result');
   });
-  if (commitSummon(next)) go('summon-result');
 }
 function renderSummonResults() {
   const batch = S.summon;
@@ -544,11 +581,17 @@ function showSummonSeal(index) {
 function showSummonIdentity(index) {
   const item = S.summon?.[index];
   if (screen !== 'summon-result' || !item) return;
-  if (!item.opened) {
+  if (item.opened) return showOpenedSummon(index, item);
+  const dialog = $('unit-info');
+  return withSummonLock(() => {
+    if (!dialog.open) return;
     const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
     if (!commitSummon({...S, summon})) return;
     renderSummonResults();
-  }
+    showOpenedSummon(index, item);
+  });
+}
+function showOpenedSummon(index, item) {
   const unit = units[item.id];
   const dialog = $('unit-info');
   $('unit-info-content').innerHTML = `<div class="summon-identity rarity-${unit.r}">
@@ -565,14 +608,19 @@ function showSummonIdentity(index) {
 }
 function openAllSummons() {
   if (screen !== 'summon-result' || !S.summon?.some(item => !item.opened) || $('unit-info').open) return;
-  const summon = S.summon.map(item => ({...item, opened:true}));
-  if (commitSummon({...S, summon})) renderSummonResults();
+  return withSummonLock(() => {
+    if ($('unit-info').open) return;
+    const summon = S.summon.map(item => ({...item, opened:true}));
+    if (commitSummon({...S, summon})) renderSummonResults();
+  });
 }
 function finishSummon() {
   if (screen !== 'summon-result' || !S.summon || S.summon.some(item => !item.opened)) return;
-  const next = {...S};
-  delete next.summon;
-  if (commitSummon(next)) go('gacha');
+  return withSummonLock(() => {
+    const next = {...S};
+    delete next.summon;
+    if (commitSummon(next)) go('gacha');
+  });
 }
 function rand(){return Math.floor(Math.random()*7)}
 // Explicit trial assignments in stage order, independent of enemy artwork.
