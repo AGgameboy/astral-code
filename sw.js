@@ -1,7 +1,7 @@
-const cacheName = 'astral-v013';
+const cacheName = 'astral-v014';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.3',
+  'ui.css?v=0.1.4',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',

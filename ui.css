@@ -290,3 +290,16 @@ main > h2 {
   border-color: #b68e67;
   box-shadow: inset 0 0 0 2px #191427, inset 0 0 0 3px #b68e6740;
 }
+
+.player-picker {
+  font: inherit;
+  color: #fae7c2;
+  background: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  padding: 5px;
+}
+@media (max-width: 380px) {
+  header { flex-wrap: wrap; }
+  .wallet { flex-wrap: wrap; }
+}
