@@ -804,3 +804,16 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   line-height: 1.25;
 }
 .raid-enemy-art img { object-fit: cover; object-position: center top; }
+
+.unit-info-featured .portrait {
+  width: min(42%, 150px);
+  height: min(42dvh, 300px);
+}
+.battle-board .slot-drop-target {
+  border-color: #ffe4ab;
+  background: #43304c;
+}
+.battle-board .slot-placed {
+  border-style: solid;
+  border-color: #a88dc0;
+}

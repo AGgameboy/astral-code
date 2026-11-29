@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.18"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.19"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -120,7 +120,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.18';
+const VERSION = '0.1.19';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -209,7 +209,7 @@ function renderSummonPool() {
   main.innerHTML = `<h2>召喚の排出一覧</h2><p class="small">通常時の提供割合。同じレアリティ内のユニットは均等です。天井では★6を召喚します。</p>
     <div class="scrolling summon-pool">${summonRates.map(({rank,rate}) => `<section>
       <h3>★${rank} <span>${rate}%</span></h3>
-      <div class="cards character-list">${summonPools.get(rank).map(unit => unitCard(unit,'showUnitInfo')).join('')}</div>
+      <div class="cards character-list">${summonPools.get(rank).map(unit => unitCard(unit,'showSummonUnitInfo')).join('')}</div>
     </section>`).join('')}</div><button onclick="go('gacha')">召喚へ戻る</button>`;
 }
 function unitCard(unit, action) {
@@ -313,11 +313,14 @@ function unitEffects(unit) {
     <dt><span>アビリティ</span> ${unit.a}</dt><dd>${abilityDescriptions[unit.a]}</dd>
   </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
 }
-function showUnitInfo(id) {
+function showSummonUnitInfo(id) {
+  showUnitInfo(id, true);
+}
+function showUnitInfo(id, featured = false) {
   const unit = units[id];
   const dialog = $('unit-info');
   $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${unit.n}</h2>
-    <div class="unit-info-profile">${art(unit)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unit.hp}</p></div></div>
+    <div class="unit-info-profile${featured ? ' unit-info-featured' : ''}">${art(unit, featured)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unit.hp}</p></div></div>
     ${unitEffects(unit)}`;
   if (!dialog.open) dialog.showModal();
 }
@@ -397,10 +400,10 @@ function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){i
     <div class="summon-reveal ${results.some(unit => unit.r === 6) ? 'rare-reveal' : ''}">
       <div class="summon-flash" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="cards scrolling results character-list ${count === 1 ? 'single-result' : ''}">
-        ${results.map((unit, index) => `<article class="unit rarity-card rarity-${unit.r}" style="--reveal-delay:${340 + index * 72}ms">
-          ${art(unit, count === 1)}
+        ${results.map((unit, index) => `<button type="button" class="unit rarity-card rarity-${unit.r}" style="--reveal-delay:${340 + index * 72}ms" onclick="showSummonUnitInfo(${unit.id})">
+          ${art(unit)}
           <div class="unit-label"><b>${unit.n}</b>${unitTraits(unit)}</div>
-        </article>`).join('')}
+        </button>`).join('')}
       </div>
     </div>
     <div class="summon-result-actions">
@@ -654,14 +657,19 @@ document.addEventListener('keydown', event => {
     pauseBattle();
   }
 });
+function canPlace(slot, count) {
+  return B && !B.paused && !B.finished && (!B.end || performance.now() < B.end) &&
+    B.slots[slot].length + count <= 5;
+}
 function place(indices, slot) {
-  if (!B || B.paused || B.finished || B.slots[slot].length + indices.length > 5) return false;
+  if (!canPlace(slot, indices.length)) return false;
   begin();
   gameAudio.effect(indices.length > 1 ? 'chain' : 'panel');
   B.slots[slot].push(...indices.map(index => B.hand[index]));
   indices.forEach(index => { B.hand[index] = rand(); });
   selected = null;
   renderBattle();
+  main.querySelector(`[data-slot="${slot}"]`)?.classList.add('slot-placed');
   return true;
 }
 function placeSelected(slot) {
@@ -670,6 +678,7 @@ function placeSelected(slot) {
 function clearDrag() {
   if (!drag) return;
   drag.ghost.remove();
+  drag.candidate?.classList.remove('slot-drop-target');
   drag.indices.forEach(index => main.querySelector(`[data-hand="${index}"]`)?.classList.remove('collected'));
   drag = null;
 }
@@ -679,11 +688,32 @@ function addToDrag(index) {
   drag.indices.push(index);
   main.querySelector(`[data-hand="${index}"]`).classList.add('collected');
 }
+function dropTarget(x, y) {
+  const slots = [...main.querySelectorAll('[data-slot]')];
+  const distances = slots.map(slot => {
+    const rect = slot.getBoundingClientRect();
+    const dx = Math.max(rect.left - x, 0, x - rect.right);
+    const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+    return {slot, distance: Math.hypot(dx, dy)};
+  }).sort((a, b) => a.distance - b.distance);
+  const [nearest, next] = distances;
+  if (!nearest || nearest.distance > 10) return null;
+  // Preserve direct hits. Leave the center of a gutter unassigned.
+  if (nearest.distance && next && next.distance - nearest.distance <= 1) return null;
+  return nearest.slot;
+}
 function updateGhost(event) {
   drag.ghost.style.left = event.clientX + 'px';
   drag.ghost.style.top = event.clientY + 'px';
   drag.ghost.innerHTML = elementIcon(B.hand[drag.indices[0]]) +
     (drag.indices.length > 1 ? `<b>×${drag.indices.length}</b>` : '');
+  const target = dropTarget(event.clientX, event.clientY);
+  const candidate = target && canPlace(+target.dataset.slot, drag.indices.length) ? target : null;
+  if (drag.candidate !== candidate) {
+    drag.candidate?.classList.remove('slot-drop-target');
+    candidate?.classList.add('slot-drop-target');
+    drag.candidate = candidate;
+  }
 }
 document.addEventListener('pointerdown', event => {
   const panel = event.target.closest('[data-hand]');
@@ -706,13 +736,16 @@ document.addEventListener('pointermove', event => {
 function drop(event) {
   if (!drag || event.pointerId !== drag.pointer) return;
   const { indices, x, y } = drag;
+  const cancelled = event.type === 'pointercancel';
+  const slot = cancelled ? null : dropTarget(event.clientX, event.clientY);
   clearDrag();
-  if (event.type === 'pointercancel' || !B) return;
-  const slot = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-slot]');
-  if (slot && !place(indices, +slot.dataset.slot)) {
-    B.log = '空きのある枠へ移動してください';
-    renderBattle();
-  } else if (!slot && indices.length === 1 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
+  if (cancelled || !B || (B.end && performance.now() >= B.end)) return;
+  if (slot) {
+    if (!place(indices, +slot.dataset.slot)) {
+      B.log = '空きのある枠へ移動してください';
+      renderBattle();
+    }
+  } else if (indices.length === 1 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
     selected = indices[0];
     renderBattle();
   }
@@ -720,6 +753,7 @@ function drop(event) {
 document.addEventListener('pointerup', drop);
 document.addEventListener('pointercancel', drop);
 window.addEventListener('blur', clearDrag);
+window.addEventListener('scroll', clearDrag, true);
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
 function active(id) {
