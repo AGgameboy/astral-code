@@ -159,3 +159,134 @@ h2 { color: #fae7c2; font-family: var(--title-font); }
   .home-title h1 { font-size: clamp(1.75rem, 7vh, 3rem); }
   .home-menu button { min-height: 44px; padding-block: 4px; }
 }
+
+:root {
+  --edge: #56476c;
+  --gold: #efc98d;
+  --title-font: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+#app {
+  background: radial-gradient(ellipse at 65% -10%, #3d3158, transparent 58%), #0d0d1c;
+}
+header { flex: none; }
+.back-home { padding: 7px 10px; min-height: 36px; }
+header .brand { margin-right: auto; }
+main > h2 {
+  flex: none;
+  margin: 4px 0 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 4px 0 9px;
+  color: #ffe8be;
+  letter-spacing: .08em;
+}
+.scrolling {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-color: #977aa5 #21182f;
+  padding: 2px 4px 6px 0;
+}
+.scrolling button { touch-action: pan-y; }
+.cards.scrolling {
+  align-content: start;
+  gap: 10px;
+}
+.quest-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 0 12px 0 0;
+  text-align: left;
+  overflow: hidden;
+}
+.quest:disabled { opacity: .57; }
+.quest img { width: 92px; height: 72px; object-fit: cover; }
+.quest b, .quest small, .unit-label b, .unit-label small { display: block; }
+.quest small, .unit-label small { color: var(--muted); }
+.unit {
+  padding: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #29223a, #181527);
+}
+.cards .unit img {
+  flex: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 36%;
+}
+.unit-label, .results .unit > b, .results .unit > span { padding: 6px 8px; }
+.element-label { display: flex; align-items: center; gap: 4px; color: var(--gold); }
+.sigil { display: inline-block; width: 1em; height: 1em; vertical-align: middle; flex: none; }
+.units-screen > .portrait, .summon-art {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: radial-gradient(ellipse, #3e2c57, transparent 75%);
+}
+.formation { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.formation button { padding: 0 0 6px; overflow: hidden; font-size: .75rem; }
+.formation button[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.formation img { display: block; width: 100%; height: clamp(44px, 11dvh, 100px); object-fit: cover; }
+.formation span, .formation b { display: block; padding: 2px 3px 0; }
+.formation span { color: var(--gold); }
+.battle-screen { touch-action: none; }
+.battle-screen .enemy-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  background: radial-gradient(ellipse at 50% 70%, #433255, #121020 75%);
+}
+.enemy-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.party button { min-width: 0; }
+.party button:disabled { opacity: .7; }
+.party img { display: block; }
+.party img + br { display: none; }
+.slot { background: #1a162b; }
+.panel, .dot, .ghost {
+  color: #fff9e9;
+  background-image: linear-gradient(145deg, #ffffff20, #0b071b58);
+  text-shadow: 0 1px 3px #18101d;
+}
+.panel .sigil { width: 1.4em; height: 1.4em; }
+.panel.collected { opacity: .48; }
+.ghost { display: flex; align-items: center; justify-content: center; gap: 3px; width: auto; min-width: 52px; padding: 5px; }
+.ghost b { font-size: 14px; }
+.dot { width: clamp(12px, 4vw, 25px); height: clamp(12px, 4vw, 25px); }
+@media (max-height: 620px) {
+  .battle-screen { gap: 4px; }
+  .battle-screen .slot { height: 50px; }
+  .battle-screen .panel { height: 40px; }
+  .battle-screen .log { min-height: 20px; }
+}
+.home-character {
+  filter: drop-shadow(0 0 26px #5a397b);
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 44%, transparent 78%);
+}
+.units-screen > .portrait { align-self: center; max-width: 420px; }
+.stage-screen > h2, .units-screen > h2, .party-screen > h2, .gacha-screen > h2 {
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(100deg, #49324d, #21182e 65%, #161325);
+}
+.quest, .formation button, .unit {
+  box-shadow: inset 0 1px #d6afd226;
+}
+.home-menu button {
+  border-color: #b68e67;
+  box-shadow: inset 0 0 0 2px #191427, inset 0 0 0 3px #b68e6740;
+}
