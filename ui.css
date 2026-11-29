@@ -775,3 +775,13 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
     linear-gradient(45deg, #ffe1a1 0 35%, #a36d46 37% 44%, transparent 45%) left bottom / 20px 20px no-repeat,
     linear-gradient(315deg, #ffe1a1 0 35%, #a36d46 37% 44%, transparent 45%) right bottom / 20px 20px no-repeat;
 }
+
+.enemy-affinity {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  margin: .2em 0;
+  color: #e4d9f0;
+  font-size: .68rem;
+  line-height: 1.25;
+}

@@ -289,3 +289,11 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 画像：[原本](art-direction/reviews/task-031/original.png)・[確認JPEG](art-direction/reviews/task-031/preview.jpg)・[比較JPEG](art-direction/reviews/task-031/comparison.jpg)・[使用プロンプト](art-direction/reviews/task-031/prompt.txt)・[参照ファイル名](art-direction/reviews/task-031/references.txt)。原本は生成出力と一致。JPEGは長辺1024px・500KB以下。
 - 調査：mainの戦闘に属性相性、敵属性、種族、リーダースキルはない。30体の種族候補、敵定義、既存セーブ、相性と同種族補正の比較、現行値による試算とテスト計画を[戦闘設計案](BATTLE_DESIGN.md)に記録。未承認のため未実装。個別の種族、実戦バランスは未確認。[制作基準](ART_DIRECTION.md)に大型絵の構図管理を追加。
 - 共有先：task/001-water-art-study。TASK-027〜030の候補を保全。ゲーム変更、mainマージ、公開、第三者資料の直接参照は未実施。
+
+## TASK-032 — レクス大型絵と属性相性の試験実装
+
+- 無属性★6「遺構執行機レクス」（ID 29、攻撃209、HP575、連撃、零式再構成）を現行カードと定義で照合。適合大型原本は確認できず、現行カード・アステル・ノクティスを参照し1回生成。追加生成0回。正面の顔と胴体、低めのカメラ、左右の装甲を維持。視線は観者を見下ろす指定より正面寄りで、石門の再構成は光と破片で示されるが動きが弱い。自己評価87/100（人物26/30、所有欲22/25、独自性12/15、構図13/15、描画9/10、画風5/5）。正式採用・実ゲーム表示は未確認。
+- 画像：[原本](art-direction/reviews/task-032/original.png)・[確認JPEG](art-direction/reviews/task-032/preview.jpg)・[比較JPEG](art-direction/reviews/task-032/comparison.jpg)・[プロンプト](art-direction/reviews/task-032/prompt.txt)・[参照名](art-direction/reviews/task-032/references.txt)。原本は生成出力と一致、確認JPEGは長辺1024px・500KB以下。
+- 試験実装：共有ブランチの index.html、ui.css、sw.js に限定。全51面に暫定敵属性を明示。味方の通常攻撃と直接技のみ補正し、敵打撃・回復・固定継続・非ダメージ技は従来どおり。敵属性と有利不利の表示を追加。種族・リーダー・難度は変更なし。[割当・試算・種族分散案](BATTLE_DESIGN.md)。
+- 検証：Chromium 320×568／390×844で36相性、未設定、51面の属性、複合攻撃、固定継続、吸血の丸め、直接技・回復技、旧セーブの読み込み、タッチ・ドラッグ・タイマー、表示とキャッシュ登録を確認。通常1/5/45・イベント1/6を旧版と固定条件比較。最初の試験では通常45のテスト用HP不足で敗北したため、両版の比較用HPを同じ値に調整して再実行し通過。実機、他ブラウザ、全ステージ通しプレイ、長期難度は未確認。
+- 共有先：task/001-water-art-study。main、公開版、既存大型候補は保全。レクス画像のゲーム反映、mainマージ、参考資料公開は未実施。
