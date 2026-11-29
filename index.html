@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.21-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.22-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -8,6 +8,7 @@
   <label for="effects-volume">SE</label><input id="effects-volume" type="range" min="0" max="100" step="5">
 </fieldset>
   <label><input type="checkbox" id="reduce-effects"> 演出を控えめにする</label>
+  <button id="leave-raid" onclick="leaveRaid()" hidden>降臨を中断</button>
   <button id="resume-battle" onclick="resumeBattle()" autofocus>戦闘を再開</button>
   <details id="developer-settings" hidden>
     <summary>開発者用</summary>
@@ -143,7 +144,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.21-test';
+const VERSION = '0.1.22-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -380,8 +381,8 @@ function cancelUnitPress() {
   press = null;
 }
 function showEnemyInfo() {
-  const {quest, enemy, emax, enemyTurns, mode} = B;
-  const special = mode === 'raid' ? `<dt>特殊行動</dt><dd>HP50%以下で第二段階。炎獄ブレス（基礎ダメージ ${quest.burst}）を予告して使用。${raidBurstReady() ? ` 次のブレスまで ${enemyTurns}ターン。` : ''}</dd>` : '';
+  const {quest, enemy, emax, enemyTurns} = B;
+  const special = quest.rank ? `<dt>特殊行動</dt><dd>HP50%以下で第二段階。炎獄ブレス（基礎ダメージ ${quest.burst}）を予告して使用。${raidBurstReady() ? ` 次のブレスまで ${enemyTurns}ターン。` : ''}</dd>` : '';
   $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${quest.title}</h2>
     ${enemyAffinityLabel(quest.element)}
     <dl class="unit-effects"><dt>敵HP</dt><dd>${Math.max(0, enemy)} / ${emax}</dd>
@@ -541,6 +542,15 @@ const raidQuests = [
   {rank:'神級', hp:8200, hit:400, interval:2, burst:720, cycle:2},
   {rank:'絶級', hp:11500, hit:480, interval:2, burst:900, cycle:2},
 ].map(quest => ({...quest, title:'炎獄竜ヴァルガス', element:0}));
+const raidApproaches = [[0], [2, 0], [0, 2], [2, 0, 4], [0, 2, 4, 5], [2, 0, 5, 4]];
+function raidWaves(n) {
+  const boss = raidQuests[n - 1];
+  const vanguard = raidApproaches[n - 1].map(art => ({
+    title:enemyNames[art], art, element:art, interval:3,
+    hp:Math.round(boss.hp * .09), hit:Math.round(boss.hit * .35),
+  }));
+  return [...vanguard, boss];
+}
 let questMode = 'normal';
 function questFor(n, mode) {
   if (!Number.isInteger(n) || n < 1) return null;
@@ -581,7 +591,7 @@ function renderQuests() {
       const label = q.rank || `${mode === 'event' ? 'EVENT' : 'STAGE'} ${n}${(mode === 'event' ? n === limit : n % 5 === 0) ? '　BOSS' : ''}`;
       return `<button class="quest" ${n > unlocked ? 'disabled' : ''} onclick="start(${n},'${mode}')">
         ${questArt(q)}<span><b>${label}</b>
-        <small>${q.title}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}</span></button>`;
+        <small>${q.title}${mode === 'raid' ? ` · 全${raidApproaches[i].length + 1}戦` : ''}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}</span></button>`;
     }).join('')}</div>`;
   const list = main.querySelector('.quest-list');
   if (unlocked > 4) list.scrollTop = list.children[unlocked - 1].offsetTop;
@@ -600,17 +610,52 @@ function start(n, mode = questMode) {
   screen = 'battle';
   main.className = 'battle-screen';
   const max = S.party.reduce((sum,id)=>sum+units[id].hp,0);
+  const waves = mode === 'raid' ? raidWaves(n) : [quest];
+  B = {n, mode, waves, wave:0, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
+  loadWave();
+  renderBattle();
+}
+function loadWave() {
+  const quest = B.waves[B.wave];
   const hand = Array.from({length:5},rand);
   const guide = S.party.find(id=>units[id].a === '属性誘導');
   if (guide !== undefined) hand[0] = units[guide].e;
-  B = {n, mode, quest, max, hp:max, enemy:quest.hp, emax:quest.hp, turn:1, hand,
-    slots:Array.from({length:5},()=>[]), end:0, log:'隣り合う同じ属性をなぞると、まとめて運べます',
-    skillUsedAt:{}, guard:0, ward:0, delay:0, enemyTurns:quest.interval, poison:0, attackUp:0, weaken:0, revived:false};
-  if (mode === 'raid') B.raidAttacks = 0;
+  Object.assign(B, {
+    quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+    end:0, log:B.wave ? '次の戦闘が始まりました' : '隣り合う同じ属性をなぞると、まとめて運べます',
+    guard:0, delay:0, enemyTurns:quest.interval, poison:0, poisonDamage:0,
+    attackUp:0, weaken:0, awakened:false, raidAttacks:0, intermission:false, finished:false,
+  });
+  selected = null;
+}
+function nextRaidWave() {
+  if (!B?.intermission) return;
+  B.wave++;
+  loadWave();
+  main.className = 'battle-screen';
+  gameAudio.effect('battleStart');
   renderBattle();
 }
+function leaveRaid() {
+  if (B?.mode === 'raid' && (B.intermission || B.paused) &&
+      window.confirm('この挑戦の進行を破棄して降臨一覧へ戻りますか？')) go('stage');
+}
+function renderRaidIntermission() {
+  const next = B.waves[B.wave + 1];
+  main.className = 'result-screen';
+  main.innerHTML = `<section class="result-card scrolling" aria-labelledby="wave-title">
+    <h2 id="wave-title">戦闘 ${B.wave + 1} / ${B.waves.length} 突破</h2>
+    <p>味方HP ${B.hp} / ${B.max} · TURN ${B.turn}</p>
+    <p>次戦　${next.title}</p>${enemyAffinityLabel(next.element)}
+    <p class="small">味方HPと固有技の待ち時間を引き継ぎます。</p>
+  </section>
+  <div class="detail-actions result-actions">
+    <button class="primary-action" onclick="nextRaidWave()">次の戦闘へ</button>
+    <button onclick="leaveRaid()">降臨を中断</button>
+  </div>`;
+}
 function awakenRaid() {
-  if (B.mode !== 'raid' || B.awakened || B.enemy <= 0 || B.enemy * 2 > B.emax) return;
+  if (!B.quest.rank || B.awakened || B.enemy <= 0 || B.enemy * 2 > B.emax) return;
   B.awakened = true;
   B.enemyTurns = Math.max(2, B.enemyTurns);
 }
@@ -621,15 +666,18 @@ function renderBattle(effect = {}) {
   renderHeader();
   const remaining = B.end ? Math.max(0, (B.paused ? B.remaining : B.end - performance.now()) / 1000) : turnSeconds();
   const enemy = B.quest.title;
+  const arenaLabel = B.mode === 'raid'
+    ? `${B.waves.at(-1).rank} · 戦闘 ${B.wave + 1}/${B.waves.length}`
+    : `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}`;
   main.innerHTML = `<section class="battle-arena">
-    <div class="arena-top"><b>${B.quest.rank || `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}`} <span> / TURN ${B.turn}</span></b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div>
+    <div class="arena-top"><b>${arenaLabel} <span> / TURN ${B.turn}</span></b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div>
     <div data-enemy-info tabindex="0" role="button" aria-label="${enemy}の情報（長押し）" class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
       ${questArt(B.quest, true)}
       ${effect.damage ? `<span class="strike-trail" aria-hidden="true"></span><strong class="damage-number">−${effect.damage}</strong>` : ''}
       ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
     </div>
     <div class="arena-enemy"><div class="line"><b>${enemy}</b><span class="enemy-next">攻撃まで ${B.enemyTurns}</span></div>
-      ${B.mode === 'raid' ? `<small class="raid-warning">${B.awakened ? '第二段階' : '第一段階'}${raidBurstReady() ? ` · 炎獄ブレスまで ${B.enemyTurns}（回復・防御で対処）` : ''}</small>` : ''}
+      ${B.quest.rank ? `<small class="raid-warning">${B.awakened ? '第二段階' : '第一段階'}${raidBurstReady() ? ` · 炎獄ブレスまで ${B.enemyTurns}（回復・防御で対処）` : ''}</small>` : ''}
       ${enemyAffinityLabel(B.quest.element)}
       <div class="line"><span>敵HP</span><b>${Math.max(0,B.enemy)} / ${B.emax}</b></div><div class="bar enemy-hp-bar"><i style="width:${100*Math.max(0,B.enemy)/B.emax}%"></i></div>
     </div>
@@ -704,6 +752,7 @@ function showGameSettings(inBattle) {
   dialog.classList.toggle('home-settings-menu', !inBattle);
   $('resume-battle').hidden = !inBattle;
   $('close-settings').hidden = inBattle;
+  $('leave-raid').hidden = !inBattle || B.mode !== 'raid';
   $('developer-settings').hidden = inBattle;
   $('developer-settings').open = !inBattle && testMode;
   $('developer-pin').value = '';
@@ -917,7 +966,7 @@ function resolve() {
   const hpBeforeHeal = B.hp;
   B.hp = Math.min(B.max, B.hp + heal + (partyHas('自動回復') ? 50 : 0));
   const effect = {damage,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e};
-  if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect); }
+  if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
   if (delay) B.enemyTurns++;
   let hit = 0;
   let burst = false;
@@ -959,13 +1008,20 @@ function playBattleSounds(effect) {
 }
 const normalRewards = {gem:100,gold:150};
 const eventRewards = {gem:150,gold:300};
-function finish(win, effect) {
+function finish(win, effect, turnResolved = false) {
+  if (!B || B.finished) return;
   clearInterval(timer);
   clearDrag();
   const battle = B;
   battle.finished = true;
   const isEvent = battle.mode === 'event';
   const isRaid = battle.mode === 'raid';
+  if (win && isRaid && battle.wave + 1 < battle.waves.length) {
+    if (turnResolved) battle.turn++;
+    battle.intermission = true;
+    renderRaidIntermission();
+    return;
+  }
   const rewards = isRaid ? null : isEvent ? eventRewards : normalRewards;
   const frontier = () => isRaid ? raidFrontier() : isEvent ? eventFrontier() : S.stage;
   const before = frontier();
@@ -998,7 +1054,7 @@ function renderBattleResult(battle, win, unlockedNext, rewards) {
   const prefix = battle.mode === 'event' ? 'EVENT' : 'STAGE';
   main.innerHTML = `<section class="result-card ${win ? 'result-victory' : 'result-defeat'} scrolling" aria-labelledby="result-title">
     <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
-    <p class="result-stage">${battle.quest.rank || `${prefix} ${battle.n}`}　${battle.quest.title}</p>
+    <p class="result-stage">${battle.mode === 'raid' ? `${battle.waves.at(-1).rank} · 戦闘 ${battle.wave + 1}/${battle.waves.length}` : `${prefix} ${battle.n}`}　${battle.quest.title}</p>
     <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
     <div class="result-roster" aria-label="出撃ユニット">${S.party.map(id => art(units[id])).join('')}</div>
     ${win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
