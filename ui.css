@@ -531,7 +531,7 @@ main > h2 {
 #unit-info::backdrop { background: #100d1bcc; }
 #unit-info form button { width: 100%; margin-top: 8px; }
 .unit-info-profile { display: flex; align-items: center; gap: 12px; margin-block: 10px; }
-.unit-info-profile img { width: 88px; height: 88px; object-fit: contain; border-radius: 6px; }
+.unit-info-profile .portrait { width: 88px; height: 88px; object-fit: contain; border-radius: 6px; }
 #unit-info dl { margin: 8px 0; }
 #unit-info dt { color: var(--gold); font-weight: 700; }
 #unit-info dd { margin: 3px 0 9px; color: #eee2f5; }
@@ -757,7 +757,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .battle-board .slot, .battle-board .panel { height: clamp(44px, 9.5dvh, 56px); }
 }
 
-.quest-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.quest-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .quest-tabs button[aria-pressed="true"] {
   border-color: var(--gold);
   color: #ffe4ad;
@@ -785,3 +785,22 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
     linear-gradient(45deg, #ffe1a1 0 35%, #a36d46 37% 44%, transparent 45%) left bottom / 20px 20px no-repeat,
     linear-gradient(315deg, #ffe1a1 0 35%, #a36d46 37% 44%, transparent 45%) right bottom / 20px 20px no-repeat;
 }
+
+.enemy-affinity {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  margin: .2em 0;
+  color: #e4d9f0;
+  font-size: .68rem;
+  line-height: 1.25;
+}
+
+.quest-tabs button { padding-inline: 4px; }
+.raid-warning {
+  display: block;
+  color: #ffcfad;
+  font-size: .68rem;
+  line-height: 1.25;
+}
+.raid-enemy-art img { object-fit: cover; object-position: center top; }

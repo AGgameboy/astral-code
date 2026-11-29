@@ -1,13 +1,14 @@
-const cacheName = 'astral-v0115';
+const cacheName = 'astral-v0118';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.15',
+  'ui.css?v=0.1.18',
   'audio.js?v=0.1.13',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
+  'art/raids/valgas.webp',
   ...Array.from({ length: 7 }, (_, i) => `art/panels/${i}.webp`),
-  ...['aster', 'noctis', 'guardian'].map(name => `art/featured/${name}.webp`),
+  ...['ignis', 'ceres', 'sylphy', 'aster', 'noctis', 'zero', 'vera', 'rex', 'guardian'].map(name => `art/featured/${name}.webp`),
   ...Array.from({ length: 30 }, (_, i) => `art/units/${i}.webp`),
   ...Array.from({ length: 6 }, (_, i) => `art/enemies/${i}.webp`),
 ].map(path => new URL(path, self.registration.scope).href);
