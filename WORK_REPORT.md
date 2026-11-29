@@ -281,3 +281,11 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 自己評価：87/100（人物26/30、所有欲22/25、独自性12/15、構図演出13/15、描画品質9/10、画風5/5）。銀髪・金の瞳・光輪で連続性があり、白い機装は暗い遺構から分離する。光輪の左端は画角外で、金の装飾光から光属性寄りに見える余地がある。カード外の機構・装飾は解釈案で、実ゲームでの表示は未確認。
 - 成果物：[原本PNG](art-direction/reviews/task-030/original.png)・[確認JPEG](art-direction/reviews/task-030/preview.jpg)・[比較JPEG](art-direction/reviews/task-030/comparison.jpg)・[プロンプト](art-direction/reviews/task-030/prompt.txt)・[参照ファイル名](art-direction/reviews/task-030/references.txt)。
 - 共有先：task/001-water-art-study。TASK-027〜029の候補を保全。ゲーム反映、mainマージ、参考資料の公開は未実施。
+
+## TASK-031 — ヴェラ大型絵・構図多様化・戦闘設計調査
+
+- 状態：闇属性★6「影録の司書ヴェラ」（ID 28）の大型候補を提出。現行値は攻撃220、HP510、吸血、固有技「禁書・影縫い」。正式な年齢・種族は未確認。適合する大型原本は確認範囲に見つからず、現行カード・アステル・ノクティスを直接入力した。生成1回、追加生成0回。
+- 構図：眼鏡、銀紫の編み髪、星文様のフードと禁書を引き継ぎ、書庫で着座し、頁から伸びる紫の縫い目を描いた。非性的な衣装。生成前に左向きと軽い俯瞰を指定したが、実画は右向きの伏し目で俯瞰は弱く、禁書の右端は画角外。自己評価85/100（人物26/30、所有欲22/25、独自性12/15、構図演出12/15、描画品質8/10、画風5/5）。採用はAG承認待ち。
+- 画像：[原本](art-direction/reviews/task-031/original.png)・[確認JPEG](art-direction/reviews/task-031/preview.jpg)・[比較JPEG](art-direction/reviews/task-031/comparison.jpg)・[使用プロンプト](art-direction/reviews/task-031/prompt.txt)・[参照ファイル名](art-direction/reviews/task-031/references.txt)。原本は生成出力と一致。JPEGは長辺1024px・500KB以下。
+- 調査：mainの戦闘に属性相性、敵属性、種族、リーダースキルはない。30体の種族候補、敵定義、既存セーブ、相性と同種族補正の比較、現行値による試算とテスト計画を[戦闘設計案](BATTLE_DESIGN.md)に記録。未承認のため未実装。個別の種族、実戦バランスは未確認。[制作基準](ART_DIRECTION.md)に大型絵の構図管理を追加。
+- 共有先：task/001-water-art-study。TASK-027〜030の候補を保全。ゲーム変更、mainマージ、公開、第三者資料の直接参照は未実施。
