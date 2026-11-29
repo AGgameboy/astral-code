@@ -531,7 +531,7 @@ main > h2 {
 #unit-info::backdrop { background: #100d1bcc; }
 #unit-info form button { width: 100%; margin-top: 8px; }
 .unit-info-profile { display: flex; align-items: center; gap: 12px; margin-block: 10px; }
-.unit-info-profile img { width: 88px; height: 88px; object-fit: contain; border-radius: 6px; }
+.unit-info-profile .portrait { width: 88px; height: 88px; object-fit: contain; border-radius: 6px; }
 #unit-info dl { margin: 8px 0; }
 #unit-info dt { color: var(--gold); font-weight: 700; }
 #unit-info dd { margin: 3px 0 9px; color: #eee2f5; }
@@ -592,10 +592,11 @@ main > h2 {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  padding: 2px;
-  background: #161121;
+  position: relative;
+  padding: 0;
+  background: color-mix(in srgb, var(--panel-color) 37%, #161121);
+  border-color: color-mix(in srgb, var(--panel-color) 65%, #c7b6d4);
 }
-.battle-board .panel small { font-size: .67rem; }
 .battle-board .panel-selected { outline: 2px solid #ffe4ab; outline-offset: -3px; }
 .battle-board .log { min-height: 0; font-size: .7rem; line-height: 1.3; }
 .battle-team .battle-hp { font-size: .75rem; margin-bottom: 3px; }
@@ -736,10 +737,19 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .battle-board { padding-inline: 3px; }
 .battle-board .slots, .battle-board .hand { gap: 3px; }
 .battle-board .slot, .battle-board .panel { height: clamp(52px, 10dvh, 86px); }
-.battle-board .panel .sigil { width: min(100%, 3.25rem); height: 100%; min-height: 0; flex: 1 1 auto; object-fit: contain; }
+.battle-board .panel .sigil { position: absolute; inset: 1px 0 auto; width: 100%; height: calc(100% - 9px); object-fit: contain; }
 .battle-board .dot .sigil { width: 100%; height: 100%; object-fit: contain; }
 .ghost .sigil { width: 1.5em; height: 1.5em; }
-.battle-board .panel small { font-size: .75rem; }
+.battle-board .panel small {
+  position: absolute;
+  bottom: 1px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #110c19e6;
+  color: #fff9e9;
+  font-size: .7rem;
+  line-height: 1;
+}
 @media (orientation: portrait) and (max-width: 499px) {
   #app:has(.battle-screen) { padding-inline: 5px; }
 }
@@ -794,3 +804,24 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   line-height: 1.25;
 }
 .raid-enemy-art img { object-fit: cover; object-position: center top; }
+
+.unit-info-featured .portrait {
+  width: min(42%, 150px);
+  height: min(42dvh, 300px);
+}
+.battle-board .slot-drop-target {
+  border-color: #ffe4ab;
+  background: #43304c;
+}
+.battle-board .slot-placed {
+  border-style: solid;
+  border-color: #a88dc0;
+}
+
+#app, #app img {
+  -webkit-touch-callout: none;
+}
+#app img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
