@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.22-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.23-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -52,7 +52,7 @@ const trialSpecies = {
 };
 const speciesByUnit = new Map(Object.entries(trialSpecies)
   .flatMap(([species, ids]) => ids.map(id => [id, species])));
-const speciesTiers = [0, 0, 5, 10, 15];
+const speciesTiers = [0, 0, 5, 10, 15, 20];
 function speciesCounts(party) {
   const counts = new Map();
   for (const id of new Set(party)) {
@@ -62,7 +62,7 @@ function speciesCounts(party) {
   return counts;
 }
 function speciesBonus(count) {
-  return speciesTiers[Math.min(count || 0, 4)];
+  return speciesTiers[Math.min(count || 0, 5)];
 }
 function speciesLabel(unit) {
   const species = speciesByUnit.get(unit.id);
@@ -74,7 +74,7 @@ const variantSkillNames = {
   14:'星辰の加護', 16:'夜影の奪命', 17:'闇蝕の印', 18:'影刃吸魂', 21:'機巧連射', 22:'演算加速',
 };
 for (const [id,name] of Object.entries(variantSkillNames)) units[id].skill = name;
-const fresh=()=>({gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],levels:{},stage:1,pity:0});
+const fresh=()=>({gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12,null],levels:{},stage:1,pity:0});
 let testMode = false;
 const DEVELOPER_PIN = '2718';
 const saveKeys = ['astralSave', 'astralSave.player2'];
@@ -85,8 +85,10 @@ function activeSaveKey() {
 }
 function loadSave() {
   try {
-    return JSON.parse(localStorage.getItem(activeSaveKey())) ||
+    const state = JSON.parse(localStorage.getItem(activeSaveKey())) ||
       (testMode && JSON.parse(localStorage.getItem(saveKeys[player]))) || fresh();
+    state.party = Array.from({length:5}, (_, slot) => state.party[slot] ?? null);
+    return state;
   } catch { return fresh(); }
 }
 let S = loadSave();
@@ -144,7 +146,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.22-test';
+const VERSION = '0.1.23-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -254,15 +256,26 @@ function render() {
   if (screen === 'units') main.innerHTML = `<h2>ユニット図鑑</h2><div class="cards scrolling character-list">${units.map(unit => unitCard(unit,'detail')).join('')}</div>`;
   if (screen === 'party') renderParty();
 }
+const partyLabels = ['リーダー', 'キャラ1', 'キャラ2', 'キャラ3', 'キャラ4'];
+function activeParty() {
+  return S.party.filter(id => id != null);
+}
 function renderParty() {
   const groups = [...speciesCounts(S.party)].map(([species, count]) => {
     const bonus = speciesBonus(count);
     return `${species} ${count}体：${bonus ? `通常攻撃 +${bonus}%` : '未発動'}`;
   });
-  main.innerHTML = `<h2>出撃編成</h2><div class="formation">${S.party.map((id,index) => `<button class="rarity-card rarity-${units[id].r}" data-unit-info="${id}" aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">${art(units[id])}<span class="slot-number">枠 ${index + 1}</span><b>${units[id].n}</b>${unitTraits(units[id])}<small>${speciesLabel(units[id])}</small></button>`).join('')}</div>
-    <p class="small party-synergy">種族シナジー（試験） ${groups.join(' / ') || '対象なし'}<br>同種族2体 +5%・3体 +10%・4体 +15%（通常攻撃のみ）</p>
+  main.innerHTML = `<h2>出撃編成</h2><div class="formation">${partyLabels.map((label,index) => {
+    const unit = units[S.party[index]];
+    return `<button class="rarity-card ${unit ? `rarity-${unit.r}` : ''}" ${unit ? `data-unit-info="${unit.id}"` : ''} aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">
+      ${unit ? art(unit) : ''}<span class="slot-number">${label}</span>
+      ${unit ? `<b>${unit.n}</b>${unitTraits(unit)}<small>${speciesLabel(unit)}</small>` : '<b>空き</b>'}</button>`;
+  }).join('')}</div>
+    <p class="small party-synergy">種族シナジー（試験） ${groups.join(' / ') || '対象なし'}<br>同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）</p>
     <p class="small">長押しでスキル・アビリティ詳細</p>
-    ${partySlot === null ? '<p>入れ替える編成枠をタップしてください。</p>' : `<p>枠 ${partySlot + 1} に入れるユニットを選択</p><div class="cards scrolling character-list">${units.filter(unit => S.owned[unit.id]).map(unit => unitCard(unit,'equip')).join('')}</div>`}`;
+    ${partySlot === null ? '<p>編成枠をタップしてください。</p>' : `<div class="line"><p>${partyLabels[partySlot]}に入れるユニットを選択</p>
+      ${partySlot > 0 && S.party[partySlot] != null ? '<button onclick="unequip()">外す</button>' : ''}</div>
+      <div class="cards scrolling character-list">${units.filter(unit => S.owned[unit.id] && (unit.id !== S.party[0] || S.party[partySlot] != null)).map(unit => unitCard(unit,'equip')).join('')}</div>`}`;
 }
 function selectPartySlot(index) {
   partySlot = index;
@@ -271,8 +284,16 @@ function selectPartySlot(index) {
 function equip(id) {
   if (partySlot === null || !S.owned[id]) return;
   const previousSlot = S.party.indexOf(id);
+  if (previousSlot === 0 && S.party[partySlot] == null) return;
   if (previousSlot >= 0) S.party[previousSlot] = S.party[partySlot];
   S.party[partySlot] = id;
+  partySlot = null;
+  save();
+  renderParty();
+}
+function unequip() {
+  if (partySlot === null || partySlot === 0) return;
+  S.party[partySlot] = null;
   partySlot = null;
   save();
   renderParty();
@@ -348,7 +369,7 @@ function skillStatus(unit) {
   return `${B.skillUsedAt[unit.id] === undefined ? '初回まで' : '再使用まで'} ${remaining}ターン`;
 }
 function partyHas(ability) {
-  return S.party.some(id=>units[id].a === ability);
+  return activeParty().some(id=>units[id].a === ability);
 }
 function unitEffects(unit) {
   const species = speciesByUnit.get(unit.id);
@@ -358,7 +379,7 @@ function unitEffects(unit) {
   const synergy = !species ? '対象外' : !equipped ? '現在の編成外' :
     `${count}体・通常攻撃 +${bonus}%`;
   return `<dl class="unit-effects">
-    <dt><span>種族</span> ${speciesLabel(unit)}</dt><dd>現在の編成：${synergy}。同種族2体 +5%・3体 +10%・4体 +15%（通常攻撃のみ）。</dd>
+    <dt><span>種族</span> ${speciesLabel(unit)}</dt><dd>現在の編成：${synergy}。同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）。</dd>
     <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillFor(unit).text} 初回は${firstSkillTurn(unit)}ターン目。使用ターンの次から${skillFor(unit).recast}ターン終了で再使用できます。</dd>
     <dt><span>アビリティ</span> ${unit.a}</dt><dd>${abilityDescriptions[unit.a]}</dd>
   </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
@@ -609,7 +630,7 @@ function start(n, mode = questMode) {
   gameAudio.effect('battleStart');
   screen = 'battle';
   main.className = 'battle-screen';
-  const max = S.party.reduce((sum,id)=>sum+units[id].hp,0);
+  const max = activeParty().reduce((sum,id)=>sum+units[id].hp,0);
   const waves = mode === 'raid' ? raidWaves(n) : [quest];
   B = {n, mode, waves, wave:0, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
   loadWave();
@@ -618,7 +639,7 @@ function start(n, mode = questMode) {
 function loadWave() {
   const quest = B.waves[B.wave];
   const hand = Array.from({length:5},rand);
-  const guide = S.party.find(id=>units[id].a === '属性誘導');
+  const guide = activeParty().find(id=>units[id].a === '属性誘導');
   if (guide !== undefined) hand[0] = units[guide].e;
   Object.assign(B, {
     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
@@ -662,6 +683,42 @@ function awakenRaid() {
 function raidBurstReady() {
   return B.awakened && B.raidAttacks % B.quest.cycle === 0;
 }
+function fieldActions(slot, party) {
+  const counts = Array(7).fill(0);
+  for (const element of slot) counts[element]++;
+  return {
+    attacks: party.map(id => units[id]).filter(unit => counts[unit.e] >= 2)
+      .map(unit => ({unit, strong:counts[unit.e] >= 4})),
+    heals: Math.floor(counts[6] / 2),
+  };
+}
+function fieldForecast({attacks, heals}) {
+  const shots = Array(6).fill(0);
+  for (const {unit} of attacks) shots[unit.e]++;
+  return shots.map((count,e) => count ? `<span style="--shot:${C[e]}" aria-label="${E[e]}${count}発">${E[e]}${count}</span>` : '').join('') +
+    (heals ? `<span style="--shot:${C[6]}" aria-label="回復${heals}回">＋${heals}</span>` : '');
+}
+const faceCrops = [
+  [47,36,1.9],[64,41,2],[45,33,2],[49,30,2],[59,37,2],[42,40,2],[48,35,2],[46,36,2.1],
+  [61,38,2],[48,38,2],[47,37,2],[58,27,2.4],[49,41,1.9],[50,30,2],[61,38,2],[53,28,2.2],
+  [58,48,2],[59,40,2],[54,38,2],[54,43,2],[57,36,2],[65,39,2],[61,39,2],[51,33,2.1],
+  [63,33,2.4],[52,28,2.4],[59,25,2.4],[58,24,2.4],[49,39,2.2],[51,28,2.4],
+];
+function battleAlly(index, effect) {
+  const unit = units[S.party[index]];
+  const role = partyLabels[index];
+  if (!unit) return `<span class="ally-empty" aria-label="${role} 空き">空き</span>`;
+  const id = unit.id;
+  const ready = !skillRemaining(unit) && !B.end && !B.paused && !B.finished;
+  const [x,y,scale] = faceCrops[id];
+  const remaining = skillRemaining(unit);
+  return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}"
+    onclick="active(${id})" aria-disabled="${!ready}" aria-label="${role} ${unit.n} ${E[unit.e]}属性 ${skillStatus(unit)}">
+    <span class="ally-face" style="--face-x:${x}%;--face-y:${y}%;--face-size:${scale * 100}%">${art(unit)}</span>
+    <span class="ally-state">${index === 0 ? '<b>隊長</b>' : ''}${elementIcon(unit.e)}
+      <small title="${skillStatus(unit)}">${remaining ? `${B.skillUsedAt[id] === undefined ? '初' : '再'}${remaining}` : ready ? '可' : '待'}</small></span>
+  </button>`;
+}
 function renderBattle(effect = {}) {
   renderHeader();
   const remaining = B.end ? Math.max(0, (B.paused ? B.remaining : B.end - performance.now()) / 1000) : turnSeconds();
@@ -689,20 +746,26 @@ function renderBattle(effect = {}) {
       </div>
       <button class="battle-confirm" ${B.finished ? 'disabled' : ''} onclick="resolve()">確定</button>
     </div>
-    <div class="slots">${B.slots.map((slot,i) => `<button class="slot" data-slot="${i}" aria-label="配置枠 ${i+1}、${slot.length}枚" onclick="placeSelected(${i})">${slot.map(e => `<span class="dot">${elementIcon(e)}</span>`).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>`).join('')}</div>
+    <div class="slots">${B.slots.map((slot,i) => {
+      const forecast = fieldForecast(fieldActions(slot, activeParty()));
+      return `<div class="battle-field">
+        <div class="field-forecast" aria-label="枠 ${i+1} の予告">${forecast}</div>
+        <button class="slot ${forecast ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${slot.length}枚"
+          onclick="placeSelected(${i})">${slot.map((e,j) => `<span class="dot" data-placed="${j}">${elementIcon(e)}</span>`).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>
+      </div>`;
+    }).join('')}</div>
     <div class="hand">${B.hand.map((e,i) => `<button class="panel ${selected === i ? 'panel-selected' : ''}" data-hand="${i}" aria-pressed="${selected === i}" style="--panel-color:${C[e]}" onclick="selectHand(event,${i})">${elementIcon(e)}<small aria-hidden="true">${E[e]}</small></button>`).join('')}</div>
     <div class="log">${B.log}</div>
   </section>
   <section class="battle-team" aria-label="味方">
-    <div class="battle-hp line"><span>味方HP ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''} ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}</span><b>${Math.max(0,B.hp)} / ${B.max}</b></div>
-    <div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div>
-    <div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">${S.party.map(id => {
-      const u = units[id];
-      const ready = !skillRemaining(u) && !B.end && !B.paused && !B.finished;
-      return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}" onclick="active(${id})" aria-disabled="${!ready}">
-        ${art(u)}<b>${u.n}</b><span class="battle-element">${elementIcon(u.e)} <span aria-hidden="true">${E[u.e]}</span></span><small>${skillStatus(u)}</small>
-      </button>`;
-    }).join('')}</div>
+    <div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">
+      <div class="battle-hp"><span>HP <b>${Math.max(0,B.hp)} / ${B.max}</b></span>
+        <div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div>
+        ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''}
+        ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}
+      </div>
+      ${[1,2,0,3,4].map(index => battleAlly(index, effect)).join('')}
+    </div>
   </section>`;
 }
 function turnSeconds() {
@@ -812,6 +875,14 @@ function placeSelected(slot) {
 }
 function clearDrag() {
   if (!drag) return;
+  if (drag.reorder) {
+    drag.field.querySelectorAll('[data-placed]').forEach((dot,i) => {
+      dot.innerHTML = elementIcon(B.slots[drag.slot][i]);
+    });
+    drag.field.classList.remove('reordering');
+    drag = null;
+    return;
+  }
   drag.ghost.remove();
   drag.candidate?.classList.remove('slot-drop-target');
   drag.indices.forEach(index => main.querySelector(`[data-hand="${index}"]`)?.classList.remove('collected'));
@@ -852,7 +923,17 @@ function updateGhost(event) {
 }
 document.addEventListener('pointerdown', event => {
   const panel = event.target.closest('[data-hand]');
-  if (!panel || !B || B.paused || B.finished || drag || event.button !== 0) return;
+  const placed = event.target.closest('[data-placed]');
+  if ((!panel && !placed) || !B || B.paused || B.finished || drag || event.button !== 0) return;
+  if (placed) {
+    const field = placed.closest('[data-slot]');
+    const slot = +field.dataset.slot;
+    if (B.slots[slot].length < 2 || !canPlace(slot, 0)) return;
+    event.preventDefault();
+    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
+    field.classList.add('reordering');
+    return;
+  }
   event.preventDefault();
   const ghost = document.createElement('div');
   ghost.className = 'ghost';
@@ -862,14 +943,40 @@ document.addEventListener('pointerdown', event => {
   addToDrag(+panel.dataset.hand);
   updateGhost(event);
 });
+function previewReorder(event) {
+  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-placed]');
+  if (!target || !drag.field.contains(target)) return;
+  const index = +target.dataset.placed;
+  if (index === drag.index) return;
+  const [held] = drag.order.splice(drag.index, 1);
+  drag.order.splice(index, 0, held);
+  drag.index = index;
+  drag.moved = true;
+  drag.field.querySelectorAll('[data-placed]').forEach((dot,i) => {
+    dot.innerHTML = elementIcon(drag.order[i]);
+  });
+}
 document.addEventListener('pointermove', event => {
   if (!drag || event.pointerId !== drag.pointer) return;
+  if (drag.reorder) return previewReorder(event);
   const panel = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-hand]');
   if (panel) addToDrag(+panel.dataset.hand);
   updateGhost(event);
 });
 function drop(event) {
   if (!drag || event.pointerId !== drag.pointer) return;
+  if (drag.reorder) {
+    const {field, slot, order} = drag;
+    const over = document.elementFromPoint(event.clientX, event.clientY);
+    const commit = event.type !== 'pointercancel' && field.contains(over) && canPlace(slot, 0);
+    if (commit) {
+      previewReorder(event);
+      B.slots[slot] = order;
+    }
+    if (drag.moved) suppressPressClick = true;
+    clearDrag();
+    return;
+  }
   const { indices, x, y } = drag;
   const cancelled = event.type === 'pointercancel';
   const slot = cancelled ? null : dropTarget(event.clientX, event.clientY);
@@ -918,20 +1025,10 @@ function resolve() {
   if (!B || B.paused || B.finished) return;
   clearInterval(timer);
   clearDrag();
-  const actors = new Set();
-  const attacks = [];
-  let heal = 0;
-  for (const slot of B.slots) {
-    const counts = Array(7).fill(0);
-    slot.forEach(e=>counts[e]++);
-    heal += Math.floor(counts[6]/2)*180;
-    for (const id of S.party) {
-      const unit = units[id], count = counts[unit.e];
-      if (count < 2) continue;
-      actors.add(id);
-      attacks.push({unit,strong:count >= 4});
-    }
-  }
+  const forecasts = B.slots.map(slot => fieldActions(slot, activeParty()));
+  const attacks = forecasts.flatMap(({attacks}) => attacks);
+  const actors = new Set(attacks.map(({unit}) => unit.id));
+  let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
   if (partyHas('回復増幅')) heal = Math.floor(heal*1.25);
   const countsBySpecies = speciesCounts(S.party);
   let damage = 0, bonus = 0, delay = false, bind = false, erosion = false;
@@ -1056,7 +1153,7 @@ function renderBattleResult(battle, win, unlockedNext, rewards) {
     <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
     <p class="result-stage">${battle.mode === 'raid' ? `${battle.waves.at(-1).rank} · 戦闘 ${battle.wave + 1}/${battle.waves.length}` : `${prefix} ${battle.n}`}　${battle.quest.title}</p>
     <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
-    <div class="result-roster" aria-label="出撃ユニット">${S.party.map(id => art(units[id])).join('')}</div>
+    <div class="result-roster" aria-label="出撃ユニット">${activeParty().map(id => art(units[id])).join('')}</div>
     ${win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
       <div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>
       <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
