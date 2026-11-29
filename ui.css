@@ -957,3 +957,13 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   overflow: auto;
   overscroll-behavior: contain;
 }
+
+.battle-effects {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 90;
+  pointer-events: none;
+}
+.enemy-burst { box-shadow: inset 0 0 18px #dc632887; }

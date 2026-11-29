@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.25-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.26-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.26-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -146,7 +146,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.25-test';
+const VERSION = '0.1.26-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -198,6 +198,7 @@ function enemyArtFor(id, featured = false, title = enemyNames[id]) {
 }
 const screenTracks = {gacha:'summonHall','summon-result':'summonHall','summon-pool':'summonHall',stage:'quests'};
 function go(target) {
+  battleEffects.stop();
   if ($('battle-menu').open) $('battle-menu').close();
   clearInterval(timer);
   clearDrag();
@@ -701,6 +702,7 @@ function selectQuestMode(mode) {
 function start(n, mode = questMode) {
   const quest = questFor(n, mode);
   if (!quest || !canStart(n, mode)) return;
+  battleEffects.stop();
   questMode = mode;
   gameAudio.setTrack(mode === 'raid' ? 'boss' : mode === 'event' ? 'event' : n % 5 === 0 ? 'boss' : 'battle');
   gameAudio.effect('battleStart');
@@ -727,6 +729,7 @@ function loadWave() {
 }
 function nextRaidWave() {
   if (!B?.intermission) return;
+  battleEffects.stop();
   B.wave++;
   loadWave();
   main.className = 'battle-screen';
@@ -804,9 +807,9 @@ function renderBattle(effect = {}) {
     : `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}`;
   main.innerHTML = `<section class="battle-arena">
     <div class="arena-top"><b>${arenaLabel} <span> / TURN ${B.turn}</span></b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div>
-    <div data-enemy-info tabindex="0" role="button" aria-label="${enemy}の情報（長押し）" class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
+    <div data-enemy-info tabindex="0" role="button" aria-label="${enemy}の情報（長押し）" class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''} ${effect.burst ? 'enemy-burst' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
       ${questArt(B.quest, true)}
-      ${effect.damage ? `<span class="strike-trail" aria-hidden="true"></span><strong class="damage-number">−${effect.damage}</strong>` : ''}
+      ${effect.damage ? `<strong class="damage-number">−${effect.damage}</strong>` : ''}
       ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
     </div>
     <div class="arena-enemy"><div class="line"><b>${enemy}</b><span class="enemy-next">攻撃まで ${B.enemyTurns}</span></div>
@@ -843,6 +846,8 @@ function renderBattle(effect = {}) {
       ${[1,2,0,3,4].map(index => battleAlly(index, effect)).join('')}
     </div>
   </section>`;
+  battleEffects.bars(main, effect, B);
+  battleEffects.play(main, effect);
 }
 function turnSeconds() {
   return 5 + (partyHas('時間拡張') ? 1 : 0) + (partyHas('時間支配') ? .5 : 0);
@@ -872,6 +877,7 @@ function begin() {
 function suspendBattle() {
   if (!B || B.paused || B.finished || (B.end && performance.now() >= B.end)) return false;
   B.paused = true;
+  battleEffects.stop();
   B.remaining = B.end ? Math.max(0, B.end - performance.now()) : null;
   clearInterval(timer);
   clearDrag();
@@ -935,7 +941,7 @@ function canPlace(slot, count) {
   return B && !B.paused && !B.finished && (!B.end || performance.now() < B.end) &&
     B.slots[slot].length + count <= 5;
 }
-function place(indices, slot) {
+function place(indices, slot, pointer) {
   if (!canPlace(slot, indices.length)) return false;
   begin();
   gameAudio.effect(indices.length > 1 ? 'chain' : 'panel');
@@ -943,7 +949,15 @@ function place(indices, slot) {
   indices.forEach(index => { B.hand[index] = rand(); });
   selected = null;
   renderBattle();
-  main.querySelector(`[data-slot="${slot}"]`)?.classList.add('slot-placed');
+  const field = main.querySelector(`[data-slot="${slot}"]`);
+  field?.classList.add('slot-placed');
+  if (pointer && field) {
+    const icons = [...field.querySelectorAll('.dot .sigil')].slice(-indices.length);
+    for (const icon of icons) {
+      const to = battleEffects.point(icon);
+      battleEffects.spring(icon, pointer.x - to.x, pointer.y - to.y);
+    }
+  }
   return true;
 }
 function placeSelected(slot) {
@@ -1006,7 +1020,7 @@ document.addEventListener('pointerdown', event => {
     const slot = +field.dataset.slot;
     if (B.slots[slot].length < 2 || !canPlace(slot, 0)) return;
     event.preventDefault();
-    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
+    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, origin:placed, pointer:event.pointerId};
     field.classList.add('reordering');
     return;
   }
@@ -1049,24 +1063,42 @@ function drop(event) {
       previewReorder(event);
       B.slots[slot] = order;
     }
-    if (drag.moved) suppressPressClick = true;
-    clearDrag();
+    if (drag.moved) {
+      suppressPressClick = true;
+      const to = commit ? field.querySelector(`[data-placed="${drag.index}"]`) : drag.origin;
+      clearDrag();
+      if (event.type !== 'pointercancel' && to) {
+        const center = battleEffects.point(to);
+        battleEffects.spring(to.firstElementChild,event.clientX-center.x,event.clientY-center.y);
+      }
+    } else clearDrag();
     return;
   }
-  const { indices, x, y } = drag;
+  const { indices, x, y, ghost } = drag;
   const cancelled = event.type === 'pointercancel';
   const slot = cancelled ? null : dropTarget(event.clientX, event.clientY);
   clearDrag();
   if (cancelled || !B || (B.end && performance.now() >= B.end)) return;
+  const pointer = {x:event.clientX,y:event.clientY};
   if (slot) {
-    if (!place(indices, +slot.dataset.slot)) {
+    if (!place(indices, +slot.dataset.slot, pointer)) {
       B.log = '空きのある枠へ移動してください';
       renderBattle();
+      returnHandGhost(ghost, indices[0], pointer);
     }
   } else if (indices.length === 1 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
     selected = indices[0];
     renderBattle();
-  }
+  } else returnHandGhost(ghost, indices[0], pointer);
+}
+function returnHandGhost(ghost, index, pointer) {
+  const to = battleEffects.point(main.querySelector(`[data-hand="${index}"]`));
+  if (!to) return;
+  ghost.style.left = to.x + 'px';
+  ghost.style.top = to.y + 'px';
+  ghost.classList.add('ghost-returning');
+  document.body.append(ghost);
+  battleEffects.spring(ghost,pointer.x-to.x,pointer.y-to.y,() => ghost.remove());
 }
 document.addEventListener('pointerup', drop);
 document.addEventListener('pointercancel', drop);
@@ -1081,7 +1113,7 @@ function active(id) {
   if (!B || B.paused || B.finished || drag || B.end || !S.party.includes(id)) return;
   const u = units[id];
   if (skillRemaining(u)) return;
-  const effect = {actors:[id], element:u.e, skill:u.skill};
+  const effect = {actors:[id], element:u.e, skill:u.skill, hpBefore:B.hp, enemyBefore:B.enemy};
   B.skillUsedAt[id] = B.turn;
   skillFor(u).apply(u,effect);
   if (effect.damage !== undefined) {
@@ -1101,8 +1133,9 @@ function resolve() {
   if (!B || B.paused || B.finished) return;
   clearInterval(timer);
   clearDrag();
+  const enemyBefore = B.enemy;
   const forecasts = B.slots.map(slot => fieldActions(slot, activeParty()));
-  const attacks = forecasts.flatMap(({attacks}) => attacks);
+  const attacks = forecasts.flatMap(({attacks},field) => attacks.map(attack => ({...attack, field})));
   const actors = new Set(attacks.map(({unit}) => unit.id));
   let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
   if (partyHas('回復増幅')) heal = Math.floor(heal*1.25);
@@ -1138,7 +1171,9 @@ function resolve() {
   awakenRaid();
   const hpBeforeHeal = B.hp;
   B.hp = Math.min(B.max, B.hp + heal + (partyHas('自動回復') ? 50 : 0));
-  const effect = {damage,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e};
+  const effect = {damage,bonus,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e,
+    hpBefore:hpBeforeHeal,enemyBefore,
+    attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
   if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
   if (delay) B.enemyTurns++;
   let hit = 0;
@@ -1162,6 +1197,7 @@ function resolve() {
   if (delay || bind) gameAudio.effect('guard');
   if (attacks.length >= 2) gameAudio.effect('combo');
   effect.hit = hit;
+  effect.burst = burst;
   playBattleSounds(effect);
   if (B.hp <= 0) return finish(false,effect);
   B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? ' / 炎獄ブレス' : ''}`;
@@ -1192,6 +1228,7 @@ function finish(win, effect, turnResolved = false) {
   if (win && isRaid && battle.wave + 1 < battle.waves.length) {
     if (turnResolved) battle.turn++;
     battle.intermission = true;
+    battleEffects.play(main,effect);
     renderRaidIntermission();
     return;
   }
@@ -1212,6 +1249,7 @@ function finish(win, effect, turnResolved = false) {
   const reduced = effectControl.checked || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => {
     if (B !== battle) return;
+    battleEffects.stop();
     B = null;
     screen = 'result';
     gameAudio.setTrack('results');
