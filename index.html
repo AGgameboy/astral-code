@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.4"></head><body><div id="app"><header id="head"></header><main id="main"></main></div><script>
+</style><link rel="stylesheet" href="ui.css?v=0.1.5"></head><body><div id="app"><header id="head"></header><main id="main"></main></div><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -26,7 +26,7 @@ function selectPlayer(value) {
   S = loadSave();
   render();
 }
-const VERSION = '0.1.4';
+const VERSION = '0.1.5';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -93,10 +93,13 @@ function go(target) {
   partySlot = null;
   render();
 }
+function rarity(unit) {
+  return `<span class="rarity rarity-${unit.r}" aria-label="レアリティ 星${unit.r}">★${unit.r}</span>`;
+}
 function unitCard(unit, action) {
-  return `<button class="unit" onclick="${action}(${unit.id})">
+  return `<button class="unit rarity-card rarity-${unit.r}" onclick="${action}(${unit.id})">
     ${art(unit)}
-    <span class="unit-label"><b>${unit.n}</b><span class="element-label">${elementIcon(unit.e)} ${'★'.repeat(unit.r)}</span>
+    <span class="unit-label"><b>${unit.n}</b><span class="element-label">${elementIcon(unit.e)} ${rarity(unit)}</span>
     <small>${S.owned[unit.id] ? '所持 ' + S.owned[unit.id] : '未所持'}</small></span>
   </button>`;
 }
@@ -114,7 +117,7 @@ function render() {
     const currentQuest = list.children[Math.min(S.stage,30) - 1];
     if (currentQuest && S.stage > 4) list.scrollTop = currentQuest.offsetTop;
   }
-  if (screen === 'gacha') main.innerHTML = `<h2>星界召喚</h2><img class="hero summon-art" src="art/featured/noctis.webp" alt="冥月魔女ノクティス"><p>★6 3% / ★5 12% / ★4 35% / ★3 50%</p><p>天井まで ${100-S.pity} 回</p><div class="line"><button onclick="pull(1)">1回 ◆100</button><button onclick="pull(10)">10連 ◆1000</button></div>`;
+  if (screen === 'gacha') main.innerHTML = `<h2>星界召喚</h2><div class="summon-banner"><img class="hero summon-art" src="art/featured/noctis.webp" alt=""><div><b>冥月魔女ノクティス</b> ${rarity(units[19])}</div></div><p>★6 3% / ★5 12% / ★4 35% / ★3 50%</p><p>天井まで ${100-S.pity} 回</p><div class="line"><button onclick="pull(1)">1回 ◆100</button><button onclick="pull(10)">10連 ◆1000</button></div>`;
   if (screen === 'units') main.innerHTML = `<h2>ユニット図鑑</h2><div class="cards scrolling">${units.map(unit => unitCard(unit,'detail')).join('')}</div>`;
   if (screen === 'party') renderParty();
 }
@@ -146,9 +149,44 @@ function detail(id) {
   const u = units[id];
   main.innerHTML = `<h2>${u.n}　${'★'.repeat(u.r)}</h2>${art(u, true)}<p>Lv.${S.levels[id]||1}　攻撃 ${power(u)}　HP ${u.hp}</p><p>アビリティ：${u.a}　/　固有技：${u.skill}</p><p class="small">通常技：同属性2枚 / 強技：同属性4枚</p><button ${!S.owned[id]?'disabled':''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button>`;
 }
-function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){if(S.gold<200)return alert('ゴールド不足');if((S.levels[id]||1)>=50)return;S.gold-=200;S.levels[id]=(S.levels[id]||1)+1;save();renderHeader();detail(id)}function pull(n){if(S.gem<n*100)return alert('石が不足しています');S.gem-=n*100;let got=[];for(let i=0;i<n;i++){let x=Math.random(),r=++S.pity>=100||x<.03?6:x<.15?5:x<.5?4:3;if(r===6)S.pity=0;let u=units[Math.floor(Math.random()*6)*4+r-3];S.owned[u.id]=(S.owned[u.id]||0)+1;got.push(u)}save();renderHeader();main.innerHTML=`<h2>召喚結果</h2><div class="cards scrolling results">${got.map(u=>`<div class="unit">${art(u)}<b>${u.n}</b><span>${'★'.repeat(u.r)} ${elementIcon(u.e)}</span></div>`).join('')}</div><button onclick="render()">戻る</button>`}
-function rand(){return Math.floor(Math.random()*7)}function start(n){screen='battle';main.className='battle-screen';let max=S.party.reduce((a,id)=>a+units[id].hp,0);B={n,max,hp:max,enemy:350+n*95+(n%5===0?500:0),turn:1,hand:Array.from({length:5},rand),slots:Array.from({length:5},()=>[]),end:0,log:'隣り合う同じ属性をなぞると、まとめて運べます',used:[],guard:0};B.emax=B.enemy;renderBattle()}function renderBattle(){renderHeader();main.innerHTML=`<div class="line"><b>STAGE ${B.n}　TURN ${B.turn}</b><button onclick="go('stage')">撤退</button></div><div class="enemy enemy-art">${enemyArt(B.n, true)}</div><div class="line"><span>敵 HP ${Math.max(0,B.enemy)}</span><span>攻撃まで ${2-(B.turn-1)%2}</span></div><div class="bar"><i style="width:${100*B.enemy/B.emax}%;background:#d35a75"></i></div><div class="party">${S.party.map(id=>{let u=units[id];return `<button onclick="active(${id})" ${B.turn<3||B.used.includes(id)||B.end?'disabled':''}>${art(u)}<br>${u.n}<br>AS ${B.used.includes(id)?'済':B.turn>=3?'READY':3-B.turn}</button>`}).join('')}</div><div>HP ${B.hp} / ${B.max}</div><div class="bar"><i style="width:${100*B.hp/B.max}%"></i></div><div class="line"><b>TIME <span id="clock">${B.end?Math.max(0,(B.end-performance.now())/1000).toFixed(2):'5.00'}</span></b><button onclick="resolve()">確定</button></div><div class="slots">${B.slots.map((s,i)=>`<div class="slot" data-slot="${i}" onclick="placeSelected(${i})">${s.map(e=>`<span class="dot" style="background:${C[e]}">${elementIcon(e)}</span>`).join('')||'＋'}</div>`).join('')}</div><div class="hand">${B.hand.map((e,i)=>`<div class="panel" data-hand="${i}" style="background:${C[e]};outline:${selected===i?'2px solid white':'none'}">${elementIcon(e)}</div>`).join('')}</div><div class="log">${B.log}</div>`}function begin(){if(B.end)return;B.end=performance.now()+5000+(S.party.some(id=>units[id].a==='時間拡張')?1000:0);timer=setInterval(()=>{if(!B)return;let left=B.end-performance.now();if(left<=0)resolve();else if($('clock'))$('clock').textContent=(left/1000).toFixed(2)},40)}function place(indices, slot) {
-  if (!B || B.slots[slot].length + indices.length > 5) return false;
+function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){if(S.gold<200)return alert('ゴールド不足');if((S.levels[id]||1)>=50)return;S.gold-=200;S.levels[id]=(S.levels[id]||1)+1;save();renderHeader();detail(id)}function pull(count) {
+  if (screen !== 'gacha' || ![1, 10].includes(count)) return;
+  if (S.gem < count * 100) return alert('石が不足しています');
+  S.gem -= count * 100;
+  const results = Array.from({length: count}, () => {
+    const chance = Math.random();
+    const rank = ++S.pity >= 100 || chance < .03 ? 6 : chance < .15 ? 5 : chance < .5 ? 4 : 3;
+    if (rank === 6) S.pity = 0;
+    const unit = units[Math.floor(Math.random() * 6) * 4 + rank - 3];
+    S.owned[unit.id] = (S.owned[unit.id] || 0) + 1;
+    return unit;
+  });
+  save();
+  screen = 'summon-result';
+  renderHeader();
+  main.className = 'summon-result-screen';
+  main.innerHTML = `<h2>召喚結果</h2>
+    <div class="summon-reveal ${results.some(unit => unit.r === 6) ? 'rare-reveal' : ''}">
+      <div class="summon-flash" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cards scrolling results ${count === 1 ? 'single-result' : ''}">
+        ${results.map((unit, index) => `<article class="unit rarity-card rarity-${unit.r}" style="--reveal-delay:${340 + index * 72}ms">
+          ${art(unit, count === 1)}
+          <div class="unit-label"><b>${unit.n}</b><span class="element-label">${elementIcon(unit.e)} ${rarity(unit)}</span></div>
+        </article>`).join('')}
+      </div>
+    </div>
+    <div class="line"><button onclick="skipSummon()">演出スキップ</button><button onclick="go('gacha')">召喚へ戻る</button></div>`;
+}
+function skipSummon() {
+  const reveal = main.querySelector('.summon-reveal');
+  if (reveal) reveal.classList.add('skip-reveal');
+}
+function rand(){return Math.floor(Math.random()*7)}function start(n){screen='battle';main.className='battle-screen';let max=S.party.reduce((a,id)=>a+units[id].hp,0);B={n,max,hp:max,enemy:350+n*95+(n%5===0?500:0),turn:1,hand:Array.from({length:5},rand),slots:Array.from({length:5},()=>[]),end:0,log:'隣り合う同じ属性をなぞると、まとめて運べます',used:[],guard:0};B.emax=B.enemy;renderBattle()}function renderBattle(effect = {}){renderHeader();main.innerHTML=`<div class="line"><b>STAGE ${B.n}　TURN ${B.turn}</b><button onclick="go('stage')">撤退</button></div><div class="enemy enemy-art ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
+    ${enemyArt(B.n, true)}
+    ${effect.damage ? `<span class="strike-trail" aria-hidden="true"></span><strong class="damage-number">−${effect.damage}</strong>` : ''}
+    ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
+  </div><div class="line"><span>敵 HP ${Math.max(0,B.enemy)}</span><span>攻撃まで ${2-(B.turn-1)%2}</span></div><div class="bar"><i style="width:${100*Math.max(0,B.enemy)/B.emax}%;background:#d35a75"></i></div><div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">${S.party.map(id=>{let u=units[id];return `<button class="${effect.actors?.includes(id) ? 'unit-action' : ''}" onclick="active(${id})" ${B.finished||B.turn<3||B.used.includes(id)||B.end?'disabled':''}>${art(u)}<br>${u.n}<br>AS ${B.used.includes(id)?'済':B.turn>=3?'READY':3-B.turn}</button>`}).join('')}</div><div class="battle-hp">HP ${Math.max(0,B.hp)} / ${B.max} ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''} ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}</div><div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div><div class="line"><b>TIME <span id="clock">${B.end?Math.max(0,(B.end-performance.now())/1000).toFixed(2):'5.00'}</span></b><button ${B.finished ? 'disabled' : ''} onclick="resolve()">確定</button></div><div class="slots">${B.slots.map((s,i)=>`<div class="slot" data-slot="${i}" onclick="placeSelected(${i})">${s.map(e=>`<span class="dot" style="background:${C[e]}">${elementIcon(e)}</span>`).join('')||'＋'}</div>`).join('')}</div><div class="hand">${B.hand.map((e,i)=>`<div class="panel" data-hand="${i}" style="background:${C[e]};outline:${selected===i?'2px solid white':'none'}">${elementIcon(e)}</div>`).join('')}</div><div class="log">${B.log}</div>`}function begin(){if(B.end)return;B.end=performance.now()+5000+(S.party.some(id=>units[id].a==='時間拡張')?1000:0);timer=setInterval(()=>{if(!B)return;let left=B.end-performance.now();if(left<=0)resolve();else if($('clock'))$('clock').textContent=(left/1000).toFixed(2)},40)}function place(indices, slot) {
+  if (!B || B.finished || B.slots[slot].length + indices.length > 5) return false;
   begin();
   B.slots[slot].push(...indices.map(index => B.hand[index]));
   indices.forEach(index => { B.hand[index] = rand(); });
@@ -179,7 +217,7 @@ function updateGhost(event) {
 }
 document.addEventListener('pointerdown', event => {
   const panel = event.target.closest('[data-hand]');
-  if (!panel || !B || drag || event.button !== 0) return;
+  if (!panel || !B || B.finished || drag || event.button !== 0) return;
   event.preventDefault();
   const ghost = document.createElement('div');
   ghost.className = 'ghost';
@@ -215,7 +253,92 @@ document.addEventListener('pointercancel', drop);
 window.addEventListener('blur', clearDrag);
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
-function active(id){if(!B||drag||B.end||B.turn<3||B.used.includes(id))return;let u=units[id];B.used.push(id);if(u.e===1)B.hp=Math.min(B.max,B.hp+350);else if(u.e===3)B.guard=1;else if(u.e===5)B.hand=B.hand.map(()=>u.e);else B.enemy-=power(u)*3;B.log=u.skill;if(B.enemy<=0)return finish(true);renderBattle()}function resolve(){if(!B)return;clearInterval(timer);clearDrag();let damage=0,heal=0,combo=0;for(let s of B.slots){heal+=Math.floor(s.filter(e=>e===6).length/2)*180;for(let id of S.party){let u=units[id],n=s.filter(e=>e===u.e).length;if(n>=2){combo++;let d=power(u)*(n>=4?3:1);if(u.a==='会心'&&Math.random()<.25)d*=2;if(u.a==='連撃')d*=1.25;if(u.a==='吸血')heal+=Math.floor(d*.15);damage+=d}}}damage=Math.floor(damage*(1+Math.max(0,combo-1)*.1));B.enemy-=damage;B.hp=Math.min(B.max,B.hp+heal+(S.party.some(id=>units[id].a==='自動回復')?50:0));if(B.enemy<=0)return finish(true);let hit=B.turn%2===0?100+B.n*18:0;if(B.guard&&hit){hit=Math.floor(hit*.3);B.guard=0}B.hp-=hit;if(B.hp<=0)return finish(false);B.log=`${combo} COMBO / ${damage} DMG / 回復 ${heal} / 被弾 ${hit}`;B.turn++;B.end=0;B.slots=Array.from({length:5},()=>[]);B.hand=Array.from({length:5},rand);selected=null;renderBattle()}function finish(win){clearInterval(timer);let n=B.n;B=null;screen='result';main.className='result-screen';clearDrag();if(win){S.gem+=100;S.gold+=150;if(n===S.stage)S.stage=Math.min(30,n+1);save()}renderHeader();main.innerHTML=`<div class="enemy">${win?'VICTORY':'DEFEAT'}</div><h2 class="center">${win?'勝利　◆100 / G150':'敗北'}</h2><button onclick="go('stage')">ステージへ</button>`}render();
+function active(id) {
+  if (!B || B.finished || drag || B.end || B.turn < 3 || B.used.includes(id)) return;
+  const u = units[id];
+  const effect = { actors: [id], element: u.e, skill: u.skill };
+  B.used.push(id);
+  if (u.e === 1) {
+    effect.heal = Math.min(350, B.max - B.hp);
+    B.hp += effect.heal;
+  } else if (u.e === 3) {
+    B.guard = 1;
+  } else if (u.e === 5) {
+    B.hand = B.hand.map(() => u.e);
+  } else {
+    effect.damage = power(u) * 3;
+    B.enemy -= effect.damage;
+  }
+  B.log = u.skill;
+  if (B.enemy <= 0) finish(true, effect);
+  else renderBattle(effect);
+}
+function resolve() {
+  if (!B || B.finished) return;
+  clearInterval(timer);
+  clearDrag();
+  const actors = new Set();
+  let damage = 0, heal = 0, combo = 0;
+  for (const slot of B.slots) {
+    heal += Math.floor(slot.filter(e => e === 6).length / 2) * 180;
+    for (const id of S.party) {
+      const u = units[id];
+      const count = slot.filter(e => e === u.e).length;
+      if (count < 2) continue;
+      actors.add(id);
+      combo++;
+      let attack = power(u) * (count >= 4 ? 3 : 1);
+      if (u.a === '会心' && Math.random() < .25) attack *= 2;
+      if (u.a === '連撃') attack *= 1.25;
+      if (u.a === '吸血') heal += Math.floor(attack * .15);
+      damage += attack;
+    }
+  }
+  damage = Math.floor(damage * (1 + Math.max(0, combo - 1) * .1));
+  B.enemy -= damage;
+  const hpBeforeHeal = B.hp;
+  B.hp = Math.min(B.max, B.hp + heal + (S.party.some(id => units[id].a === '自動回復') ? 50 : 0));
+  const effect = { damage, heal: B.hp - hpBeforeHeal, actors: [...actors], element: units[actors.values().next().value]?.e };
+  if (B.enemy <= 0) return finish(true, effect);
+  let hit = B.turn % 2 === 0 ? 100 + B.n * 18 : 0;
+  if (B.guard && hit) {
+    hit = Math.floor(hit * .3);
+    B.guard = 0;
+  }
+  B.hp -= hit;
+  effect.hit = hit;
+  if (B.hp <= 0) return finish(false, effect);
+  B.log = `${combo} COMBO / ${damage} DMG / 回復 ${heal} / 被弾 ${hit}`;
+  B.turn++;
+  B.end = 0;
+  B.slots = Array.from({length: 5}, () => []);
+  B.hand = Array.from({length: 5}, rand);
+  selected = null;
+  renderBattle(effect);
+}
+function finish(win, effect) {
+  clearInterval(timer);
+  clearDrag();
+  const battle = B;
+  battle.finished = true;
+  if (win) {
+    S.gem += 100;
+    S.gold += 150;
+    if (battle.n === S.stage) S.stage = Math.min(30, battle.n + 1);
+    save();
+  }
+  renderBattle(effect);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    if (B !== battle) return;
+    B = null;
+    screen = 'result';
+    main.className = 'result-screen';
+    renderHeader();
+    main.innerHTML = `<div class="enemy">${win ? 'VICTORY' : 'DEFEAT'}</div><h2 class="center">${win ? '勝利　◆100 / G150' : '敗北'}</h2><button onclick="go('stage')">ステージへ</button>`;
+  }, reduced ? 0 : 620);
+}
+render();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(error => {
     console.warn('Service worker registration failed', error);

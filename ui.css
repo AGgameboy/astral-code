@@ -303,3 +303,144 @@ main > h2 {
   header { flex-wrap: wrap; }
   .wallet { flex-wrap: wrap; }
 }
+
+.cards .unit img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  background: radial-gradient(ellipse, #3d2e53, #141020 80%);
+}
+.unit-label b { line-height: 1.4; overflow-wrap: anywhere; }
+.rarity-card, .rarity { --rarity-color: #c5b8d6; }
+.rarity-4 { --rarity-color: #93dcd7; }
+.rarity-5 { --rarity-color: #c9a5ff; }
+.rarity-6 { --rarity-color: #ffda8c; }
+.rarity-card { border-color: var(--rarity-color); }
+.rarity {
+  display: inline-block;
+  border: 1px solid var(--rarity-color);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--rarity-color);
+  background: #1b142a;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.summon-banner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #a47aab;
+  border-radius: 10px;
+  background: radial-gradient(ellipse, #3e2c57, #161022 75%);
+  text-align: center;
+}
+.summon-banner > div { padding: 8px; color: #fbe3ff; }
+.summon-reveal { position: relative; display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.summon-reveal .results { width: 100%; }
+.summon-reveal .single-result { grid-template-columns: minmax(0, 280px); justify-content: center; }
+.summon-reveal .unit { animation: reveal-card 360ms var(--reveal-delay) both; }
+.summon-flash {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  animation: summon-fade 1050ms both;
+  background: radial-gradient(circle, #f4b8ff65, #21163488 46%, transparent 74%);
+}
+.summon-flash i {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(54vw, 220px);
+  aspect-ratio: 1;
+  border: 2px solid #f5c9ff;
+  box-shadow: 0 0 20px #ba78ff, inset 0 0 18px #ba78ff;
+  animation: summon-ring 900ms ease-out both;
+}
+.summon-flash i:nth-child(2) { animation-delay: 90ms; }
+.summon-flash i:nth-child(3) { animation-delay: 170ms; }
+.rare-reveal .summon-flash i { border-color: #ffe2a0; box-shadow: 0 0 28px #ffb063; }
+.skip-reveal .unit, .skip-reveal .summon-flash { animation: none; }
+.skip-reveal .summon-flash { display: none; }
+@keyframes summon-ring {
+  from { opacity: .15; transform: translate(-50%, -50%) rotate(28deg) scale(.15); }
+  55% { opacity: .9; }
+  to { opacity: 0; transform: translate(-50%, -50%) rotate(100deg) scale(1.45); }
+}
+@keyframes summon-fade {
+  0%, 100% { opacity: 0; }
+  35% { opacity: 1; }
+}
+@keyframes reveal-card {
+  from { opacity: 0; transform: perspective(420px) translateY(12px) rotateY(-55deg) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.enemy-art img { animation: enemy-idle 3.5s ease-in-out infinite; }
+.enemy-hit img { animation: enemy-recoil 540ms both, enemy-idle 3.5s 540ms ease-in-out infinite; }
+.enemy-strike { animation: enemy-lunge 500ms both; }
+.party button.unit-action { animation: ally-lunge 480ms both; }
+.party-hit { animation: party-recoil 490ms both; }
+.party-heal button { box-shadow: inset 0 0 16px #66e5bb88; }
+.battle-hp { position: relative; }
+.heal-number, .hit-number { display: inline-block; animation: hp-number 650ms both; }
+.heal-number { color: #9ef7c9; }
+.hit-number { color: #ff9aab; }
+.strike-trail {
+  position: absolute;
+  inset: 12% 12%;
+  background: linear-gradient(160deg, transparent 44%, var(--strike-color) 48%, #fff4dd 50%, var(--strike-color) 52%, transparent 56%);
+  filter: drop-shadow(0 0 15px var(--strike-color));
+  animation: strike 500ms ease-out both;
+  pointer-events: none;
+}
+.damage-number {
+  position: absolute;
+  inset: 18% 0 auto;
+  color: #ffe2a5;
+  text-align: center;
+  font: 700 clamp(1.5rem, 6vw, 3rem) var(--title-font);
+  text-shadow: 0 2px 6px #271125, 0 0 8px #ef9f46;
+  animation: hp-number 650ms both;
+}
+.skill-banner {
+  position: absolute;
+  inset: auto 0 10%;
+  padding: 5px 10px;
+  background: #21152bdd;
+  color: #fff3cb;
+  text-align: center;
+  font: 700 1rem var(--title-font);
+  animation: hp-number 850ms both;
+}
+@keyframes enemy-idle { 50% { transform: translateY(-3px) scale(1.025); } }
+@keyframes enemy-recoil {
+  20% { transform: translateX(9px) rotate(2deg); filter: brightness(1.8); }
+  48% { transform: translateX(-5px); }
+}
+@keyframes enemy-lunge { 35% { transform: scale(1.055); } }
+@keyframes ally-lunge {
+  35% { transform: translateY(-9px) scale(1.08); filter: brightness(1.45); }
+}
+@keyframes party-recoil { 45% { transform: translateX(5px); filter: brightness(1.25) saturate(1.7); } }
+@keyframes hp-number {
+  from { transform: translateY(4px) scale(.9); }
+  25% { transform: translateY(-3px) scale(1.05); }
+  68% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-9px); }
+}
+@keyframes strike {
+  from { opacity: 0; transform: translate(-26%, 15%) scale(.5); }
+  30% { opacity: .95; }
+  to { opacity: 0; transform: translate(14%, -10%) scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summon-reveal .unit, .enemy-art img, .enemy-strike, .party button.unit-action, .party-hit,
+  .damage-number, .skill-banner, .heal-number, .hit-number { animation: none; }
+  .summon-flash, .strike-trail { display: none; }
+}
