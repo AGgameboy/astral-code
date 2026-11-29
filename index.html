@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.19"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.20"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -120,7 +120,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.19';
+const VERSION = '0.1.20';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -274,18 +274,18 @@ const abilityDescriptions = {
   '時間支配':'パネル操作時間を0.5秒延長。時間拡張と併用可能。',
 };
 const skillKinds = {
-  strike: {text:'攻撃力の3倍のダメージ。', apply:(u,fx)=>{fx.damage=power(u)*3;}},
-  blaze: {text:'攻撃力の2倍のダメージを与え、続く2回のターン確定時に攻撃力の45%を追加ダメージ。', apply:(u,fx)=>{fx.damage=power(u)*2; setPoison(power(u)*.45);}},
-  heal: {text:'味方HPを最大350回復。', apply:(_u,fx)=>healSkill(fx,350)},
-  tide: {text:'味方HPを最大260回復し、次の敵攻撃を1ターン遅らせる。', apply:(_u,fx)=>{healSkill(fx,260); B.enemyTurns++;}},
-  frost: {text:'攻撃力の2倍のダメージを与え、次の敵攻撃を1ターン遅らせる。', apply:(u,fx)=>{fx.damage=power(u)*2; B.enemyTurns++;}},
-  barrage: {text:'攻撃力の2倍のダメージ。手札の先頭2枚を自身の属性に変える。', apply:(u,fx)=>{fx.damage=power(u)*2; B.hand[0]=B.hand[1]=u.e;}},
-  barrier: {text:'次に受ける敵の攻撃ダメージを70%軽減。', apply:()=>{B.guard=Math.max(.7,B.guard);}},
-  sanctuary: {text:'味方HPを最大220回復し、次に受ける敵の攻撃ダメージを50%軽減。', apply:(_u,fx)=>{healSkill(fx,220); B.guard=Math.max(.5,B.guard);}},
-  siphon: {text:'攻撃力の2.5倍のダメージを与え、その25%分を回復。', apply:(u,fx)=>{fx.damage=power(u)*2.5; fx.drainRate=.25;}},
-  curse: {text:'攻撃力の2倍のダメージ。次の敵の攻撃を30%弱める。', apply:(u,fx)=>{fx.damage=power(u)*2;B.weaken=Math.max(B.weaken,.3);}},
-  convert: {text:'手札をすべて自身の属性に変える。', apply:u=>{B.hand=B.hand.map(()=>u.e);}},
-  amplify: {text:'次に確定するターンの通常攻撃ダメージを35%強化。', apply:()=>{B.attackUp=.35;}},
+  strike: {recast:3, text:'攻撃力の3倍のダメージ。', apply:(u,fx)=>{fx.damage=power(u)*3;}},
+  blaze: {recast:5, text:'攻撃力の2倍のダメージを与え、続く2回のターン確定時に攻撃力の45%を追加ダメージ。', apply:(u,fx)=>{fx.damage=power(u)*2; setPoison(power(u)*.45);}},
+  heal: {recast:5, text:'味方HPを最大350回復。', apply:(_u,fx)=>healSkill(fx,350)},
+  tide: {recast:5, text:'味方HPを最大260回復し、次の敵攻撃を1ターン遅らせる。', apply:(_u,fx)=>{healSkill(fx,260); B.enemyTurns++;}},
+  frost: {recast:4, text:'攻撃力の2倍のダメージを与え、次の敵攻撃を1ターン遅らせる。', apply:(u,fx)=>{fx.damage=power(u)*2; B.enemyTurns++;}},
+  barrage: {recast:5, text:'攻撃力の2倍のダメージ。手札の先頭2枚を自身の属性に変える。', apply:(u,fx)=>{fx.damage=power(u)*2; B.hand[0]=B.hand[1]=u.e;}},
+  barrier: {recast:4, text:'次に受ける敵の攻撃ダメージを70%軽減。', apply:()=>{B.guard=Math.max(.7,B.guard);}},
+  sanctuary: {recast:6, text:'味方HPを最大220回復し、次に受ける敵の攻撃ダメージを50%軽減。', apply:(_u,fx)=>{healSkill(fx,220); B.guard=Math.max(.5,B.guard);}},
+  siphon: {recast:4, text:'攻撃力の2.5倍のダメージを与え、その25%分を回復。', apply:(u,fx)=>{fx.damage=power(u)*2.5; fx.drainRate=.25;}},
+  curse: {recast:4, text:'攻撃力の2倍のダメージ。次の敵の攻撃を30%弱める。', apply:(u,fx)=>{fx.damage=power(u)*2;B.weaken=Math.max(B.weaken,.3);}},
+  convert: {recast:6, text:'手札をすべて自身の属性に変える。', apply:u=>{B.hand=B.hand.map(()=>u.e);}},
+  amplify: {recast:4, text:'次に確定するターンの通常攻撃ダメージを35%強化。', apply:()=>{B.attackUp=.35;}},
 };
 const unitSkillKinds = [
   'strike','blaze','strike','blaze', 'heal','sanctuary','frost','tide',
@@ -304,64 +304,110 @@ function setPoison(amount) {
 function firstSkillTurn(unit) {
   return unit.a === '高速詠唱' ? 2 : 3;
 }
+function skillFor(unit) {
+  return skillKinds[unitSkillKinds[unit.id]];
+}
+function skillRemaining(unit) {
+  const usedAt = B.skillUsedAt[unit.id];
+  if (usedAt === undefined) return Math.max(0, firstSkillTurn(unit) - B.turn);
+  return Math.max(0, skillFor(unit).recast - Math.max(0, B.turn - usedAt - 1));
+}
+function skillStatus(unit) {
+  const remaining = skillRemaining(unit);
+  if (!remaining) return B.end ? '次の操作前に使用可' : '使用可能';
+  return `${B.skillUsedAt[unit.id] === undefined ? '初回まで' : '再使用まで'} ${remaining}ターン`;
+}
 function partyHas(ability) {
   return S.party.some(id=>units[id].a === ability);
 }
 function unitEffects(unit) {
   return `<dl class="unit-effects">
-    <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillKinds[unitSkillKinds[unit.id]].text} ${firstSkillTurn(unit)}ターン目以降に戦闘中1回使用できます。</dd>
+    <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillFor(unit).text} 初回は${firstSkillTurn(unit)}ターン目。使用ターンの次から${skillFor(unit).recast}ターン終了で再使用できます。</dd>
     <dt><span>アビリティ</span> ${unit.a}</dt><dd>${abilityDescriptions[unit.a]}</dd>
   </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
 }
 function showSummonUnitInfo(id) {
   showUnitInfo(id, true);
 }
-function showUnitInfo(id, featured = false) {
+function showUnitInfo(id, featured = false, inBattle = false) {
   const unit = units[id];
   const dialog = $('unit-info');
   $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${unit.n}</h2>
     <div class="unit-info-profile${featured ? ' unit-info-featured' : ''}">${art(unit, featured)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unit.hp}</p></div></div>
+    ${inBattle ? `<p>固有技：${skillStatus(unit)}</p>` : ''}
     ${unitEffects(unit)}`;
   if (!dialog.open) dialog.showModal();
 }
-let press, suppressedCard;
+let press, suppressPressClick, infoBattle;
 function cancelUnitPress() {
   if (press) clearTimeout(press.timer);
   press = null;
 }
-main.addEventListener('pointerdown', event => {
-  suppressedCard = null;
-  cancelUnitPress();
-  const card = event.target.closest('[data-unit-info]');
-  if (!card || event.button !== 0 || screen !== 'party') return;
-  press = {card, pointer: event.pointerId, x: event.clientX, y: event.clientY};
-  press.timer = setTimeout(() => {
-    if (screen !== 'party' || !card.isConnected) return;
-    suppressedCard = card;
-    press = null;
+function showEnemyInfo() {
+  const {quest, enemy, emax, enemyTurns, mode} = B;
+  const special = mode === 'raid' ? `<dt>特殊行動</dt><dd>HP50%以下で第二段階。炎獄ブレス（基礎ダメージ ${quest.burst}）を予告して使用。${raidBurstReady() ? ` 次のブレスまで ${enemyTurns}ターン。` : ''}</dd>` : '';
+  $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${quest.title}</h2>
+    ${enemyAffinityLabel(quest.element)}
+    <dl class="unit-effects"><dt>敵HP</dt><dd>${Math.max(0, enemy)} / ${emax}</dd>
+    <dt>攻撃間隔</dt><dd>${quest.interval}ターン（次の攻撃まで ${enemyTurns}ターン）</dd>${special}</dl>`;
+  $('unit-info').showModal();
+}
+function showPressInfo(card) {
+  if (screen === 'party') {
     showUnitInfo(+card.dataset.unitInfo);
+    return true;
+  }
+  if (screen !== 'battle' || drag || $('unit-info').open || !suspendBattle()) return false;
+  infoBattle = B;
+  if (card.hasAttribute('data-enemy-info')) showEnemyInfo();
+  else showUnitInfo(+card.dataset.unitInfo, false, true);
+  return true;
+}
+$('unit-info').addEventListener('close', () => {
+  if (B && B === infoBattle) continueBattle();
+  infoBattle = null;
+});
+const infoSelector = '[data-unit-info], [data-enemy-info]';
+document.addEventListener('pointerdown', () => { suppressPressClick = false; }, true);
+main.addEventListener('pointerdown', event => {
+  if (press) {
+    cancelUnitPress();
+    return;
+  }
+  const card = event.target.closest(infoSelector);
+  if (!card || !event.isPrimary || event.button !== 0 || drag) return;
+  press = {pointer: event.pointerId, x: event.clientX, y: event.clientY};
+  press.timer = setTimeout(() => {
+    press = null;
+    if (card.isConnected && showPressInfo(card)) suppressPressClick = true;
   }, 500);
 });
 document.addEventListener('pointermove', event => {
-  if (press?.pointer === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 9) cancelUnitPress();
+  if (press?.pointer === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 9) {
+    cancelUnitPress();
+    suppressPressClick = true;
+  }
 });
 for (const type of ['pointerup','pointercancel']) {
   document.addEventListener(type, event => {
     if (press?.pointer === event.pointerId) cancelUnitPress();
   });
 }
-main.addEventListener('click', event => {
-  if (event.target.closest('[data-unit-info]') !== suppressedCard || !suppressedCard) return;
-  suppressedCard = null;
+document.addEventListener('click', event => {
+  if (!suppressPressClick || event.detail === 0) return;
+  suppressPressClick = false;
   event.preventDefault();
   event.stopImmediatePropagation();
 }, true);
 main.addEventListener('keydown', event => {
-  const card = event.target.closest('[data-unit-info]');
-  if (!card || !(event.key === 'ContextMenu' || event.shiftKey && event.key === 'F10')) return;
+  const card = event.target.closest(infoSelector);
+  if (!card || !(event.key === 'ContextMenu' || event.shiftKey && event.key === 'F10' ||
+    (card.hasAttribute('data-enemy-info') && event.key === 'Enter'))) return;
   event.preventDefault();
-  showUnitInfo(+card.dataset.unitInfo);
+  showPressInfo(card);
 });
+window.addEventListener('scroll', cancelUnitPress, true);
+window.addEventListener('blur', cancelUnitPress);
 let unitScroll = 0;
 function returnToUnits() {
   render();
@@ -523,7 +569,7 @@ function start(n, mode = questMode) {
   if (guide !== undefined) hand[0] = units[guide].e;
   B = {n, mode, quest, max, hp:max, enemy:quest.hp, emax:quest.hp, turn:1, hand,
     slots:Array.from({length:5},()=>[]), end:0, log:'隣り合う同じ属性をなぞると、まとめて運べます',
-    used:[], guard:0, ward:0, delay:0, enemyTurns:quest.interval, poison:0, attackUp:0, weaken:0, revived:false};
+    skillUsedAt:{}, guard:0, ward:0, delay:0, enemyTurns:quest.interval, poison:0, attackUp:0, weaken:0, revived:false};
   if (mode === 'raid') B.raidAttacks = 0;
   renderBattle();
 }
@@ -537,11 +583,11 @@ function raidBurstReady() {
 }
 function renderBattle(effect = {}) {
   renderHeader();
-  const remaining = B.end ? Math.max(0, (B.end - performance.now()) / 1000) : turnSeconds();
+  const remaining = B.end ? Math.max(0, (B.paused ? B.remaining : B.end - performance.now()) / 1000) : turnSeconds();
   const enemy = B.quest.title;
   main.innerHTML = `<section class="battle-arena">
     <div class="arena-top"><b>${B.quest.rank || `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}`} <span> / TURN ${B.turn}</span></b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div>
-    <div class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
+    <div data-enemy-info tabindex="0" role="button" aria-label="${enemy}の情報（長押し）" class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
       ${questArt(B.quest, true)}
       ${effect.damage ? `<span class="strike-trail" aria-hidden="true"></span><strong class="damage-number">−${effect.damage}</strong>` : ''}
       ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
@@ -568,11 +614,9 @@ function renderBattle(effect = {}) {
     <div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div>
     <div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">${S.party.map(id => {
       const u = units[id];
-      const used = B.used.includes(id);
-      const unlockTurn = firstSkillTurn(u);
-      const ready = !used && B.turn >= unlockTurn && !B.end && !B.finished;
-      return `<button class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}" onclick="active(${id})" ${ready ? '' : 'disabled'}>
-        ${art(u)}<b>${u.n}</b><span class="battle-element">${elementIcon(u.e)} <span aria-hidden="true">${E[u.e]}</span></span><small>${used ? '使用済' : B.turn >= unlockTurn ? '固有技' : `あと${unlockTurn-B.turn}ターン`}</small>
+      const ready = !skillRemaining(u) && !B.end && !B.paused && !B.finished;
+      return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}" onclick="active(${id})" aria-disabled="${!ready}">
+        ${art(u)}<b>${u.n}</b><span class="battle-element">${elementIcon(u.e)} <span aria-hidden="true">${E[u.e]}</span></span><small>${skillStatus(u)}</small>
       </button>`;
     }).join('')}</div>
   </section>`;
@@ -602,8 +646,8 @@ function begin() {
   B.end = performance.now() + turnSeconds() * 1000;
   runBattleClock();
 }
-function pauseBattle() {
-  if (!B || B.paused || B.finished) return;
+function suspendBattle() {
+  if (!B || B.paused || B.finished || (B.end && performance.now() >= B.end)) return false;
   B.paused = true;
   B.remaining = B.end ? Math.max(0, B.end - performance.now()) : null;
   clearInterval(timer);
@@ -613,7 +657,10 @@ function pauseBattle() {
     $('clock-bar').style.width = (B.remaining / (turnSeconds() * 10)) + '%';
   }
   gameAudio.pause(true);
-  showGameSettings(true);
+  return true;
+}
+function pauseBattle() {
+  if (suspendBattle()) showGameSettings(true);
 }
 function showGameSettings(inBattle) {
   const dialog = $('battle-menu');
@@ -630,6 +677,9 @@ function showGameSettings(inBattle) {
 function resumeBattle() {
   if (!B?.paused) return;
   $('battle-menu').close();
+  continueBattle();
+}
+function continueBattle() {
   B.paused = false;
   gameAudio.pause(false);
   if (B.remaining !== null) {
@@ -652,7 +702,7 @@ $('battle-menu').addEventListener('cancel', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !event.repeat && B && !$('battle-menu').open) {
+  if (event.key === 'Escape' && !event.repeat && B && !$('battle-menu').open && !$('unit-info').open) {
     event.preventDefault();
     pauseBattle();
   }
@@ -755,14 +805,17 @@ document.addEventListener('pointercancel', drop);
 window.addEventListener('blur', clearDrag);
 window.addEventListener('scroll', clearDrag, true);
 document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('dragstart', event => {
+  if (event.target.closest('img')) event.preventDefault();
+});
 document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
 function active(id) {
-  if (!B || B.paused || B.finished || drag || B.end || !S.party.includes(id) || B.used.includes(id)) return;
+  if (!B || B.paused || B.finished || drag || B.end || !S.party.includes(id)) return;
   const u = units[id];
-  if (B.turn < firstSkillTurn(u)) return;
+  if (skillRemaining(u)) return;
   const effect = {actors:[id], element:u.e, skill:u.skill};
-  B.used.push(id);
-  skillKinds[unitSkillKinds[id]].apply(u,effect);
+  B.skillUsedAt[id] = B.turn;
+  skillFor(u).apply(u,effect);
   if (effect.damage !== undefined) {
     effect.damage = Math.floor(effect.damage * affinity(u.e, B.quest.element));
     if (effect.drainRate) healSkill(effect, Math.floor(effect.damage * effect.drainRate));

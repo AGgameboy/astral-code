@@ -817,3 +817,11 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   border-style: solid;
   border-color: #a88dc0;
 }
+
+#app, #app img {
+  -webkit-touch-callout: none;
+}
+#app img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
