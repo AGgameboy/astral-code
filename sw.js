@@ -1,1 +1,50 @@
-const cache='astral-v011';const assets=['./','index.html','manifest.json','icon-192.png','icon-512.png','art/home.webp',...Array.from({length:6},(_,i)=>`art/${i}.webp`)];self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>Promise.allSettled(assets.map(a=>c.add(a)))).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k==='astral-v01'||(k.startsWith('astral-')&&k!==cache)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith(e.request.mode==='navigate'?fetch(e.request).catch(()=>caches.match('index.html')):caches.open(cache).then(c=>c.match(e.request).then(r=>r||fetch(e.request))))});
+const cacheName = 'astral-v012';
+const shell = new URL('index.html', self.registration.scope).href;
+const assets = [
+  'ui.css?v=0.1.2',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png',
+  ...Array.from({ length: 6 }, (_, i) => `art/${i}.webp`),
+].map(path => new URL(path, self.registration.scope).href);
+const assetUrls = new Set(assets);
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll([shell, ...assets].map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => /^astral-v\d+$/.test(name) && name !== cacheName)
+      .map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.status < 500) return response;
+      } catch {
+        // Serve the installed version when the network is unavailable.
+      }
+      return (await caches.open(cacheName)).match(shell)
+        .then(response => response || Response.error());
+    })());
+  } else if (assetUrls.has(request.url)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(cacheName);
+      return (await cache.match(request)) || fetch(request);
+    })());
+  }
+});
