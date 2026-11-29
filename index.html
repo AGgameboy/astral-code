@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.10"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.11"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -31,7 +31,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.10"></script><script>
+</dialog></div><script src="audio.js?v=0.1.11"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -106,7 +106,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.10';
+const VERSION = '0.1.11';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -262,14 +262,18 @@ const skillEffects = [
   '攻撃力の3倍のダメージを与える。', '次に受ける敵の攻撃ダメージを70%軽減する。',
   '攻撃力の3倍のダメージを与える。', '手札のパネルをすべて無属性に変える。',
 ];
+function unitEffects(unit) {
+  return `<dl class="unit-effects">
+    <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillEffects[unit.e]} 3ターン目以降に戦闘中1回使用できます。</dd>
+    <dt><span>アビリティ</span> ${unit.a}</dt><dd>${implementedAbilities[unit.a] || 'このバージョンでは効果未実装。'}</dd>
+  </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
+}
 function showUnitInfo(id) {
   const unit = units[id];
   const dialog = $('unit-info');
   $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${unit.n}</h2>
     <div class="unit-info-profile">${art(unit)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unit.hp}</p></div></div>
-    <dl><dt>固有技　${unit.skill}</dt><dd>${skillEffects[unit.e]} 3ターン目以降に戦闘中1回使用できます。</dd>
-    <dt>アビリティ　${unit.a}</dt><dd>${implementedAbilities[unit.a] || 'このバージョンでは効果未実装。'}</dd></dl>
-    <p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
+    ${unitEffects(unit)}`;
   if (!dialog.open) dialog.showModal();
 }
 let press, suppressedCard;
@@ -316,13 +320,18 @@ function returnToUnits() {
   main.querySelector('.scrolling').scrollTop = unitScroll;
 }
 function detail(id) {
-  const list = main.querySelector('.scrolling');
+  const list = main.querySelector('.character-list.scrolling');
   if (list) unitScroll = list.scrollTop;
   const u = units[id];
-  main.innerHTML = `<h2>${u.n}</h2>${unitTraits(u)}${art(u, true)}<p>Lv.${S.levels[id]||1}　攻撃 ${power(u)}　HP ${u.hp}</p><p>アビリティ：${u.a}　/　固有技：${u.skill}</p><p class="small">通常技：同属性2枚 / 強技：同属性4枚</p><button ${!S.owned[id]?'disabled':''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button>`;
+  main.innerHTML = `<h2>${u.n}</h2>
+    <div class="scrolling unit-detail">
+      <div class="unit-detail-profile">${art(u, true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${u.hp}</p></div></div>
+      ${unitEffects(u)}
+    </div>
+    <div class="detail-actions"><button ${!S.owned[id] ? 'disabled' : ''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
 }
 function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){if(S.gold<200)return alert('ゴールド不足');if((S.levels[id]||1)>=50)return;S.gold-=200;S.levels[id]=(S.levels[id]||1)+1;save();renderHeader();detail(id)}function pull(count) {
-  if (screen !== 'gacha' || ![1, 10].includes(count)) return;
+  if (!['gacha', 'summon-result'].includes(screen) || ![1, 10].includes(count)) return;
   if (S.gem < count * 100) return alert('石が不足しています');
   S.gem -= count * 100;
   const results = Array.from({length: count}, () => {
@@ -348,7 +357,11 @@ function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){i
         </article>`).join('')}
       </div>
     </div>
-    <div class="line"><button onclick="skipSummon()">演出スキップ</button><button onclick="go('gacha')">召喚へ戻る</button></div>`;
+    <div class="summon-result-actions">
+      <button class="primary-action" onclick="pull(${count})" ${S.gem < count * 100 ? 'disabled' : ''}>続けて${count === 1 ? '1回' : '10連'}召喚　◆${count * 100}</button>
+      ${S.gem < count * 100 ? '<p class="small">続けて召喚するには星石が足りません。</p>' : ''}
+      <div class="line"><button onclick="skipSummon()">演出スキップ</button><button onclick="go('gacha')">召喚へ戻る</button></div>
+    </div>`;
 }
 function skipSummon() {
   const reveal = main.querySelector('.summon-reveal');
@@ -616,14 +629,16 @@ function playBattleSounds(effect) {
   if (effect.heal) gameAudio.effect('heal');
   if (effect.hit) gameAudio.effect('hit');
 }
+const victoryRewards = { gem: 100, gold: 150 };
 function finish(win, effect) {
   clearInterval(timer);
   clearDrag();
   const battle = B;
   battle.finished = true;
+  const unlockedNext = win && battle.n === S.stage && battle.n < 30;
   if (win) {
-    S.gem += 100;
-    S.gold += 150;
+    S.gem += victoryRewards.gem;
+    S.gold += victoryRewards.gold;
     if (battle.n === S.stage) S.stage = Math.min(30, battle.n + 1);
     save();
   }
@@ -637,8 +652,26 @@ function finish(win, effect) {
     if (win) gameAudio.effect('victory');
     main.className = 'result-screen';
     renderHeader();
-    main.innerHTML = `<div class="enemy">${win ? 'VICTORY' : 'DEFEAT'}</div><h2 class="center">${win ? '勝利　◆100 / G150' : '敗北'}</h2><button onclick="go('stage')">ステージへ</button>`;
+    renderBattleResult(battle, win, unlockedNext);
   }, reduced ? 0 : 620);
+}
+function renderBattleResult(battle, win, unlockedNext) {
+  const nextStage = battle.n + 1;
+  const canAdvance = win && nextStage <= 30 && nextStage <= S.stage;
+  main.innerHTML = `<section class="result-card ${win ? 'result-victory' : 'result-defeat'} scrolling" aria-labelledby="result-title">
+    <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
+    <p class="result-stage">STAGE ${battle.n}　${enemyNames[enemyIndex(battle.n)]}</p>
+    <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
+    <div class="result-roster" aria-label="出撃ユニット">${S.party.map(id => art(units[id])).join('')}</div>
+    ${win ? `<h3>獲得報酬</h3><div class="result-rewards">
+      <div><span>星石</span><strong>◆ ${victoryRewards.gem}</strong></div>
+      <div><span>ゴールド</span><strong>G ${victoryRewards.gold}</strong></div>
+    </div>${unlockedNext ? `<p class="result-unlocked">STAGE ${nextStage} 解放</p>` : ''}` : '<p>編成を見直して、もう一度挑戦できます。</p>'}
+  </section>
+  <div class="detail-actions result-actions">
+    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage})">次のステージへ</button>` : !win ? `<button class="primary-action" onclick="start(${battle.n})">再挑戦</button>` : ''}
+    <button onclick="go('stage')">クエスト一覧へ</button>
+  </div>`;
 }
 gameAudio.bind($('music-volume'), $('effects-volume'));
 gameAudio.setTrack('home');
