@@ -1,0 +1,10 @@
+front-2: art-direction/reviews/task-056b/orba-2-original.png
+front-3: art-direction/reviews/task-056b/orba-3-original.png
+front-4: art-direction/reviews/task-056b/orba-4-original.png
+front-5: art-direction/reviews/task-056b/orba-5-original.png
+front-6: art-direction/reviews/task-056b/orba-6-original.png
+front-7: art-direction/reviews/task-056b/orba-7-original.png
+depth-1: art-direction/reviews/task-056f/bg-original.png
+depth-2: art-direction/reviews/task-056f/bg-original.png
+depth-3: art-direction/reviews/task-056f/bg-original.png
+depth-4: art-direction/reviews/task-056f/bg-original.png

@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
-out = root/'art-direction/reviews/task-056g'
+out = root/'art-direction/reviews/task-056h'
 out.mkdir(parents=True,exist_ok=True)
 metrics = []
 
@@ -103,8 +103,8 @@ with sync_playwright() as runner:
         assert page.evaluate("!document.getAnimations().some(a=>a.animationName?.startsWith('orba-'))")
         page.evaluate(setup)
         page.evaluate("B.enemy=1;awakenRaid();renderBattle()")
-        assert page.locator('.orba-field-layers').count()==0
-        assert page.locator('.enemy img[src$="trial-orba-2.webp"]').count()==1
+        page.locator('.orba-field-layers[data-front="2"]').wait_for(state='visible')
+        assert page.locator('.orba-field-foreground[src$="front-2.webp"]').count()==1
         for path in ('front-1','bg-base'):
             page.route(f'**/field-orba-{path}.webp',lambda request: request.abort())
             page.reload()
@@ -113,6 +113,88 @@ with sync_playwright() as runner:
             assert page.locator('.raid-orba-base').is_visible()
             assert not page.locator('.orba-field-layers').is_visible()
             page.unroute(f'**/field-orba-{path}.webp')
+        for tier, count in enumerate((2,3,3,4,5,5),1):
+            page.evaluate("(tier)=>{S.trialRaidProgress={1:6};start(6+tier,'raid');B.hp=999;B.skillUsedAt[0]=1}",tier)
+            assert page.evaluate('B.waves.length')==count
+            for wave in range(count):
+                front_id=wave+4 if wave<count-1 else 1
+                page.locator(f'.orba-field-ready[data-front="{front_id}"]').wait_for(state='visible')
+                assert page.evaluate("B.hp===999&&B.skillUsedAt[0]===1")
+                assert page.locator('#clock').inner_text()=='5.00'
+                if wave<count-1:
+                    assert page.locator(f'.orba-field-depth[src$="bg-depth-{wave+1}.webp"]').count()==1
+                    if wave==0:
+                        assert page.locator('.orba-field-enter').count()==0
+                    else:
+                        assert page.locator('.orba-field-enter').evaluate('node=>getComputedStyle(node).animationDuration') == '0.23s'
+                    page.evaluate("async()=>{await finish(true,{});nextRaidWave()}")
+            page.evaluate("B.enemy=Math.floor(B.emax*.3);awakenRaid();renderBattle()")
+            page.locator('.orba-field-ready[data-front="2"]').wait_for(state='visible')
+            if tier==6:
+                page.screenshot(path=str(out/f'awakened-{width}.jpg'),quality=86)
+            if tier>=5:
+                page.evaluate("B.enemy=Math.floor(B.emax*.1);awakenRaid();renderBattle()")
+                page.locator('.orba-field-ready[data-front="3"]').wait_for(state='visible')
+                if tier==6:
+                    page.screenshot(path=str(out/f'final-{width}.jpg'),quality=86)
+        pattern='**/field-orba-bg-depth-1.webp'
+        page.route(pattern,lambda route: route.abort())
+        page.reload()
+        page.evaluate("async()=>{await saveReady;S.stage=45;start(7,'raid')}")
+        page.locator('.orba-field-foreground').evaluate('image=>image.decode()')
+        assert not page.locator('.orba-field-layers').is_visible()
+        assert page.locator('.dedicated-raid-art').is_visible()
+        page.unroute(pattern)
+        sequences=[]
+        arrivals=[]
+        arena=None
+        for mode in ('existing','trial'):
+            page.goto(url+('/?orbaField=1' if mode=='trial' else '/'))
+            page.evaluate("async()=>{await saveReady;S.stage=45;S.trialRaidProgress={1:6};Math.random=()=>.2;start(12,'raid')}")
+            frames=[]
+            for wave in range(5):
+                if mode=='trial':
+                    scene=page.locator('.orba-field-ready')
+                    scene.wait_for(state='visible')
+                    if wave:
+                        # Capture the real animation started by nextRaidWave before a steady-state screenshot.
+                        scene.evaluate("node=>{for(const anim of node.getAnimations()){anim.pause();anim.currentTime=70}}")
+                        arrivals.append(Image.open(BytesIO(page.screenshot())).convert('RGB'))
+                        scene.evaluate("node=>{for(const anim of node.getAnimations())anim.finish()}")
+                else:
+                    page.locator('.dedicated-raid-art > img').evaluate('image=>image.decode()')
+                arena=page.locator('.enemy-art').bounding_box()
+                frames.append(Image.open(BytesIO(page.screenshot())).convert('RGB'))
+                if wave<4:
+                    page.evaluate("async()=>{await finish(true,{});nextRaidWave()}")
+            sequences.append(frames)
+        pairs=[]
+        for existing,trial in zip(*sequences):
+            pair=Image.new('RGB',(width*2,height))
+            pair.paste(existing,(0,0))
+            pair.paste(trial,(width,0))
+            pairs.append(pair)
+        sequence=[pairs[0]]
+        durations=[800]
+        for wave,arrival in enumerate(arrivals,1):
+            pair=Image.new('RGB',(width*2,height))
+            pair.paste(sequences[0][wave],(0,0))
+            pair.paste(arrival,(width,0))
+            sequence.extend((pair,pairs[wave]))
+            durations.extend((130,800))
+        sequence[0].save(out/f'five-waves-{width}.gif',save_all=True,append_images=sequence[1:],duration=durations,loop=0,optimize=True)
+        stage_height=min(160,round(arena['height']))
+        comparison=Image.new('RGB',(1024,24+5*(stage_height+5)),'#181724')
+        title=ImageDraw.Draw(comparison)
+        title.text((10,6),f'{width}px existing / separate layers',fill='white')
+        x,y=round(arena['x']),round(arena['y'])
+        w,h=round(arena['width']),round(arena['height'])
+        for wave,(existing,trial) in enumerate(zip(*sequences)):
+            for col,frame in enumerate((existing,trial)):
+                crop=frame.crop((x,y,x+w,y+h))
+                crop.thumbnail((500,stage_height))
+                comparison.paste(crop,(col*512+(512-crop.width)//2,24+wave*(stage_height+5)))
+        comparison.save(out/f'five-waves-{width}.jpg',quality=88,optimize=True)
         context.close()
         # Exercise the real worker and both added files under offline battle conditions.
         context=browser.new_context(viewport={'width':width,'height':height},has_touch=True,is_mobile=True)
@@ -120,15 +202,15 @@ with sync_playwright() as runner:
         page.goto(url+'/?orbaField=1')
         page.wait_for_function("navigator.serviceWorker.controller?.scriptURL.endsWith(VERSION)")
         assert page.evaluate("""async()=>{
-          const c=await caches.open('astral-v0153-test');
-          return !!await c.match('art/raids/field-orba-front-1.webp')&&!!await c.match('art/raids/field-orba-bg-base.webp');
+          const c=await caches.open('astral-v0154-test');
+          return (await c.keys()).filter(k=>k.url.includes('/art/raids/field-orba-')).length===12;
         }""")
         context.set_offline(True)
         page.reload()
         page.evaluate(setup)
         page.locator('.orba-field-layers').wait_for(state='visible')
         context.close()
-        print(width,'PASS same battle, HP, recast, timing, touch, individual failure, awakening and offline',flush=True)
+        print(width,'PASS six tiers, five-wave comparison, phases, HP/recast, arrival, controls, fallback and offline',flush=True)
     browser.close()
 sheet=Image.new('RGB',(1024,640),'#181724')
 labels=ImageDraw.Draw(sheet)

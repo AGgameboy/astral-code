@@ -1,0 +1,116 @@
+{
+  "assets": [
+    {
+      "name": "front-2",
+      "bytes": 293414,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 82,
+      "transparentPixels": 203654,
+      "partialPixels": 495432
+    },
+    {
+      "name": "front-3",
+      "bytes": 293572,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparentPixels": 270662,
+      "partialPixels": 428454
+    },
+    {
+      "name": "front-4",
+      "bytes": 284532,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 82,
+      "transparentPixels": 19799,
+      "partialPixels": 679588
+    },
+    {
+      "name": "front-5",
+      "bytes": 271800,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparentPixels": 280397,
+      "partialPixels": 418934
+    },
+    {
+      "name": "front-6",
+      "bytes": 219100,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparentPixels": 403915,
+      "partialPixels": 295367
+    },
+    {
+      "name": "front-7",
+      "bytes": 186108,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparentPixels": 434541,
+      "partialPixels": 264682
+    },
+    {
+      "name": "depth-1",
+      "bytes": 36022,
+      "pixels": [
+        768,
+        512
+      ],
+      "quality": 90,
+      "transparentPixels": 344950,
+      "partialPixels": 47607
+    },
+    {
+      "name": "depth-2",
+      "bytes": 49142,
+      "pixels": [
+        768,
+        512
+      ],
+      "quality": 82,
+      "transparentPixels": 258024,
+      "partialPixels": 134542
+    },
+    {
+      "name": "depth-3",
+      "bytes": 52704,
+      "pixels": [
+        768,
+        512
+      ],
+      "quality": 90,
+      "transparentPixels": 309026,
+      "partialPixels": 82704
+    },
+    {
+      "name": "depth-4",
+      "bytes": 51490,
+      "pixels": [
+        768,
+        512
+      ],
+      "quality": 90,
+      "transparentPixels": 316995,
+      "partialPixels": 75879
+    }
+  ],
+  "totalBytes": 1737884,
+  "encodeSeconds": 53.91
+}

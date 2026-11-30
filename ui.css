@@ -1075,10 +1075,10 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 
 .orba-field-trial { position: absolute; inset: 0; overflow: hidden; container-type: size; }
 .orba-field-layers { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
-.orba-field-layers:has(> .orba-field-background[data-ready]):has(> .orba-field-foreground[data-ready]) { visibility: visible; }
-.orba-field-trial:has(.orba-field-background[data-ready]):has(.orba-field-foreground[data-ready]) > .dedicated-raid-art { visibility: hidden; }
+.orba-field-ready { visibility: visible; }
+.orba-field-trial:has(.orba-field-ready) > .dedicated-raid-art { visibility: hidden; }
 .enemy .orba-field-layers > img { animation: none; filter: none; }
-.enemy .orba-field-layers > .orba-field-background { object-fit: cover; object-position: center 63%; }
+.enemy .orba-field-layers > :is(.orba-field-background,.orba-field-depth) { object-fit: cover; object-position: center 63%; }
 .orba-field-shadow { position: absolute; inset: 84% 20% 4%; background: radial-gradient(ellipse,#090d1780,transparent 72%); }
 .enemy .orba-field-layers > .orba-field-foreground {
   inset: 48% auto auto 50%;
@@ -1096,7 +1096,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 }
 /* Keep the base attack animation for the composite fallback. The layered
    version moves only the foreground, leaving the scene and overlays fixed. */
-.enemy-strike:has(.orba-field-background[data-ready]):has(.orba-field-foreground[data-ready]) { animation: none; }
+.enemy-strike:has(.orba-field-ready) { animation: none; }
 .enemy .orba-field-layers > .orba-field-foreground {
   animation: orba-hover 4s ease-in-out infinite;
 }
@@ -1113,3 +1113,16 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .enemy .orba-field-layers > .orba-field-foreground { animation: none !important; }
 }
 .reduce-effects .enemy .orba-field-layers > .orba-field-foreground { animation: none !important; }
+
+.orba-field-ready.orba-field-enter { animation: orba-field-arrival 230ms ease-out both; }
+@keyframes orba-field-arrival { from { opacity: .76; scale: .98; } }
+@media (prefers-reduced-motion: reduce) {
+  .orba-field-ready.orba-field-enter { animation: none; }
+}
+.reduce-effects .orba-field-ready.orba-field-enter { animation: none; }
+.orba-field-layers[data-front="6"] .orba-field-shadow { inset: 88% 27% 2%; }
+.orba-field-layers[data-front="7"] .orba-field-shadow { opacity: .65; }
+@media (max-width: 359px) {
+  .orba-field-layers:is([data-front="4"],[data-front="7"]) { --orba-close-width: 78%; }
+  .orba-field-layers:is([data-front="5"],[data-front="6"]) { --orba-close-width: 76%; }
+}
