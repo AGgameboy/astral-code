@@ -1,0 +1,6 @@
+37: 1. art/featured/ignis.webp | 2. art/featured/sylphy.webp
+41: 1. art/featured/ceres.webp | 2. art/featured/aster.webp
+45: 1. art/featured/zero.webp | 2. art/featured/sylphy.webp
+49: 1. art/featured/aster.webp | 2. art/featured/sylphy.webp
+53: 1. art/featured/vera.webp | 2. art/featured/sylphy.webp
+57: 1. art/featured/zero.webp | 2. art/featured/ceres.webp
