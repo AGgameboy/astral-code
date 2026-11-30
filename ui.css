@@ -1058,3 +1058,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .evolution-targets select { font: inherit; color: inherit; background: #21182f; }
 .evolution-stock { flex-basis: 100%; }
 .evolution-stock small { display: block; }
+
+.normal-chapter { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+.normal-chapter select { min-width: 0; font: inherit; color: inherit; background: #21182f; }
+.result-rewards { flex-wrap: wrap; }

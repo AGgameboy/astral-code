@@ -78,7 +78,7 @@ def audit():
                     [2900, 99, [3]], [2900, 0, [6]], [2900, 0, [6]],
                     [2000, 8, [3, 6, 3, 3, 3, 3, 3, 3, 3, 3]],
                 ]
-                assert page.evaluate("[fresh().gem,normalRewards.gem,eventRewards.gem,normalLimit,eventQuests.length]") == [
+                assert page.evaluate("[fresh().gem,normalRewards.gem,eventRewards.gem,legacyNormalLimit,eventQuests.length]") == [
                     3000, 100, 150, 45, 6,
                 ]
                 assert page.evaluate("""() => {
