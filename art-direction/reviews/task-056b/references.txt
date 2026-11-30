@@ -1,0 +1,12 @@
+orba-2: art-direction/reviews/task-056a/orba-original.png
+orba-3: art-direction/reviews/task-056a/orba-original.png
+orba-4: art-direction/reviews/task-056a/orba-original.png
+orba-5: art-direction/reviews/task-056a/orba-original.png
+orba-6: art-direction/reviews/task-056a/orba-original.png
+orba-7: art-direction/reviews/task-056a/orba-original.png
+zephyra-2: art-direction/reviews/task-056a/zephyra-original.png
+zephyra-3: art-direction/reviews/task-056a/zephyra-original.png
+zephyra-4: art-direction/reviews/task-056a/zephyra-original.png
+zephyra-5: art-direction/reviews/task-056a/zephyra-original.png
+zephyra-6: art-direction/reviews/task-056a/zephyra-original.png
+zephyra-7: art-direction/reviews/task-056a/zephyra-original.png

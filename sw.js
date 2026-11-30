@@ -1,14 +1,14 @@
-importScripts('roster-expansion.js?v=0.1.48-test');
-const cacheName = 'astral-v0148-test';
+importScripts('roster-expansion.js?v=0.1.49-test');
+const cacheName = 'astral-v0149-test';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.48-test',
-  'save-store.js?v=0.1.48-test',
+  'ui.css?v=0.1.49-test',
+  'save-store.js?v=0.1.49-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.48-test',
-  'portrait-motion.js?v=0.1.48-test',
+  'battle-effects.js?v=0.1.49-test',
+  'portrait-motion.js?v=0.1.49-test',
   'manifest.json',
-  'roster-expansion.js?v=0.1.48-test',
+  'roster-expansion.js?v=0.1.49-test',
   ...rosterExpansion.flatMap(({id}) => [`art/units/${id}.webp`, `art/featured/unit-${id}.webp`]),
   ...[3,7,11,15,19,23].flatMap(id => [`art/evolution/${id}-card.webp`, `art/evolution/${id}-full.webp`]),
   'icon-192.png',
@@ -16,6 +16,7 @@ const assets = [
   'art/raids/valgas.webp',
   'art/raids/trial-orba.webp',
   'art/raids/trial-zephyra.webp',
+  ...['orba','zephyra'].flatMap(name => Array.from({length:6},(_,i) => `art/raids/trial-${name}-${i+2}.webp`)),
   'art/raids/valgas-phase-2.webp',
   'art/raids/valgas-phase-3.webp',
   'art/raids/hatchling.webp',

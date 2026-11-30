@@ -32,7 +32,7 @@ with sync_playwright() as runner:
         assert page.locator('.quest:enabled').count() == 6
         page.get_by_label('降臨ボス').select_option(index=1)
         assert page.locator('.quest:enabled').count() == 1
-        assert '試験・仮表示' in page.locator('.quest').first.inner_text()
+        assert page.locator('.quest').first.locator('img[src$="trial-orba.webp"]').count() == 1
         page.locator('.quest').first.tap()
         assert page.evaluate("""async()=>{
           B.hp=321;B.skillUsedAt[0]=1;await finish(true,{});
