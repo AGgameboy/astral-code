@@ -1069,6 +1069,6 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 
 .dedicated-raid-art { width: 100%; height: 100%; position: relative; overflow: hidden; background: #21182f; }
 .enemy .dedicated-raid-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.enemy .raid-orba-base > img { object-fit: contain; padding: 6px; }
+.enemy .raid-orba-base > img { object-fit: cover; object-position: right 14%; }
 .raid-art-fallback:not([hidden]) { display: grid; place-items: center; padding: 8px; }
 .enemy .raid-art-fallback img { position: static; width: 32px; height: 32px; }
