@@ -3,6 +3,8 @@ from collections import Counter
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
+import re
 from pathlib import Path
 import subprocess
 from threading import Thread
@@ -13,6 +15,8 @@ from playwright.sync_api import sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
+version = re.search(r"const VERSION = '([^']+)'", (root/'index.html').read_text())[1]
+eager_cache = 'astral-v'+version.replace('.','')
 legacy = {filename:subprocess.check_output(['git','show','02004ee:'+filename],cwd=root)
           for filename in ('index.html','sw.js')}
 manifest = json.loads((root/'raid-assets.js').read_text().split(' = ',1)[1].rstrip().rstrip(';'))
@@ -86,8 +90,8 @@ def payload(previous):
 
 def worker(page,lazy):
     page.wait_for_function(
-        "(lazy)=>{const url=navigator.serviceWorker.controller?.scriptURL;return url?.includes('0.1.57-test') && url.includes('raidDelivery=lazy')===lazy}",
-        arg=lazy,timeout=90000)
+        "([lazy,version])=>{const url=navigator.serviceWorker.controller?.scriptURL;return url?.includes(version) && url.includes('raidDelivery=lazy')===lazy}",
+        arg=[lazy,version],timeout=90000)
 
 
 def sample_start(browser,lazy):
@@ -108,7 +112,7 @@ def sample_start(browser,lazy):
     first_bytes=payload(before)
     if lazy:
         for _ in range(100):
-            if page.evaluate(cached,['astral-v0157-test-lazy',next_front]):
+            if page.evaluate(cached,[eager_cache+'-lazy',next_front]):
                 break
             sleep(.1)
         else:
@@ -137,7 +141,7 @@ with sync_playwright() as runner:
     page=context.new_page()
     page.goto(url+lazy_path)
     worker(page,True)
-    cache='astral-v0157-test-lazy'
+    cache=eager_cache+'-lazy'
     failure='/'+cold
     assert not page.evaluate(fetch,cold)
     assert not page.evaluate(cached,[cache,cold])
@@ -181,7 +185,7 @@ with sync_playwright() as runner:
     page.evaluate("go('home');showGameSettings(false)")
     page.locator('#raid-use-eager').click()
     worker(page,False)
-    assert page.evaluate(cached,['astral-v0157-test',other])
+    assert page.evaluate(cached,[eager_cache,other])
     context.close()
 
     print('PASS concurrent request, all download, offline battle and rollback',flush=True)
@@ -228,6 +232,6 @@ with sync_playwright() as runner:
 result['checks']=['404 retry','partial offline','actual Chromium quota override','two-tab single request',
                  'download all and offline battle','return to eager','failed update retains old offline shell',
                  'legacy save projection unchanged','verified old image reused','damaged old image refetched']
-out=root/'art-direction/reviews/task-056k/delivery-measurements.json'
+out=Path(os.environ.get('ASTRAL_DELIVERY_REPORT',root/'art-direction/reviews/task-056k/delivery-measurements.json'))
 out.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

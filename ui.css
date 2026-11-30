@@ -1213,6 +1213,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .quest > span { flex: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .quest > img { flex: 0 0 auto; max-width: 30%; }
 .battle-board .slots, .battle-board .hand { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.battle-board .slot, .battle-board [data-placed] { touch-action: none; }
 .battle-board .panel {
   display: grid;
   grid-template-rows: minmax(0,1fr) auto;
@@ -1237,7 +1238,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .reduce-effects .result-screen:has(#wave-title) .result-card { animation: none; }
 
 .home-scene { touch-action: pan-y; }
-.home-character { filter: none; }
+.home-character { filter: none; mask-image: none; object-fit: scale-down; }
 .home-portrait-controls {
   display: flex;
   align-items: center;

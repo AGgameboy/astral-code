@@ -248,7 +248,7 @@ function renderHome() {
   const unit = units[party[homePortraitIndex]];
   main.innerHTML = `<section class="home-scene" aria-labelledby="home-title">
     <div class="home-backdrop" aria-hidden="true"></div>
-    ${unit ? art(unit,true).replace('class="portrait"','class="home-character"') : ''}
+    ${unit ? art(unit,true,'home-character') : ''}
     <div class="home-title">
       <p>神代文明の残響</p>
       <h1 id="home-title">ASTRAL<br>CODE</h1>
@@ -284,11 +284,11 @@ function elementIcon(e) {
   return `<img class="sigil" src="art/panels/${e}.webp" alt="${E[e]}" draggable="false">`;
 }
 const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
-function art(unit, featured = false) {
+function art(unit, featured = false, className = 'portrait') {
   const featuredName = unit.kind ? `unit-${unit.id}` : featuredPortraits[unit.id];
   const src = isBaseForm(unit) ? `art/evolution/${unit.id}-${featured ? 'full' : 'card'}.webp`
     : featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
-  return `<img class="portrait" src="${src}" alt="" draggable="false">`;
+  return `<img class="${className}" src="${src}" alt="" draggable="false">`;
 }
 function detailPortrait(unit, animate) {
   const image = art(unit,true);
@@ -307,6 +307,7 @@ function go(target) {
   battleEffects.stop();
   if ($('battle-menu').open) $('battle-menu').close();
   clearInterval(timer);
+  clearTimeout(B?.waveTimer);
   clearDrag();
   selected = null;
   B = null;
@@ -2038,11 +2039,9 @@ function resolve() {
   B.turn++;
   B.end = 0;
   B.slots = Array.from({length:5},()=>[]);
-  if (hit > 0) {
-    B.hand = Array.from({length:5},rand);
-    const converter = [...actors].find(id=>units[id].a === 'パネル変換');
-    if (converter !== undefined) B.hand[0] = units[converter].e;
-  }
+  if (hit > 0) B.hand = Array.from({length:5},rand);
+  const converter = [...actors].find(id=>units[id].a === 'パネル変換');
+  if (converter !== undefined) B.hand[0] = units[converter].e;
   selected = null;
   renderBattle(effect);
 }

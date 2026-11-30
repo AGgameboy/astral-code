@@ -20,8 +20,8 @@ url = f'http://127.0.0.1:{server.server_port}'
 operations = [
     ("go('gacha')", "pull(1)"),
     ("start(1,'gather')", "finish(true,{})"),
-    ("go('units');detail(0)", "upgrade(0)"),
-    ("go('units');detail(11)", "evolve(11)"),
+    ("go('growth');detail(0)", "upgrade(0)"),
+    ("go('growth');detail(11)", "evolve(11)"),
     ("start(1,'normal')", "finish(true,{})"),
     ("start(7,'event')", "finish(true,{})"),
     ("start(7,'raid');await finish(true,{});nextRaidWave()", "finish(true,{})"),

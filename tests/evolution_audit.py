@@ -102,7 +102,7 @@ with sync_playwright() as playwright:
         page.evaluate('saveReady')
         assert page.evaluate("before=>S.gem===before+100 && S.evolutionStock.p45===1", before)
         other_battle.close()
-        page.evaluate("go('units');detail(11)")
+        page.evaluate("go('growth');detail(11)")
         assert page.locator('#evolve-confirm').is_disabled()
         page.evaluate("async()=>{S.levels[11]=50;await save();detail(11)}")
         assert page.locator('#evolve-confirm').is_enabled()
@@ -116,7 +116,7 @@ with sync_playwright() as playwright:
         another.on('dialog', lambda dialog: dialog.accept())
         another.goto(url)
         another.evaluate('saveReady')
-        another.evaluate("go('units');detail(11)")
+        another.evaluate("go('growth');detail(11)")
         # Both tabs start from the same save. A queued stale tab cannot spend a second time.
         page.evaluate("()=>{window.progress=Promise.all([evolve(11),evolve(11)])}")
         another.evaluate('evolve(11)')
@@ -127,7 +127,7 @@ with sync_playwright() as playwright:
           S.evolutionStock.p36===0 && S.evolutionStock.p38===0 && S.evolutionStock.p58===1 &&
           power(units[11])===799 && unitHealth(units[11])===550 && levelCap(units[11])===70""")
         assert page.evaluate("""async () => {
-          const u=units[11];S.materials={2:80,dust:60};await save();go('units');detail(11);
+          const u=units[11];S.materials={2:80,dust:60};await save();go('growth');detail(11);
           const cost=upgradeCost(50,20);
           if (cost.gold!==8000||cost.ore!==80||cost.dust!==60||upgradeStatus(u,21)) return false;
           await upgrade(11,20);
