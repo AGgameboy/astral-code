@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.60-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.64-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -38,7 +38,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.60-test"></script><script src="battle-effects.js?v=0.1.60-test"></script><script src="portrait-motion.js?v=0.1.60-test"></script><script src="roster-expansion.js?v=0.1.60-test"></script><script src="save-store.js?v=0.1.60-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.64-test"></script><script src="battle-effects.js?v=0.1.64-test"></script><script src="portrait-motion.js?v=0.1.64-test"></script><script src="roster-expansion.js?v=0.1.64-test"></script><script src="save-store.js?v=0.1.64-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -206,7 +206,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.60-test';
+const VERSION = '0.1.64-test';
 const trialOptions = new URLSearchParams(location.search);
 const orbaFieldTrial = trialOptions.get('orbaField') === '1';
 const zephyraFieldTrial = trialOptions.get('zephyraField') === '1';
@@ -230,11 +230,18 @@ const destinations = [
 
 function renderHeader() {
   $('head').innerHTML = `${screen !== "home" && screen !== "battle" ? `<button class="back-home" onclick="go('home')">ホーム</button>` : ""}<b class="brand">ASTRAL <span>CODE</span></b>
-    <div class="wallet">${testMode ? '<span class="test-badge">テスト中</span>' : ''}${screen === 'home' ? `<select class="player-picker" aria-label="セーブするプレイヤー" onchange="selectPlayer(this.value)"><option value="0" ${player === 0 ? 'selected' : ''}>プレイヤー1</option><option value="1" ${player === 1 ? 'selected' : ''}>プレイヤー2</option></select>` : `<span class="player-label">P${player+1}</span>`}<span aria-label="星石 ${S.gem}">◆ ${S.gem}</span>
+    <div class="wallet">${screen === 'home' ? `<span title="通常クエスト進行を表示">RANK ${S.stage}</span>` : ''}${testMode ? '<span class="test-badge">テスト中</span>' : ''}${screen === 'home' ? `<select class="player-picker" aria-label="セーブするプレイヤー" onchange="selectPlayer(this.value)"><option value="0" ${player === 0 ? 'selected' : ''}>プレイヤー1</option><option value="1" ${player === 1 ? 'selected' : ''}>プレイヤー2</option></select>` : `<span class="player-label">P${player+1}</span>`}<span aria-label="星石 ${S.gem}">◆ ${S.gem}</span>
     <span aria-label="ゴールド ${S.gold}">G ${S.gold}</span></div>`;
 }
 
 let homePortraitIndex = 0;
+let homePartyKey;
+function resetHomePortrait() {
+  const key = `${player}:${testMode}:${S.party.join(',')}`;
+  if (key === homePartyKey) return;
+  homePartyKey = key;
+  homePortraitIndex = 0;
+}
 function shiftHomePortrait(step) {
   const count = activeParty().length;
   if (count < 2) return;
@@ -243,6 +250,7 @@ function shiftHomePortrait(step) {
   main.querySelector(step < 0 ? '#home-portrait-prev' : '#home-portrait-next')?.focus();
 }
 function renderHome() {
+  resetHomePortrait();
   const party = activeParty();
   homePortraitIndex = Math.min(homePortraitIndex, Math.max(0,party.length-1));
   const unit = units[party[homePortraitIndex]];
@@ -250,13 +258,18 @@ function renderHome() {
     <div class="home-backdrop" aria-hidden="true"></div>
     ${unit ? art(unit,true,'home-character') : ''}
     <div class="home-title">
-      <p>神代文明の残響</p>
-      <h1 id="home-title">ASTRAL<br>CODE</h1>
+      <h1 id="home-title">ASTRAL CODE</h1>
       <span>Ver.${VERSION}</span><button class="home-settings" onclick="showGameSettings(false)">設定</button>
-      ${unit ? `<div class="home-portrait-controls"><b aria-live="polite">${unit.n}</b>
-      ${party.length > 1 ? '<button id="home-portrait-prev" aria-label="前の編成キャラ" onclick="shiftHomePortrait(-1)">‹</button><button id="home-portrait-next" aria-label="次の編成キャラ" onclick="shiftHomePortrait(1)">›</button>' : ''}</div>` : ''}
-
     </div>
+    ${unit ? `<div class="home-portrait-controls">
+      ${party.length > 1 ? '<button id="home-portrait-prev" aria-label="前の編成キャラ" onclick="shiftHomePortrait(-1)">‹</button>' : '<span></span>'}
+      <div><b aria-live="polite">${unit.n}</b>
+        <div class="home-position" aria-label="${party.length}人中${homePortraitIndex+1}人目">${party.map((_,index) =>
+          `<i class="${index===homePortraitIndex ? 'current' : ''}" aria-hidden="true"></i>`).join('')}</div>
+      </div>
+      ${party.length > 1 ? '<button id="home-portrait-next" aria-label="次の編成キャラ" onclick="shiftHomePortrait(1)">›</button>' : '<span></span>'}
+    </div>` : ''}
+
     <div class="home-menu" role="group" aria-label="メインメニュー">
       ${destinations.map(({ key, label, symbol, caption }) => `<button onclick="go('${key}')">
         <span class="menu-symbol" aria-hidden="true">${symbol}</span>
@@ -348,7 +361,7 @@ function renderSummonPool() {
     </section>`).join('')}</div><button onclick="go('gacha')">召喚へ戻る</button>`;
 }
 function unitCard(unit, action) {
-  return `<button class="unit rarity-card rarity-${unit.r}" ${action === 'equip' ? `data-unit-info="${unit.id}"` : ''} onclick="${action}(${unit.id})">
+  return `<button class="unit rarity-card rarity-${unit.r}" ${action === 'equip' || screen === 'growth' ? `data-unit-info="${unit.id}"` : ''} onclick="${action}(${unit.id})">
     ${art(unit)}
     <span class="unit-label"><b>${unit.n}</b>${unitTraits(unit)}${formLabel(unit) ? `<small>${formLabel(unit)}</small>` : ''}
     <small>${S.owned[unit.id] ? '所持 ' + S.owned[unit.id] : '未所持'}</small>
@@ -449,7 +462,8 @@ function renderParty() {
     <p class="small">長押しでスキル・アビリティ詳細</p>
     ${partySlot === null ? '<p>編成枠をタップしてください。</p>' : `<div class="line"><p>${partyLabels[partySlot]}に入れるユニットを選択</p>
       ${partySlot > 0 && S.party[partySlot] != null ? '<button onclick="unequip()">外す</button>' : ''}</div>
-      <div class="cards scrolling character-list">${units.filter(unit => S.owned[unit.id] && (unit.id !== S.party[0] || S.party[partySlot] != null)).map(unit => unitCard(unit,'equip')).join('')}</div>`}`;
+      <label>順序 <select aria-label="編成の順序" onchange="setPartySort(this.value)">${sortChoices(partySort)}</select></label>
+      <div class="cards scrolling character-list">${partyCandidates()}</div>`}`;
 }
 function selectPartySlot(index) {
   partySlot = index;
@@ -598,7 +612,7 @@ function showEnemyInfo() {
   $('unit-info').showModal();
 }
 function showPressInfo(card) {
-  if (screen === 'party') {
+  if (screen === 'party' || screen === 'growth') {
     showUnitInfo(+card.dataset.unitInfo);
     return true;
   }
@@ -654,32 +668,58 @@ main.addEventListener('keydown', event => {
 window.addEventListener('scroll', cancelUnitPress, true);
 window.addEventListener('blur', cancelUnitPress);
 let unitScroll = 0;
+const unitSortOptions = {id:'図鑑順',rank:'レア度',level:'レベル',name:'名前'};
+let partySort = 'id';
+function sortUnits(list, sort) {
+  const compare = {
+    rank:(a,b)=>b.r-a.r,
+    level:(a,b)=>(S.levels[b.id] || 1)-(S.levels[a.id] || 1),
+    name:(a,b)=>a.n.localeCompare(b.n,'ja'),
+  }[sort];
+  return list.sort((a,b)=>(compare?.(a,b) || 0) || a.id-b.id);
+}
+function sortChoices(sort) {
+  return Object.entries(unitSortOptions).map(([value,label]) =>
+    `<option value="${value}" ${sort===value ? 'selected' : ''}>${label}</option>`).join('');
+}
+function setPartySort(sort) {
+  partySort = sort;
+  main.querySelector('.character-list').innerHTML = partyCandidates();
+}
+function partyCandidates() {
+  return sortUnits(units.filter(unit => S.owned[unit.id] &&
+    (unit.id !== S.party[0] || S.party[partySlot] != null)),partySort)
+    .map(unit => unitCard(unit,'equip')).join('');
+}
 const unitFilters = {units:{owned:'all',element:'all',sort:'id'},growth:{owned:'owned',element:'all',sort:'id'}};
 function renderUnitList() {
   const growing = screen === 'growth';
   const filters = unitFilters[screen];
-  const visible = units.filter(unit =>
-    (filters.owned === 'all' || Boolean(S.owned[unit.id]) === (filters.owned === 'owned')) &&
-    (filters.element === 'all' || unit.e === Number(filters.element)));
-  if (filters.sort === 'rank') visible.sort((a,b)=>b.r-a.r || a.id-b.id);
-  if (filters.sort === 'level') visible.sort((a,b)=>(S.levels[b.id] || 1)-(S.levels[a.id] || 1) || a.id-b.id);
   const option = (value,label,key) => `<option value="${value}" ${filters[key]===String(value) ? 'selected' : ''}>${label}</option>`;
   main.innerHTML = `<h2>${growing ? 'ユニット強化' : 'ユニット図鑑'}</h2>
     <div class="unit-filters">
       ${growing ? '' : `<label>所持 <select data-unit-filter="owned">${option('all','すべて','owned')}${option('owned','所持','owned')}${option('unowned','未所持','owned')}</select></label>`}
       <label>属性 <select data-unit-filter="element">${option('all','すべて','element')}${E.slice(0,6).map((element,i)=>option(i,element,'element')).join('')}</select></label>
-      <label>順序 <select data-unit-filter="sort">${option('id','図鑑順','sort')}${option('rank','レア度','sort')}${option('level','レベル','sort')}</select></label>
+      <label>順序 <select data-unit-filter="sort">${sortChoices(filters.sort)}</select></label>
     </div>
-    <div class="cards scrolling character-list">${visible.length ? visible.map(unit=>unitCard(unit,'detail')).join('') : '<p>該当するユニットはいません。</p>'}</div>`;
+    <div class="cards scrolling character-list">${unitListCards(filters)}</div>`;
   for (const control of main.querySelectorAll('[data-unit-filter]')) {
     control.addEventListener('change',() => {
       const key = control.dataset.unitFilter;
       filters[key] = control.value;
       unitScroll = 0;
-      renderUnitList();
-      main.querySelector(`[data-unit-filter="${key}"]`).focus();
+      const list = main.querySelector('.character-list');
+      list.innerHTML = unitListCards(filters);
+      list.scrollTop = 0;
     });
   }
+}
+function unitListCards(filters) {
+  const visible = units.filter(unit =>
+    (filters.owned === 'all' || Boolean(S.owned[unit.id]) === (filters.owned === 'owned')) &&
+    (filters.element === 'all' || unit.e === Number(filters.element)));
+  return sortUnits(visible,filters.sort).map(unit=>unitCard(unit,'detail')).join('') ||
+    '<p>該当するユニットはいません。</p>';
 }
 function returnToUnits() {
   render();
@@ -859,9 +899,13 @@ async function withSaveLock(action,operation = '召喚') {
     saveBusy = false;
   }
 }
-function pull(count) {
-  if (screen !== 'gacha' || S.summon || ![1, 10].includes(count)) return;
+function pull(count, continuing = false) {
+  const available = () => continuing
+    ? screen === 'summon-result' && S.summon?.every(item => item.opened) && !$('unit-info').open
+    : screen === 'gacha' && !S.summon;
+  if (!available() || ![1, 10].includes(count)) return;
   return withSaveLock(async () => {
+    if (!available()) return;
     if (S.gem < count * 100) return alert('石が不足しています');
     if (summonRates.some(({rank}) => !summonPools.get(rank)?.length)) {
       return alert('排出候補が空のレアリティがあるため、召喚を停止しました。');
@@ -895,7 +939,7 @@ function renderSummonResults() {
         ${art(unit)}<b>${unit.n}</b>${rarity(unit)}${item.first ? '<small class="summon-new">NEW</small>' : ''}</button>`;
     }).join('')}</div>
     <div class="summon-result-actions">${remaining ? '<button class="primary-action" onclick="openAllSummons()">一括開封・演出スキップ</button>' :
-      '<button class="primary-action" onclick="finishSummon()">確認を完了</button>'}</div>`;
+      '<button onclick="pull(1,true)">続けて1回 ◆100</button><button onclick="pull(10,true)">続けて10連 ◆1000</button><button class="primary-action" onclick="finishSummon()">確認完了</button>'}</div>`;
 }
 function showSummonSeal(index) {
   if (screen !== 'summon-result' || !S.summon?.[index] || $('unit-info').open) return;
@@ -905,7 +949,7 @@ function showSummonSeal(index) {
     const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
     if (!await commitSave({...S, summon}) || screen !== 'summon-result') return;
     renderSummonResults();
-    showOpenedSummon(index, item);
+    main.querySelector(`[data-summon-index="${index}"]`)?.focus();
     gameAudio.effect(units[item.id].r === 6 ? 'rare' : 'summon');
   });
 }
@@ -941,6 +985,7 @@ function openAllSummons() {
 function finishSummon() {
   if (screen !== 'summon-result' || !S.summon || S.summon.some(item => !item.opened)) return;
   return withSaveLock(async () => {
+    if (screen !== 'summon-result' || !S.summon?.every(item => item.opened)) return;
     const next = {...S};
     delete next.summon;
     if (await commitSave(next)) go('gacha');
@@ -1854,21 +1899,15 @@ function placeSelected(slot) {
 }
 function clearDrag() {
   if (!drag) return;
-  if (drag.reorder) {
-    drag.field.querySelectorAll('[data-placed]').forEach((dot,i) => {
-      dot.innerHTML = elementIcon(B.slots[drag.slot][i]);
-    });
-    drag.field.classList.remove('reordering');
-    drag = null;
-    return;
-  }
-  drag.ghost.remove();
+  if (drag.order && !drag.committed) restorePanelOrder();
+  drag.field?.classList.remove('reordering');
+  drag.ghost?.remove();
   drag.candidate?.classList.remove('slot-drop-target');
-  drag.indices.forEach(index => main.querySelector(`[data-hand="${index}"]`)?.classList.remove('collected'));
+  drag.indices?.forEach(index => main.querySelector(`[data-hand="${index}"]`)?.classList.remove('collected'));
   drag = null;
 }
 function addToDrag(index) {
-  if (drag.indices.includes(index) || (drag.indices.length && B.hand[index] !== B.hand[drag.indices[0]])) return;
+  if (drag.indices.includes(index) || (drag.indices.length && drag.order[index] !== drag.order[drag.indices[0]])) return;
   if (drag.indices.length && !drag.indices.some(held => Math.abs(held - index) === 1)) return;
   drag.indices.push(index);
   main.querySelector(`[data-hand="${index}"]`).classList.add('collected');
@@ -1890,7 +1929,7 @@ function dropTarget(x, y) {
 function updateGhost(event) {
   drag.ghost.style.left = event.clientX + 'px';
   drag.ghost.style.top = event.clientY + 'px';
-  drag.ghost.innerHTML = elementIcon(B.hand[drag.indices[0]]) +
+  drag.ghost.innerHTML = elementIcon(drag.order[drag.indices[0]]) +
     (drag.indices.length > 1 ? `<b>×${drag.indices.length}</b>` : '');
   const target = dropTarget(event.clientX, event.clientY);
   const candidate = target && canPlace(+target.dataset.slot, drag.indices.length) ? target : null;
@@ -1909,7 +1948,7 @@ document.addEventListener('pointerdown', event => {
     const slot = +field.dataset.slot;
     if (B.slots[slot].length < 2 || !canPlace(slot, 0)) return;
     event.preventDefault();
-    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
+    drag = {field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
     field.classList.add('reordering');
     return;
   }
@@ -1918,49 +1957,88 @@ document.addEventListener('pointerdown', event => {
   ghost.className = 'ghost';
   ghost.setAttribute('aria-hidden', 'true');
   document.body.append(ghost);
-  drag = { indices: [], ghost, pointer: event.pointerId, x: event.clientX, y: event.clientY };
-  addToDrag(+panel.dataset.hand);
+  const index = +panel.dataset.hand;
+  drag = {indices:[], ghost, field:panel.parentElement, order:[...B.hand], index,
+    pointer:event.pointerId, x:event.clientX, y:event.clientY};
+  addToDrag(index);
   updateGhost(event);
 });
-function reorderTarget(event) {
-  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-placed]');
-  return target && drag.field.contains(target) ? Number(target.dataset.placed) : null;
+function orderingNodes() {
+  return [...drag.field.querySelectorAll(drag.slot === undefined ? '[data-hand]' : '[data-placed]')];
 }
-function swappedPanels(order, from, to) {
-  const preview = [...order];
-  if (to !== null) [preview[from], preview[to]] = [preview[to], preview[from]];
-  return preview;
+function orderingArray() {
+  return drag.slot === undefined ? B.hand : B.slots[drag.slot];
 }
-function previewReorder(event) {
-  const preview = swappedPanels(drag.order, drag.index, reorderTarget(event));
-  drag.field.querySelectorAll('[data-placed]').forEach((dot,i) => {
-    dot.innerHTML = elementIcon(preview[i]);
+function repaintOrderedPanel(node, element) {
+  if (drag.slot !== undefined) {
+    node.innerHTML = elementIcon(element);
+    return;
+  }
+  node.dataset.element = element;
+  node.style.setProperty('--panel-color', C[element]);
+  node.innerHTML = `${elementIcon(element)}<small aria-hidden="true">${E[element]}</small>`;
+}
+function restorePanelOrder() {
+  const order = orderingArray();
+  orderingNodes().forEach((node,index) => {
+    if (order[index] === drag.order[index]) return;
+    order[index] = drag.order[index];
+    repaintOrderedPanel(node,order[index]);
   });
 }
+function inOrderingRow(event) {
+  const rect = drag.field.getBoundingClientRect();
+  return event.clientY >= rect.top && event.clientY <= rect.bottom &&
+    event.clientX >= rect.left && event.clientX <= rect.right;
+}
+function moveThroughPanels(event) {
+  if (!inOrderingRow(event)) return;
+  const nodes = orderingNodes();
+  const order = orderingArray();
+  const centers = nodes.map(node => {
+    const rect = node.getBoundingClientRect();
+    return (rect.left + rect.right) / 2;
+  });
+  while (drag.index > 0 && event.clientX < (centers[drag.index-1] + centers[drag.index]) / 2) exchange(-1);
+  while (drag.index + 1 < nodes.length && event.clientX > (centers[drag.index] + centers[drag.index+1]) / 2) exchange(1);
+  function exchange(direction) {
+    const current = drag.index;
+    const next = current + direction;
+    [order[current],order[next]] = [order[next],order[current]];
+    repaintOrderedPanel(nodes[current],order[current]);
+    repaintOrderedPanel(nodes[next],order[next]);
+    if (drag.ghost) addToDrag(next);
+    drag.index = next;
+    drag.moved = true;
+  }
+}
 document.addEventListener('pointermove', event => {
-  if (!drag || event.pointerId !== drag.pointer) return;
-  if (drag.reorder) return previewReorder(event);
-  const panel = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-hand]');
-  if (panel) addToDrag(+panel.dataset.hand);
+  if (!drag || event.pointerId !== drag.pointer || (B.end && performance.now() >= B.end)) return;
+  for (const sample of [...(event.getCoalescedEvents?.() ?? []),event]) moveThroughPanels(sample);
+  if (!drag.ghost) return;
+  drag.ghost.hidden = inOrderingRow(event) && drag.moved;
   updateGhost(event);
 });
 function drop(event) {
   if (!drag || event.pointerId !== drag.pointer) return;
-  if (drag.reorder) {
-    const {slot, order, index} = drag;
-    const target = event.type === 'pointercancel' ? null : reorderTarget(event);
-    if (target !== null && target !== index && canPlace(slot, 0)) {
-      B.slots[slot] = swappedPanels(order, index, target);
-    }
-    suppressPressClick = true;
-    clearDrag();
-    return;
-  }
-  const { indices, x, y, ghost } = drag;
   const cancelled = event.type === 'pointercancel';
-  const slot = cancelled ? null : dropTarget(event.clientX, event.clientY);
+  const expired = B.end && performance.now() >= B.end;
+  if (!cancelled && !expired && inOrderingRow(event)) {
+    moveThroughPanels(event);
+    if (drag.moved) {
+      drag.committed = true;
+      suppressPressClick = true;
+      selected = null;
+      updateBattleSelection();
+      clearDrag();
+      return;
+    }
+  }
+  const {indices,x,y,ghost} = drag;
+  const slot = ghost && !cancelled ? dropTarget(event.clientX,event.clientY) : null;
   clearDrag();
-  if (cancelled || !B || (B.end && performance.now() >= B.end)) return;
+  if (!ghost || cancelled || expired) return;
+  ghost.hidden = false;
   const pointer = {x:event.clientX,y:event.clientY};
   if (slot) {
     if (!place(indices, +slot.dataset.slot, pointer)) {
