@@ -1,0 +1,7 @@
+1: art/raids/valgas.webp (実入力: /workspace/astral-code-shared/art/raids/valgas.webp)
+2: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
+3: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
+4: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
+5: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
+6: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
+7: art-direction/reviews/task-056c/morva/1-original.png (実入力: /workspace/generated_images/exec-587fca5f-073e-4887-aed3-009e48c75aee.png)
