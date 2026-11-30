@@ -438,3 +438,11 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 熔岩の幼竜 [原本](art-direction/reviews/task-046/hatchling-original.png)・[確認JPEG](art-direction/reviews/task-046/hatchling-preview.jpg)・[プロンプト](art-direction/reviews/task-046/hatchling-prompt.txt)・[320px](art-direction/reviews/task-046/battle-320-hatchling.png)・[390px](art-direction/reviews/task-046/battle-390-hatchling.png)。
 - 炎獄の装甲獣 [原本](art-direction/reviews/task-046/armoured-beast-original.png)・[確認JPEG](art-direction/reviews/task-046/armoured-beast-preview.jpg)・[プロンプト](art-direction/reviews/task-046/armoured-beast-prompt.txt)・[320px](art-direction/reviews/task-046/battle-320-armoured-beast.png)・[390px](art-direction/reviews/task-046/battle-390-armoured-beast.png)。
 - 竜門の守護竜 [原本](art-direction/reviews/task-046/gate-guardian-original.png)・[確認JPEG](art-direction/reviews/task-046/gate-guardian-preview.jpg)・[プロンプト](art-direction/reviews/task-046/gate-guardian-prompt.txt)・[320px](art-direction/reviews/task-046/battle-320-gate-guardian.png)・[390px](art-direction/reviews/task-046/battle-390-gate-guardian.png)。
+
+## TASK-047 — プレイアブル60体への拡充・第一段階
+
+- 試験版0.1.32-test。既存30体を実コードから棚卸しし、追加30体のID・能力・数値・取得候補を[設計表](ROSTER_DESIGN.md)に記録。今回は各属性1体、計6体（ID 30〜35）のみ試験召喚に追加。既存IDと既存未分類6体を維持。進化は現行に実装がなく、Lv50までの強化・攻撃成長を維持した。
+- イグニス・アステル・ノクティス・ゼロの既存自作絵から、各回に2点を実画像入力。新規生成6回、追加生成0回。原本は各1024×1536。配信用大型絵は長辺1024px、同一原本から顔カード320×320を作成。各確認JPEGは長辺1024px、500KB以下。右向きの歩行、俯瞰の片膝、左向きの跳躍、正面、斜めの座り、振り返りを採用。既存絵は未変更。[比較JPEG](art-direction/reviews/task-047/comparison.jpg)・[原本・プロンプトと画面キャプチャ](art-direction/reviews/task-047/)・[参照順](art-direction/reviews/task-047/references.txt)。
+- レア別確率・天井回数・星石消費・排他は維持。同レア内の個別通常確率は★3 8.81667→6.6125%、★4 4.375→3.5%、★5 1.5→1.33333%、★6 0.0125→0.01111%。天井時の★6内個別は12.5→約11.111%。限定報酬候補は試験召喚に含めていない。
+- 既存14編成×9シナリオ×9シードで旧版と各1,134試行の記録が一致。新規混成の絶級は7編成×補正有無×9シード。ルミナ先頭の既存混成は3/9、全新規混成と機械4体は0/9。[試験条件・勝敗・残HP・ターン](ROSTER_DESIGN.md#試験版の召喚確率と絶級)。
+- Chromium 320×568・390×844で旧セーブ、6体の図鑑・召喚画像・NEW、天井、育成上限、5体編成、リーダー、種族・強攻撃予告・固有技、召喚排他、配置各幅40/40・拒否50/50、降臨・第三形態、2.5D、キャッシュ移行を確認。検証スクリプトの画像セレクタと事前キャッシュ期待数を、新規素材の追加に合わせて修正した。WebKit・実機と長期バランスは未検証。残り24体の生成・正式採用・main反映・公開は承認待ち。

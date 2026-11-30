@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.31-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.32-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.31-test"></script><script src="portrait-motion.js?v=0.1.31-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.32-test"></script><script src="portrait-motion.js?v=0.1.32-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -44,11 +44,18 @@ units.push(
   {id:27, e:3, r:5, n:'暁灯の番人ソレル', a:'自動回復', atk:158, hp:490, skill:'暁光の障壁'},
   {id:28, e:4, r:6, n:'影録の司書ヴェラ', a:'吸血', atk:220, hp:510, skill:'禁書・影縫い'},
   {id:29, e:5, r:6, n:'遺構執行機レクス', a:'連撃', atk:209, hp:575, skill:'零式再構成'},
+  {id:30, e:0, r:3, n:'炉脈竜士アグナ', a:'火傷', atk:82, hp:270, skill:'炉脈穿ち'},
+  {id:31, e:1, r:4, n:'潮紋精霊ミレア', a:'障壁', atk:116, hp:375, skill:'潮紋の輪'},
+  {id:32, e:2, r:5, n:'疾風獣騎ヴァラン', a:'防御貫通', atk:159, hp:420, skill:'風標の疾駆'},
+  {id:33, e:3, r:6, n:'曙鐘神ルミナ', a:'守護', atk:196, hp:560, skill:'曙鐘の結界'},
+  {id:34, e:4, r:3, n:'宵渡りのネーヴ', a:'毒撃', atk:78, hp:265, skill:'宵灯のまどい'},
+  {id:35, e:5, r:4, n:'測界機オルビス', a:'属性誘導', atk:112, hp:365, skill:'測界の照準'},
 );
 // Trial classification by existing unit ID. Omitted IDs remain unclassified.
 const trialSpecies = {
   人間: [0,1,2,3,4,5,6,8,11,12,13,14,15,16,18,20,21,24,25,26,27],
-  機械: [22,23,29],
+  機械: [22,23,29,35],
+  竜: [30], 精霊: [31], 獣: [32], 神: [33], 魔: [34],
 };
 const speciesByUnit = new Map(Object.entries(trialSpecies)
   .flatMap(([species, ids]) => ids.map(id => [id, species])));
@@ -162,7 +169,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.31-test';
+const VERSION = '0.1.32-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -199,7 +206,7 @@ const enemyNames = ['紅蓮獣','氷晶巨兵','嵐翼竜','星界の番人','�
 function elementIcon(e) {
   return `<img class="sigil" src="art/panels/${e}.webp" alt="${E[e]}" draggable="false">`;
 }
-const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex'};
+const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
 function art(unit, featured = false) {
   const featuredName = featuredPortraits[unit.id];
   const src = featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
@@ -302,6 +309,9 @@ const leaderSkills = [
   ['技師隊の連携','species',10,'人間'], ['潮境の防陣','hp',10,1],
   ['風渡りの連携','mixed',12,4], ['暁光の救護','heal',15],
   ['影録の異盟','mixed',15,4], ['遺構の統率','species',15,'機械'],
+  ['炉脈の温度','element',10,0], ['潮紋のやすらぎ','hp',10,1],
+  ['風標の隊列','element',14,2], ['曙鐘の響き','mixed',13,4],
+  ['宵灯の案内','element',10,4], ['測界の基準','species',11,'機械'],
 ];
 function leaderFor(party) {
   const skill = leaderSkills[party[0]];
@@ -428,6 +438,7 @@ const unitSkillKinds = [
   'barrage','amplify','strike','barrage', 'heal','barrier','amplify','barrier',
   'siphon','curse','siphon','curse', 'convert','barrage','amplify','convert',
   'blaze','tide','barrage','sanctuary','curse','convert',
+  'blaze','sanctuary','barrage','sanctuary','curse','amplify',
 ];
 function healSkill(effect, amount) {
   effect.heal = Math.min(amount, B.max - B.hp);
@@ -977,6 +988,7 @@ const faceCrops = [
   [61,38,2],[48,38,2],[47,37,2],[58,27,2.4],[49,41,1.9],[50,30,2],[61,38,2],[53,28,2.2],
   [58,48,2],[59,40,2],[54,38,2],[54,43,2],[57,36,2],[65,39,2],[61,39,2],[51,33,2.1],
   [63,33,2.4],[52,28,2.4],[59,25,2.4],[58,24,2.4],[49,39,2.2],[51,28,2.4],
+  [56,46,1.4],[57,49,1.4],[48,41,1.4],[50,39,1.4],[54,38,1.4],[61,34,1.4],
 ];
 function battleAlly(index, effect) {
   const unit = units[S.party[index]];

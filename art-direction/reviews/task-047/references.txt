@@ -1,0 +1,6 @@
+30: 1. art/featured/ignis.webp | 2. art/featured/aster.webp
+31: 1. art/featured/aster.webp | 2. art/featured/noctis.webp
+32: 1. art/featured/aster.webp | 2. art/featured/ignis.webp
+33: 1. art/featured/aster.webp | 2. art/featured/ignis.webp
+34: 1. art/featured/noctis.webp | 2. art/featured/aster.webp
+35: 1. art/featured/zero.webp | 2. art/featured/aster.webp
