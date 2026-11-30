@@ -1,0 +1,12 @@
+front-1: art-direction/reviews/task-056c/neva/1-original.png
+front-2: art-direction/reviews/task-056c/neva/2-original.png
+front-3: art-direction/reviews/task-056c/neva/3-original.png
+front-4: art-direction/reviews/task-056c/neva/4-original.png
+front-5: art-direction/reviews/task-056c/neva/5-original.png
+front-6: art-direction/reviews/task-056c/neva/6-original.png
+front-7: art-direction/reviews/task-056c/neva/7-original.png
+bg: art-direction/reviews/task-056c/neva/1-original.png
+depth-1: art-direction/reviews/task-056c/neva/4-original.png
+depth-2: art-direction/reviews/task-056c/neva/5-original.png
+depth-3: art-direction/reviews/task-056c/neva/6-original.png
+depth-4: art-direction/reviews/task-056c/neva/7-original.png

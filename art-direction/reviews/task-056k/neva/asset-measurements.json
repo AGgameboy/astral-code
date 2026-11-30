@@ -1,0 +1,148 @@
+{
+  "assets": [
+    {
+      "name": "front-1",
+      "bytes": 276806,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparent": 317010,
+      "partial": 381943,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-2",
+      "bytes": 315056,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 82,
+      "transparent": 237537,
+      "partial": 461302,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-3",
+      "bytes": 306012,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 82,
+      "transparent": 264948,
+      "partial": 433979,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-4",
+      "bytes": 241218,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparent": 356298,
+      "partial": 342513,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-5",
+      "bytes": 317734,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 82,
+      "transparent": 300640,
+      "partial": 397543,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-6",
+      "bytes": 301770,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 74,
+      "transparent": 176322,
+      "partial": 522993,
+      "centerAlpha": 253
+    },
+    {
+      "name": "front-7",
+      "bytes": 318666,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 90,
+      "transparent": 318967,
+      "partial": 379999,
+      "centerAlpha": 252
+    },
+    {
+      "name": "bg",
+      "bytes": 176362,
+      "pixels": [
+        1024,
+        683
+      ],
+      "quality": 74
+    },
+    {
+      "name": "depth-1",
+      "bytes": 53502,
+      "pixels": [
+        537,
+        358
+      ],
+      "quality": 74,
+      "transparent": 116178,
+      "partial": 74712,
+      "centerAlpha": 0
+    },
+    {
+      "name": "depth-2",
+      "bytes": 54852,
+      "pixels": [
+        537,
+        358
+      ],
+      "quality": 58,
+      "transparent": 98728,
+      "partial": 92694,
+      "centerAlpha": 0
+    },
+    {
+      "name": "depth-3",
+      "bytes": 55506,
+      "pixels": [
+        537,
+        358
+      ],
+      "quality": 74,
+      "transparent": 117089,
+      "partial": 73981,
+      "centerAlpha": 0
+    },
+    {
+      "name": "depth-4",
+      "bytes": 49104,
+      "pixels": [
+        537,
+        358
+      ],
+      "quality": 74,
+      "transparent": 110292,
+      "partial": 81177,
+      "centerAlpha": 0
+    }
+  ],
+  "totalBytes": 2466588,
+  "encodeSeconds": 10.13,
+  "generationFileSpanSeconds": 690.39
+}
