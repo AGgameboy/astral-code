@@ -1630,6 +1630,10 @@ function placedPanel(element, index) {
   return `<span class="dot" data-placed="${index}">${elementIcon(element)}</span>`;
 }
 function updateBattleSelection() {
+  main.querySelector('.slot-placed')?.classList.remove('slot-placed');
+  for (const icon of main.querySelectorAll('.dot .sigil')) {
+    icon.getAnimations().forEach(animation => animation.cancel());
+  }
   main.querySelectorAll('[data-hand]').forEach(button => {
     const pressed = +button.dataset.hand === selected;
     button.classList.toggle('panel-selected', pressed);
@@ -1662,7 +1666,6 @@ function updateBattlePlacement(indices, slot, starting) {
   const field = main.querySelector(`[data-slot="${slot}"]`);
   const panels = B.slots[slot];
   field.querySelector('.slot-mark')?.remove();
-  field.querySelectorAll('.dot .sigil').forEach(icon => icon.getAnimations().forEach(animation => animation.cancel()));
   field.insertAdjacentHTML('beforeend', panels.slice(-indices.length).map(
     (element, index) => placedPanel(element, panels.length - indices.length + index)).join(''));
   const forecast = fieldForecast(fieldActions(panels, activeParty()));
