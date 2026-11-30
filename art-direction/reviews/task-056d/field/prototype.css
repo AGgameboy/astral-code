@@ -1,0 +1,50 @@
+/* Test-only styling. The game renderer never loads this sheet. */
+.field-demo { isolation: isolate; }
+.field-demo .field-space, .field-demo .field-shadow, .field-demo .field-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.field-demo[data-biome="orba"] { --sky:#162e3b; --distance:#497b84; --floor:#223446; --wall:#314d5a; --fog:#86bdc5; }
+.field-demo[data-biome="zephyra"] { --sky:#618da0; --distance:#b6d4d6; --floor:#716047; --wall:#857058; --fog:#f3d8a3; }
+.field-demo[data-mode="separate"] .field-space {
+  z-index: -2;
+  background: linear-gradient(var(--sky),var(--distance) 56%,var(--floor) 57%);
+}
+.field-demo[data-mode="separate"] .field-space::before,
+.field-demo[data-mode="separate"] .field-space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wall);
+  clip-path: polygon(0 0,var(--side,25%) 42%,var(--side,25%) 58%,0 100%);
+}
+.field-demo[data-mode="separate"] .field-space::after { transform: scaleX(-1); }
+.field-demo[data-mode="separate"] .field-shadow {
+  z-index: -1;
+  inset: 71% 20% 8%;
+  background: radial-gradient(ellipse,#10141a99,transparent 72%);
+}
+.field-demo[data-mode="separate"] .dedicated-raid-art { background: transparent; }
+.field-demo[data-mode="separate"] .dedicated-raid-art > img {
+  object-fit: contain;
+  object-position: center;
+  padding: 0;
+  clip-path: ellipse(44% 43%);
+}
+.field-demo[data-mode="separate"][data-boss="true"][data-biome="orba"] img {
+  clip-path: polygon(0 64%,12% 29%,29% 39%,44% 28%,64% 17%,98% 6%,96% 33%,73% 52%,91% 79%,74% 93%,53% 72%,26% 97%,0 88%);
+}
+.field-demo[data-mode="separate"][data-boss="true"][data-biome="zephyra"] img {
+  clip-path: polygon(0 27%,12% 13%,24% 28%,52% 22%,72% 2%,95% 12%,87% 39%,87% 73%,74% 91%,50% 80%,34% 98%,7% 92%,13% 64%);
+}
+.field-demo[data-mode="separate"] .field-mist {
+  inset: 82% 0 0;
+  background: linear-gradient(transparent,var(--fog));
+  opacity: .25;
+}
+.field-demo.field-arrival .dedicated-raid-art { animation: field-enter 220ms ease-out both; }
+@keyframes field-enter { from { opacity: .4; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .field-demo.field-arrival .dedicated-raid-art { animation: none; }
+}
