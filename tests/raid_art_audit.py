@@ -59,21 +59,37 @@ with sync_playwright() as runner:
                         if phase == 1 and slug=='orba' and form==1:
                             assert image.evaluate("(i)=>getComputedStyle(i).objectFit")=='cover'
                         assert page.locator('.dedicated-raid-art').inner_text().strip()==''
-                        if output and tier==6 and boss>=3:
-                            page.screenshot(path=str(Path(output)/slug/f'{form}-{width}.jpg'),quality=85)
+                        if output and tier==6:
+                            folder = Path(output)/slug
+                            folder.mkdir(parents=True, exist_ok=True)
+                            page.screenshot(path=str(folder/f'{form}-{width}.jpg'),quality=85)
                     if wave+1 < wave_count:
                         page.evaluate("async()=>{await finish(true,{});nextRaidWave()}")
-        page.evaluate("start(6,'raid')")
-        page.evaluate("""async()=>{
-          while(B.wave+1<B.waves.length){await finish(true,{});nextRaidWave()}
-        }""")
-        assert page.locator('.enemy img[src$="valgas.webp"]').count()==1
-        panel=page.locator('.hand').bounding_box()
-        assert (panel['width'],panel['height']) == panel_layout
+        for tier in range(1,7):
+            page.evaluate("(tier)=>start(tier,'raid')",tier)
+            while page.evaluate("B.wave+1<B.waves.length"):
+                image = page.locator('.raid-vanguard img')
+                image.wait_for()
+                image.evaluate("i=>i.decode()")
+                page.evaluate("async()=>{await finish(true,{});nextRaidWave()}")
+            for phase in range(1,4 if tier>=5 else 3):
+                if phase > 1:
+                    page.evaluate("(phase)=>{B.enemy=Math.floor(B.emax*(phase===2?.35:.1));awakenRaid();renderBattle()}",phase)
+                suffix = '' if phase==1 else f'-phase-{phase}'
+                legacy = page.locator(f'.enemy img[src$="valgas{suffix}.webp"]')
+                legacy.wait_for()
+                legacy.evaluate("i=>i.decode()")
+            panel = page.locator('.hand').bounding_box()
+            assert (panel['width'],panel['height']) == panel_layout
         page.wait_for_function("navigator.serviceWorker.controller?.scriptURL.endsWith(VERSION)")
-        assert page.evaluate(r"""async()=>{
-          const c=await caches.open('astral-v0150-test');
-          return (await c.keys()).filter(k=>/\/trial-(orba|zephyra|kaguro|neva|eldia|morva).*\.webp$/.test(k.url)).length===Object.keys(dedicatedRaidArt).length*7;
+        count, size = page.evaluate("""async()=>{
+          const cacheName='astral-v'+VERSION.split('-',1)[0].split('.').join('')+'-test';
+          const c=await caches.open(cacheName);
+          const keys=(await c.keys()).filter(k=>k.url.includes('/art/raids/trial-'));
+          const bytes=await Promise.all(keys.map(async k=>(await (await c.match(k)).arrayBuffer()).byteLength));
+          return [keys.length,bytes.reduce((a,b)=>a+b,0)];
         }""")
+        assert count == len(bosses)*7
+        print(width, 'raid art cache', count, 'assets', size, 'bytes', flush=True)
         print(width,'PASS dedicated tiers, all vanguard and phase assets, panel dimensions and cache',flush=True)
         page.close()
