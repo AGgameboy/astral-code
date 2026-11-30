@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.26-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.27-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.26-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.27-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -162,7 +162,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.26-test';
+const VERSION = '0.1.27-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -279,11 +279,69 @@ const partyLabels = ['リーダー', 'キャラ1', 'キャラ2', 'キャラ3', '
 function activeParty() {
   return S.party.filter(id => id != null);
 }
+// Indexed by the existing unit IDs. The optional target is an element ID, species, or distinct element count.
+const leaderSkills = [
+  ['炉火の号令','element',12,0], ['残火の陣','element',15,0],
+  ['赫鎧の戦列','hp',12,0], ['炎冠の進軍','element',18,0],
+  ['水兵の補給','heal',10], ['潮医の備え','hp',12,1],
+  ['氷槍の連携','element',10,1], ['蒼海の潮目','element',15,1],
+  ['斥候の連絡網','mixed',10,4], ['風紋の追い風','element',13,2],
+  ['嵐翼の布陣','hp',12,2], ['千羽の戦列','element',18,2],
+  ['癒し手の巡礼','heal',13], ['盾列の誓い','hp',10],
+  ['星図の連携','mixed',12,4], ['聖騎士の庇護','hp',15,3],
+  ['影路の先導','element',12,4], ['月蝕の同盟','mixed',12,3],
+  ['影刃の号令','element',16,4], ['冥月の行進','element',18,4],
+  ['整備班の標準化','species',10,'機械'], ['機巧の共同作業','mixed',10,3],
+  ['無音の機列','species',13,'機械'], ['機神の同期','element',16,5],
+  ['技師隊の連携','species',10,'人間'], ['潮境の防陣','hp',10,1],
+  ['風渡りの連携','mixed',12,4], ['暁光の救護','heal',15],
+  ['影録の異盟','mixed',15,4], ['遺構の統率','species',15,'機械'],
+];
+function leaderFor(party) {
+  const skill = leaderSkills[party[0]];
+  if (!skill) return null;
+  const [,kind,,target] = skill;
+  if (kind === 'mixed' && new Set(party.filter(id => id != null).map(id => units[id].e)).size < target) return null;
+  return skill;
+}
+function leaderRate(skill, kind, unit) {
+  if (!skill) return 0;
+  const [,effect,rate,target] = skill;
+  if (kind === 'attack') {
+    return (effect === 'element' && unit.e === target ||
+      effect === 'species' && speciesByUnit.get(unit.id) === target || effect === 'mixed') ? rate : 0;
+  }
+  return effect === kind && (kind === 'heal' || target === undefined || unit.e === target) ? rate : 0;
+}
+function partyMaxHp(party, skill = leaderFor(party)) {
+  return party.filter(id => id != null).reduce((total,id) => {
+    const unit = units[id];
+    const rate = leaderRate(skill,'hp',unit);
+    return total + Math.floor(unit.hp * (100 + rate) / 100);
+  },0);
+}
+function leaderDescription(skill) {
+  const [,kind,rate,target] = skill;
+  if (kind === 'heal') return `回復パネルの回復量 +${rate}%`;
+  if (kind === 'hp') return `${target === undefined ? '全員' : E[target] + '属性'}の最大HP +${rate}%`;
+  const condition = kind === 'mixed' ? `編成が${target}属性以上なら全員` :
+    kind === 'species' ? `${target}（暫定種族）` : `${E[target]}属性`;
+  return `${condition}の通常・強攻撃 +${rate}%`;
+}
+function leaderStatus(id) {
+  if (S.party[0] !== id) return '未発動（リーダー枠に編成すると判定）';
+  const skill = leaderFor(S.party);
+  if (!skill) return '未発動（編成条件未達）';
+  if (skill[1] === 'species' && !activeParty().some(id => speciesByUnit.get(id) === skill[3])) return '発動・対象なし';
+  return '発動中';
+}
 function renderParty() {
   const groups = [...speciesCounts(S.party)].map(([species, count]) => {
     const bonus = speciesBonus(count);
     return `${species} ${count}体：${bonus ? `通常攻撃 +${bonus}%` : '未発動'}`;
   });
+  const leader = units[S.party[0]];
+  const skill = leader && leaderSkills[leader.id];
   main.innerHTML = `<h2>出撃編成</h2><div class="formation">${partyLabels.map((label,index) => {
     const unit = units[S.party[index]];
     return `<button class="rarity-card ${unit ? `rarity-${unit.r}` : ''}" ${unit ? `data-unit-info="${unit.id}"` : ''} aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">
@@ -291,6 +349,8 @@ function renderParty() {
       ${unit ? `<b>${unit.n}</b>${unitTraits(unit)}<small>${speciesLabel(unit)}</small>` : '<b>空き</b>'}</button>`;
   }).join('')}</div>
     <p class="small party-synergy">種族シナジー（試験） ${groups.join(' / ') || '対象なし'}<br>同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）</p>
+    <p class="small party-leader">編成HP <b>${partyMaxHp(S.party)}</b> · ${skill ?
+      `リーダースキル「${skill[0]}」 ${leaderDescription(skill)} · ${leaderStatus(leader.id)}` : 'リーダー枠は空き'}</p>
     <p class="small">長押しでスキル・アビリティ詳細</p>
     ${partySlot === null ? '<p>編成枠をタップしてください。</p>' : `<div class="line"><p>${partyLabels[partySlot]}に入れるユニットを選択</p>
       ${partySlot > 0 && S.party[partySlot] != null ? '<button onclick="unequip()">外す</button>' : ''}</div>
@@ -397,8 +457,10 @@ function unitEffects(unit) {
   const bonus = equipped ? speciesBonus(count) : 0;
   const synergy = !species ? '対象外' : !equipped ? '現在の編成外' :
     `${count}体・通常攻撃 +${bonus}%`;
+  const leader = leaderSkills[unit.id];
   return `<dl class="unit-effects">
     <dt><span>種族</span> ${speciesLabel(unit)}</dt><dd>現在の編成：${synergy}。同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）。</dd>
+    <dt><span>リーダースキル（試験）</span> ${leader[0]}</dt><dd>${leaderDescription(leader)}。現在の編成：${leaderStatus(unit.id)}。</dd>
     <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillFor(unit).text} 初回は${firstSkillTurn(unit)}ターン目。使用ターンの次から${skillFor(unit).recast}ターン終了で再使用できます。</dd>
     <dt><span>アビリティ</span> ${unit.a}</dt><dd>${abilityDescriptions[unit.a]}</dd>
   </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
@@ -756,9 +818,10 @@ function start(n, mode = questMode) {
   gameAudio.effect('battleStart');
   screen = 'battle';
   main.className = 'battle-screen';
-  const max = activeParty().reduce((sum,id)=>sum+units[id].hp,0);
+  const leader = leaderFor(S.party);
+  const max = partyMaxHp(S.party,leader);
   const waves = mode === 'raid' ? raidWaves(n) : [quest];
-  B = {n, mode, waves, wave:0, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
+  B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
   loadWave();
   renderBattle();
 }
@@ -1187,6 +1250,8 @@ function resolve() {
   const actors = new Set(attacks.map(({unit}) => unit.id));
   let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
   if (partyHas('回復増幅')) heal = Math.floor(heal*1.25);
+  const leaderHeal = leaderRate(B.leader,'heal');
+  if (leaderHeal) heal = Math.floor(heal * (100 + leaderHeal) / 100);
   const countsBySpecies = speciesCounts(S.party);
   let damage = 0, bonus = 0, delay = false, bind = false, erosion = false;
   for (const {unit,strong} of attacks) {
@@ -1200,6 +1265,8 @@ function resolve() {
     if (ability === '吸血') heal += Math.floor(amount*.15);
     const synergy = speciesBonus(countsBySpecies.get(speciesByUnit.get(unit.id)));
     if (synergy) amount = amount * (100 + synergy) / 100;
+    const leaderAttack = leaderRate(B.leader,'attack',unit);
+    if (leaderAttack) amount = amount * (100 + leaderAttack) / 100;
     if (ability === '火傷') bonus += Math.floor(atk*.3);
     if (ability === '追撃' && attacks.length >= 2) bonus += Math.floor(atk*.5);
     if (ability === '毒撃') setPoison(atk*.2);

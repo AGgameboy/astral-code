@@ -967,3 +967,12 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   pointer-events: none;
 }
 .enemy-burst { box-shadow: inset 0 0 18px #dc632887; }
+
+.party-screen:has(> .character-list) {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.party-screen > .character-list {
+  flex: none;
+  overflow: visible;
+}
