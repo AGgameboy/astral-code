@@ -1,0 +1,48 @@
+/* Review only. Imported by the prototype audit, not by the game. */
+.field-review { isolation: isolate; }
+.field-review [data-field-layer] { position: absolute; inset: 0; pointer-events: none; }
+.field-review[data-biome="orba"] { --sky:#122936; --horizon:#537f87; --floor:#192b35; --wall:#284753; --mist:#73aab0; }
+.field-review[data-biome="zephyra"] { --sky:#708e9f; --horizon:#c6ced0; --floor:#655543; --wall:#86745c; --mist:#cab893; }
+.field-review[data-mode="layers"] [data-field-layer="space"] {
+  z-index: -2;
+  background: linear-gradient(var(--sky),var(--horizon) 58%,var(--floor) 59%);
+}
+.field-review[data-mode="layers"] [data-field-layer="space"]::before,
+.field-review[data-mode="layers"] [data-field-layer="space"]::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(92deg,var(--wall) 0 11%,var(--floor) 12% 14%);
+  clip-path: polygon(0 0,var(--recession) 43%,var(--recession) 58%,0 100%);
+}
+.field-review[data-mode="layers"] [data-field-layer="space"]::after { transform: scaleX(-1); }
+.field-review[data-mode="layers"] [data-field-layer="shadow"] {
+  z-index: -1; inset: 77% 20% 4%;
+  background: radial-gradient(ellipse,#080d15b3 0,transparent 72%);
+}
+.field-review[data-mode="layers"][data-biome="orba"] [data-field-layer="shadow"] { opacity: .5; }
+.field-review[data-mode="layers"] .dedicated-raid-art { background: transparent; }
+.field-review[data-mode="layers"] .dedicated-raid-art > img {
+  inset: 46% auto auto 50%;
+  width: min(92%, 133.5cqh); height: auto; aspect-ratio: 3 / 2;
+  transform: translate(-50%,-50%); object-fit: contain; padding: 0;
+  animation: none;
+  clip-path: ellipse(46% 45%);
+}
+.field-review[data-mode="layers"] .dedicated-raid-art { container-type: size; }
+.field-review[data-mode="layers"][data-boss="true"][data-biome="orba"] .dedicated-raid-art > img {
+  clip-path: polygon(0 58%,14% 30%,28% 39%,47% 27%,74% 13%,99% 3%,97% 37%,77% 54%,91% 80%,75% 94%,59% 72%,24% 99%,0 86%);
+}
+.field-review[data-mode="layers"][data-boss="true"][data-biome="zephyra"] .dedicated-raid-art > img {
+  clip-path: polygon(0 27%,14% 9%,27% 25%,48% 5%,70% 0,88% 13%,84% 37%,92% 74%,76% 91%,51% 83%,33% 98%,12% 96%,16% 57%);
+}
+.field-review[data-mode="layers"] [data-field-layer="mist"] {
+  inset: 87% 0 0; background: linear-gradient(transparent,var(--mist)); opacity: .24;
+}
+.field-review[data-mode="layers"] .field-ready { animation: field-depth 230ms ease-out both; }
+.field-review [data-field-layer="tag"] {
+  inset: auto auto 3px 3px; padding: 3px 5px;
+  background: #131526dc; color: #fff; font: 10px system-ui;
+}
+@keyframes field-depth { from { opacity: .68; transform: translateY(3px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .field-review[data-mode="layers"] .field-ready { animation: none; }
+}

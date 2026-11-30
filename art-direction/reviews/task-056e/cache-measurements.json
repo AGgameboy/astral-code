@@ -1,0 +1,18 @@
+{
+  "eager": {
+    "install": {
+      "assets": 77,
+      "bytes": 20245614
+    }
+  },
+  "lazy": {
+    "install": {
+      "assets": 0,
+      "bytes": 0
+    },
+    "after_orba": {
+      "assets": 7,
+      "bytes": 1757606
+    }
+  }
+}

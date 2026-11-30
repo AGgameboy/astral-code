@@ -1,0 +1,50 @@
+[
+  {
+    "width": 320,
+    "boss": "orba",
+    "mode": "composite",
+    "meanFrameMs": 33.333333333333336
+  },
+  {
+    "width": 320,
+    "boss": "orba",
+    "mode": "layers",
+    "meanFrameMs": 21.113333333333138
+  },
+  {
+    "width": 320,
+    "boss": "zephyra",
+    "mode": "composite",
+    "meanFrameMs": 23.326666666666643
+  },
+  {
+    "width": 320,
+    "boss": "zephyra",
+    "mode": "layers",
+    "meanFrameMs": 18.886666666666862
+  },
+  {
+    "width": 390,
+    "boss": "orba",
+    "mode": "composite",
+    "meanFrameMs": 28.886666666666677
+  },
+  {
+    "width": 390,
+    "boss": "orba",
+    "mode": "layers",
+    "meanFrameMs": 16.666666666666668
+  },
+  {
+    "width": 390,
+    "boss": "zephyra",
+    "mode": "composite",
+    "meanFrameMs": 21.113333333333383
+  },
+  {
+    "width": 390,
+    "boss": "zephyra",
+    "mode": "layers",
+    "meanFrameMs": 26.660000000000096
+  }
+]
