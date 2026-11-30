@@ -7,13 +7,14 @@ import subprocess
 
 from package_playtest_059 import BASE, ROOT, package
 
-CHANGED = ('index.html', 'audio.js', 'battle-effects.js', 'sw.js')
+RUNTIME_UPDATES = ('index.html', 'audio.js', 'battle-effects.js', 'sw.js')
 
 
-def build(directory, revision):
+def build(directory, revision, version="060"):
+    assert version in ("060", "064")
     hashes = package(directory)
     candidate = {}
-    for name in CHANGED:
+    for name in RUNTIME_UPDATES + (('ui.css',) if version == '064' else ()):
         text = subprocess.check_output(['git', 'show', f'{revision}:{name}'], cwd=ROOT, text=True)
         candidate[name] = text
     # Carry forward the reviewed save-copy UI and handler from the 058 package.
@@ -29,14 +30,19 @@ def build(directory, revision):
         text = candidate.get(name, (directory / name).read_text())
         if name == 'index.html':
             for key in ('astralSave', 'astralPlayer', 'astralRaidDelivery', 'astralReduceEffects', 'astral-summon'):
-                text = text.replace(key, 'astral060' + key[len('astral'):])
+                text = text.replace(key, 'astral'+version+key[len('astral'):])
         elif name == 'audio.js':
-            text = text.replace("key: 'astral-code'", "key: 'astral-code-preview060'")
+            text = text.replace("key: 'astral-code'", f"key: 'astral-code-preview{version}'")
         elif name == 'save-store.js':
-            text = text.replace('astral-preview058-saves', 'astral-preview060-saves')
+            text = text.replace('astral-preview058-saves', f'astral-preview{version}-saves')
         else:
-            text = text.replace('astral-v', 'astral-preview060-v')
+            text = text.replace('astral-v', f'astral-preview{version}-v')
         candidate[name] = text
+    if version == '064':
+        candidate['index.html'] = (candidate['index.html'].replace('import057sSave','import060Save')
+                                  .replace('057Sからコピー','060からコピー')
+                                  .replace('astral057sSave','astral060Save')
+                                  .replace('astral-preview057s-saves','astral-preview060-saves'))
     for name, text in candidate.items():
         path = directory / name
         path.write_text(text)
@@ -48,8 +54,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('directory', type=Path)
     parser.add_argument('revision')
+    parser.add_argument('--version', choices=('060', '064'), default='060')
     parser.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
     revision = subprocess.check_output(
         ['git', 'rev-parse', '--verify', args.revision + '^{commit}'], cwd=ROOT, text=True).strip()
-    args.manifest.write_text(json.dumps(build(args.directory, revision), indent=2) + '\n')
+    args.manifest.write_text(json.dumps(build(args.directory, revision, args.version), indent=2) + '\n')
