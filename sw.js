@@ -1,30 +1,28 @@
-importScripts('roster-expansion.js?v=0.1.56-test');
+importScripts('roster-expansion.js?v=0.1.57-test');
 const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
-const eagerCache = 'astral-v0156-test';
+const eagerCache = 'astral-v0157-test';
 const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
-if (lazyRaids) importScripts('raid-assets.js?v=0.1.56-test');
+if (lazyRaids) importScripts('raid-assets.js?v=0.1.57-test');
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.56-test',
-  'save-store.js?v=0.1.56-test',
+  'ui.css?v=0.1.57-test',
+  'save-store.js?v=0.1.57-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.56-test',
-  'portrait-motion.js?v=0.1.56-test',
+  'battle-effects.js?v=0.1.57-test',
+  'portrait-motion.js?v=0.1.57-test',
   'manifest.json',
-  'roster-expansion.js?v=0.1.56-test',
+  'roster-expansion.js?v=0.1.57-test',
   ...rosterExpansion.flatMap(({id}) => [`art/units/${id}.webp`, `art/featured/unit-${id}.webp`]),
   ...[3,7,11,15,19,23].flatMap(id => [`art/evolution/${id}-card.webp`, `art/evolution/${id}-full.webp`]),
   'icon-192.png',
   'icon-512.png',
   'art/raids/valgas.webp',
   'art/raids/trial-orba.webp',
-  'art/raids/field-orba-bg-base.webp',
-  'art/raids/field-orba-front-1.webp',
-  ...Array.from({length:6},(_,i)=>`art/raids/field-orba-front-${i+2}.webp`),
-  ...Array.from({length:4},(_,i)=>`art/raids/field-orba-bg-depth-${i+1}.webp`),
-  'art/raids/field-zephyra-bg-base.webp',
-  ...Array.from({length:7},(_,i)=>`art/raids/field-zephyra-front-${i+1}.webp`),
-  ...Array.from({length:4},(_,i)=>`art/raids/field-zephyra-bg-depth-${i+1}.webp`),
+  ...[['orba',7],['zephyra',7],['valgas',6],['kaguro',7],['neva',7]].flatMap(([slug,fronts])=>[
+    `art/raids/field-${slug}-bg-base.webp`,
+    ...Array.from({length:fronts},(_,i)=>`art/raids/field-${slug}-front-${i+1}.webp`),
+    ...Array.from({length:4},(_,i)=>`art/raids/field-${slug}-bg-depth-${i+1}.webp`),
+  ]),
   'art/raids/trial-zephyra.webp',
   'art/raids/trial-nebula.webp',
   'art/raids/trial-lucion.webp',
@@ -104,7 +102,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    if (!lazyRaids) await Promise.all(names.filter(name => /^astral-v\d+(?:-test)?$/.test(name) && name !== cacheName && name !== 'astral-v0155-test')
+    if (!lazyRaids) await Promise.all(names.filter(name => /^astral-v\d+(?:-test)?$/.test(name) && name !== cacheName && !['astral-v0155-test','astral-v0156-test'].includes(name))
       .map(name => caches.delete(name)));
     await self.clients.claim();
   })());

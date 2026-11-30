@@ -1,0 +1,68 @@
+{
+  "shaping": {
+    "initialDelayMsPerRaidResponse": 45,
+    "chunkBytes": 32768,
+    "pauseMsPerChunk": 18,
+    "notes": "Parallel requests each receive the same shaping; not a total link limit."
+  },
+  "samples": {
+    "eager": [
+      {
+        "controlMs": 8889,
+        "firstWaveMs": 62,
+        "initialRaidBytes": 32250562,
+        "firstWaveAndStartedPrefetchBytes": 0,
+        "revisitRaidBytes": 0
+      },
+      {
+        "controlMs": 8445,
+        "firstWaveMs": 59,
+        "initialRaidBytes": 32250562,
+        "firstWaveAndStartedPrefetchBytes": 0,
+        "revisitRaidBytes": 0
+      },
+      {
+        "controlMs": 8526,
+        "firstWaveMs": 51,
+        "initialRaidBytes": 32250562,
+        "firstWaveAndStartedPrefetchBytes": 0,
+        "revisitRaidBytes": 0
+      }
+    ],
+    "lazy": [
+      {
+        "controlMs": 637,
+        "firstWaveMs": 231,
+        "initialRaidBytes": 0,
+        "firstWaveAndStartedPrefetchBytes": 727250,
+        "revisitRaidBytes": 0
+      },
+      {
+        "controlMs": 708,
+        "firstWaveMs": 239,
+        "initialRaidBytes": 0,
+        "firstWaveAndStartedPrefetchBytes": 727250,
+        "revisitRaidBytes": 0
+      },
+      {
+        "controlMs": 765,
+        "firstWaveMs": 233,
+        "initialRaidBytes": 0,
+        "firstWaveAndStartedPrefetchBytes": 727250,
+        "revisitRaidBytes": 0
+      }
+    ]
+  },
+  "checks": [
+    "404 retry",
+    "partial offline",
+    "actual Chromium quota override",
+    "two-tab single request",
+    "download all and offline battle",
+    "return to eager",
+    "failed update retains old offline shell",
+    "legacy save projection unchanged",
+    "verified old image reused",
+    "damaged old image refetched"
+  ]
+}

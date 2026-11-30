@@ -1076,7 +1076,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .orba-field-trial { position: absolute; inset: 0; overflow: hidden; container-type: size; }
 .orba-field-layers { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
 .orba-field-ready { visibility: visible; }
-.orba-field-trial:has(.orba-field-ready) > .dedicated-raid-art { visibility: hidden; }
+.orba-field-trial:has(.orba-field-ready) > :not(.orba-field-layers) { display: none; }
 .enemy .orba-field-layers > img { animation: none; filter: none; }
 .enemy .orba-field-layers > :is(.orba-field-background,.orba-field-depth) { object-fit: cover; object-position: center 63%; }
 .orba-field-shadow { position: absolute; inset: 84% 20% 4%; background: radial-gradient(ellipse,#090d1780,transparent 72%); }
@@ -1162,5 +1162,40 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
     inset: 50% auto auto 50%;
     width: min(70%, 165cqh);
     transform: translate(-50%,-50%);
+  }
+}
+
+
+/* The three field trials share the arena and use each creature's own footprint. */
+.orba-field-layers[data-field="valgas"] { --orba-background-position: center 72%; --field-anchor: 51%; }
+.orba-field-layers[data-field="kaguro"] { --orba-background-position: center 76%; --field-anchor: 55%; }
+.orba-field-layers[data-field="neva"] { --orba-background-position: center 63%; --field-anchor: 53%; }
+.orba-field-layers:is([data-field="valgas"],[data-field="kaguro"],[data-field="neva"])[data-approach="4"] {
+  --orba-background-light: .71;
+}
+.orba-field-layers[data-field="valgas"] .orba-field-shadow { inset: 82% 19% 6%; }
+.orba-field-layers[data-field="kaguro"] .orba-field-shadow { inset: 83% 12% 5%; }
+.orba-field-layers[data-field="neva"] .orba-field-shadow { inset: 84% 25% 5%; }
+.orba-field-layers[data-field="valgas"][data-front="5"] .orba-field-shadow,
+.orba-field-layers[data-field="neva"][data-front="6"] .orba-field-shadow { opacity: .55; }
+.enemy .orba-field-layers:is([data-field="valgas"],[data-field="kaguro"],[data-field="neva"]) > .orba-field-foreground {
+  top: var(--field-anchor);
+}
+@media (max-width: 359px) {
+  .enemy .orba-field-layers:is([data-field="valgas"],[data-field="kaguro"],[data-field="neva"]) > .orba-field-foreground {
+    width: min(83%, 165cqh);
+    transform: translate(-50%,-50%);
+  }
+}
+.orba-field-layers[data-field="valgas"][data-front="4"] .orba-field-shadow { inset-inline: 31%; }
+.orba-field-layers[data-field="valgas"][data-front="6"] .orba-field-shadow { inset-inline: 15%; }
+.orba-field-layers[data-field="kaguro"][data-front="5"] .orba-field-shadow { inset-inline: 22%; }
+.orba-field-layers[data-field="kaguro"][data-front="7"] .orba-field-shadow { inset-inline: 34%; opacity: .62; }
+.orba-field-layers[data-field="neva"][data-front="4"] .orba-field-shadow { inset-inline: 19%; }
+.orba-field-layers[data-field="neva"][data-front="5"] .orba-field-shadow { inset-inline: 34%; opacity: .48; }
+.orba-field-layers[data-field="neva"][data-front="7"] .orba-field-shadow { inset-inline: 23%; }
+@media (max-width: 359px) {
+  .enemy .orba-field-layers:is([data-field="valgas"],[data-field="kaguro"],[data-field="neva"])[data-approach="4"] > .orba-field-depth {
+    object-position: center top;
   }
 }
