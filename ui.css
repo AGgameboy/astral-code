@@ -1126,3 +1126,26 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .orba-field-layers:is([data-front="4"],[data-front="7"]) { --orba-close-width: 78%; }
   .orba-field-layers:is([data-front="5"],[data-front="6"]) { --orba-close-width: 76%; }
 }
+
+/* Keep the side walls of each stage overlay inside the tall mobile arena. */
+.orba-field-layers[data-front="4"] { --orba-background-light: 1.12; --orba-background-position: center 44%; }
+.orba-field-layers[data-front="5"] { --orba-background-light: .67; --orba-background-position: center 56%; }
+.orba-field-layers[data-front="6"] { --orba-background-light: .89; --orba-background-position: center 72%; }
+.orba-field-layers[data-front="7"] { --orba-background-light: .57; --orba-background-position: center 81%; }
+.enemy .orba-field-layers > .orba-field-background {
+  object-position: var(--orba-background-position, center 63%);
+  filter: brightness(var(--orba-background-light, .98));
+}
+.enemy .orba-field-layers > .orba-field-depth {
+  object-position: var(--orba-background-position);
+}
+@media (min-width: 360px) {
+  .enemy .orba-field-layers > .orba-field-depth { object-fit: fill; }
+}
+.enemy .orba-field-layers[data-front="4"] > .orba-field-foreground {
+  mask-image: linear-gradient(#000 84%, transparent 100%);
+}
+@media (max-width: 359px) {
+  .orba-field-layers[data-front="5"] { --orba-close-width: 65%; }
+  .enemy .orba-field-layers[data-front="5"] > .orba-field-foreground { top: -8%; }
+}

@@ -1,0 +1,129 @@
+{
+  "eager": {
+    "install": {
+      "bytes": 36959100,
+      "assets": 229,
+      "raid_bytes": 23662326
+    },
+    "controller_ready_ms": 2500,
+    "first_wave": {
+      "ms": 24,
+      "count": 4,
+      "raid_requests": 0,
+      "raid_response_bytes": 0
+    },
+    "first_boss_bundle": {
+      "ms": 84,
+      "count": 19,
+      "raid_requests": 0,
+      "raid_response_bytes": 0
+    },
+    "revisit": {
+      "ms": 111,
+      "count": 19,
+      "raid_requests": 0,
+      "raid_response_bytes": 0
+    },
+    "first_wave_visible": {
+      "ms": 122,
+      "raid_requests": 0
+    }
+  },
+  "lazy": {
+    "install": {
+      "bytes": 13296774,
+      "assets": 134,
+      "raid_bytes": 0
+    },
+    "controller_ready_ms": 1429,
+    "first_wave": {
+      "ms": 68,
+      "count": 4,
+      "raid_requests": 4,
+      "raid_response_bytes": 703986
+    },
+    "first_boss_bundle": {
+      "ms": 155,
+      "count": 19,
+      "raid_requests": 15,
+      "raid_response_bytes": 3215182
+    },
+    "revisit": {
+      "ms": 78,
+      "count": 19,
+      "raid_requests": 0,
+      "raid_response_bytes": 0
+    },
+    "optional_all": {
+      "bytes": 36959100,
+      "assets": 229,
+      "raid_bytes": 23662326
+    },
+    "first_wave_visible": {
+      "ms": 121,
+      "raid_requests": 4
+    }
+  },
+  "update": {
+    "failed_install_old_cache_usable": true,
+    "successful_install_old_cache_removed": true,
+    "old_downloaded_raid_assets_reused": false
+  },
+  "inventory": {
+    "orba": {
+      "files": 19,
+      "bytes": 3919168
+    },
+    "zephyra": {
+      "files": 7,
+      "bytes": 2066178
+    },
+    "nebula": {
+      "files": 7,
+      "bytes": 1902412
+    },
+    "lucion": {
+      "files": 7,
+      "bytes": 1610480
+    },
+    "luna": {
+      "files": 7,
+      "bytes": 1692858
+    },
+    "arcus": {
+      "files": 7,
+      "bytes": 1737136
+    },
+    "soma": {
+      "files": 7,
+      "bytes": 1678386
+    },
+    "eldia": {
+      "files": 7,
+      "bytes": 1900292
+    },
+    "neva": {
+      "files": 7,
+      "bytes": 2116246
+    },
+    "morva": {
+      "files": 7,
+      "bytes": 1912966
+    },
+    "kaguro": {
+      "files": 7,
+      "bytes": 1871054
+    },
+    "valgas": {
+      "files": 6,
+      "bytes": 1255150
+    }
+  },
+  "lazy_checks": {
+    "cold_offline": true,
+    "404_retry": true,
+    "injected_quota": true,
+    "two_tabs_one_request": true,
+    "optional_all_offline": true
+  }
+}
