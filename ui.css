@@ -1086,3 +1086,30 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   height: auto;
   transform: translate(-50%,-50%);
 }
+
+@media (max-width: 359px) {
+  .enemy .orba-field-layers > .orba-field-foreground {
+    inset: 0 auto auto 50%;
+    width: var(--orba-close-width,80%);
+    transform: translateX(-50%);
+  }
+}
+/* Keep the base attack animation for the composite fallback. The layered
+   version moves only the foreground, leaving the scene and overlays fixed. */
+.enemy-strike:has(.orba-field-background[data-ready]):has(.orba-field-foreground[data-ready]) { animation: none; }
+.enemy .orba-field-layers > .orba-field-foreground {
+  animation: orba-hover 4s ease-in-out infinite;
+}
+.enemy-hit:not(.enemy-strike) .orba-field-layers > .orba-field-foreground {
+  animation: orba-recoil 180ms ease-out both, orba-hover 4s 180ms ease-in-out infinite;
+}
+.enemy-strike .orba-field-layers > .orba-field-foreground {
+  animation: orba-advance 210ms ease-in-out both, orba-hover 4s 210ms ease-in-out infinite;
+}
+@keyframes orba-hover { 50% { translate: 0 -2px; } }
+@keyframes orba-recoil { 35% { translate: 4px -1px; } }
+@keyframes orba-advance { 42% { scale: 1.035; translate: 0 3px; } }
+@media (prefers-reduced-motion: reduce) {
+  .enemy .orba-field-layers > .orba-field-foreground { animation: none !important; }
+}
+.reduce-effects .enemy .orba-field-layers > .orba-field-foreground { animation: none !important; }

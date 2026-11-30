@@ -1,4 +1,4 @@
-"""Compare the opt-in Orba scene in the game, including cold-image fallback."""
+"""Compare the opt-in Orba scene in the game, including focal crops, motion and cold-image fallback."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
-out = root/'art-direction/reviews/task-056f'
+out = root/'art-direction/reviews/task-056g'
 out.mkdir(parents=True,exist_ok=True)
 metrics = []
 
@@ -56,19 +56,52 @@ with sync_playwright() as runner:
                 assert sample==before
                 front=page.locator('.orba-field-foreground')
                 bounds=front.bounding_box()
-                x,y,w,h=sample['arena']
-                assert bounds['x']>=x and bounds['y']>=y
-                assert bounds['x']+bounds['width']<=x+w and bounds['y']+bounds['height']<=y+h
                 metrics.append({'viewport':width,**sample,'foreground':bounds})
+                for label,css in (
+                    ('full','inset:48% auto auto 50%;width:min(94%, 142cqh);transform:translate(-50%,-50%)'),
+                    *((str(r),f'inset:0 auto auto 50%;width:{r}%;transform:translateX(-50%)') for r in (70,80,90)),
+                ):
+                    front.evaluate('(image,css)=>image.style.cssText=css',css)
+                    box=front.bounding_box()
+                    arena=sample['arena']
+                    crop=[max(0,arena[1]-box['y']),max(0,box['y']+box['height']-arena[1]-arena[3])]
+                    metrics.append({'viewport':width,'candidate':label,'foreground':box,'cropTopBottom':crop})
+                    page.screenshot(path=str(out/f'{label}-{width}.jpg'),quality=87)
+                front.evaluate("image=>image.removeAttribute('style')")
             before=sample
             image=Image.open(BytesIO(page.screenshot())).convert('RGB')
             image.save(out/f'{mode}-{width}.jpg',quality=88,optimize=True)
             frames.append(image)
         frames[0].save(out/f'comparison-{width}.gif',save_all=True,append_images=frames[1:],
                        duration=[950,1050],loop=0,optimize=True)
+        page.evaluate("renderBattle({damage:10})")
+        front=page.locator('.orba-field-foreground')
+        front.wait_for()
+        assert front.evaluate("i=>getComputedStyle(i).animationName")=='none'
+        page.emulate_media(reduced_motion='no-preference')
+        moving=[]
+        for effect,name in (({},'orba-hover'),({'hit':10},'orba-advance'),({'damage':10},'orba-recoil')):
+            page.evaluate('renderBattle',effect)
+            page.locator('.orba-field-layers').wait_for(state='visible')
+            assert page.locator('.enemy-art').evaluate("i=>getComputedStyle(i).animationName")=='none'
+            assert front.evaluate("i=>getComputedStyle(i).animationName").split(',')[0]==name
+            assert page.locator('.orba-field-background').evaluate("i=>getComputedStyle(i).animationName")=='none'
+            interval=page.evaluate("""async()=>{
+              const times=[];while(times.length<16)times.push(await new Promise(requestAnimationFrame));
+              return (times.at(-1)-times[0])/15;
+            }""")
+            metrics.append({'viewport':width,'animation':name,'meanFrameMs':interval})
+            for position in ((0,2000,4000) if name=='orba-hover' else (0,80,165)):
+                front.evaluate("(i,t)=>{for(const a of i.getAnimations()){a.pause();a.currentTime=t}}",position)
+                moving.append(Image.open(BytesIO(page.screenshot())).convert('RGB'))
+        moving[0].save(out/f'motion-{width}.gif',save_all=True,append_images=moving[1:],duration=150,loop=0,optimize=True)
         page.locator('[data-hand="0"]').tap()
         page.locator('[data-slot="0"]').tap()
         assert page.evaluate("B.slots[0].includes(1)&&B.end>performance.now()")
+        page.evaluate("go('stage')")
+        assert page.locator('.orba-field-layers').count()==0
+        assert page.evaluate("!document.getAnimations().some(a=>a.animationName?.startsWith('orba-'))")
+        page.evaluate(setup)
         page.evaluate("B.enemy=1;awakenRaid();renderBattle()")
         assert page.locator('.orba-field-layers').count()==0
         assert page.locator('.enemy img[src$="trial-orba-2.webp"]').count()==1
@@ -87,7 +120,7 @@ with sync_playwright() as runner:
         page.goto(url+'/?orbaField=1')
         page.wait_for_function("navigator.serviceWorker.controller?.scriptURL.endsWith(VERSION)")
         assert page.evaluate("""async()=>{
-          const c=await caches.open('astral-v0152-test');
+          const c=await caches.open('astral-v0153-test');
           return !!await c.match('art/raids/field-orba-front-1.webp')&&!!await c.match('art/raids/field-orba-bg-base.webp');
         }""")
         context.set_offline(True)
