@@ -976,3 +976,15 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   flex: none;
   overflow: visible;
 }
+
+.battle-screen .enemy-art.raid-third { box-shadow: inset 0 0 16px #e5754299; }
+.battle-screen .enemy-art.raid-barrier::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  border: 2px solid #f7a65dbc;
+  background: repeating-linear-gradient(125deg, transparent 0 20px, #ffc18230 21px 22px);
+}
+.raid-mechanics { display: block; color: #ffcf9e; font-size: .68rem; }
+.battle-board .slot.slot-sealed { border-color: #e5a16c; color: #ffd0a9; background: #382231; }

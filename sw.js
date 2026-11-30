@@ -1,9 +1,9 @@
-const cacheName = 'astral-v0127-test';
+const cacheName = 'astral-v0128-test';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.27-test',
+  'ui.css?v=0.1.28-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.27-test',
+  'battle-effects.js?v=0.1.28-test',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
@@ -26,7 +26,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => /^astral-v\d+$/.test(name) && name !== cacheName)
+    await Promise.all(names.filter(name => /^astral-v\d+(?:-test)?$/.test(name) && name !== cacheName)
       .map(name => caches.delete(name)));
     await self.clients.claim();
   })());
