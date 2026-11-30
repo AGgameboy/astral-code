@@ -1120,18 +1120,18 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .orba-field-ready.orba-field-enter { animation: none; }
 }
 .reduce-effects .orba-field-ready.orba-field-enter { animation: none; }
-.orba-field-layers[data-front="6"] .orba-field-shadow { inset: 88% 27% 2%; }
-.orba-field-layers[data-front="7"] .orba-field-shadow { opacity: .65; }
+.orba-field-layers[data-field="orba"][data-front="6"] .orba-field-shadow { inset: 88% 27% 2%; }
+.orba-field-layers[data-field="orba"][data-front="7"] .orba-field-shadow { opacity: .65; }
 @media (max-width: 359px) {
   .orba-field-layers:is([data-front="4"],[data-front="7"]) { --orba-close-width: 78%; }
   .orba-field-layers:is([data-front="5"],[data-front="6"]) { --orba-close-width: 76%; }
 }
 
 /* Keep the side walls of each stage overlay inside the tall mobile arena. */
-.orba-field-layers[data-front="4"] { --orba-background-light: 1.12; --orba-background-position: center 44%; }
-.orba-field-layers[data-front="5"] { --orba-background-light: .67; --orba-background-position: center 56%; }
-.orba-field-layers[data-front="6"] { --orba-background-light: .89; --orba-background-position: center 72%; }
-.orba-field-layers[data-front="7"] { --orba-background-light: .57; --orba-background-position: center 81%; }
+.orba-field-layers[data-field="orba"][data-front="4"] { --orba-background-light: 1.12; --orba-background-position: center 44%; }
+.orba-field-layers[data-field="orba"][data-front="5"] { --orba-background-light: .67; --orba-background-position: center 56%; }
+.orba-field-layers[data-field="orba"][data-front="6"] { --orba-background-light: .89; --orba-background-position: center 72%; }
+.orba-field-layers[data-field="orba"][data-front="7"] { --orba-background-light: .57; --orba-background-position: center 81%; }
 .enemy .orba-field-layers > .orba-field-background {
   object-position: var(--orba-background-position, center 63%);
   filter: brightness(var(--orba-background-light, .98));
@@ -1142,10 +1142,25 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 @media (min-width: 360px) {
   .enemy .orba-field-layers > .orba-field-depth { object-fit: fill; }
 }
-.enemy .orba-field-layers[data-front="4"] > .orba-field-foreground {
+.enemy .orba-field-layers[data-field="orba"][data-front="4"] > .orba-field-foreground {
   mask-image: linear-gradient(#000 84%, transparent 100%);
 }
 @media (max-width: 359px) {
-  .orba-field-layers[data-front="5"] { --orba-close-width: 65%; }
-  .enemy .orba-field-layers[data-front="5"] > .orba-field-foreground { top: -8%; }
+  .orba-field-layers[data-field="orba"][data-front="5"] { --orba-close-width: 65%; }
+  .enemy .orba-field-layers[data-field="orba"][data-front="5"] > .orba-field-foreground { top: -8%; }
+}
+
+/* Zephyra occupies the same arena as Orba, with cliff framing and a ground shadow. */
+.orba-field-layers[data-field="zephyra"] { --orba-background-position: center 60%; }
+.orba-field-layers[data-field="zephyra"][data-front="4"] { --orba-background-light: 1.09; }
+.orba-field-layers[data-field="zephyra"][data-front="5"] { --orba-background-light: .77; }
+.orba-field-layers[data-field="zephyra"][data-front="6"] { --orba-background-light: .95; }
+.orba-field-layers[data-field="zephyra"][data-front="7"] { --orba-background-light: .63; }
+.orba-field-layers[data-field="zephyra"] .orba-field-shadow { inset: 80% 23% 7%; }
+@media (max-width: 359px) {
+  .enemy .orba-field-layers[data-field="zephyra"] > .orba-field-foreground {
+    inset: 50% auto auto 50%;
+    width: min(70%, 165cqh);
+    transform: translate(-50%,-50%);
+  }
 }

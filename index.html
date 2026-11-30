@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.55-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.56-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -24,6 +24,12 @@
     </div>
     <p id="developer-status" class="small" role="status"></p>
   </details>
+  <fieldset id="raid-delivery-settings" hidden>
+    <legend>降臨画像の試験配信</legend>
+    <button id="raid-download-all" type="button">降臨画像をすべてダウンロード</button>
+    <output id="raid-download-status" role="status"></output>
+    <button id="raid-use-eager" type="button">一括取得方式に戻す</button>
+  </fieldset>
   <button id="close-settings" onclick="$('battle-menu').close()" hidden>閉じる</button>
   <div class="battle-menu-actions">
   <button onclick="go('stage')">撤退してクエストへ</button>
@@ -32,7 +38,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.55-test"></script><script src="portrait-motion.js?v=0.1.55-test"></script><script src="roster-expansion.js?v=0.1.55-test"></script><script src="save-store.js?v=0.1.55-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.56-test"></script><script src="portrait-motion.js?v=0.1.56-test"></script><script src="roster-expansion.js?v=0.1.56-test"></script><script src="save-store.js?v=0.1.56-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -200,8 +206,19 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.55-test';
-const orbaFieldTrial = new URLSearchParams(location.search).get('orbaField') === '1';
+const VERSION = '0.1.56-test';
+const trialOptions = new URLSearchParams(location.search);
+const orbaFieldTrial = trialOptions.get('orbaField') === '1';
+const zephyraFieldTrial = trialOptions.get('zephyraField') === '1';
+const raidDeliveryTrial = (() => {
+  const selected = trialOptions.get('raidDelivery');
+  try {
+    if (selected === 'lazy' || selected === 'eager') localStorage.setItem('astralRaidDelivery',selected);
+    return localStorage.getItem('astralRaidDelivery') === 'lazy';
+  } catch {
+    return selected === 'lazy';
+  }
+})();
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -1218,9 +1235,9 @@ function battleEnemyArt() {
   if (dedicated) {
     const layout = B.quest.id === 1 && !B.awakened ? ' raid-orba-base' : '';
     const composite = `<div class="dedicated-raid-art${layout}">${raidImageTag(B.quest,dedicated)}</div>`;
-    const front = B.quest.artBoss === 1 ? B.quest.artWave+4 :
-      B.quest.id === 1 ? (B.thirdPhase ? 3 : B.awakened ? 2 : 1) : null;
-    return orbaFieldTrial && front ? orbaFieldArt(composite,title,front) : composite;
+    const phase = B.thirdPhase ? 3 : B.awakened ? 2 : 1;
+    const field = raidField(B.quest,phase);
+    return field ? raidFieldArt(composite,title,field) : composite;
   }
   const original = questArt(B.quest,true);
   if (!B.quest.rank || !B.awakened || B.quest.id) return original;
@@ -1232,19 +1249,53 @@ function battleEnemyArt() {
     ${original}
   </div>`;
 }
-function orbaFieldArt(composite,title,front) {
-  const approach = front >= 4 ? front-3 : 0;
-  const place = ['深鐘の聖域','海底遺跡入口','水没回廊','深海神殿','最深部の門'][approach];
-  const image = (kind,file) => `<img class="orba-field-${kind}" src="art/raids/field-orba-${file}.webp"
+function raidField(quest,phase = 1) {
+  const boss = quest.artBoss ?? quest.id;
+  const slug = boss === 1 && orbaFieldTrial ? 'orba' : boss === 2 && zephyraFieldTrial ? 'zephyra' : null;
+  if (!slug) return null;
+  const approach = quest.trial ? quest.artWave+1 : 0;
+  const front = approach ? approach+3 : phase;
+  const places = slug === 'orba'
+    ? ['深鐘の聖域','海底遺跡入口','水没回廊','深海神殿','最深部の門']
+    : ['風の聖域','峡谷入口','風の狭間','懸橋の基部','最深部の門'];
+  const base = `art/raids/field-${slug}-`;
+  const layers = [['background',base+'bg-base.webp']];
+  if (approach) layers.push(['depth',base+'bg-depth-'+approach+'.webp']);
+  layers.push(['foreground',base+'front-'+front+'.webp']);
+  return {slug,front,place:places[approach],layers};
+}
+function raidFieldArt(composite,title,{slug,front,place,layers}) {
+  const image = ([kind,src]) => `<img class="orba-field-${kind}" src="${src}"
     alt="" draggable="false" onload="orbaLayerLoaded(this)">`;
   return `<div class="orba-field-trial">${composite}
-    <div class="orba-field-layers" data-front="${front}" role="img" aria-label="${title}：${place}">
-      ${image('background','bg-base')}
-      ${approach ? image('depth','bg-depth-'+approach) : ''}
+    <div class="orba-field-layers" data-field="${slug}" data-front="${front}" role="img" aria-label="${title}：${place}">
+      ${layers.slice(0,-1).map(image).join('')}
       <span class="orba-field-shadow" aria-hidden="true"></span>
-      ${image('foreground','front-'+front)}
+      ${image(layers.at(-1))}
     </div>
   </div>`;
+}
+function warmNextRaidArt() {
+  if (!raidDeliveryTrial || B?.mode !== 'raid') return;
+  const controller = navigator.serviceWorker?.controller;
+  if (!controller?.scriptURL.includes('raidDelivery=lazy')) return;
+  const battle = B;
+  const wave = B.wave;
+  if (battle.raidPreloadWave === wave) return;
+  battle.raidPreloadWave = wave;
+  const next = battle.waves[wave+1];
+  const targets = next ? [[next,1]] : [[battle.quest,2],[battle.quest,3]];
+  const urls = targets.flatMap(([quest,phase]) => [
+    dedicatedRaidImage(quest,phase) || quest.banner || valgasTrialArt[phase] || raidArt,
+    ...((raidField(quest,phase)?.layers ?? []).map(([,src])=>src)),
+  ]);
+  // Start loading the next wave only after current wave requests complete.
+  const current = [...main.querySelectorAll('.enemy-art img')]
+    .filter(node=>node.getAttribute('src')?.startsWith('art/raids/'));
+  if (!current.length) return;
+  Promise.allSettled(current.map(node=>node.decode())).then(()=>{
+    if (B === battle && B.wave === wave) controller.postMessage({type:'raid-prefetch',urls});
+  });
 }
 function orbaLayerLoaded(image) {
   if (!B || !image.isConnected) return;
@@ -1379,6 +1430,7 @@ function start(n, mode = questMode) {
   }
   loadWave();
   renderBattle();
+  warmNextRaidArt();
 }
 function loadWave() {
   const quest = B.waves[B.wave];
@@ -1401,6 +1453,7 @@ function nextRaidWave() {
   main.className = 'battle-screen';
   gameAudio.effect('battleStart');
   renderBattle();
+  warmNextRaidArt();
 }
 function leaveRaid() {
   if ((B?.intermission || B?.paused && ['raid','gather'].includes(B.mode)) &&
@@ -1620,6 +1673,7 @@ function showGameSettings(inBattle) {
   $('close-settings').hidden = inBattle;
   $('leave-raid').hidden = !inBattle || !['raid','gather'].includes(B.mode);
   $('leave-raid').textContent = B?.gather ? '採取を中断' : '降臨を中断';
+  $('raid-delivery-settings').hidden = inBattle || !raidDeliveryTrial || !('serviceWorker' in navigator);
   $('developer-settings').hidden = inBattle;
   $('developer-settings').open = !inBattle && testMode;
   $('developer-pin').value = '';
@@ -2055,8 +2109,37 @@ gameAudio.setTrack('home');
 render();
 syncSave();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register(`sw.js?v=${VERSION}`, { updateViaCache: 'none' }).catch(error => {
+  const workerQuery = raidDeliveryTrial ? '&raidDelivery=lazy' : '';
+  navigator.serviceWorker.register(`sw.js?v=${VERSION}${workerQuery}`, { updateViaCache: 'none' }).catch(error => {
     console.warn('Service worker registration failed', error);
   });
+}
+if (raidDeliveryTrial && 'serviceWorker' in navigator) {
+  $('raid-use-eager').onclick = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('raidDelivery','eager');
+    location.assign(url);
+  };
+  $('raid-download-all').onclick = () => {
+    const controller = navigator.serviceWorker.controller;
+    const output = $('raid-download-status');
+    if (!controller?.scriptURL.includes('raidDelivery=lazy')) {
+      output.textContent = '試験配信の準備中です';
+      return;
+    }
+    const button = $('raid-download-all');
+    button.disabled = true;
+    output.textContent = '取得を開始しています';
+    const channel = new MessageChannel();
+    const report = ({data}) => {
+      output.textContent = `取得済み ${data.saved} / ${data.total}${data.done && data.saved < data.total ? '（未取得分は再試行できます）' : ''}`;
+      if (data.done) {
+        button.disabled = false;
+        channel.port1.close();
+      }
+    };
+    channel.port1.onmessage = report;
+    controller.postMessage({type:'raid-download-all'},[channel.port2]);
+  };
 }
 </script></body></html>
