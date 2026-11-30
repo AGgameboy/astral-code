@@ -24,6 +24,7 @@ with sync_playwright() as playwright:
           party:[3,36,0,null,null],levels:{3:50,36:23},pity:99,summon:[{id:7,first:true,opened:false}]
         })""")
         page.goto(url)
+        page.evaluate('saveReady')
         assert page.evaluate("""() => !isBaseForm(units[3]) && !isBaseForm(units[7]) &&
           S.party.join()==='3,36,0,,' && S.levels[36]===23 && S.summon[0].id===7 && S.pity===99 &&
           power(units[3])===799 && unitHealth(units[3])===550 && levelCap(units[3])===70""")
@@ -36,6 +37,7 @@ with sync_playwright() as playwright:
           return S.summon[0].id===11 && S.pity===0 && S.evolutionForms[11]===0;
         }""")
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("S.summon[0].id===11 && isBaseForm(units[11])")
         page.evaluate("go('summon-result');openAllSummons()")
         page.evaluate("finishSummon()")
@@ -81,14 +83,15 @@ with sync_playwright() as playwright:
           start(2,'normal');await finish(false,{});
           start(2,'normal');go('stage');
           start(2,'normal');
-          const set=Storage.prototype.setItem;
-          Storage.prototype.setItem=()=>{throw Error('quota');};
-          try{await finish(true,{})}finally{Storage.prototype.setItem=set}
+          const set=IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put=function(){this.transaction.abort();};
+          try{await finish(true,{})}finally{IDBObjectStore.prototype.put=set}
           return gems===S.gem && stock===JSON.stringify(S.evolutionStock);
         }""")
         other_battle = context.new_page()
         other_battle.on('dialog', lambda dialog: dialog.accept())
         other_battle.goto(url)
+        other_battle.evaluate('saveReady')
         before = page.evaluate("S.gem")
         for tab in (page, other_battle):
             tab.evaluate("Math.random=()=>0;start(2,'normal')")
@@ -96,32 +99,35 @@ with sync_playwright() as playwright:
         other_battle.evaluate("finish(true,{})")
         page.evaluate("window.progress")
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("before=>S.gem===before+100 && S.evolutionStock.p45===1", before)
         other_battle.close()
         page.evaluate("go('units');detail(11)")
         assert page.locator('#evolve-confirm').is_disabled()
-        page.evaluate("S.levels[11]=50;save();detail(11)")
+        page.evaluate("async()=>{S.levels[11]=50;await save();detail(11)}")
         assert page.locator('#evolve-confirm').is_enabled()
         page.evaluate("""async () => {
-          const set=Storage.prototype.setItem;
-          Storage.prototype.setItem=()=>{throw Error('quota');};
-          try{await evolve(11)}finally{Storage.prototype.setItem=set}
+          const set=IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put=function(){this.transaction.abort();};
+          try{await evolve(11)}finally{IDBObjectStore.prototype.put=set}
         }""")
         assert page.evaluate('isBaseForm(units[11]) && S.evolutionStock.p36===1')
         another = context.new_page()
         another.on('dialog', lambda dialog: dialog.accept())
         another.goto(url)
+        another.evaluate('saveReady')
         another.evaluate("go('units');detail(11)")
         # Both tabs start from the same save. A queued stale tab cannot spend a second time.
         page.evaluate("()=>{window.progress=Promise.all([evolve(11),evolve(11)])}")
         another.evaluate('evolve(11)')
         page.evaluate('window.progress')
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("""() => !isBaseForm(units[11]) && S.levels[11]===50 && S.owned[11]===2 &&
           S.evolutionStock.p36===0 && S.evolutionStock.p38===0 && S.evolutionStock.p58===1 &&
           power(units[11])===799 && unitHealth(units[11])===550 && levelCap(units[11])===70""")
         assert page.evaluate("""async () => {
-          const u=units[11];S.materials={2:80,dust:60};save();go('units');detail(11);
+          const u=units[11];S.materials={2:80,dust:60};await save();go('units');detail(11);
           const cost=upgradeCost(50,20);
           if (cost.gold!==8000||cost.ore!==80||cost.dust!==60||upgradeStatus(u,21)) return false;
           await upgrade(11,20);
@@ -151,6 +157,7 @@ with sync_playwright() as playwright:
           (await cache.keys()).filter(request=>request.url.includes('/art/evolution/')).length===12)""")
         context.set_offline(True)
         page.reload()
+        page.evaluate('saveReady')
         page.evaluate("go('units')")
         page.wait_for_function("""[...document.querySelectorAll('.character-list img')].every(image =>
           image.complete && image.naturalWidth > 0)""")

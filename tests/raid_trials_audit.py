@@ -26,6 +26,7 @@ with sync_playwright() as runner:
           gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],levels:{0:7},pity:86,
           stage:45,raidCleared:6});""")
         page.goto(url)
+        page.evaluate('saveReady')
         page.evaluate("go('stage');selectQuestMode('raid')")
         assert page.get_by_label('降臨ボス').locator('option').count() == 12
         assert page.locator('.quest:enabled').count() == 6
@@ -62,23 +63,26 @@ with sync_playwright() as runner:
             Object.values(S.trialRaidProgress).every(n=>n===6)&&S.raidCleared===6&&S.pity===86;
         }""")
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("""async()=>{
           const before=S.gold, gems=S.gem;
           start(7,'raid');await finish(true,{});go('stage');
           start(7,'raid');await finish(true,{});nextRaidWave();
-          const write=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw Error('quota')};
-          try{await finish(true,{})}finally{Storage.prototype.setItem=write}
+          const write=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){this.transaction.abort();};
+          try{await finish(true,{})}finally{IDBObjectStore.prototype.put=write}
           return S.gold===before&&S.gem===gems;
         }""")
         other = context.new_page()
         other.on('dialog', lambda dialog: dialog.accept())
         other.goto(url)
+        other.evaluate('saveReady')
         for tab in (page,other):
             tab.evaluate("async()=>{start(7,'raid');await finish(true,{});nextRaidWave()}")
         page.evaluate("()=>{window.pending=finish(true,{})}")
         other.evaluate("finish(true,{})")
         page.evaluate('window.pending')
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("S.gold===36760 && S.gem===12900 && S.levels[0]===7")
         assert not errors,errors
         print(width,'PASS all 72 definitions and clears, placeholder, phase and carryover, first/repeat, quota and stale tab',flush=True)

@@ -27,6 +27,7 @@ with sync_playwright() as playwright:
           gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],levels:{0:7},pity:86,
           stage:150,eventCleared:6});""")
         page.goto(url)
+        page.evaluate('saveReady')
         page.evaluate("go('stage');selectQuestMode('event')")
         assert page.get_by_label('イベントのテーマ').locator('option').count() == 10
         assert '初回 星石150' in page.locator('.quest').first.inner_text()
@@ -52,6 +53,7 @@ with sync_playwright() as playwright:
             Object.keys(S.eventFirstClears).length===54&&!questFor(61,'event');
         }""")
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("""async()=>{
           start(7,'event');await finish(false,{});
           start(7,'event');go('stage');
@@ -59,23 +61,25 @@ with sync_playwright() as playwright:
           start(7,'event');await finish(true,{});
           return S.gem===11400&&S.eventPoints===109&&S.gold===23500;
         }""")
-        page.evaluate("S.eventPoints=6;save();go('stage');selectQuestMode('event')")
+        page.evaluate("async()=>{S.eventPoints=6;await save();go('stage');selectQuestMode('event')}")
         page.get_by_label('進化属性印').select_option(index=2)
         before = page.evaluate('materialCount(2)')
         other = context.new_page()
         other.on('dialog',lambda dialog: dialog.accept())
         other.goto(url)
+        other.evaluate('saveReady')
         other.evaluate("go('stage');selectQuestMode('event');evolutionTarget.element=2")
         page.evaluate("""async()=>{
-          const set=Storage.prototype.setItem;
-          Storage.prototype.setItem=()=>{throw Error('quota')};
-          try{await exchangeEventOre();}finally{Storage.prototype.setItem=set;}
+          const set=IDBObjectStore.prototype.put;
+          IDBObjectStore.prototype.put=function(){this.transaction.abort();};
+          try{await exchangeEventOre();}finally{IDBObjectStore.prototype.put=set;}
         }""")
         assert page.evaluate("S.eventPoints===6")
         page.evaluate("()=>{window.pending=Promise.all([exchangeEventOre(),exchangeEventOre()])}")
         other.evaluate('exchangeEventOre()')
         page.evaluate('window.pending')
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("before=>S.eventPoints===0&&materialCount(2)===before+3&&S.stage===150",before)
         assert not errors,errors
         print(width,'PASS themes, legacy repeat, all 54 first clears, reward lock, restart and exchange',flush=True)

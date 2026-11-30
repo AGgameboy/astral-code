@@ -19,6 +19,7 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda e:errors.append(str(e)))
         page.add_init_script("""if(!localStorage.astralSave)localStorage.astralSave=JSON.stringify({...{gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],levels:{0:7},pity:86,stage:45}})""")
         page.goto(url)
+        page.evaluate('saveReady')
         page.evaluate("go('stage')")
         chapter=page.get_by_label('ノーマルの章')
         assert chapter.locator('option').count()==7
@@ -34,10 +35,12 @@ with sync_playwright() as pw:
         page.wait_for_selector('.result-victory')
         assert '初回星石' in page.locator('.result-rewards').inner_text()
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("S.normalFirstClears[46]&&S.stage===47&&S.gem===3200&&S.gold===1870&&materialCount('dust')===1")
         other=ctx.new_page()
         other.on('dialog',lambda d:d.accept())
         other.goto(url)
+        other.evaluate('saveReady')
         for p in (page,other):
             p.evaluate("start(47,'normal')")
             assert p.evaluate("B.waves.length===2")
@@ -48,14 +51,15 @@ with sync_playwright() as pw:
         other.evaluate("finish(true,{})")
         page.evaluate('window.pending')
         page.reload()
+        page.evaluate('saveReady')
         assert page.evaluate("S.normalFirstClears[47]&&S.gem===3300&&S.gold===2090")
         assert page.evaluate("""async()=>{
             start(46,'normal');await finish(true,{});
             if(S.gem!==3300||S.gold!==2310)return false;
             start(48,'normal');await finish(false,{});
             start(48,'normal');go('stage');
-            const set=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw Error('quota');};
-            try{start(48,'normal');await finish(true,{})}finally{Storage.prototype.setItem=set}
+            const set=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){this.transaction.abort();};
+            try{start(48,'normal');await finish(true,{})}finally{IDBObjectStore.prototype.put=set}
             return S.gem===3300&&S.stage===48&&!S.normalFirstClears[48];
         }""")
         assert page.evaluate("""async()=>{

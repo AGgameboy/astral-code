@@ -27,6 +27,7 @@ def audit():
             for width, height in ((320, 568), (390, 844)):
                 page = browser.new_page(viewport={"width": width, "height": height}, has_touch=True, is_mobile=True)
                 page.goto(f"http://127.0.0.1:{server.server_port}")
+                page.evaluate('saveReady')
                 # TASK-049 locks the probability table. Changes require explicit AG approval.
                 assert page.evaluate("summonRates.map(({rank,rate})=>[rank,rate])") == [
                     [6, .1], [5, 12], [4, 35], [3, 52.9],
@@ -86,6 +87,7 @@ def audit():
                   return !JSON.parse(save).summon && JSON.parse(save).pity===8;
                 }""")
                 page.reload()
+                page.evaluate('saveReady')
                 assert page.evaluate("""() => {
                   const before = S.gem;
                   return before===2000 && S.pity===8 && !S.summon;
