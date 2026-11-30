@@ -1,0 +1,26 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "meanMs": 16.66611111111111,
+    "p95Ms": 16.799999999999955,
+    "over32": 0,
+    "transferredSourceBytes": 275938
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "meanMs": 16.66611111111111,
+    "p95Ms": 16.700000000000273,
+    "over32": 0,
+    "transferredSourceBytes": 275938
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "meanMs": 16.66611111111111,
+    "p95Ms": 16.799999999999727,
+    "over32": 0,
+    "transferredSourceBytes": 275938
+  }
+]

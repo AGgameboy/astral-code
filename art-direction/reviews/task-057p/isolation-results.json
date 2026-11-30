@@ -1,0 +1,13 @@
+{
+  "baseCommit": "c9c3f5fcc583c41c66f85812aebdfc931ecea80c",
+  "runtimeFiles": 284,
+  "archiveBytes": 46991360,
+  "previewCreated": false,
+  "localChecks": [
+    "worker scopes",
+    "localStorage",
+    "IndexedDB",
+    "Cache Storage",
+    "offline reload"
+  ]
+}
