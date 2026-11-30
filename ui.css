@@ -1053,3 +1053,8 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .gather-elements button[aria-pressed="true"] { border-color: var(--gold); color: #ffe4ad; }
 .gather-quest > img { width: 42px; height: 42px; object-fit: contain; }
 .upgrade-box input { width: 5em; font: inherit; }
+
+.evolution-targets { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.evolution-targets select { font: inherit; color: inherit; background: #21182f; }
+.evolution-stock { flex-basis: 100%; }
+.evolution-stock small { display: block; }

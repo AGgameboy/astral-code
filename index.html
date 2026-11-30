@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.37-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.38-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.37-test"></script><script src="portrait-motion.js?v=0.1.37-test"></script><script src="roster-expansion.js?v=0.1.37-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.38-test"></script><script src="portrait-motion.js?v=0.1.38-test"></script><script src="roster-expansion.js?v=0.1.38-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -104,7 +104,24 @@ function loadSave() {
     return state;
   } catch { return fresh(); }
 }
+// A missing form on an owned ID is the legacy, already-evolved form.
+const evolutionIds = new Set([3,7,11,15,19,23]);
+const evolutionMaterials = new Set([36,38,45,48,58]);
+const evolutionSpecies = ['共通','人間','機械','竜','精霊','獣','神','魔'];
 let S = loadSave();
+function isBaseForm(unit, state = S) {
+  return evolutionIds.has(unit.id) && (!state.owned[unit.id] || state.evolutionForms?.[unit.id] === 0);
+}
+function levelCap(unit) {
+  return evolutionIds.has(unit.id) && !isBaseForm(unit) ? 70 : 50;
+}
+function unitHealth(unit) {
+  if (isBaseForm(unit)) return Math.floor(unit.hp * .95);
+  return unit.hp + (levelCap(unit) === 70 ? Math.max(0,(S.levels[unit.id] || 1)-50)*2 : 0);
+}
+function formLabel(unit) {
+  return evolutionIds.has(unit.id) ? (isBaseForm(unit) ? '進化前' : '進化後') : '';
+}
 let screen='home',partySlot=null,B=null,timer=null,drag=null,selected=null;
 const $=id=>document.getElementById(id),main=$('main');
 function writeSave(state) {
@@ -172,7 +189,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.37-test';
+const VERSION = '0.1.38-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -212,12 +229,13 @@ function elementIcon(e) {
 const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
 function art(unit, featured = false) {
   const featuredName = unit.kind ? `unit-${unit.id}` : featuredPortraits[unit.id];
-  const src = featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
+  const src = isBaseForm(unit) ? `art/evolution/${unit.id}-${featured ? 'full' : 'card'}.webp`
+    : featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
   return `<img class="portrait" src="${src}" alt="" draggable="false">`;
 }
 function detailPortrait(unit, animate) {
   const image = art(unit,true);
-  return animate && (unit.id === 3 || unit.id === 15)
+  return animate && !isBaseForm(unit) && (unit.id === 3 || unit.id === 15)
     ? `<div class="portrait-motion" data-portrait-motion="${unit.id}">${image}</div>` : image;
 }
 function enemyIndex(n) {
@@ -251,7 +269,7 @@ function unitTraits(unit) {
 const summonRates = [
   {rank:6, rate:0.1}, {rank:5, rate:12}, {rank:4, rate:35}, {rank:3, rate:52.9},
 ];
-const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !unit.limited)]));
+const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !evolutionMaterials.has(unit.id))]));
 function drawRank(chance) {
   let cumulative = 0;
   for (const {rank,rate} of summonRates) {
@@ -274,7 +292,7 @@ function renderSummonPool() {
 function unitCard(unit, action) {
   return `<button class="unit rarity-card rarity-${unit.r}" ${action === 'equip' ? `data-unit-info="${unit.id}"` : ''} onclick="${action}(${unit.id})">
     ${art(unit)}
-    <span class="unit-label"><b>${unit.n}</b>${unitTraits(unit)}
+    <span class="unit-label"><b>${unit.n}</b>${unitTraits(unit)}${formLabel(unit) ? `<small>${formLabel(unit)}</small>` : ''}
     <small>${S.owned[unit.id] ? '所持 ' + S.owned[unit.id] : '未所持'}</small>
     ${action === 'equip' ? `<small>種族：${speciesLabel(unit)}</small>` : ''}</span>
   </button>`;
@@ -336,7 +354,7 @@ function partyMaxHp(party, skill = leaderFor(party)) {
   return party.filter(id => id != null).reduce((total,id) => {
     const unit = units[id];
     const rate = leaderRate(skill,'hp',unit);
-    return total + Math.floor(unit.hp * (100 + rate) / 100);
+    return total + Math.floor(unitHealth(unit) * (100 + rate) / 100);
   },0);
 }
 function leaderDescription(skill) {
@@ -365,7 +383,7 @@ function renderParty() {
     const unit = units[S.party[index]];
     return `<button class="rarity-card ${unit ? `rarity-${unit.r}` : ''}" ${unit ? `data-unit-info="${unit.id}"` : ''} aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">
       ${unit ? art(unit) : ''}<span class="slot-number">${label}</span>
-      ${unit ? `<b>${unit.n}</b>${unitTraits(unit)}<small>${speciesLabel(unit)}</small>` : '<b>空き</b>'}</button>`;
+      ${unit ? `<b>${unit.n}</b>${unitTraits(unit)}${formLabel(unit) ? `<small>${formLabel(unit)}</small>` : ''}<small>${speciesLabel(unit)}</small>` : '<b>空き</b>'}</button>`;
   }).join('')}</div>
     <p class="small party-synergy">種族シナジー（試験） ${groups.join(' / ') || '対象なし'}<br>同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）</p>
     <p class="small party-leader">編成HP <b>${partyMaxHp(S.party)}</b> · ${skill ?
@@ -492,7 +510,7 @@ function showUnitInfo(id, featured = false, inBattle = false) {
   const unit = units[id];
   const dialog = $('unit-info');
   $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${unit.n}</h2>
-    <div class="unit-info-profile${featured ? ' unit-info-featured' : ''}">${art(unit, featured)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unit.hp}</p></div></div>
+    <div class="unit-info-profile${featured ? ' unit-info-featured' : ''}">${art(unit, featured)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unitHealth(unit)} ${formLabel(unit)}</p></div></div>
     ${inBattle ? `<p>固有技：${skillStatus(unit)}</p>` : ''}
     ${unitEffects(unit)}`;
   if (!dialog.open) dialog.showModal();
@@ -580,13 +598,14 @@ function detail(id) {
   const level = S.levels[id] || 1;
   main.innerHTML = `<h2>${u.n}</h2>
     <div class="scrolling unit-detail">
-      <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${u.hp}</p></div></div>
-      ${u.limited ? '<p class="small">限定報酬候補。現時点では入手不可（通常召喚・天井対象外）。</p>' : ''}
+      <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${unitHealth(u)} ${formLabel(u)}</p></div></div>
+      ${evolutionMaterials.has(id) ? '<p class="small">進化素材としてドロップ。既存所持ユニットは引き続き編成できます。</p>' : ''}
+      ${evolutionPanel(u)}
       ${S.owned[id] ? `<section class="unit-effects upgrade-box"><h3>ユニット強化</h3>
         <p>所持 G ${S.gold}／${E[u.e]}属性鉱 ${materialCount(u.e)}／星塵 ${materialCount('dust')}</p>
-        ${level < 50 ? `<label>強化段階数 <input id="upgrade-steps" type="number" min="1" max="${50-level}" step="1" value="1" oninput="renderUpgrade(${id})"></label>
+        ${level < levelCap(u) ? `<label>強化段階数 <input id="upgrade-steps" type="number" min="1" max="${levelCap(u)-level}" step="1" value="1" oninput="renderUpgrade(${id})"></label>
           <p id="upgrade-cost" aria-live="polite"></p>
-          <button id="upgrade-confirm" onclick="upgrade(${id},$('upgrade-steps').valueAsNumber)">強化する</button>` : '<p>Lv50上限に到達</p>'}
+          <button id="upgrade-confirm" onclick="upgrade(${id},$('upgrade-steps').valueAsNumber)">強化する</button>` : `<p>Lv${levelCap(u)}上限に到達</p>`}
         <button onclick="openGather(${u.e})">素材採取へ</button></section>` : ''}
       ${unitEffects(u)}
     </div>
@@ -594,20 +613,83 @@ function detail(id) {
   if ($('upgrade-steps')) renderUpgrade(id);
   portraitMotion.mount(main);
 }
-function power(u) { return u.atk + ((S.levels[u.id] || 1) - 1) * 12; }
+function evolutionPanel(unit) {
+  if (!S.owned[unit.id] || !isBaseForm(unit)) return '';
+  const {pieces, element, species, ready} = evolutionRecipe(unit);
+  const speciesName = evolutionSpecies[evolutionSpeciesIndex(unit)];
+  return `<section class="unit-effects"><h3>ユニット進化</h3>
+    <p>条件 Lv50／進化片 ${pieces.length}/2／${E[unit.e]}印 ${Math.min(1,element)}/1／${speciesName}印 ${Math.min(1,species)}/1</p>
+    ${pieces.length ? `<p>消費する進化片 ${pieces.map(key => units[Number(key.slice(1))].n).join('／')}</p>` : ''}
+    <p>進化でLv70まで強化できます。技とレアリティを維持します。</p>
+    <button id="evolve-confirm" ${ready ? '' : 'disabled'} onclick="evolve(${unit.id})">進化する</button>
+    <button onclick="openEvolutionQuests(${unit.id})">進化素材の入手先へ</button></section>`;
+}
+function evolutionSpeciesIndex(unit) {
+  return Math.max(0,evolutionSpecies.indexOf(speciesByUnit.get(unit.id)));
+}
+function evolutionRecipe(unit) {
+  const stock = S.evolutionStock ?? {};
+  const elementKey = 'e' + unit.e;
+  const speciesKey = 's' + evolutionSpeciesIndex(unit);
+  const pieces = [...evolutionMaterials].flatMap(id => Array(Math.min(stock['p'+id] ?? 0,2)).fill('p'+id)).slice(0,2);
+  const element = stock[elementKey] ?? 0, species = stock[speciesKey] ?? 0;
+  const ready = Boolean(S.owned[unit.id] && isBaseForm(unit) && S.levels[unit.id] >= 50 &&
+    pieces.length === 2 && element && species);
+  return {pieces, element, species, elementKey, speciesKey, ready};
+}
+function evolve(id) {
+  const unit = units[id];
+  if (screen !== 'units' || !unit || !$('evolve-confirm')) return;
+  return withSaveLock(() => {
+    const {pieces,elementKey,speciesKey,ready} = evolutionRecipe(unit);
+    if (!ready) return;
+    const evolutionStock = {...S.evolutionStock};
+    for (const key of [...pieces,elementKey,speciesKey]) evolutionStock[key]--;
+    if (commitSave({...S, evolutionStock, evolutionForms:{...S.evolutionForms,[id]:1}})) detail(id);
+  },'進化');
+}
+function evolutionRoute(mode,n) {
+  if (mode === 'raid') return [58,.5,3];
+  if (mode === 'event') return [38,.35,4];
+  return [[36,45,48][(n - 1) % 3],.25,5];
+}
+function awardEvolutionDrops(battle,next) {
+  const {element,species} = battle.evolutionDrop;
+  const [piece,rate,cap] = evolutionRoute(battle.mode,battle.n);
+  const slots = [
+    ['p'+piece,rate,cap,units[piece].n+'の進化片'],
+    ['e'+element,.4,4,E[element]+'属性印'],
+    ['s'+species,.5,3,evolutionSpecies[species]+'種族印'],
+  ];
+  next.evolutionStock = {...S.evolutionStock};
+  next.evolutionMisses = {...S.evolutionMisses};
+  const drops = [];
+  for (const [key,chance,limit,label] of slots) {
+    const misses = (next.evolutionMisses[key] ?? 0) + 1;
+    if (misses >= limit || Math.random() < chance) {
+      next.evolutionStock[key] = (next.evolutionStock[key] ?? 0) + 1;
+      next.evolutionMisses[key] = 0;
+      drops.push(label + ' +1');
+    } else next.evolutionMisses[key] = misses;
+  }
+  return drops;
+}
+function power(u) { return (isBaseForm(u) ? Math.floor(u.atk * .95) : u.atk) + ((S.levels[u.id] || 1) - 1) * 12; }
 function materialCount(key) { return S.materials?.[key] ?? 0; }
 function upgradeCost(start, steps) {
-  let ore = 0, dust = 0;
+  let ore = 0, dust = 0, gold = 0;
   for (let level = start + 1; level <= start + steps; level++) {
-    if (level <= 20) ore++;
+    gold += level > 50 ? 400 : 200;
+    if (level > 50) { ore += 4; dust += 3; }
+    else if (level <= 20) ore++;
     else if (level <= 35) { ore += 2; dust++; }
     else { ore += 3; dust += 2; }
   }
-  return {gold:200 * steps, ore, dust};
+  return {gold, ore, dust};
 }
 function upgradeStatus(unit, steps) {
   const level = S.levels[unit.id] || 1;
-  if (!S.owned[unit.id] || !Number.isInteger(steps) || steps < 1 || level + steps > 50) return null;
+  if (!S.owned[unit.id] || !Number.isInteger(steps) || steps < 1 || level + steps > levelCap(unit)) return null;
   const cost = upgradeCost(level, steps);
   const missing = [
     ['ゴールド',cost.gold - S.gold],
@@ -675,7 +757,11 @@ function pull(count) {
   if (screen !== 'gacha' || S.summon || ![1, 10].includes(count)) return;
   return withSaveLock(() => {
     if (S.gem < count * 100) return alert('石が不足しています');
-    const next = {...S, gem:S.gem - count * 100, owned:{...S.owned}};
+    if (summonRates.some(({rank}) => !summonPools.get(rank)?.length)) {
+      return alert('排出候補が空のレアリティがあるため、召喚を停止しました。');
+    }
+    const next = {...S, gem:S.gem - count * 100, owned:{...S.owned},
+      evolutionForms:{...S.evolutionForms}};
     next.summon = Array.from({length:count}, () => {
       const chance = Math.random();
       const rank = ++next.pity >= 100 ? 6 : drawRank(chance);
@@ -683,6 +769,7 @@ function pull(count) {
       const pool = summonPools.get(rank);
       const {id} = pool[Math.floor(Math.random() * pool.length)];
       const first = !next.owned[id];
+      if (first && evolutionIds.has(id)) next.evolutionForms[id] = 0;
       next.owned[id] = (next.owned[id] || 0) + 1;
       return {id, first, opened:false};
     });
@@ -938,6 +1025,27 @@ function useOriginalValgas(image) {
   (B.failedValgasArt ??= new Set()).add(Number(image.parentElement.dataset.valgasPhase));
   image.remove();
 }
+let evolutionTarget = {element:0, species:0};
+function openEvolutionQuests(id) {
+  const unit = units[id];
+  evolutionTarget = {element:unit.e,species:evolutionSpeciesIndex(unit)};
+  questMode = 'normal';
+  go('stage');
+}
+function evolutionTargets() {
+  return `<div class="evolution-targets small">
+    <label>進化属性印 <select aria-label="進化属性印" onchange="evolutionTarget.element=this.selectedIndex">${E.slice(0,6).map((label,i) =>
+      `<option ${i === evolutionTarget.element ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <label>進化種族印 <select aria-label="進化種族印" onchange="evolutionTarget.species=this.selectedIndex">${evolutionSpecies.map((label,i) =>
+      `<option ${i === evolutionTarget.species ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <details class="evolution-stock"><summary>進化素材の所持数・抽選率</summary>
+      <small>属性印40%（4勝目までに確定）／種族印50%（3勝目までに確定）</small>
+      <small>${[...evolutionMaterials].map(id => units[id].n + 'の進化片 ' + (S.evolutionStock?.['p'+id] ?? 0)).join('／')}</small>
+      <small>${E.slice(0,6).map((label,i) => label + '印 ' + (S.evolutionStock?.['e'+i] ?? 0)).join('／')}</small>
+      <small>${evolutionSpecies.map((label,i) => label + '印 ' + (S.evolutionStock?.['s'+i] ?? 0)).join('／')}</small>
+    </details>
+  </div>`;
+}
 function renderQuests() {
   const mode = questMode;
   const limit = mode === 'raid' ? raidQuests.length : mode === 'event' ? eventQuests.length : normalLimit;
@@ -947,13 +1055,14 @@ function renderQuests() {
     <button aria-pressed="${mode === 'event'}" onclick="selectQuestMode('event')">イベント</button>
     <button aria-pressed="${mode === 'raid'}" onclick="selectQuestMode('raid')">降臨試験</button>
     <button aria-pressed="${mode === 'gather'}" onclick="selectQuestMode('gather')">素材採取</button>
-    </div>${mode === 'gather' ? renderGatherQuests() : `<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
+    </div>${mode === 'gather' ? renderGatherQuests() : `${evolutionTargets()}<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
     <div class="quest-list scrolling">${Array.from({length:limit},(_,i)=>{
       const n = i + 1, q = questFor(n, mode);
+      const [piece,rate,guarantee] = evolutionRoute(mode,n);
       const label = q.rank || `${mode === 'event' ? 'EVENT' : 'STAGE'} ${n}${(mode === 'event' ? n === limit : n % 5 === 0) ? '　BOSS' : ''}`;
       return `<button class="quest" ${n > unlocked ? 'disabled' : ''} onclick="start(${n},'${mode}')">
         ${questArt(q)}<span><b>${label}</b>
-        <small>${q.title}${mode === 'raid' ? ` · 全${raidApproaches[i].length + 1}戦` : ''}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}</span></button>`;
+        <small>${q.title}${mode === 'raid' ? ` · 全${raidApproaches[i].length + 1}戦` : ''}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}<small>進化片 ${units[piece].n} · ${rate*100}%／${guarantee}勝目までに確定</small></span></button>`;
     }).join('')}</div>`}`;
   const list = main.querySelector('.quest-list');
   if (mode !== 'gather' && unlocked > 4) list.scrollTop = list.children[unlocked - 1].offsetTop;
@@ -976,6 +1085,9 @@ function start(n, mode = questMode) {
   const max = partyMaxHp(S.party,leader);
   const waves = mode === 'raid' ? raidWaves(n) : mode === 'gather' ? gatherWaves(quest,gatherElement) : [quest];
   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
+  if (mode !== 'gather') {
+    B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
+  }
   if (mode === 'gather') {
     B.gather = {element:gatherElement,tier:quest,key:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')};
   }
@@ -1087,13 +1199,16 @@ const faceCrops = [
   [63,33,2.4],[52,28,2.4],[59,25,2.4],[58,24,2.4],[49,39,2.2],[51,28,2.4],
   [56,46,1.4],[57,49,1.4],[48,41,1.4],[50,39,1.4],[54,38,1.4],[61,34,1.4],
 ];
+const baseFaceCrops = {
+  3:[51,19,1.8], 7:[37,33,1.8], 11:[49,29,1.8], 15:[57,27,1.8], 19:[51,24,1.8], 23:[51,30,1.8],
+};
 function battleAlly(index, effect) {
   const unit = units[S.party[index]];
   const role = partyLabels[index];
   if (!unit) return `<span class="ally-empty" aria-label="${role} 空き">空き</span>`;
   const id = unit.id;
   const ready = !skillRemaining(unit) && !B.end && !B.paused && !B.finished;
-  const [x,y,scale] = faceCrops[id] ?? [50,43,1.3];
+  const [x,y,scale] = (isBaseForm(unit) ? baseFaceCrops[id] : faceCrops[id]) ?? [50,43,1.3];
   const remaining = skillRemaining(unit);
   return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}"
     onclick="active(${id})" aria-disabled="${!ready}" aria-label="${role} ${unit.n} ${E[unit.e]}属性 ${skillStatus(unit)}">
@@ -1562,14 +1677,17 @@ async function finish(win, effect, turnResolved = false) {
     },'採取');
     if (B !== battle) return;
   } else if (win) {
-    if (rewards) {
-      S.gem += rewards.gem;
-      S.gold += rewards.gold;
-    }
-    if (isRaid) S.raidCleared = Math.max(S.raidCleared || 0, battle.n);
-    else if (isEvent) S.eventCleared = Math.max(S.eventCleared || 0,battle.n);
-    else if (battle.n === S.stage) S.stage = Math.min(normalLimit,battle.n + 1);
-    save();
+    await withSaveLock(() => {
+      if (B !== battle || S.lastEvolutionReceipt === battle.evolutionDrop.key) return;
+      const next = {...S, gem:S.gem + (rewards?.gem ?? 0), gold:S.gold + (rewards?.gold ?? 0),
+        lastEvolutionReceipt:battle.evolutionDrop.key};
+      if (isRaid) next.raidCleared = Math.max(S.raidCleared || 0, battle.n);
+      else if (isEvent) next.eventCleared = Math.max(S.eventCleared || 0,battle.n);
+      else if (battle.n === S.stage) next.stage = Math.min(normalLimit,battle.n + 1);
+      const drops = awardEvolutionDrops(battle,next);
+      if (commitSave(next)) battle.savedDrops = drops;
+    },'勝利報酬');
+    if (B !== battle) return;
   }
   renderBattle(effect);
   const reduced = effectControl.checked || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1587,7 +1705,7 @@ async function finish(win, effect, turnResolved = false) {
 }
 function renderBattleResult(battle, win, unlockedNext, rewards) {
   const nextStage = battle.n + 1;
-  const canAdvance = win && !battle.gather && questFor(nextStage,battle.mode) && canStart(nextStage,battle.mode);
+  const canAdvance = win && battle.savedDrops && !battle.gather && questFor(nextStage,battle.mode) && canStart(nextStage,battle.mode);
   const prefix = battle.mode === 'event' ? 'EVENT' : 'STAGE';
   main.innerHTML = `<section class="result-card ${win ? 'result-victory' : 'result-defeat'} scrolling" aria-labelledby="result-title">
     <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
@@ -1597,14 +1715,16 @@ function renderBattleResult(battle, win, unlockedNext, rewards) {
     ${win && battle.gather ? (battle.gatherRewardSaved
       ? `<p>獲得　${E[battle.gather.element]}鉱+${battle.gather.tier.ore}／星塵+${battle.gather.tier.dust}／G ${battle.gather.tier.gold}</p>`
       : '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>')
+      : win && !battle.savedDrops ? '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>'
       : win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
       <div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>
       <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
     </div>` : '<p>降臨試験のクリアを記録しました。</p>') : '<p>編成を見直して、もう一度挑戦できます。</p>'}
+    ${battle.savedDrops?.length ? `<p>進化素材　${battle.savedDrops.join('／')}</p>` : ''}
     ${unlockedNext ? `<p class="result-unlocked">${questFor(nextStage,battle.mode)?.rank || `${prefix} ${nextStage}`} 解放</p>` : ''}
   </section>
   <div class="detail-actions result-actions">
-    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage},'${battle.mode}')">次のステージへ</button>` : !win || battle.gather ? `<button class="primary-action" onclick="start(${battle.n},'${battle.mode}')">再挑戦</button>` : ''}
+    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage},'${battle.mode}')">次のステージへ</button>` : !win || battle.gather || !battle.savedDrops ? `<button class="primary-action" onclick="start(${battle.n},'${battle.mode}')">再挑戦</button>` : ''}
     <button onclick="go('stage')">クエスト一覧へ</button>
   </div>`;
 }

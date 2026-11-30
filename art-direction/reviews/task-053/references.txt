@@ -1,0 +1,6 @@
+3: art/featured/ignis.webp
+7: art/featured/ceres.webp
+11: art/featured/sylphy.webp
+15: art/featured/aster.webp
+19: art/featured/noctis.webp
+23: art/featured/zero.webp
