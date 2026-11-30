@@ -1,0 +1,42 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "fiveBosses": [
+      "valgas",
+      "orba",
+      "zephyra",
+      "kaguro",
+      "neva"
+    ],
+    "timerStarted": true,
+    "scopeIsolated": true,
+    "eagerRecovery": true,
+    "enemyAndAllyLongPress": true,
+    "offlineSaveReload": true,
+    "browserOfflineError": null,
+    "workerFallbackOnConnectionDrop": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "fiveBosses": [
+      "valgas",
+      "orba",
+      "zephyra",
+      "kaguro",
+      "neva"
+    ],
+    "timerStarted": true,
+    "scopeIsolated": true,
+    "eagerRecovery": true,
+    "enemyAndAllyLongPress": true,
+    "offlineSaveReload": true,
+    "browserOfflineError": null,
+    "workerFallbackOnConnectionDrop": true
+  }
+]
