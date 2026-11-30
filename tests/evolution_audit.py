@@ -147,7 +147,7 @@ with sync_playwright() as playwright:
             page.locator('#unit-info button').tap()
             page.wait_for_function('!B.paused')
         page.wait_for_function("navigator.serviceWorker.controller?.scriptURL.endsWith('sw.js?v='+VERSION)")
-        page.wait_for_function("""caches.open('astral-v'+VERSION.replace(/^0\.|\./g,'').padStart(4,'0')).then(async cache =>
+        page.wait_for_function(r"""caches.open('astral-v'+VERSION.replace(/^0\.|\./g,'').padStart(4,'0')).then(async cache =>
           (await cache.keys()).filter(request=>request.url.includes('/art/evolution/')).length===12)""")
         context.set_offline(True)
         page.reload()
