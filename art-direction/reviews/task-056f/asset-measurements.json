@@ -1,0 +1,33 @@
+{
+  "front": {
+    "sourcePx": [
+      1536,
+      1024
+    ],
+    "publishedPx": [
+      1024,
+      683
+    ],
+    "bytes": 275740,
+    "quality": 90,
+    "alphaPixels": {
+      "transparent": 317695,
+      "partial": 380340,
+      "opaque": 1357
+    }
+  },
+  "bg": {
+    "sourcePx": [
+      1536,
+      1024
+    ],
+    "publishedPx": [
+      1024,
+      683
+    ],
+    "bytes": 147938,
+    "quality": 90
+  },
+  "totalBytes": 423678,
+  "encodeAndAuditSeconds": 4.11
+}

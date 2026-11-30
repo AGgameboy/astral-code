@@ -1072,3 +1072,17 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .enemy .raid-orba-base > img { object-fit: cover; object-position: right 14%; }
 .raid-art-fallback:not([hidden]) { display: grid; place-items: center; padding: 8px; }
 .enemy .raid-art-fallback img { position: static; width: 32px; height: 32px; }
+
+.orba-field-trial { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.orba-field-layers { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.orba-field-layers:has(> .orba-field-background[data-ready]):has(> .orba-field-foreground[data-ready]) { visibility: visible; }
+.orba-field-trial:has(.orba-field-background[data-ready]):has(.orba-field-foreground[data-ready]) > .dedicated-raid-art { visibility: hidden; }
+.enemy .orba-field-layers > img { animation: none; filter: none; }
+.enemy .orba-field-layers > .orba-field-background { object-fit: cover; object-position: center 63%; }
+.orba-field-shadow { position: absolute; inset: 84% 20% 4%; background: radial-gradient(ellipse,#090d1780,transparent 72%); }
+.enemy .orba-field-layers > .orba-field-foreground {
+  inset: 48% auto auto 50%;
+  width: min(94%, 142cqh);
+  height: auto;
+  transform: translate(-50%,-50%);
+}
