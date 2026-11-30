@@ -840,35 +840,23 @@ function renderSummonResults() {
         ${art(unit)}<b>${unit.n}</b>${rarity(unit)}${item.first ? '<small class="summon-new">NEW</small>' : ''}</button>`;
     }).join('')}</div>
     <div class="summon-result-actions">${remaining ? '<button class="primary-action" onclick="openAllSummons()">一括開封・演出スキップ</button>' :
-      '<button class="primary-action" onclick="finishSummon()">確認を完了</button>'}
-      <button onclick="go('gacha')">召喚へ戻る</button></div>`;
+      '<button class="primary-action" onclick="finishSummon()">確認を完了</button>'}</div>`;
 }
 function showSummonSeal(index) {
-  const item = S.summon?.[index];
-  const dialog = $('unit-info');
-  if (screen !== 'summon-result' || !item || item.opened || dialog.open) return;
-  const rank = units[item.id].r;
-  const phase = crypto.getRandomValues(new Uint8Array(1))[0] % 90;
-  const rays = Array.from({length:8}, (_, i) => `<i style="--ray:${i * 45 + phase}deg"></i>`).join('');
-  $('unit-info-content').innerHTML = `<div class="summon-stage rarity-${rank} ${rank === 6 ? 'summon-six' : ''}">
-    <div class="summon-rays" aria-hidden="true">${rays}</div><span class="summon-core" aria-hidden="true">◇</span>
-    <h2 id="unit-info-title">星${rank}</h2><p class="summon-stars" aria-hidden="true">${'★'.repeat(rank)}</p>
-    <button class="primary-action" onclick="showSummonIdentity(${index})">ユニットを表示</button></div>`;
-  dialog.showModal();
-  gameAudio.effect(rank === 6 ? 'rare' : 'summon');
+  if (screen !== 'summon-result' || !S.summon?.[index] || $('unit-info').open) return;
+  return withSaveLock(async () => {
+    const item = S.summon?.[index];
+    if (screen !== 'summon-result' || !item || item.opened || $('unit-info').open) return;
+    const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
+    if (!await commitSave({...S, summon}) || screen !== 'summon-result') return;
+    renderSummonResults();
+    showOpenedSummon(index, item);
+    gameAudio.effect(units[item.id].r === 6 ? 'rare' : 'summon');
+  });
 }
 function showSummonIdentity(index) {
   const item = S.summon?.[index];
-  if (screen !== 'summon-result' || !item) return;
-  if (item.opened) return showOpenedSummon(index, item);
-  const dialog = $('unit-info');
-  return withSaveLock(async () => {
-    if (!dialog.open) return;
-    const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
-    if (!await commitSave({...S, summon})) return;
-    renderSummonResults();
-    showOpenedSummon(index, item);
-  });
+  if (screen === 'summon-result' && item?.opened) showOpenedSummon(index,item);
 }
 function showOpenedSummon(index, item) {
   const unit = units[item.id];
@@ -1459,6 +1447,7 @@ function loadWave() {
 }
 function nextRaidWave() {
   if (!B?.intermission) return;
+  clearTimeout(B.waveTimer);
   battleEffects.stop();
   B.wave++;
   loadWave();
@@ -1481,7 +1470,7 @@ function renderRaidIntermission() {
     <p class="small">味方HPと固有技の待ち時間を引き継ぎます。</p>
   </section>
   <div class="detail-actions result-actions">
-    <button class="primary-action" onclick="nextRaidWave()">次の戦闘へ</button>
+    <p role="status">次の階層へ進んでいます…</p>
     <button onclick="leaveRaid()">挑戦を中断</button>
   </div>`;
 }
@@ -1608,7 +1597,7 @@ function renderBattle(effect = {}) {
       <div class="battle-clock"><div class="line"><b>操作時間</b><strong id="clock">${remaining.toFixed(2)}</strong></div>
         <div class="bar"><i id="clock-bar" style="width:${remaining * 100 / turnSeconds()}%"></i></div>
       </div>
-      <button class="battle-confirm" ${B.finished ? 'disabled' : ''} onclick="resolve()">確定</button>
+      ${!B.end && !B.finished ? '<button class="battle-confirm" onclick="resolve()">パス</button>' : ''}
     </div>
     <div class="slots">${B.slots.map((slot,i) => {
       const sealed = sealedField() === i;
@@ -1995,9 +1984,11 @@ function resolve() {
   B.turn++;
   B.end = 0;
   B.slots = Array.from({length:5},()=>[]);
-  B.hand = Array.from({length:5},rand);
-  const converter = [...actors].find(id=>units[id].a === 'パネル変換');
-  if (converter !== undefined) B.hand[0] = units[converter].e;
+  if (hit > 0) {
+    B.hand = Array.from({length:5},rand);
+    const converter = [...actors].find(id=>units[id].a === 'パネル変換');
+    if (converter !== undefined) B.hand[0] = units[converter].e;
+  }
   selected = null;
   renderBattle(effect);
 }
@@ -2022,6 +2013,10 @@ async function finish(win, effect, turnResolved = false) {
     battle.intermission = true;
     battleEffects.play(main,effect);
     renderRaidIntermission();
+    const reduced = effectControl.checked || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    battle.waveTimer = setTimeout(() => {
+      if (B === battle && screen === 'battle' && battle.intermission) nextRaidWave();
+    }, reduced ? 0 : 680);
     return;
   }
   const expanded = battle.mode === 'normal' && battle.n > legacyNormalLimit;

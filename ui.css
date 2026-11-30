@@ -1223,3 +1223,15 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 }
 .battle-board .panel .sigil { position: static; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .battle-board .panel small { position: static; background: none; }
+
+.result-screen:has(#wave-title) .result-card {
+  animation: wave-departure 680ms ease-in both;
+}
+@keyframes wave-departure {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); opacity: .45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-screen:has(#wave-title) .result-card { animation: none; }
+}
+.reduce-effects .result-screen:has(#wave-title) .result-card { animation: none; }
