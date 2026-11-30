@@ -1,0 +1,11 @@
+front-1: art/raids/valgas.webp
+front-2: art/raids/valgas-phase-2.webp
+front-3: art/raids/valgas-phase-3.webp
+front-4: art-direction/reviews/task-046/hatchling-original.png
+front-5: art-direction/reviews/task-046/gate-guardian-original.png
+front-6: art-direction/reviews/task-046/armoured-beast-original.png
+bg: art/raids/valgas.webp
+depth-1: art-direction/reviews/task-046/hatchling-original.png
+depth-2: art-direction/reviews/task-046/gate-guardian-original.png
+depth-3: art-direction/reviews/task-046/armoured-beast-original.png
+depth-4: art-direction/reviews/task-046/armoured-beast-original.png
