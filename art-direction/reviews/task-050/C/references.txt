@@ -1,0 +1,6 @@
+38: 1. art/featured/rex.webp | 2. art/featured/zero.webp
+42: 1. art/featured/zero.webp | 2. art/featured/ceres.webp
+46: 1. art/featured/sylphy.webp | 2. art/featured/ignis.webp
+50: 1. art/featured/aster.webp | 2. art/featured/ceres.webp
+54: 1. art/featured/vera.webp | 2. art/featured/ceres.webp
+58: 1. art/featured/rex.webp | 2. art/featured/aster.webp
