@@ -1,16 +1,19 @@
-const cacheName = 'astral-v0130-test';
+const cacheName = 'astral-v0131-test';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.30-test',
+  'ui.css?v=0.1.31-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.30-test',
-  'portrait-motion.js?v=0.1.30-test',
+  'battle-effects.js?v=0.1.31-test',
+  'portrait-motion.js?v=0.1.31-test',
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
   'art/raids/valgas.webp',
   'art/raids/valgas-phase-2.webp',
   'art/raids/valgas-phase-3.webp',
+  'art/raids/hatchling.webp',
+  'art/raids/armoured-beast.webp',
+  'art/raids/gate-guardian.webp',
   ...Array.from({ length: 7 }, (_, i) => `art/panels/${i}.webp`),
   ...['ignis', 'ceres', 'sylphy', 'aster', 'noctis', 'zero', 'vera', 'rex', 'guardian'].map(name => `art/featured/${name}.webp`),
   ...Array.from({ length: 30 }, (_, i) => `art/units/${i}.webp`),

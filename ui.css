@@ -1003,15 +1003,15 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   pointer-events: none;
 }
 
-.valgas-art { position: absolute; inset: 0; pointer-events: none; }
-.valgas-loaded::before {
+.valgas-art, .raid-vanguard { position: absolute; inset: 0; pointer-events: none; }
+.valgas-loaded::before, .vanguard-loaded::before {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(#140d18ac, #140d18ac), var(--valgas-banner) center / cover;
+  background: linear-gradient(#140d18ac, #140d18ac), var(--raid-banner) center / cover;
   filter: blur(7px);
 }
-.raid-enemy-art .valgas-variant {
+.raid-enemy-art .valgas-variant, .raid-vanguard img {
   height: auto;
   max-height: 100%;
   aspect-ratio: 1.62;
@@ -1019,7 +1019,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   object-position: center 49%;
   visibility: hidden;
 }
-.valgas-loaded .valgas-variant { visibility: visible; }
+.valgas-loaded .valgas-variant, .vanguard-loaded img { visibility: visible; }
 .valgas-loaded .valgas-variant + img { visibility: hidden; }
 .valgas-reveal { animation: valgas-reveal 210ms ease-out both; }
 @keyframes valgas-reveal {
@@ -1029,3 +1029,19 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) {
   .valgas-reveal { animation: none; }
 }
+
+
+.vanguard-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  color: #ffe4c3;
+  background: radial-gradient(ellipse, #493044, #20172b 75%);
+  text-align: center;
+  font-size: 1rem;
+}
+.vanguard-fallback small { visibility: hidden; }
+.raid-vanguard:has(img[hidden]) .vanguard-fallback small { visibility: visible; }
+.vanguard-loaded .vanguard-fallback { display: none; }
