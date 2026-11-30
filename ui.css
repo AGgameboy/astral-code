@@ -1002,3 +1002,30 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   height: 100%;
   pointer-events: none;
 }
+
+.valgas-art { position: absolute; inset: 0; pointer-events: none; }
+.valgas-loaded::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(#140d18ac, #140d18ac), var(--valgas-banner) center / cover;
+  filter: blur(7px);
+}
+.raid-enemy-art .valgas-variant {
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 1.62;
+  margin-block: auto;
+  object-position: center 49%;
+  visibility: hidden;
+}
+.valgas-loaded .valgas-variant { visibility: visible; }
+.valgas-loaded .valgas-variant + img { visibility: hidden; }
+.valgas-reveal { animation: valgas-reveal 210ms ease-out both; }
+@keyframes valgas-reveal {
+  from { opacity: .68; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valgas-reveal { animation: none; }
+}

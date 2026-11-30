@@ -416,3 +416,13 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 320/390pxで配置40/40・拒否50/50、5秒、長押し、リキャスト、連戦、第三形態、旧セーブ、単発・10連・復帰と召喚排他を確認。初獲得試験では抽選乱数の呼び出し2回を確認。0.1.28-test→0.1.29-testのキャッシュ移行も確認。WebKit・iPhone実機・長時間のバッテリー負荷は未検証。
 - 30体への展開費用の概算は、既存大型絵が利用可能な1体につきマスク作成と2幅の確認で30〜60分。全30体なら15〜30時間相当で、今回は上限の見積もりに大型絵の追加制作を含めていない。現行の大型絵は8体分。残り22体には採用済みの高解像度原本の有無を確認する必要がある。髪・布を輪郭から独立させるなら、作者提供の透過レイヤー、重なりを隠さないキャラ下地・背景、瞬き用の目パーツ、輪郭と重なりの検証が別途必要。展開・公開は未実施。TASK-043の絶級代替31/36と神級中間36/36の難度課題は後続に保持した。
 - [イグニス静止比較](art-direction/reviews/task-044/compare-3.png)・[連続4フレーム](art-direction/reviews/task-044/motion-3.gif)／[アステル静止比較](art-direction/reviews/task-044/compare-15.png)・[連続4フレーム](art-direction/reviews/task-044/motion-15.gif)／[初獲得320px](art-direction/reviews/task-044/summon-320.png)・[390px](art-direction/reviews/task-044/summon-390.png)。
+
+## TASK-045 — ヴァルガス形態別イラスト制作・切替試験
+
+- 試験版0.1.30-test。現行の第一形態 `art/raids/valgas.webp`（741×768、204,440バイト）とTASK-033原本を照合。画像生成機能を確認し、第二形態1回、第三形態1回、計2回。再生成・追加生成0回。第二は現行の自作画像を実画像入力、第三は現行自作画像と新しい第二形態原本を順に実画像入力。第三者素材の入力・掲載なし。
+- 第二は左へ身を乗り出す姿勢で、橙色の胸部三条と翼の付け根の発光を強調。第三は正面で、黒い層状肩装甲を突き出し、三条を白熱した臨界核に集約。両方とも長い吻、黒い湾曲した節角2本、翼膜、熔岩の亀裂が読める。角の鎖は第二には見えるが、第三には目立つ描写がない。320pxでは上下、390pxでは翼端が部分的に画角外になる。390pxの初回確認で上下の余白が目立ったため、顔と角が残る範囲で表示範囲を調整した。
+- 第二・第三の原本は各1903×826、3,173,062／3,044,891バイト。生成ツール出力とバイト一致。配信用WebPは各1280×556、253,830／251,534バイト。確認JPEGは各1024×445、198,326／198,413バイト、三形態比較は1024×230、104,508バイト。第一形態の原本・配信用素材は上書きしていない。
+- HP50%以下で第二、神級・絶級の最終戦の20%以下で第三。連戦・再挑戦で画像状態を初期化。切替中は第一形態を残し、候補のロード成功で切替。候補ロードを強制失敗させた場合も第一形態が表示され、次の挑戦で再取得できた。切替は候補表示ごとの短いフェードで、演出軽減時は即時。HP・攻撃間隔・報酬・操作時間は維持。
+- 320×568・390×844のChromiumで50%/20%境界、一撃で両閾値を通過、撃破、超級では第三を表示しないこと、各形態の実画面、再挑戦、連戦、ロード失敗、演出軽減、封印・障壁、長押し、リキャスト、旧セーブ、単発・10連、召喚排他を確認。配置成功は各幅40/40、拒否50/50。図鑑・初獲得の2.5Dと静止フォールバックも再確認。サービスワーカー0.1.29-test→0.1.30-testで両WebPの事前取得を確認。実機・WebKitは未検証。TASK-044の実機性能とTASK-043の難度課題は後続に保持。
+- 成果物：[第二原本](art-direction/reviews/task-045/phase-2-original.png)・[第二JPEG](art-direction/reviews/task-045/phase-2-preview.jpg)・[第二プロンプト全文](art-direction/reviews/task-045/prompt-phase-2.txt)／[第三原本](art-direction/reviews/task-045/phase-3-original.png)・[第三JPEG](art-direction/reviews/task-045/phase-3-preview.jpg)・[第三プロンプト全文](art-direction/reviews/task-045/prompt-phase-3.txt)／[三形態比較](art-direction/reviews/task-045/comparison.jpg)・[参照ファイル名と順序](art-direction/reviews/task-045/references.txt)。
+- 戦闘画面：[320px第一](art-direction/reviews/task-045/battle-320-1.png)・[第二](art-direction/reviews/task-045/battle-320-2.png)・[第三](art-direction/reviews/task-045/battle-320-3.png)／[390px第一](art-direction/reviews/task-045/battle-390-1.png)・[第二](art-direction/reviews/task-045/battle-390-2.png)・[第三](art-direction/reviews/task-045/battle-390-3.png)。AG画風承認待ち。共有試験版のみでmain反映・正式採用・正式公開なし。
