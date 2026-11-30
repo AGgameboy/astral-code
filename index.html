@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.36-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.37-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.36-test"></script><script src="portrait-motion.js?v=0.1.36-test"></script><script src="roster-expansion.js?v=0.1.36-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.37-test"></script><script src="portrait-motion.js?v=0.1.37-test"></script><script src="roster-expansion.js?v=0.1.37-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -99,6 +99,7 @@ function loadSave() {
     savedSnapshot = localStorage.getItem(activeSaveKey());
     const state = JSON.parse(savedSnapshot) ||
       (testMode && JSON.parse(localStorage.getItem(saveKeys[player]))) || fresh();
+    state.materials = state.materials ?? {};
     state.party = Array.from({length:5}, (_, slot) => state.party[slot] ?? null);
     return state;
   } catch { return fresh(); }
@@ -171,7 +172,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.36-test';
+const VERSION = '0.1.37-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -576,47 +577,103 @@ function detail(id) {
   const list = main.querySelector('.character-list.scrolling');
   if (list) unitScroll = list.scrollTop;
   const u = units[id];
+  const level = S.levels[id] || 1;
   main.innerHTML = `<h2>${u.n}</h2>
     <div class="scrolling unit-detail">
       <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${u.hp}</p></div></div>
       ${u.limited ? '<p class="small">限定報酬候補。現時点では入手不可（通常召喚・天井対象外）。</p>' : ''}
+      ${S.owned[id] ? `<section class="unit-effects upgrade-box"><h3>ユニット強化</h3>
+        <p>所持 G ${S.gold}／${E[u.e]}属性鉱 ${materialCount(u.e)}／星塵 ${materialCount('dust')}</p>
+        ${level < 50 ? `<label>強化段階数 <input id="upgrade-steps" type="number" min="1" max="${50-level}" step="1" value="1" oninput="renderUpgrade(${id})"></label>
+          <p id="upgrade-cost" aria-live="polite"></p>
+          <button id="upgrade-confirm" onclick="upgrade(${id},$('upgrade-steps').valueAsNumber)">強化する</button>` : '<p>Lv50上限に到達</p>'}
+        <button onclick="openGather(${u.e})">素材採取へ</button></section>` : ''}
       ${unitEffects(u)}
     </div>
-    <div class="detail-actions"><button ${!S.owned[id] ? 'disabled' : ''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
+    <div class="detail-actions"><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
+  if ($('upgrade-steps')) renderUpgrade(id);
   portraitMotion.mount(main);
 }
-function power(u){return u.atk+((S.levels[u.id]||1)-1)*12}function upgrade(id){if(S.gold<200)return alert('ゴールド不足');if((S.levels[id]||1)>=50)return;S.gold-=200;S.levels[id]=(S.levels[id]||1)+1;save();renderHeader();detail(id)}function commitSummon(next) {
+function power(u) { return u.atk + ((S.levels[u.id] || 1) - 1) * 12; }
+function materialCount(key) { return S.materials?.[key] ?? 0; }
+function upgradeCost(start, steps) {
+  let ore = 0, dust = 0;
+  for (let level = start + 1; level <= start + steps; level++) {
+    if (level <= 20) ore++;
+    else if (level <= 35) { ore += 2; dust++; }
+    else { ore += 3; dust += 2; }
+  }
+  return {gold:200 * steps, ore, dust};
+}
+function upgradeStatus(unit, steps) {
+  const level = S.levels[unit.id] || 1;
+  if (!S.owned[unit.id] || !Number.isInteger(steps) || steps < 1 || level + steps > 50) return null;
+  const cost = upgradeCost(level, steps);
+  const missing = [
+    ['ゴールド',cost.gold - S.gold],
+    [E[unit.e] + '属性鉱',cost.ore - materialCount(unit.e)],
+    ['星塵',cost.dust - materialCount('dust')],
+  ].filter(([,n]) => n > 0);
+  return {cost,missing,level};
+}
+function renderUpgrade(id) {
+  const unit = units[id];
+  const steps = $('upgrade-steps').valueAsNumber;
+  const status = upgradeStatus(unit,steps);
+  $('upgrade-confirm').disabled = !status || Boolean(status.missing.length);
+  if (!status) {
+    $('upgrade-cost').textContent = '強化できる段階数を入力してください。';
+    return;
+  }
+  const {cost,missing} = status;
+  const shortage = missing.length ? ' · 不足 ' + missing.map(([key,n]) => key + ' ' + n).join('、') : '';
+  $('upgrade-cost').textContent = `G ${cost.gold}／${E[unit.e]}属性鉱 ${cost.ore}／星塵 ${cost.dust}${shortage}`;
+}
+function upgrade(id,steps = 1) {
+  if (!upgradeStatus(units[id],steps)) return;
+  return withSaveLock(() => {
+    const status = upgradeStatus(units[id],steps);
+    if (!status || status.missing.length) return;
+    const {cost,level} = status, element = units[id].e;
+    const next = {...S, gold:S.gold-cost.gold, levels:{...S.levels,[id]:level+steps},
+      materials:{...S.materials,[element]:materialCount(element)-cost.ore,dust:materialCount('dust')-cost.dust}};
+    if (!commitSave(next)) return;
+    renderHeader();
+    detail(id);
+  },'強化');
+}
+function commitSave(next) {
   if (!writeSave(next)) return false;
   S = next;
   return true;
 }
-let summonBusy = false;
-async function withSummonLock(action) {
-  if (summonBusy) return;
+let saveBusy = false;
+async function withSaveLock(action,operation = '召喚') {
+  if (saveBusy) return;
   if (!navigator.locks) {
-    alert('このブラウザでは召喚セーブの排他制御を利用できません。');
+    alert(`このブラウザでは${operation}セーブの排他制御を利用できません。`);
     return;
   }
   const key = activeSaveKey(), state = S, expectedScreen = screen;
-  summonBusy = true;
+  saveBusy = true;
   try {
     await navigator.locks.request(`astral-summon:${key}`, {ifAvailable:true}, lock => {
       if (key !== activeSaveKey() || state !== S || expectedScreen !== screen) return;
       if (!lock || localStorage.getItem(key) !== savedSnapshot) {
-        alert('別のタブで召喚中か、セーブが更新されています。再読み込みしてから操作してください。');
+        alert('別のタブで保存中か、セーブが更新されています。再読み込みしてから操作してください。');
         return;
       }
       action();
     });
   } catch {
-    alert('召喚セーブを確認できませんでした。ブラウザの保存設定を確認してください。');
+    alert(`${operation}セーブを確認できませんでした。ブラウザの保存設定を確認してください。`);
   } finally {
-    summonBusy = false;
+    saveBusy = false;
   }
 }
 function pull(count) {
   if (screen !== 'gacha' || S.summon || ![1, 10].includes(count)) return;
-  return withSummonLock(() => {
+  return withSaveLock(() => {
     if (S.gem < count * 100) return alert('石が不足しています');
     const next = {...S, gem:S.gem - count * 100, owned:{...S.owned}};
     next.summon = Array.from({length:count}, () => {
@@ -629,7 +686,7 @@ function pull(count) {
       next.owned[id] = (next.owned[id] || 0) + 1;
       return {id, first, opened:false};
     });
-    if (commitSummon(next)) go('summon-result');
+    if (commitSave(next)) go('summon-result');
   });
 }
 function renderSummonResults() {
@@ -667,10 +724,10 @@ function showSummonIdentity(index) {
   if (screen !== 'summon-result' || !item) return;
   if (item.opened) return showOpenedSummon(index, item);
   const dialog = $('unit-info');
-  return withSummonLock(() => {
+  return withSaveLock(() => {
     if (!dialog.open) return;
     const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
-    if (!commitSummon({...S, summon})) return;
+    if (!commitSave({...S, summon})) return;
     renderSummonResults();
     showOpenedSummon(index, item);
   });
@@ -694,18 +751,18 @@ function showOpenedSummon(index, item) {
 }
 function openAllSummons() {
   if (screen !== 'summon-result' || !S.summon?.some(item => !item.opened) || $('unit-info').open) return;
-  return withSummonLock(() => {
+  return withSaveLock(() => {
     if ($('unit-info').open) return;
     const summon = S.summon.map(item => ({...item, opened:true}));
-    if (commitSummon({...S, summon})) renderSummonResults();
+    if (commitSave({...S, summon})) renderSummonResults();
   });
 }
 function finishSummon() {
   if (screen !== 'summon-result' || !S.summon || S.summon.some(item => !item.opened)) return;
-  return withSummonLock(() => {
+  return withSaveLock(() => {
     const next = {...S};
     delete next.summon;
-    if (commitSummon(next)) go('gacha');
+    if (commitSave(next)) go('gacha');
   });
 }
 function rand(){return Math.floor(Math.random()*7)}
@@ -783,10 +840,42 @@ function raidWaves(n) {
   }, 5.2 * .45 * progress, 2.7 * progress));
   return [...vanguard, raidBossFor(n)];
 }
+const gatherTiers = [
+  {label:'初級',unlock:5,waves:[[520,110,3]],ore:2,dust:1,gold:180},
+  {label:'中級',unlock:20,waves:[[1800,230,3],[3150,350,3]],ore:3,dust:2,gold:300},
+  {label:'上級',unlock:40,waves:[[3300,340,3],[4800,450,2],[6800,570,2]],ore:5,dust:3,gold:550},
+];
+let gatherElement = 0;
+function gatherWaves(tier, element) {
+  return tier.waves.map(([hp,hit,interval],index) => {
+    const art = (element + index * 2) % 6;
+    return {hp,hit,interval,element:art,art,title:enemyNames[art]};
+  });
+}
+function openGather(element) {
+  gatherElement = element;
+  questMode = 'gather';
+  go('stage');
+}
+function selectGatherElement(element) {
+  if (!Number.isInteger(element) || element < 0 || element > 5) return;
+  gatherElement = element;
+  renderQuests();
+}
+function renderGatherQuests() {
+  return `<div class="gather-inventory"><p>素材所持　星塵 ${materialCount('dust')}</p>
+    <div class="gather-elements" aria-label="採取する属性鉱">${E.slice(0,6).map((label,element)=>
+      `<button aria-pressed="${element === gatherElement}" onclick="selectGatherElement(${element})">${label}鉱 ${materialCount(element)}</button>`).join('')}</div></div>
+    <div class="quest-list scrolling">${gatherTiers.map((tier,i)=>`<button class="quest gather-quest" ${S.stage < tier.unlock ? 'disabled' : ''}
+      onclick="start(${i+1},'gather')">${elementIcon(gatherElement)}<span><b>${tier.label} · 全${tier.waves.length}戦</b>
+      <small>ノーマル STAGE ${tier.unlock} 到達 · 無料</small>
+      <small>勝利　${E[gatherElement]}鉱+${tier.ore}／星塵+${tier.dust}／G ${tier.gold}</small></span></button>`).join('')}</div>`;
+}
 let questMode = 'normal';
 function questFor(n, mode) {
   if (!Number.isInteger(n) || n < 1) return null;
   if (mode === 'raid') return raidBossFor(n);
+  if (mode === 'gather') return gatherTiers[n-1];
   if (mode === 'event') {
     const quest = eventQuests[n - 1];
     const progress = (n - 1) / (eventQuests.length - 1);
@@ -809,6 +898,7 @@ function raidFrontier() {
   return Math.min(raidQuests.length, (S.raidCleared || 0) + 1);
 }
 function canStart(n, mode) {
+  if (mode === 'gather') return Boolean(gatherTiers[n-1] && S.stage >= gatherTiers[n-1].unlock);
   if (mode === 'raid') return S.stage >= 5 && n <= raidFrontier();
   if (mode === 'event') return S.stage >= 5 && n <= eventFrontier();
   return n <= S.stage;
@@ -856,16 +946,17 @@ function renderQuests() {
     <button aria-pressed="${mode === 'normal'}" onclick="selectQuestMode('normal')">ノーマル</button>
     <button aria-pressed="${mode === 'event'}" onclick="selectQuestMode('event')">イベント</button>
     <button aria-pressed="${mode === 'raid'}" onclick="selectQuestMode('raid')">降臨試験</button>
-    </div><p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
+    <button aria-pressed="${mode === 'gather'}" onclick="selectQuestMode('gather')">素材採取</button>
+    </div>${mode === 'gather' ? renderGatherQuests() : `<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
     <div class="quest-list scrolling">${Array.from({length:limit},(_,i)=>{
       const n = i + 1, q = questFor(n, mode);
       const label = q.rank || `${mode === 'event' ? 'EVENT' : 'STAGE'} ${n}${(mode === 'event' ? n === limit : n % 5 === 0) ? '　BOSS' : ''}`;
       return `<button class="quest" ${n > unlocked ? 'disabled' : ''} onclick="start(${n},'${mode}')">
         ${questArt(q)}<span><b>${label}</b>
         <small>${q.title}${mode === 'raid' ? ` · 全${raidApproaches[i].length + 1}戦` : ''}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}</span></button>`;
-    }).join('')}</div>`;
+    }).join('')}</div>`}`;
   const list = main.querySelector('.quest-list');
-  if (unlocked > 4) list.scrollTop = list.children[unlocked - 1].offsetTop;
+  if (mode !== 'gather' && unlocked > 4) list.scrollTop = list.children[unlocked - 1].offsetTop;
 }
 function selectQuestMode(mode) {
   questMode = mode;
@@ -883,8 +974,11 @@ function start(n, mode = questMode) {
   main.className = 'battle-screen';
   const leader = leaderFor(S.party);
   const max = partyMaxHp(S.party,leader);
-  const waves = mode === 'raid' ? raidWaves(n) : [quest];
+  const waves = mode === 'raid' ? raidWaves(n) : mode === 'gather' ? gatherWaves(quest,gatherElement) : [quest];
   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
+  if (mode === 'gather') {
+    B.gather = {element:gatherElement,tier:quest,key:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')};
+  }
   loadWave();
   renderBattle();
 }
@@ -911,8 +1005,8 @@ function nextRaidWave() {
   renderBattle();
 }
 function leaveRaid() {
-  if (B?.mode === 'raid' && (B.intermission || B.paused) &&
-      window.confirm('この挑戦の進行を破棄して降臨一覧へ戻りますか？')) go('stage');
+  if (['raid','gather'].includes(B?.mode) && (B.intermission || B.paused) &&
+      window.confirm('この挑戦の進行を破棄してクエスト一覧へ戻りますか？')) go('stage');
 }
 function renderRaidIntermission() {
   const next = B.waves[B.wave + 1];
@@ -1012,7 +1106,7 @@ function renderBattle(effect = {}) {
   renderHeader();
   const remaining = B.end ? Math.max(0, (B.paused ? B.remaining : B.end - performance.now()) / 1000) : turnSeconds();
   const enemy = B.quest.title;
-  const arenaLabel = B.mode === 'raid'
+  const arenaLabel = B.gather ? `採取・${B.gather.tier.label} ${B.wave + 1}/${B.waves.length}` : B.mode === 'raid'
     ? `${B.waves.at(-1).rank} · 戦闘 ${B.wave + 1}/${B.waves.length}`
     : `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}`;
   main.innerHTML = `<section class="battle-arena">
@@ -1109,7 +1203,8 @@ function showGameSettings(inBattle) {
   dialog.classList.toggle('home-settings-menu', !inBattle);
   $('resume-battle').hidden = !inBattle;
   $('close-settings').hidden = inBattle;
-  $('leave-raid').hidden = !inBattle || B.mode !== 'raid';
+  $('leave-raid').hidden = !inBattle || !['raid','gather'].includes(B.mode);
+  $('leave-raid').textContent = B?.gather ? '採取を中断' : '降臨を中断';
   $('developer-settings').hidden = inBattle;
   $('developer-settings').open = !inBattle && testMode;
   $('developer-pin').value = '';
@@ -1439,7 +1534,7 @@ function playBattleSounds(effect) {
 }
 const normalRewards = {gem:100,gold:150};
 const eventRewards = {gem:150,gold:300};
-function finish(win, effect, turnResolved = false) {
+async function finish(win, effect, turnResolved = false) {
   if (!B || B.finished) return;
   clearInterval(timer);
   clearDrag();
@@ -1447,17 +1542,26 @@ function finish(win, effect, turnResolved = false) {
   battle.finished = true;
   const isEvent = battle.mode === 'event';
   const isRaid = battle.mode === 'raid';
-  if (win && isRaid && battle.wave + 1 < battle.waves.length) {
+  if (win && (isRaid || battle.gather) && battle.wave + 1 < battle.waves.length) {
     if (turnResolved) battle.turn++;
     battle.intermission = true;
     battleEffects.play(main,effect);
     renderRaidIntermission();
     return;
   }
-  const rewards = isRaid ? null : isEvent ? eventRewards : normalRewards;
+  const rewards = isRaid || battle.gather ? null : isEvent ? eventRewards : normalRewards;
   const frontier = () => isRaid ? raidFrontier() : isEvent ? eventFrontier() : S.stage;
   const before = frontier();
-  if (win) {
+  if (win && battle.gather) {
+    const {key,element,tier} = battle.gather;
+    await withSaveLock(() => {
+      if (B !== battle || S.lastGatherReceipt === key) return;
+      const next = {...S, gold:S.gold+tier.gold, lastGatherReceipt:key,
+        materials:{...S.materials,[element]:materialCount(element)+tier.ore,dust:materialCount('dust')+tier.dust}};
+      battle.gatherRewardSaved = commitSave(next);
+    },'採取');
+    if (B !== battle) return;
+  } else if (win) {
     if (rewards) {
       S.gem += rewards.gem;
       S.gold += rewards.gold;
@@ -1483,21 +1587,24 @@ function finish(win, effect, turnResolved = false) {
 }
 function renderBattleResult(battle, win, unlockedNext, rewards) {
   const nextStage = battle.n + 1;
-  const canAdvance = win && questFor(nextStage,battle.mode) && canStart(nextStage,battle.mode);
+  const canAdvance = win && !battle.gather && questFor(nextStage,battle.mode) && canStart(nextStage,battle.mode);
   const prefix = battle.mode === 'event' ? 'EVENT' : 'STAGE';
   main.innerHTML = `<section class="result-card ${win ? 'result-victory' : 'result-defeat'} scrolling" aria-labelledby="result-title">
     <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
     <p class="result-stage">${battle.mode === 'raid' ? `${battle.waves.at(-1).rank} · 戦闘 ${battle.wave + 1}/${battle.waves.length}` : `${prefix} ${battle.n}`}　${battle.quest.title}</p>
     <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
     <div class="result-roster" aria-label="出撃ユニット">${activeParty().map(id => art(units[id])).join('')}</div>
-    ${win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
+    ${win && battle.gather ? (battle.gatherRewardSaved
+      ? `<p>獲得　${E[battle.gather.element]}鉱+${battle.gather.tier.ore}／星塵+${battle.gather.tier.dust}／G ${battle.gather.tier.gold}</p>`
+      : '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>')
+      : win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
       <div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>
       <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
     </div>` : '<p>降臨試験のクリアを記録しました。</p>') : '<p>編成を見直して、もう一度挑戦できます。</p>'}
     ${unlockedNext ? `<p class="result-unlocked">${questFor(nextStage,battle.mode)?.rank || `${prefix} ${nextStage}`} 解放</p>` : ''}
   </section>
   <div class="detail-actions result-actions">
-    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage},'${battle.mode}')">次のステージへ</button>` : !win ? `<button class="primary-action" onclick="start(${battle.n},'${battle.mode}')">再挑戦</button>` : ''}
+    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage},'${battle.mode}')">次のステージへ</button>` : !win || battle.gather ? `<button class="primary-action" onclick="start(${battle.n},'${battle.mode}')">再挑戦</button>` : ''}
     <button onclick="go('stage')">クエスト一覧へ</button>
   </div>`;
 }

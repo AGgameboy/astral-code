@@ -1,13 +1,13 @@
-importScripts('roster-expansion.js?v=0.1.36-test');
-const cacheName = 'astral-v0136-test';
+importScripts('roster-expansion.js?v=0.1.37-test');
+const cacheName = 'astral-v0137-test';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.36-test',
+  'ui.css?v=0.1.37-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.36-test',
-  'portrait-motion.js?v=0.1.36-test',
+  'battle-effects.js?v=0.1.37-test',
+  'portrait-motion.js?v=0.1.37-test',
   'manifest.json',
-  'roster-expansion.js?v=0.1.36-test',
+  'roster-expansion.js?v=0.1.37-test',
   ...rosterExpansion.flatMap(({id}) => [`art/units/${id}.webp`, `art/featured/unit-${id}.webp`]),
   'icon-192.png',
   'icon-512.png',

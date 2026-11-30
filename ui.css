@@ -1045,3 +1045,11 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .vanguard-fallback small { visibility: hidden; }
 .raid-vanguard:has(img[hidden]) .vanguard-fallback small { visibility: visible; }
 .vanguard-loaded .vanguard-fallback { display: none; }
+
+.quest-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.quest-tabs button { font-size: .8rem; }
+.gather-inventory { padding-block: 4px; }
+.gather-elements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.gather-elements button[aria-pressed="true"] { border-color: var(--gold); color: #ffe4ad; }
+.gather-quest > img { width: 42px; height: 42px; object-fit: contain; }
+.upgrade-box input { width: 5em; font: inherit; }
