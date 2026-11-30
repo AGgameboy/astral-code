@@ -1,0 +1,38 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "atomicCopyRevision": 1,
+    "bothPlayerSlots": true,
+    "noOverwrite": true,
+    "workerInterruptedAndRecovered": true,
+    "serverFailureFallback": true,
+    "browserOfflineReload": true,
+    "oldSavesAndCachesIntact": true,
+    "preserved058Sibling": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "atomicCopyRevision": 1,
+    "bothPlayerSlots": true,
+    "noOverwrite": true,
+    "workerInterruptedAndRecovered": true,
+    "serverFailureFallback": true,
+    "browserOfflineReload": true,
+    "oldSavesAndCachesIntact": true,
+    "preserved058Sibling": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "atomicCopyRevision": 1,
+    "bothPlayerSlots": true,
+    "noOverwrite": true,
+    "workerInterruptedAndRecovered": true,
+    "serverFailureFallback": true,
+    "browserOfflineReload": true,
+    "oldSavesAndCachesIntact": true,
+    "preserved058Sibling": true
+  }
+]

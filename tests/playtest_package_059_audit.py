@@ -13,6 +13,9 @@ from playwright.sync_api import sync_playwright
 
 site, report = map(Path,sys.argv[1:3])
 engine = sys.argv[3] if len(sys.argv)>3 else 'chromium'
+version = sys.argv[4] if len(sys.argv)>4 else '058'
+release = f'0.1.{int(version)}-test'
+preview_path = f'/astral-code/playtest-{version}/'
 blocked = set()
 
 class Handler(SimpleHTTPRequestHandler):
@@ -34,7 +37,7 @@ server=Server(('127.0.0.1',0),partial(Handler,directory=site))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/astral-code/'
 old_url=base+'playtest-057s/'
-new_url=base+'playtest-058/'
+new_url=base+f'playtest-{version}/'
 results=[]
 
 def ready(page,suffix):
@@ -76,9 +79,16 @@ with sync_playwright() as p:
         second=old.evaluate("saveStore.read('astral057sSave.player2')")
         original=old.evaluate('saveStore.read(activeSaveKey())')
         mirror=old.evaluate("localStorage.getItem('astral057sSave')")
+        sibling = None
+        if version == '060':
+            sibling = context.new_page()
+            sibling.goto(base+'playtest-058/')
+            ready(sibling,'0.1.58-test')
+            assert sibling.evaluate("async()=>{await saveReady;return commitSave({...S,gem:3578})}")
+            sibling_save = sibling.evaluate('saveStore.read(activeSaveKey())')
         for page in (new,rival):
             page.goto(new_url)
-            ready(page,'0.1.58-test')
+            ready(page,release)
             assert page.evaluate("async()=>{await saveReady;return S.gem===3000&&!S.summon}")
             assert page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")==new_url
             page.locator('.home-settings').click()
@@ -107,20 +117,20 @@ with sync_playwright() as p:
         new.locator('.player-picker').select_option('0')
         assert new.evaluate("async()=>{await saveReady;return player===0&&S.gem===4675}")
 
-        blocked.add('/astral-code/playtest-058/raid-assets.js')
+        blocked.add(preview_path+'raid-assets.js')
         with new.expect_console_message(predicate=lambda message:'Service worker registration failed' in message.text,timeout=60000):
             new.goto(new_url+'?raidDelivery=lazy')
-        ready(new,'0.1.58-test')
+        ready(new,release)
         assert new.evaluate("async()=>{await saveReady;return S.gem===4675}")
         blocked.clear()
         new.reload()
         ready(new,'raidDelivery=lazy')
-        blocked.add('/astral-code/playtest-058/')
+        blocked.add(preview_path)
         new.reload()
         assert new.evaluate("async()=>{await saveReady;return S.gem===4675}")
         blocked.clear()
         new.goto(new_url+'?raidDelivery=eager')
-        ready(new,'0.1.58-test')
+        ready(new,release)
         if engine=='chromium':
             context.set_offline(True)
             new.reload()
@@ -145,6 +155,11 @@ with sync_playwright() as p:
             (await (await caches.open('astral-v0120')).match('/prod-marker')).ok&&
             (await (await caches.open('astral-preview057s-v0157-test')).match('/old-marker')).ok;
         }""")
+        if sibling:
+            sibling.reload()
+            sibling.evaluate('saveReady')
+            assert sibling.evaluate('saveStore.read(activeSaveKey())') == sibling_save
+            assert sibling.evaluate("caches.has('astral-preview058-v0158-test')")
         if engine=='chromium':
             captures=[]
             for page in (old,new):
@@ -157,7 +172,7 @@ with sync_playwright() as p:
             frame.save(report/f'compare-{width}.jpg',quality=82,optimize=True)
         results.append({'width':width,'height':height,'atomicCopyRevision':1,'bothPlayerSlots':True,'noOverwrite':True,
                         'workerInterruptedAndRecovered':True,'serverFailureFallback':True,
-                        'browserOfflineReload':engine=='chromium','oldSavesAndCachesIntact':True})
+                        'browserOfflineReload':engine=='chromium','oldSavesAndCachesIntact':True,'preserved058Sibling':bool(sibling)})
         context.close()
         print('PASS',engine,width,'copy, concurrent import, worker interruption, offline fallback and rollback',flush=True)
     browser.close()

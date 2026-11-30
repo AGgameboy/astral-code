@@ -61,8 +61,10 @@ FRAMES = """async () => {
 }"""
 
 
-def run(origin,version,reduced,duration,output):
+def run(origin,version,reduced,duration,output, *, audio=False, trial=False, repeat=1):
     label=f'{version}-'+('low' if reduced else 'normal')
+    if trial:
+        label += f'-audio{int(audio)}-r{repeat}'
     filename=output/(label+'.jsonl')
     network=Counter()
     phases=Counter()
@@ -93,6 +95,16 @@ def run(origin,version,reduced,duration,output):
             if frames:
                 row['frames']=page.evaluate(FRAMES)
             report.write(json.dumps(row)+'\n')
+        if trial:
+            # Activate through an actual input gesture in both audio conditions.
+            if not audio:
+                page.evaluate("()=>{ for (const id of ['music-volume','effects-volume']) { "
+                              "const input = document.getElementById(id); input.value=0; "
+                              "input.dispatchEvent(new Event('input')); } }")
+            page.locator('.home-settings').tap()
+            page.locator('#close-settings').tap()
+            page.evaluate("Math.random=(()=>{let seed=841;return()=>"
+                          "((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)})()")
         started=monotonic()
         sample('start',True)
         milestones=iter([m for m in (300,600,1200,1800) if m<duration]+[duration])
@@ -137,6 +149,8 @@ def run(origin,version,reduced,duration,output):
             turn+=1
             while deadline is not None and monotonic()-started>=deadline:
                 sample(f'{deadline}s',True)
+                if trial:
+                    print(label, f'{deadline}s', flush=True)
                 deadline=next(milestones,None)
         page.evaluate("go('home')")
         cover=context.new_page()
@@ -156,11 +170,26 @@ if __name__=='__main__':
     parser.add_argument('directory',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--seconds',type=int,default=1800)
+    parser.add_argument('--trial-060',action='store_true')
+    parser.add_argument('--audio',type=int,choices=(0,1),default=0)
+    parser.add_argument('--repeat',type=int,default=1)
+    parser.add_argument('--versions',nargs='+',default=['058','060'])
+    parser.add_argument('--modes',nargs='+',choices=('normal','low'),default=['normal','low'])
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=args.directory))
     Thread(target=server.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{server.server_port}'
+    if args.trial_060:
+        for repetition in range(1,args.repeat+1):
+            versions = args.versions if repetition % 2 else args.versions[::-1]
+            for mode in args.modes:
+                for version in versions:
+                    print('START',version,mode,'audio',args.audio,'run',repetition,flush=True)
+                    print('PASS',run(origin,version,mode=='low',args.seconds,args.output,
+                                     audio=bool(args.audio),trial=True,repeat=repetition),flush=True)
+        server.shutdown()
+        raise SystemExit
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures=[pool.submit(run,origin,v,low,args.seconds,args.output)
                  for v in ('057s','058') for low in (False,True)]

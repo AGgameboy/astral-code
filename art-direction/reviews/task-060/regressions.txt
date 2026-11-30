@@ -1,0 +1,34 @@
+060-final-ops-chromium.log
+PASS chromium 320 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+PASS chromium 390 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+PASS chromium 768 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+060-final-ops-webkit.log
+PASS webkit 320 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+PASS webkit 390 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+PASS webkit 768 P0 exchange/layout, P1 turn/wave/summon, P2 home/collection/growth
+060-final-package-chromium.log
+PASS chromium 320 copy, concurrent import, worker interruption, offline fallback and rollback
+PASS chromium 390 copy, concurrent import, worker interruption, offline fallback and rollback
+PASS chromium 768 copy, concurrent import, worker interruption, offline fallback and rollback
+060-final-package-webkit.log
+PASS webkit 320 copy, concurrent import, worker interruption, offline fallback and rollback
+PASS webkit 390 copy, concurrent import, worker interruption, offline fallback and rollback
+PASS webkit 768 copy, concurrent import, worker interruption, offline fallback and rollback
+060-reg-event_quests.log
+320 PASS themes, legacy repeat, all 54 first clears, reward lock, restart and exchange
+390 PASS themes, legacy repeat, all 54 first clears, reward lock, restart and exchange
+060-reg-evolution.log
+320 PASS legacy, pending, empty pool, first and duplicate, guarantees 5/4/3, rewards, quota, evolution, stale tab, max, codex and battle
+390 PASS legacy, pending, empty pool, first and duplicate, guarantees 5/4/3, rewards, quota, evolution, stale tab, max, codex and battle
+060-reg-normal_quests.log
+320 PASS chapter selector, old save, 105 first wins, rewards, duplicate, failed save, repeat, and all 150 stages reachable
+390 PASS chapter selector, old save, 105 first wins, rewards, duplicate, failed save, repeat, and all 150 stages reachable
+060-reg-raid_trials.log
+320 PASS all 72 definitions and clears, placeholder, phase and carryover, first/repeat, quota and stale tab
+390 PASS all 72 definitions and clears, placeholder, phase and carryover, first/repeat, quota and stale tab
+060-reg-save_migration.log
+320 PASS all legacy fields, migration race, aborted write, read error, old mirror, cache and restart
+390 PASS all legacy fields, migration race, aborted write, read error, old mirror, cache and restart
+060-reg-summon.log
+320px PASS: rank boundaries, visible rates, inventory, currency, pity and saved batch
+390px PASS: rank boundaries, visible rates, inventory, currency, pity and saved batch
