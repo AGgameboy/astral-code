@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.32-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.33-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.32-test"></script><script src="portrait-motion.js?v=0.1.32-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.33-test"></script><script src="portrait-motion.js?v=0.1.33-test"></script><script src="roster-expansion.js?v=0.1.33-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -51,6 +51,7 @@ units.push(
   {id:34, e:4, r:3, n:'宵渡りのネーヴ', a:'毒撃', atk:78, hp:265, skill:'宵灯のまどい'},
   {id:35, e:5, r:4, n:'測界機オルビス', a:'属性誘導', atk:112, hp:365, skill:'測界の照準'},
 );
+for (const unit of rosterExpansion) units[unit.id] = unit;
 // Trial classification by existing unit ID. Omitted IDs remain unclassified.
 const trialSpecies = {
   人間: [0,1,2,3,4,5,6,8,11,12,13,14,15,16,18,20,21,24,25,26,27],
@@ -59,6 +60,7 @@ const trialSpecies = {
 };
 const speciesByUnit = new Map(Object.entries(trialSpecies)
   .flatMap(([species, ids]) => ids.map(id => [id, species])));
+for (const unit of rosterExpansion) speciesByUnit.set(unit.id,unit.species);
 const speciesTiers = [0, 0, 5, 10, 15, 20];
 function speciesCounts(party) {
   const counts = new Map();
@@ -169,7 +171,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.32-test';
+const VERSION = '0.1.33-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -208,7 +210,7 @@ function elementIcon(e) {
 }
 const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
 function art(unit, featured = false) {
-  const featuredName = featuredPortraits[unit.id];
+  const featuredName = unit.kind ? `unit-${unit.id}` : featuredPortraits[unit.id];
   const src = featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
   return `<img class="portrait" src="${src}" alt="" draggable="false">`;
 }
@@ -248,7 +250,7 @@ function unitTraits(unit) {
 const summonRates = [
   {rank:6, rate:0.1}, {rank:5, rate:12}, {rank:4, rate:35}, {rank:3, rate:52.9},
 ];
-const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank)]));
+const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !unit.limited)]));
 function drawRank(chance) {
   let cumulative = 0;
   for (const {rank,rate} of summonRates) {
@@ -314,7 +316,7 @@ const leaderSkills = [
   ['宵灯の案内','element',10,4], ['測界の基準','species',11,'機械'],
 ];
 function leaderFor(party) {
-  const skill = leaderSkills[party[0]];
+  const skill = units[party[0]]?.leader ?? leaderSkills[party[0]];
   if (!skill) return null;
   const [,kind,,target] = skill;
   if (kind === 'mixed' && new Set(party.filter(id => id != null).map(id => units[id].e)).size < target) return null;
@@ -357,7 +359,7 @@ function renderParty() {
     return `${species} ${count}体：${bonus ? `通常攻撃 +${bonus}%` : '未発動'}`;
   });
   const leader = units[S.party[0]];
-  const skill = leader && leaderSkills[leader.id];
+  const skill = leader && (leader.leader ?? leaderSkills[leader.id]);
   main.innerHTML = `<h2>出撃編成</h2><div class="formation">${partyLabels.map((label,index) => {
     const unit = units[S.party[index]];
     return `<button class="rarity-card ${unit ? `rarity-${unit.r}` : ''}" ${unit ? `data-unit-info="${unit.id}"` : ''} aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">
@@ -452,7 +454,7 @@ function firstSkillTurn(unit) {
   return unit.a === '高速詠唱' ? 2 : 3;
 }
 function skillFor(unit) {
-  return skillKinds[unitSkillKinds[unit.id]];
+  return skillKinds[unit.kind ?? unitSkillKinds[unit.id]];
 }
 function skillRemaining(unit) {
   const usedAt = B.skillUsedAt[unit.id];
@@ -474,7 +476,7 @@ function unitEffects(unit) {
   const bonus = equipped ? speciesBonus(count) : 0;
   const synergy = !species ? '対象外' : !equipped ? '現在の編成外' :
     `${count}体・通常攻撃 +${bonus}%`;
-  const leader = leaderSkills[unit.id];
+  const leader = unit.leader ?? leaderSkills[unit.id];
   return `<dl class="unit-effects">
     <dt><span>種族</span> ${speciesLabel(unit)}</dt><dd>現在の編成：${synergy}。同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）。</dd>
     <dt><span>リーダースキル（試験）</span> ${leader[0]}</dt><dd>${leaderDescription(leader)}。現在の編成：${leaderStatus(unit.id)}。</dd>
@@ -577,6 +579,7 @@ function detail(id) {
   main.innerHTML = `<h2>${u.n}</h2>
     <div class="scrolling unit-detail">
       <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${u.hp}</p></div></div>
+      ${u.limited ? '<p class="small">限定報酬候補。現時点では入手不可（通常召喚・天井対象外）。</p>' : ''}
       ${unitEffects(u)}
     </div>
     <div class="detail-actions"><button ${!S.owned[id] ? 'disabled' : ''} onclick="upgrade(${id})">強化 G200</button><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
@@ -679,7 +682,7 @@ function showOpenedSummon(index, item) {
     <h2 id="unit-info-title">${unit.n}</h2>
     ${unitTraits(unit)}${item.first ? '<strong class="summon-new">NEW</strong>' : ''}
     ${detailPortrait(unit,item.first)}
-    ${item.first && !featuredPortraits[unit.id] ? '<p class="small">既存カード画像を拡大表示</p>' : ''}
+    ${item.first && !featuredPortraits[unit.id] && !unit.kind ? '<p class="small">既存カード画像を拡大表示</p>' : ''}
     <div class="summon-unit-effects">${unitEffects(unit)}</div></div>`;
   if (!dialog.open) dialog.showModal();
   else dialog.querySelector('button[autofocus]').focus();
@@ -996,7 +999,7 @@ function battleAlly(index, effect) {
   if (!unit) return `<span class="ally-empty" aria-label="${role} 空き">空き</span>`;
   const id = unit.id;
   const ready = !skillRemaining(unit) && !B.end && !B.paused && !B.finished;
-  const [x,y,scale] = faceCrops[id];
+  const [x,y,scale] = faceCrops[id] ?? [50,43,1.3];
   const remaining = skillRemaining(unit);
   return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}"
     onclick="active(${id})" aria-disabled="${!ready}" aria-label="${role} ${unit.n} ${E[unit.e]}属性 ${skillStatus(unit)}">

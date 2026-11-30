@@ -43,9 +43,16 @@ def audit():
                   }
                   return [...counts.values()];
                 }""") == [1, 120, 350, 529]
-                assert page.evaluate(
-                    "[6,5,4,3].map(rank=>summonPools.get(rank).length)"
-                ) == [9, 9, 10, 8]
+                expected_pool_size = page.evaluate("""() => {
+                  const limited = new Set([38,42,47,51,54,57]);
+                  for (const rank of [3,4,5,6]) {
+                    const actual = summonPools.get(rank).map(unit=>unit.id);
+                    const expected = units.filter(unit=>unit.r===rank && !limited.has(unit.id)).map(unit=>unit.id);
+                    if (JSON.stringify(actual)!==JSON.stringify(expected)) return 0;
+                  }
+                  return units.filter(unit=>!limited.has(unit.id)).length;
+                }""")
+                assert expected_pool_size >= 36
                 page.evaluate("go('gacha')")
                 for label in ("★6 0.1%", "★5 12%", "★4 35%", "★3 52.9%", "天井まで 100 回"):
                     assert label in page.locator("main").inner_text()
@@ -54,7 +61,7 @@ def audit():
                 assert [" ".join(label.split()) for label in headings] == [
                     "★6 0.1%", "★5 12%", "★4 35%", "★3 52.9%",
                 ]
-                assert page.locator(".summon-pool button").count() == 36
+                assert page.locator(".summon-pool button").count() == expected_pool_size
                 result = page.evaluate("""async () => {
                   const runs=[];
                   for (const [pity,roll,count] of [[98,.999,1],[99,.999,1],[35,0,1],[98,.999,10]]) {
