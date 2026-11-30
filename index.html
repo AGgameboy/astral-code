@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.41-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.42-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -32,7 +32,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.41-test"></script><script src="portrait-motion.js?v=0.1.41-test"></script><script src="roster-expansion.js?v=0.1.41-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.42-test"></script><script src="portrait-motion.js?v=0.1.42-test"></script><script src="roster-expansion.js?v=0.1.42-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -189,7 +189,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.41-test';
+const VERSION = '0.1.42-test';
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
@@ -929,6 +929,59 @@ const eventQuests = [
   {title:'影蝕の門', art:4, element:4, hp:3100, hit:420, interval:2},
   {title:'機神の覚醒', art:5, element:5, hp:4200, hit:480, interval:2},
 ];
+const eventGroups = [
+  {title:'旧イベント',end:6},
+  {title:'霧港の灯火',end:12,route:[1,0,4,1,5,3],hp:1800,hit:220},
+  {title:'風渡りの護送',end:18,route:[2,1,3,5,2,0],hp:2400,hit:275},
+];
+const eventLimit = eventGroups.at(-1).end;
+let selectedEventGroup = null;
+const eventPatterns = [
+  [[0,1,1,3]], [[1,.52,.63,3],[0,.94,.87,2]], [[0,1.12,.70,1]],
+  [[2,.57,.58,2],[0,.88,1.05,3]], [[0,1.20,1,2]],
+];
+function eventGroupIndex(n) {
+  return eventGroups.findIndex(group => n <= group.end);
+}
+function expandedEventWaves(n) {
+  const index = eventGroupIndex(n);
+  const {title,route,hp,hit,end} = eventGroups[index];
+  const offset = n - eventGroups[index-1].end - 1;
+  const boss = n === end;
+  const escort = index % 3 === 2;
+  const bossWaves = escort ? [[1,.48,.60,3],[2,.55,.78,2],[0,1.32,1.10,2]]
+    : [[3,.62,.78,3],[0,1.35,1.10,2]];
+  const formation = boss ? bossWaves : eventPatterns[(offset + index - 1) % eventPatterns.length];
+  return formation.map(([shift,health,damage,interval],wave) => {
+    const element = route[(offset+shift) % route.length];
+    const isBoss = boss && wave === formation.length-1;
+    return {title:isBoss ? title+'の主' : enemyNames[element], art:isBoss ? 5 : element, element, interval,
+      hp:Math.round((hp+offset*85)*health), hit:Math.round(hit*damage), boss:isBoss,
+      rush:escort && !isBoss && wave > 0,
+      seal:index >= 4 && isBoss && index % 3 === 1,
+      veil:index >= 3 && element !== 5 && (isBoss || offset === 4 && index % 3 === 0),
+    };
+  });
+}
+function expandedEventReward(n,element,state = S) {
+  const tier = Math.floor((eventGroupIndex(n)-1)/3);
+  return {gem:state.eventFirstClears?.[n] ? 0 : 150, gold:340+50*tier,
+    ore:2+tier,dust:1+Number(tier>0),points:1+tier,element};
+}
+const eventExchangeCost = 6;
+function exchangeEventOre() {
+  if (screen !== 'stage' || questMode !== 'event') return;
+  return withSaveLock(() => {
+    const points = S.eventPoints ?? 0;
+    if (points < eventExchangeCost) return;
+    const element = evolutionTarget.element;
+    if (commitSave({...S,eventPoints:points-eventExchangeCost,
+      materials:{...S.materials,[element]:materialCount(element)+3}})) {
+      renderHeader();
+      renderQuests();
+    }
+  },'イベント交換');
+}
 const raidArt = 'art/raids/valgas.webp';
 const valgasTrialArt = {
   2:'art/raids/valgas-phase-2.webp',
@@ -1007,6 +1060,8 @@ function questFor(n, mode) {
   if (mode === 'raid') return raidBossFor(n);
   if (mode === 'gather') return gatherTiers[n-1];
   if (mode === 'event') {
+    if (n > eventLimit) return null;
+    if (n > eventQuests.length) return expandedEventWaves(n).at(-1);
     const quest = eventQuests[n - 1];
     const progress = (n - 1) / (eventQuests.length - 1);
     return quest && enemyStrength(quest, .12 * progress, .06 * progress);
@@ -1023,7 +1078,7 @@ function questFor(n, mode) {
   }, .12 * progress, .06 * progress);
 }
 function eventFrontier() {
-  return Math.min(eventQuests.length, (S.eventCleared || 0) + 1);
+  return Math.min(eventLimit, (S.eventCleared || 0) + 1);
 }
 function raidFrontier() {
   return Math.min(raidQuests.length, (S.raidCleared || 0) + 1);
@@ -1092,12 +1147,15 @@ function evolutionTargets() {
 }
 function renderQuests() {
   const mode = questMode;
-  const limit = mode === 'raid' ? raidQuests.length : mode === 'event' ? eventQuests.length : normalLimit;
+  const limit = mode === 'raid' ? raidQuests.length : mode === 'event' ? eventLimit : normalLimit;
   const unlocked = Array.from({length:limit}, (_, i) => i + 1).filter(n => canStart(n, mode)).length;
   const frontierChapter = normalChapterIndex(Math.min(S.stage,normalLimit));
   const chapter = selectedNormalChapter ?? frontierChapter;
-  const first = mode === 'normal' && chapter > 0 ? normalChapters[chapter-1].end+1 : 1;
-  const last = mode === 'normal' ? normalChapters[chapter].end : limit;
+  const eventGroup = selectedEventGroup ?? eventGroupIndex(eventFrontier());
+  const groups = mode === 'normal' ? normalChapters : mode === 'event' ? eventGroups : null;
+  const group = mode === 'normal' ? chapter : eventGroup;
+  const first = groups && group > 0 ? groups[group-1].end+1 : 1;
+  const last = groups ? groups[group].end : limit;
   main.innerHTML = `<h2>クエスト</h2><div class="quest-tabs">
     <button aria-pressed="${mode === 'normal'}" onclick="selectQuestMode('normal')">ノーマル</button>
     <button aria-pressed="${mode === 'event'}" onclick="selectQuestMode('event')">イベント</button>
@@ -1106,28 +1164,40 @@ function renderQuests() {
     </div>${mode === 'gather' ? renderGatherQuests() : `${evolutionTargets()}<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
     ${mode === 'normal' ? `<label class="normal-chapter">章 <select aria-label="ノーマルの章" onchange="selectNormalChapter(this.selectedIndex)">${normalChapters.map(({title,end},index) =>
       `<option ${index === chapter ? 'selected' : ''}>${title}（${index ? normalChapters[index-1].end+1 : 1}–${end}）</option>`).join('')}</select></label>` : ''}
+    ${mode === 'event' ? `<label class="normal-chapter">テーマ <select aria-label="イベントのテーマ" onchange="selectEventGroup(this.selectedIndex)">${eventGroups.map(({title,end},index) =>
+      `<option ${index === eventGroup ? 'selected' : ''}>${title}（${index ? eventGroups[index-1].end+1 : 1}–${end}）</option>`).join('')}</select></label>
+      <details class="evolution-stock"><summary>試験交換 · ${S.eventPoints ?? 0} Pt</summary>
+      <p class="small">6 Ptで選択中の属性印と同じ属性の強化鉱3個に交換。</p>
+      <button ${(S.eventPoints ?? 0) < eventExchangeCost ? 'disabled' : ''} onclick="exchangeEventOre()">強化鉱に交換</button></details>` : ''}
     <div class="quest-list scrolling">${Array.from({length:last-first+1},(_,i)=>{
       const n = first + i, q = questFor(n, mode);
       const expanded = mode === 'normal' && n > legacyNormalLimit;
-      const reward = expanded ? expandedNormalReward(n,q.element) : null;
-      const boss = mode === 'event' ? n === limit : expanded ? n === normalChapters[chapter].end : n % 5 === 0;
-      const waveCount = expanded ? expandedNormalWaves(n).length : mode === 'raid' ? raidApproaches[i].length+1 : 1;
+      const addedEvent = mode === 'event' && n > eventQuests.length;
+      const reward = expanded ? expandedNormalReward(n,q.element) : addedEvent ? expandedEventReward(n,q.element) : null;
+      const boss = expanded || addedEvent ? q.boss : mode === 'event' ? n === eventQuests.length : n % 5 === 0;
+      const waveCount = expanded ? expandedNormalWaves(n).length : addedEvent ? expandedEventWaves(n).length :
+        mode === 'raid' ? raidApproaches[i].length+1 : 1;
       const [piece,rate,guarantee] = evolutionRoute(mode,n);
       const label = q.rank || `${mode === 'event' ? 'EVENT' : 'STAGE'} ${n}${boss ? '　BOSS' : ''}`;
-      return `<button class="quest" ${mode === 'normal' && n === unlocked ? 'data-frontier' : ''} ${n > unlocked ? 'disabled' : ''} onclick="start(${n},'${mode}')">
+      return `<button class="quest" ${groups && n === unlocked ? 'data-frontier' : ''} ${n > unlocked ? 'disabled' : ''} onclick="start(${n},'${mode}')">
         ${questArt(q)}<span><b>${label}</b>
         <small>${q.title}${waveCount > 1 ? ` · 全${waveCount}戦` : ''}${n > unlocked ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}<small>進化片 ${units[piece].n} · ${rate*100}%／${guarantee}勝目までに確定</small>
-        ${reward ? `<small>${reward.gem ? '初回 星石100' : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}</small>` : ''}</span></button>`;
+        ${reward ? `<small>${reward.gem ? '初回 星石'+reward.gem : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}${reward.points ? '／'+reward.points+' Pt' : ''}</small>` : ''}</span></button>`;
     }).join('')}</div>`}`;
   const list = main.querySelector('.quest-list');
-  if (mode === 'normal') list.querySelector('[data-frontier]')?.scrollIntoView({block:'nearest'});
+  if (groups) list.querySelector('[data-frontier]')?.scrollIntoView({block:'nearest'});
   else if (mode !== 'gather' && unlocked > 4) list.scrollTop = list.children[unlocked - 1].offsetTop;
 }
 function selectNormalChapter(index) {
   selectedNormalChapter = index;
   renderQuests();
 }
+function selectEventGroup(index) {
+  selectedEventGroup = index;
+  renderQuests();
+}
 function selectQuestMode(mode) {
+  selectedEventGroup = null;
   selectedNormalChapter = null;
   questMode = mode;
   gameAudio.effect('switch');
@@ -1138,6 +1208,7 @@ function start(n, mode = questMode) {
   if (!quest || !canStart(n, mode)) return;
   battleEffects.stop();
   questMode = mode;
+  selectedEventGroup = null;
   selectedNormalChapter = null;
   gameAudio.setTrack(mode === 'raid' ? 'boss' : mode === 'event' ? 'event' : (n > legacyNormalLimit ? quest.boss : n % 5 === 0) ? 'boss' : 'battle');
   gameAudio.effect('battleStart');
@@ -1146,7 +1217,8 @@ function start(n, mode = questMode) {
   const leader = leaderFor(S.party);
   const max = partyMaxHp(S.party,leader);
   const waves = mode === 'raid' ? raidWaves(n) : mode === 'gather' ? gatherWaves(quest,gatherElement) :
-    mode === 'normal' && n > legacyNormalLimit ? expandedNormalWaves(n) : [quest];
+    mode === 'normal' && n > legacyNormalLimit ? expandedNormalWaves(n) :
+    mode === 'event' && n > eventQuests.length ? expandedEventWaves(n) : [quest];
   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
   if (mode !== 'gather') {
     B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
@@ -1166,7 +1238,7 @@ function loadWave() {
     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
     end:0, log:B.wave ? '次の戦闘が始まりました' : '隣り合う同じ属性をなぞると、まとめて運べます',
     guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
-    attackUp:0, weaken:0, awakened:false, thirdPhase:false, shownValgasPhase:1, failedValgasArt:null, sealAt:quest.seal ? B.turn+2 : 0, barrierAt:0, barrierBroken:false, raidAttacks:0, intermission:false, finished:false,
+    attackUp:0, weaken:0, awakened:false, thirdPhase:false, shownValgasPhase:1, failedValgasArt:null, sealAt:quest.seal ? B.turn+2 : 0, barrierAt:quest.veil ? B.turn : 0, barrierBroken:false, raidAttacks:0, intermission:false, finished:false,
   });
   selected = null;
 }
@@ -1233,7 +1305,8 @@ function raidMechanics() {
     cues.push(B.turn === B.sealAt ? `枠${sealField()+1}封印中（このターン）` :
       `枠${sealField()+1}封印まで ${B.sealAt-B.turn}`);
   }
-  if (barrierActive()) cues.push(`属性障壁（水で解除・残り${B.barrierAt+2-B.turn}）`);
+  const weakness = B.quest.veil ? E[matchups.findIndex(row => row[B.quest.element] > 1)] : '水';
+  if (barrierActive()) cues.push(`属性障壁（${weakness}で解除・残り${B.barrierAt+2-B.turn}）`);
   else if (B.barrierAt > B.turn) cues.push(`属性障壁まで ${B.barrierAt-B.turn}（水で解除）`);
   return cues.join(' · ');
 }
@@ -1728,6 +1801,7 @@ async function finish(win, effect, turnResolved = false) {
     return;
   }
   const expanded = battle.mode === 'normal' && battle.n > legacyNormalLimit;
+  const addedEvent = isEvent && battle.n > eventQuests.length;
   let rewards = isRaid || battle.gather ? null : isEvent ? eventRewards : normalRewards;
   const frontier = () => isRaid ? raidFrontier() : isEvent ? eventFrontier() : S.stage;
   const before = frontier();
@@ -1744,15 +1818,19 @@ async function finish(win, effect, turnResolved = false) {
     await withSaveLock(() => {
       if (B !== battle || S.lastEvolutionReceipt === battle.evolutionDrop.key) return;
       if (expanded) rewards = expandedNormalReward(battle.n,battle.quest.element);
+      if (addedEvent) rewards = expandedEventReward(battle.n,battle.quest.element);
       const next = {...S, gem:S.gem + (rewards?.gem ?? 0), gold:S.gold + (rewards?.gold ?? 0),
         lastEvolutionReceipt:battle.evolutionDrop.key};
       if (isRaid) next.raidCleared = Math.max(S.raidCleared || 0, battle.n);
       else if (isEvent) next.eventCleared = Math.max(S.eventCleared || 0,battle.n);
       else if (battle.n === S.stage) next.stage = Math.min(normalLimit,battle.n + 1);
-      if (expanded) {
-        const {element,ore,dust,gem} = rewards;
+      if (expanded || addedEvent) {
+        const {element,ore,dust,gem,points} = rewards;
         next.materials = {...S.materials,[element]:materialCount(element)+ore,dust:materialCount('dust')+dust};
-        if (gem) next.normalFirstClears = {...S.normalFirstClears,[battle.n]:true};
+        if (addedEvent) {
+          next.eventPoints = (S.eventPoints ?? 0) + points;
+          if (gem) next.eventFirstClears = {...S.eventFirstClears,[battle.n]:true};
+        } else if (gem) next.normalFirstClears = {...S.normalFirstClears,[battle.n]:true};
       }
       const drops = awardEvolutionDrops(battle,next);
       if (commitSave(next)) battle.savedDrops = drops;
@@ -1790,7 +1868,7 @@ function renderBattleResult(battle, win, unlockedNext, rewards) {
       ${rewards.ore ? `<div><span>初回星石</span><strong>${rewards.gem ? '◆ '+rewards.gem : '受領済み'}</strong></div>` :
       `<div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>`}
       <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
-      ${rewards.ore ? `<div><span>毎回の強化素材</span><strong>${E[rewards.element]}鉱+${rewards.ore}／星塵+${rewards.dust}</strong></div>` : ''}
+      ${rewards.ore ? `<div><span>毎回の強化素材</span><strong>${E[rewards.element]}鉱+${rewards.ore}／星塵+${rewards.dust}${rewards.points ? `／${rewards.points} Pt` : ''}</strong></div>` : ''}
     </div>` : '<p>降臨試験のクリアを記録しました。</p>') : '<p>編成を見直して、もう一度挑戦できます。</p>'}
     ${battle.savedDrops?.length ? `<p>進化素材　${battle.savedDrops.join('／')}</p>` : ''}
     ${win && battle.mode === 'normal' && battle.n === normalLimit && battle.savedDrops ? '<p>ノーマル最終面クリア</p>' : ''}
