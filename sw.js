@@ -14,6 +14,8 @@ const assets = [
   'icon-192.png',
   'icon-512.png',
   'art/raids/valgas.webp',
+  'art/raids/trial-orba.webp',
+  'art/raids/trial-zephyra.webp',
   'art/raids/valgas-phase-2.webp',
   'art/raids/valgas-phase-3.webp',
   'art/raids/hatchling.webp',

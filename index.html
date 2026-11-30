@@ -1186,6 +1186,12 @@ function battleEnemyArt() {
       <span class="vanguard-fallback">${title}<small>画像を読み込めません</small></span>
     </div>`;
   }
+  const preview = !B.awakened && ({1:'orba',2:'zephyra'})[B.quest.id];
+  if (preview) {
+    return `<div class="trial-raid-preview"><img src="art/raids/trial-${preview}.webp"
+      alt="${title}（先行試作）" draggable="false" onerror="this.hidden=true">
+      <small>先行試作</small></div>`;
+  }
   const original = questArt(B.quest,true);
   if (!B.quest.rank || !B.awakened || B.quest.id) return original;
   const phase = B.thirdPhase ? 3 : 2;
