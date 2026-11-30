@@ -1,0 +1,6 @@
+39: 1. art/featured/ignis.webp | 2. art/featured/vera.webp
+43: 1. art/featured/ceres.webp | 2. art/featured/aster.webp
+47: 1. art/featured/noctis.webp | 2. art/featured/sylphy.webp
+51: 1. art/featured/aster.webp | 2. art/featured/ignis.webp
+55: 1. art/featured/noctis.webp | 2. art/featured/aster.webp
+59: 1. art/featured/zero.webp | 2. art/featured/aster.webp
