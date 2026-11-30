@@ -1,0 +1,7 @@
+1: art/raids/valgas.webp (実入力: /workspace/astral-code-shared/art/raids/valgas.webp)
+2: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
+3: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
+4: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
+5: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
+6: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
+7: art-direction/reviews/task-056c/eldia/1-original.png (実入力: /workspace/generated_images/exec-8bc2edd4-ac8c-48c0-aaad-47caded7df7a.png)
