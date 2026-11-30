@@ -1,0 +1,214 @@
+[
+  {
+    "version": "057s",
+    "reduced": false,
+    "realBackgroundVisibility": false,
+    "before": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 1
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": null
+    },
+    "hidden": {
+      "timers": {
+        "timeout": 0,
+        "interval": 0,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    },
+    "resumed": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 1
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    },
+    "after": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 1,
+      "visibleImagePixelProxy": 516096,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    }
+  },
+  {
+    "version": "057s",
+    "reduced": true,
+    "realBackgroundVisibility": false,
+    "before": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    },
+    "hidden": {
+      "timers": {
+        "timeout": 0,
+        "interval": 0,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    },
+    "resumed": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    },
+    "after": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 1,
+      "visibleImagePixelProxy": 516096,
+      "workers": "http://127.0.0.1:38129/playtest-057s/sw.js?v=0.1.57-test"
+    }
+  },
+  {
+    "version": "058",
+    "reduced": false,
+    "realBackgroundVisibility": false,
+    "before": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 1
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": null
+    },
+    "hidden": {
+      "timers": {
+        "timeout": 0,
+        "interval": 0,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    },
+    "resumed": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 1
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    },
+    "after": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 1,
+      "visibleImagePixelProxy": 49504,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    }
+  },
+  {
+    "version": "058",
+    "reduced": true,
+    "realBackgroundVisibility": false,
+    "before": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": null
+    },
+    "hidden": {
+      "timers": {
+        "timeout": 0,
+        "interval": 0,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    },
+    "resumed": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 2,
+      "visibleImagePixelProxy": 552960,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    },
+    "after": {
+      "timers": {
+        "timeout": 0,
+        "interval": 1,
+        "raf": 0
+      },
+      "visible": "visible",
+      "activeAnimations": 0,
+      "images": 1,
+      "visibleImagePixelProxy": 49504,
+      "workers": "http://127.0.0.1:38129/playtest-058/sw.js?v=0.1.58-test"
+    }
+  }
+]
