@@ -1809,7 +1809,7 @@ document.addEventListener('pointerdown', event => {
     const slot = +field.dataset.slot;
     if (B.slots[slot].length < 2 || !canPlace(slot, 0)) return;
     event.preventDefault();
-    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, origin:placed, pointer:event.pointerId};
+    drag = {reorder:true, field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
     field.classList.add('reordering');
     return;
   }
@@ -1822,17 +1822,19 @@ document.addEventListener('pointerdown', event => {
   addToDrag(+panel.dataset.hand);
   updateGhost(event);
 });
-function previewReorder(event) {
+function reorderTarget(event) {
   const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-placed]');
-  if (!target || !drag.field.contains(target)) return;
-  const index = +target.dataset.placed;
-  if (index === drag.index) return;
-  const [held] = drag.order.splice(drag.index, 1);
-  drag.order.splice(index, 0, held);
-  drag.index = index;
-  drag.moved = true;
+  return target && drag.field.contains(target) ? Number(target.dataset.placed) : null;
+}
+function swappedPanels(order, from, to) {
+  const preview = [...order];
+  if (to !== null) [preview[from], preview[to]] = [preview[to], preview[from]];
+  return preview;
+}
+function previewReorder(event) {
+  const preview = swappedPanels(drag.order, drag.index, reorderTarget(event));
   drag.field.querySelectorAll('[data-placed]').forEach((dot,i) => {
-    dot.innerHTML = elementIcon(drag.order[i]);
+    dot.innerHTML = elementIcon(preview[i]);
   });
 }
 document.addEventListener('pointermove', event => {
@@ -1845,22 +1847,13 @@ document.addEventListener('pointermove', event => {
 function drop(event) {
   if (!drag || event.pointerId !== drag.pointer) return;
   if (drag.reorder) {
-    const {field, slot, order} = drag;
-    const over = document.elementFromPoint(event.clientX, event.clientY);
-    const commit = event.type !== 'pointercancel' && field.contains(over) && canPlace(slot, 0);
-    if (commit) {
-      previewReorder(event);
-      B.slots[slot] = order;
+    const {slot, order, index} = drag;
+    const target = event.type === 'pointercancel' ? null : reorderTarget(event);
+    if (target !== null && target !== index && canPlace(slot, 0)) {
+      B.slots[slot] = swappedPanels(order, index, target);
     }
-    if (drag.moved) {
-      suppressPressClick = true;
-      const to = commit ? field.querySelector(`[data-placed="${drag.index}"]`) : drag.origin;
-      clearDrag();
-      if (event.type !== 'pointercancel' && to) {
-        const center = battleEffects.point(to);
-        battleEffects.spring(to.firstElementChild,event.clientX-center.x,event.clientY-center.y);
-      }
-    } else clearDrag();
+    suppressPressClick = true;
+    clearDrag();
     return;
   }
   const { indices, x, y, ghost } = drag;
