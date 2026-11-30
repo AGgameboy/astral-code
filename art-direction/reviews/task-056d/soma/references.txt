@@ -1,0 +1,7 @@
+1: art/raids/valgas.webp (実入力: /workspace/astral-code-shared/art/raids/valgas.webp)
+2: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)
+3: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)
+4: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)
+5: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)
+6: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)
+7: art-direction/reviews/task-056d/soma/1-original.png (実入力: /workspace/generated_images/exec-fa7c02b6-9cd7-4e96-9e81-6727867d1ee6.png)

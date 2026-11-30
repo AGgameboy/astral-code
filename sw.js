@@ -1,14 +1,14 @@
-importScripts('roster-expansion.js?v=0.1.50-test');
-const cacheName = 'astral-v0150-test';
+importScripts('roster-expansion.js?v=0.1.51-test');
+const cacheName = 'astral-v0151-test';
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.50-test',
-  'save-store.js?v=0.1.50-test',
+  'ui.css?v=0.1.51-test',
+  'save-store.js?v=0.1.51-test',
   'audio.js?v=0.1.13',
-  'battle-effects.js?v=0.1.50-test',
-  'portrait-motion.js?v=0.1.50-test',
+  'battle-effects.js?v=0.1.51-test',
+  'portrait-motion.js?v=0.1.51-test',
   'manifest.json',
-  'roster-expansion.js?v=0.1.50-test',
+  'roster-expansion.js?v=0.1.51-test',
   ...rosterExpansion.flatMap(({id}) => [`art/units/${id}.webp`, `art/featured/unit-${id}.webp`]),
   ...[3,7,11,15,19,23].flatMap(id => [`art/evolution/${id}-card.webp`, `art/evolution/${id}-full.webp`]),
   'icon-192.png',
@@ -16,11 +16,12 @@ const assets = [
   'art/raids/valgas.webp',
   'art/raids/trial-orba.webp',
   'art/raids/trial-zephyra.webp',
+  'art/raids/trial-soma.webp',
   'art/raids/trial-eldia.webp',
   'art/raids/trial-neva.webp',
   'art/raids/trial-morva.webp',
   'art/raids/trial-kaguro.webp',
-  ...['orba','zephyra','eldia','neva','morva','kaguro'].flatMap(name => Array.from({length:6},(_,i) => `art/raids/trial-${name}-${i+2}.webp`)),
+  ...['orba','zephyra','soma','eldia','neva','morva','kaguro'].flatMap(name => Array.from({length:6},(_,i) => `art/raids/trial-${name}-${i+2}.webp`)),
   'art/raids/valgas-phase-2.webp',
   'art/raids/valgas-phase-3.webp',
   'art/raids/hatchling.webp',
