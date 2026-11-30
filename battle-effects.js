@@ -9,10 +9,10 @@ const battleEffects = (() => {
     const rect = node?.getBoundingClientRect();
     return rect && {x:rect.left + rect.width / 2, y:rect.top + rect.height / 2};
   }
-  function stop() {
+  function stop(clearGhosts = true) {
     cancelAnimationFrame(frame);
     canvas?.remove();
-    document.querySelectorAll('.ghost-returning').forEach(node => node.remove());
+    if (clearGhosts) document.querySelectorAll('.ghost-returning').forEach(node => node.remove());
     canvas = null;
     shots = [];
     particles = [];
@@ -77,6 +77,8 @@ const battleEffects = (() => {
       ctx.fillRect(particle.x,particle.y,2,2);
     }
     ctx.globalAlpha = 1;
+    if (particles.length === 0 && rings.every(ring => elapsed - ring.born >= 185) &&
+        shots.every(shot => shot.hit)) return stop(false);
     frame = requestAnimationFrame(draw);
   }
   function play(main, effect) {
@@ -103,6 +105,7 @@ const battleEffects = (() => {
     if (heal) enqueue(hp,hp,'#8ff7c5',165,1,5,14);
     if (hit) enqueue(enemy,hp,burst ? '#ff9250' : '#e086a4',175,145,burst ? 14 : 5,burst ? 24 : 7,burst ? 28 : 0);
 
+    if (shots.length === 0) return;
     canvas = document.createElement('canvas');
     canvas.className = 'battle-effects';
     canvas.setAttribute('aria-hidden','true');

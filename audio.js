@@ -84,7 +84,7 @@ const CONFIG = {
         }
       }
       if (ctx.state !== 'running') ctx.resume().then(syncMusic).catch(() => {});
-      else if (!scheduler) syncMusic();
+      else if (scheduler == null && !trackBus) syncMusic();
     } catch {}
   }
 
@@ -120,7 +120,12 @@ const CONFIG = {
   }
 
   function schedule() {
-    if (!audible() || !trackBus) return;
+    scheduler = null;
+    if (!trackBus) return;
+    if (!audible()) {
+      syncMusic();
+      return;
+    }
     const theme = CONFIG.tracks[track];
     const beat = 60 / theme.bpm;
     if (nextBeat < ctx.currentTime - .12) nextBeat = ctx.currentTime + .025;
@@ -141,10 +146,12 @@ const CONFIG = {
       step++;
       nextBeat += beat / 2;
     }
+    // Wake when the next note enters the existing 180 ms lookahead.
+    scheduler = setTimeout(schedule, Math.max(10, Math.ceil((nextBeat - ctx.currentTime - .18) * 1000)));
   }
 
   function syncMusic() {
-    clearInterval(scheduler);
+    clearTimeout(scheduler);
     scheduler = null;
     if (trackBus) {
       const previous = trackBus;
@@ -158,7 +165,6 @@ const CONFIG = {
     step = 0;
     nextBeat = ctx.currentTime + .035;
     schedule();
-    scheduler = setInterval(schedule, 80);
   }
 
   function setTrack(name) {
