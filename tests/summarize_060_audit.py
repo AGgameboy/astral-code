@@ -6,7 +6,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument('output', type=Path)
 parser.add_argument('profile', type=Path)
-parser.add_argument('runs', type=Path)
+parser.add_argument('runs', type=Path, nargs='+')
 args = parser.parse_args()
 
 
@@ -57,7 +57,7 @@ lines.extend([
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
 ])
 milestones = {}
-for file in sorted(args.runs.glob('*.jsonl')):
+for file in sorted(file for directory in args.runs for file in directory.glob('*.jsonl')):
     with file.open() as stream:
         rows = [json.loads(line) for line in stream if line.endswith('\n')]
     if not rows:
