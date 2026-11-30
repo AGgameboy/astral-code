@@ -1,0 +1,7 @@
+1: art/raids/valgas.webp (実入力: /workspace/astral-code-shared/art/raids/valgas.webp)
+2: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
+3: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
+4: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
+5: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
+6: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
+7: art-direction/reviews/task-056d/luna/1-original.png (実入力: /workspace/generated_images/exec-eca94d9f-0af9-4947-a7de-8d57f0b0c135.png)
