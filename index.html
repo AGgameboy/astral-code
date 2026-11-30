@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.57-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.58-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -38,7 +38,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.57-test"></script><script src="portrait-motion.js?v=0.1.57-test"></script><script src="roster-expansion.js?v=0.1.57-test"></script><script src="save-store.js?v=0.1.57-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.13"></script><script src="battle-effects.js?v=0.1.58-test"></script><script src="portrait-motion.js?v=0.1.58-test"></script><script src="roster-expansion.js?v=0.1.58-test"></script><script src="save-store.js?v=0.1.58-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -206,7 +206,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.57-test';
+const VERSION = '0.1.58-test';
 const trialOptions = new URLSearchParams(location.search);
 const orbaFieldTrial = trialOptions.get('orbaField') === '1';
 const zephyraFieldTrial = trialOptions.get('zephyraField') === '1';
@@ -223,7 +223,8 @@ const raidDeliveryTrial = (() => {
 const destinations = [
   { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
   { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
-  { key: 'units', label: 'ユニット', symbol: '◇', caption: '図鑑と強化' },
+  { key: 'units', label: '図鑑', symbol: '◇', caption: 'ユニットを見る' },
+  { key: 'growth', label: '強化', symbol: '✧', caption: '所持ユニットを育成' },
   { key: 'party', label: '編成', symbol: '❖', caption: '出撃メンバーを選ぶ' },
 ];
 
@@ -233,14 +234,27 @@ function renderHeader() {
     <span aria-label="ゴールド ${S.gold}">G ${S.gold}</span></div>`;
 }
 
+let homePortraitIndex = 0;
+function shiftHomePortrait(step) {
+  const count = activeParty().length;
+  if (count < 2) return;
+  homePortraitIndex = (homePortraitIndex + step + count) % count;
+  renderHome();
+  main.querySelector(step < 0 ? '#home-portrait-prev' : '#home-portrait-next')?.focus();
+}
 function renderHome() {
+  const party = activeParty();
+  homePortraitIndex = Math.min(homePortraitIndex, Math.max(0,party.length-1));
+  const unit = units[party[homePortraitIndex]];
   main.innerHTML = `<section class="home-scene" aria-labelledby="home-title">
     <div class="home-backdrop" aria-hidden="true"></div>
-    <img class="home-character" src="art/featured/aster.webp" alt="聖騎士アステル">
+    ${unit ? art(unit,true).replace('class="portrait"','class="home-character"') : ''}
     <div class="home-title">
       <p>神代文明の残響</p>
       <h1 id="home-title">ASTRAL<br>CODE</h1>
       <span>Ver.${VERSION}</span><button class="home-settings" onclick="showGameSettings(false)">設定</button>
+      ${unit ? `<div class="home-portrait-controls"><b aria-live="polite">${unit.n}</b>
+      ${party.length > 1 ? '<button id="home-portrait-prev" aria-label="前の編成キャラ" onclick="shiftHomePortrait(-1)">‹</button><button id="home-portrait-next" aria-label="次の編成キャラ" onclick="shiftHomePortrait(1)">›</button>' : ''}</div>` : ''}
 
     </div>
     <div class="home-menu" role="group" aria-label="メインメニュー">
@@ -250,6 +264,19 @@ function renderHome() {
       </button>`).join('')}
     </div>
   </section>`;
+  const scene = main.querySelector('.home-scene');
+  let swipe;
+  scene.addEventListener('pointerdown',event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  scene.addEventListener('pointercancel',() => { swipe = null; });
+  scene.addEventListener('pointerup',event => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const x=event.clientX-swipe.x, y=event.clientY-swipe.y;
+    swipe = null;
+    if (Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.4) shiftHomePortrait(x<0 ? 1 : -1);
+  });
 }
 
 const enemyNames = ['紅蓮獣','氷晶巨兵','嵐翼竜','星界の番人','影獣','機神の守護者'];
@@ -336,7 +363,7 @@ function render() {
   if (screen === 'summon-result') renderSummonResults();
   if (screen === 'gacha') main.innerHTML = `<h2>星界召喚</h2><div class="summon-banner"><img class="hero summon-art" src="art/featured/noctis.webp" alt=""><div><b>${units[19].n}</b> ${unitTraits(units[19])}</div></div><div class="line"><p>${summonRates.map(({rank,rate}) => `★${rank} ${rate}%`).join(' / ')}</p><button onclick="showSummonPool()">排出一覧</button></div><p>天井まで ${100-S.pity} 回</p><div class="line">${S.summon ? '<button class="primary-action" onclick="go(\'summon-result\')">召喚結果を再開</button>' : '<button onclick="pull(1)">1回 ◆100</button><button onclick="pull(10)">10連 ◆1000</button>'}</div>`;
   if (screen === 'summon-pool') renderSummonPool();
-  if (screen === 'units') main.innerHTML = `<h2>ユニット図鑑</h2><div class="cards scrolling character-list">${units.map(unit => unitCard(unit,'detail')).join('')}</div>`;
+  if (screen === 'units' || screen === 'growth') renderUnitList();
   if (screen === 'party') renderParty();
 }
 const partyLabels = ['リーダー', 'キャラ1', 'キャラ2', 'キャラ3', 'キャラ4'];
@@ -626,6 +653,33 @@ main.addEventListener('keydown', event => {
 window.addEventListener('scroll', cancelUnitPress, true);
 window.addEventListener('blur', cancelUnitPress);
 let unitScroll = 0;
+const unitFilters = {units:{owned:'all',element:'all',sort:'id'},growth:{owned:'owned',element:'all',sort:'id'}};
+function renderUnitList() {
+  const growing = screen === 'growth';
+  const filters = unitFilters[screen];
+  const visible = units.filter(unit =>
+    (filters.owned === 'all' || Boolean(S.owned[unit.id]) === (filters.owned === 'owned')) &&
+    (filters.element === 'all' || unit.e === Number(filters.element)));
+  if (filters.sort === 'rank') visible.sort((a,b)=>b.r-a.r || a.id-b.id);
+  if (filters.sort === 'level') visible.sort((a,b)=>(S.levels[b.id] || 1)-(S.levels[a.id] || 1) || a.id-b.id);
+  const option = (value,label,key) => `<option value="${value}" ${filters[key]===String(value) ? 'selected' : ''}>${label}</option>`;
+  main.innerHTML = `<h2>${growing ? 'ユニット強化' : 'ユニット図鑑'}</h2>
+    <div class="unit-filters">
+      ${growing ? '' : `<label>所持 <select data-unit-filter="owned">${option('all','すべて','owned')}${option('owned','所持','owned')}${option('unowned','未所持','owned')}</select></label>`}
+      <label>属性 <select data-unit-filter="element">${option('all','すべて','element')}${E.slice(0,6).map((element,i)=>option(i,element,'element')).join('')}</select></label>
+      <label>順序 <select data-unit-filter="sort">${option('id','図鑑順','sort')}${option('rank','レア度','sort')}${option('level','レベル','sort')}</select></label>
+    </div>
+    <div class="cards scrolling character-list">${visible.length ? visible.map(unit=>unitCard(unit,'detail')).join('') : '<p>該当するユニットはいません。</p>'}</div>`;
+  for (const control of main.querySelectorAll('[data-unit-filter]')) {
+    control.addEventListener('change',() => {
+      const key = control.dataset.unitFilter;
+      filters[key] = control.value;
+      unitScroll = 0;
+      renderUnitList();
+      main.querySelector(`[data-unit-filter="${key}"]`).focus();
+    });
+  }
+}
 function returnToUnits() {
   render();
   main.querySelector('.scrolling').scrollTop = unitScroll;
@@ -639,8 +693,8 @@ function detail(id) {
     <div class="scrolling unit-detail">
       <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${unitHealth(u)} ${formLabel(u)}</p></div></div>
       ${evolutionMaterials.has(id) ? '<p class="small">進化素材としてドロップ。既存所持ユニットは引き続き編成できます。</p>' : ''}
-      ${evolutionPanel(u)}
-      ${S.owned[id] ? `<section class="unit-effects upgrade-box"><h3>ユニット強化</h3>
+      ${screen === 'growth' ? evolutionPanel(u) : ''}
+      ${screen === 'growth' && S.owned[id] ? `<section class="unit-effects upgrade-box"><h3>ユニット強化</h3>
         <p>所持 G ${S.gold}／${E[u.e]}属性鉱 ${materialCount(u.e)}／星塵 ${materialCount('dust')}</p>
         ${level < levelCap(u) ? `<label>強化段階数 <input id="upgrade-steps" type="number" min="1" max="${levelCap(u)-level}" step="1" value="1" oninput="renderUpgrade(${id})"></label>
           <p id="upgrade-cost" aria-live="polite"></p>
@@ -648,7 +702,7 @@ function detail(id) {
         <button onclick="openGather(${u.e})">素材採取へ</button></section>` : ''}
       ${unitEffects(u)}
     </div>
-    <div class="detail-actions"><button onclick="returnToUnits()">図鑑へ戻る</button></div>`;
+    <div class="detail-actions"><button onclick="returnToUnits()">${screen === 'growth' ? '強化一覧' : '図鑑'}へ戻る</button></div>`;
   if ($('upgrade-steps')) renderUpgrade(id);
   portraitMotion.mount(main);
 }
@@ -678,7 +732,7 @@ function evolutionRecipe(unit) {
 }
 function evolve(id) {
   const unit = units[id];
-  if (screen !== 'units' || !unit || !$('evolve-confirm')) return;
+  if (screen !== 'growth' || !unit || !$('evolve-confirm')) return;
   return withSaveLock(async () => {
     const {pieces,elementKey,speciesKey,ready} = evolutionRecipe(unit);
     if (!ready) return;
@@ -751,7 +805,7 @@ function renderUpgrade(id) {
   $('upgrade-cost').textContent = `G ${cost.gold}／${E[unit.e]}属性鉱 ${cost.ore}／星塵 ${cost.dust}${shortage}`;
 }
 function upgrade(id,steps = 1) {
-  if (!upgradeStatus(units[id],steps)) return;
+  if (screen !== 'growth' || !upgradeStatus(units[id],steps)) return;
   return withSaveLock(async () => {
     const status = upgradeStatus(units[id],steps);
     if (!status || status.missing.length) return;

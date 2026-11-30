@@ -1235,3 +1235,21 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   .result-screen:has(#wave-title) .result-card { animation: none; }
 }
 .reduce-effects .result-screen:has(#wave-title) .result-card { animation: none; }
+
+.home-scene { touch-action: pan-y; }
+.home-character { filter: none; }
+.home-portrait-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.home-portrait-controls b { font-size: .8rem; }
+.home-portrait-controls button { min-height: 36px; min-width: 36px; padding: 2px; }
+.unit-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.unit-filters select { font: inherit; max-width: 100%; }
+.growth-screen .character-list { align-content: start; }
