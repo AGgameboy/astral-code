@@ -22,7 +22,7 @@ lines = [
     '## 個別プロファイル',
     '',
     'Chromium 390×844。5枚配置をまとめて実行した後に攻撃を解決し、図鑑の動く肖像を開く。',
-    '音は実タップで有効化。ホームの定常BGMは5秒窓で測定。',
+    '音は実タップで有効化。ホームの定常BGMは5秒窓で測定。実移動後の通常／軽量を各2回実行した。',
     'JS時間は対象関数内の計測値で、包含関係と計測器の負荷がある。画像ノード数は再デコード回数ではない。',
     '',
     '| 版・演出・回 | 配置時全描画 | 敵味方画像の追加 | 配置処理JS ms | 戦闘Canvas clearRect | 肖像 drawImage | BGMコールバック／5秒 |',
@@ -41,9 +41,11 @@ for row in map(json.loads, args.profile.read_text().splitlines()):
 
 lines.extend([
     '',
-    '描画し直す範囲と画像参照の更新頻度は配置操作で減少。Canvasでは通常時の肖像でdrawImageが集中する。',
+    '配置時の全描画は5→0回、敵味方画像の追加は25→0件。同期JS時間は両版の範囲が重なった。',
+    '通常の戦闘CanvasのclearRectは33→23–24回。通常時の肖像にはdrawImageが集中する。',
     '058と同様に軽量設定はCanvasを停止する。通常設定の肖像のフレーム内容と頻度は維持。',
-    'CanvasのAPI呼び出し数から描画スレッドやGPUのCPU寄与は確定できない。ホーム音楽は従来80msで固定起床し、060は次の発音の時刻から起床時刻を決める。',
+    'ホームBGMのコールバックは5秒あたり63→21–22回。配置と音楽の更新頻度は下がったが、',
+    'プロセス全体で支配的な処理は、各APIの呼び出し頻度とJS時間だけでは確定できない。',
     '',
     '## 実時間の連続試験',
     '',
@@ -51,8 +53,8 @@ lines.extend([
     'CPUはCDP TaskDurationの開始差分。フレームp95は各30フレーム標本。JSヒープはデコード済み画像やGPUメモリを含まない。',
     '各試行は戦闘2種、ホーム、召喚を繰り返す。音ありはゲーム設定の既定値、音なしはBGMとSEを0にして実タップ。',
     '',
-    '| 条件 | 時点 | 経過秒 | CPU秒 | フレームp95 ms | JSヒープMiB | DOMノード | リスナー | 転送KiB |',
-    '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| 条件 | 時点 | 経過秒 | CPU秒 | フレームp95 ms | JSヒープMiB | DOMノード | リスナー | 転送KiB | 通常／降臨／ホーム／召喚 |',
+    '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
 ])
 milestones = {}
 for file in sorted(args.runs.glob('*.jsonl')):
@@ -67,10 +69,11 @@ for file in sorted(args.runs.glob('*.jsonl')):
         metrics = row['metrics']
         duration = metrics['TaskDuration'] - baseline
         milestones[file.stem, row['tag']] = duration
+        phases = '／'.join(str(row['phases'].get(name,0)) for name in ('normal','raid','home','summon'))
         lines.append(f"| {file.stem} | {row['tag']} | {row['seconds']:.1f} | {duration:.2f} | "
                      f"{row['frames']['p95']:.1f} | {metrics['JSHeapUsedSize']/2**20:.2f} | "
                      f"{metrics['Nodes']} | {metrics['JSEventListeners']} | "
-                     f"{row['network'].get('encodedBytes',0)/1024:.1f} |")
+                     f"{row['network'].get('encodedBytes',0)/1024:.1f} | {phases} |")
 
 pairs = []
 for (label, tag), base_seconds in milestones.items():
@@ -83,7 +86,8 @@ lines += ['', '### 同条件でのCPU比較', ''] + (pairs or ['比較可能な�
 lines += [
     '',
     '20%は探索目安。同条件・同時点の両版がそろった試行のみ算出する。',
-    'ヘッドレスで別タブを前面に出した後も実際の非表示にならない場合は、個別プロファイルで非表示イベントを合成した。',
+    'Chromiumヘッドレスで別タブを前面に出しても実際の非表示は確認できなかった。',
+    '個別プロファイルの非表示イベント合成では両版・両設定でタイマーとrAFが0になった。',
     'GPU、温度、電力、iPhoneでの動作は未測定。デスクトップの結果から実機の発熱改善は判断できない。',
 ]
 args.output.write_text('\n'.join(lines)+'\n')
