@@ -1,0 +1,86 @@
+name: TASK-092 ASTRAL CODE 087 browser checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: astral-task-092-browser-checks
+  cancel-in-progress: false
+jobs:
+  browser-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the fixed 087 game revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b6b95346ceef30011ec3ba84db1559a7d27ea5a6
+          path: game
+          persist-credentials: false
+      - name: Install Chromium and WebKit
+        run: |
+          python -m venv "$RUNNER_TEMP/astral-browser"
+          "$RUNNER_TEMP/astral-browser/bin/pip" install playwright==1.52.0
+          "$RUNNER_TEMP/astral-browser/bin/python" -m playwright install --with-deps chromium webkit
+      - name: Check local HTTP and battle layout
+        run: |
+          "$RUNNER_TEMP/astral-browser/bin/python" -u - <<'PY'
+          import functools
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from threading import Thread
+
+          from playwright.sync_api import sync_playwright
+
+          class Handler(SimpleHTTPRequestHandler):
+              def log_message(self, *args):
+                  pass
+
+          with ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory="game")) as server:
+              Thread(target=server.serve_forever, daemon=True).start()
+              url = f"http://127.0.0.1:{server.server_port}/"
+              with sync_playwright() as playwright:
+                  for engine in (playwright.chromium, playwright.webkit):
+                      with engine.launch() as browser:
+                          page = browser.new_page()
+                          response = page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                          assert response and response.ok
+                          assert page.evaluate("async () => { await saveReady; return VERSION; }") == "0.1.87-test"
+                          print(f"PASS HTTP and {engine.name} startup", flush=True)
+
+                  for engine in (playwright.chromium, playwright.webkit):
+                      with engine.launch() as browser:
+                          for width, height in ((320, 568), (390, 844), (768, 1024)):
+                              page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True)
+                              page.goto(url, wait_until="domcontentloaded", timeout=15000)
+                              geometry = page.evaluate("""async () => {
+                                  await saveReady;
+                                  start(1, 'normal');
+                                  S.party = units.filter(unit => unit.e === 1).slice(0, 5).map(unit => unit.id);
+                                  B.slots[0] = [1, 1, 6, 6];
+                                  renderBattle();
+                                  const rect = node => node.getBoundingClientRect();
+                                  const center = node => rect(node).left + rect(node).width / 2;
+                                  const layer = document.querySelector('.forecast-layer');
+                                  const columns = [...layer.children];
+                                  const slots = [...document.querySelectorAll('[data-slot]')];
+                                  const hands = [...document.querySelectorAll('[data-hand]')];
+                                  const hp = rect(document.querySelector('.arena-hp'));
+                                  const bars = [...columns[0].children].map(rect);
+                                  return {
+                                      width: innerWidth,
+                                      hpAboveForecast: hp.height > 0 && hp.bottom <= rect(layer).top + 1,
+                                      aligned: columns.length === 5 && slots.length === 5 && hands.length === 5 &&
+                                          columns.every((column, index) => Math.abs(center(column) - center(slots[index])) < 0.5 &&
+                                              Math.abs(center(column) - center(hands[index])) < 0.5),
+                                      square: [...slots, ...hands].every(tile => Math.abs(rect(tile).width - rect(tile).height) < 0.5),
+                                      bars: bars.length,
+                                      barWidth: bars[0]?.width,
+                                      fit: bars.every((bar, index) => bar.top >= 0 && bar.bottom <= innerHeight &&
+                                          bar.left >= 0 && bar.right <= innerWidth && (!index || bars[index - 1].bottom <= bar.top + 0.5))
+                                  };
+                              }""")
+                              print(engine.name, width, geometry, flush=True)
+                              assert geometry["width"] == width and geometry["bars"] == 6, geometry
+                              assert all(geometry[key] for key in ("hpAboveForecast", "aligned", "square", "fit")), geometry
+                              page.close()
+          PY
