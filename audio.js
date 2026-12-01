@@ -25,12 +25,11 @@ const CONFIG = {
       melody: [12,19,12,15,12,24,19,15,12,19,12,16,19,24,19,16,12,16,19,16,24,22,19,16,12,16,19,22,24,22,19,16] },
   },
   effects: {
-    panelMove: [[0,'noise',3100,1050,.065,.11]],
-    panelCollect: [[0,'noise',4800,2000,.11,.15]],
-    forecastNormal: [[0,'triangle',1040,790,.095,.11]],
-    forecastStrong: [[0,'triangle',235,91,.145,.14]],
-    forecastHeal: [[0,'sine',790,1320,.16,.11]],
-    panel: [[0,'sine',520,680,.09,.18]],
+    panelMove: [[0,'noise',2300,650,.047,.065]],
+    panelCollect: [[0,'noise',1600,520,.035,.045]],
+    forecastNormal: [[0,'triangle',178,105,.086,.125],[0,'noise',1100,460,.029,.036]],
+    forecastStrong: [[0,'triangle',152,82,.102,.125],[0,'sine',83,58,.092,.045],[0,'noise',1000,440,.031,.032]],
+    forecastHeal: [[0,'sine',330,275,.077,.088],[.008,'sine',440,392,.062,.025]],
     attack: [[0,'noise',5200,480,.16,.23],[.035,'triangle',380,118,.15,.15]],
     hit: [[0,'triangle',183,68,.18,.27]],
     heal: [[0,'sine',587,587,.16,.16],[.08,'sine',784,784,.18,.15],[.16,'sine',988,988,.23,.14]],
@@ -40,7 +39,6 @@ const CONFIG = {
     skill3: [[0,'sine',523,523,.23,.16],[.07,'triangle',784,784,.33,.13],[.14,'sine',1047,1047,.40,.13]],
     skill4: [[0,'triangle',260,82,.28,.22],[.09,'sine',370,140,.31,.14]],
     skill5: [[0,'square',160,240,.11,.10],[.1,'triangle',420,720,.19,.14],[.2,'sine',960,960,.12,.12]],
-    chain: [[0,'sine',520,680,.08,.15],[.06,'sine',780,880,.1,.14]],
     guard: [[0,'triangle',340,460,.13,.15],[.1,'sine',690,690,.16,.12]],
     combo: [[0,'triangle',540,700,.09,.14],[.075,'sine',870,1100,.14,.13]],
     switch: [[0,'sine',360,520,.075,.15]],
@@ -178,14 +176,17 @@ const CONFIG = {
     syncMusic();
   }
 
-  function effect(name) {
+  function effect(name, forecastCount = 1) {
     if (!ctx || document.hidden || !levels.effects) return;
     const now = ctx.currentTime;
     const cues = CONFIG.effects[name];
-    if (!cues || now - (lastEffect.get(name) ?? -1) < .065) return;
-    lastEffect.set(name, now);
+    const forecast = name.startsWith('forecast');
+    const cooldownKey = forecast ? 'forecast' : name;
+    if (!cues || now - (lastEffect.get(cooldownKey) ?? -1) < .065) return;
+    lastEffect.set(cooldownKey, now);
+    const pitch = forecast ? 2 ** (Math.min(5, Math.max(0, forecastCount - 1)) / 12) : 1;
     for (const [delay, type, start, end, length, gain] of cues) {
-      voice(effects, now + .015 + delay, length, gain, type, start, end);
+      voice(effects, now + .015 + delay, length, gain, type, start * pitch, end * pitch);
     }
   }
 

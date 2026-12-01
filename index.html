@@ -1538,6 +1538,7 @@ function loadWave() {
   const guide = activeParty().find(id=>units[id].a === '属性誘導');
   if (guide !== undefined) hand[0] = units[guide].e;
   Object.assign(B, {
+    forecastCueCount:0,
     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
     end:0, log:'',
     guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
@@ -1889,7 +1890,6 @@ function place(indices, slot, pointer) {
   const starting = !B.end;
   const previousActions = fieldActions(B.slots[slot],activeParty());
   begin();
-  gameAudio.effect(indices.length > 1 ? 'chain' : 'panel');
   B.slots[slot].push(...indices.map(index => B.hand[index]));
   indices.forEach(index => { B.hand[index] = rand(); });
   selected = null;
@@ -1907,13 +1907,14 @@ function place(indices, slot, pointer) {
   return true;
 }
 function playNewForecast(before, after) {
-  for (const [strong,sound] of [[false,'forecastNormal'],[true,'forecastStrong']]) {
-    if (after.attacks.some(attack => attack.strong === strong &&
-        !before.attacks.some(old => old.unit === attack.unit && old.strong === strong))) {
-      gameAudio.effect(sound);
-    }
-  }
-  if (after.heals > before.heals) gameAudio.effect('forecastHeal');
+  const attacks = after.attacks.filter(attack =>
+    !before.attacks.some(old => old.unit === attack.unit && old.strong === attack.strong));
+  const count = attacks.length + Math.max(0, after.heals - before.heals);
+  if (!count) return;
+  B.forecastCueCount += count;
+  const cue = attacks.some(attack => attack.strong) ? 'forecastStrong'
+    : attacks.length ? 'forecastNormal' : 'forecastHeal';
+  gameAudio.effect(cue, B.forecastCueCount);
 }
 function placeSelected(slot) {
   if (selected !== null) place([selected], slot);
@@ -2227,6 +2228,7 @@ function resolve() {
   B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
   if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
   B.turn++;
+  B.forecastCueCount = 0;
   B.end = 0;
   B.slots = Array.from({length:5},()=>[]);
   if (hit > 0) B.hand = Array.from({length:5},rand);
