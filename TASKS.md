@@ -1065,3 +1065,7 @@ AGが新ロイの方向性を肯定。AGから原画PNGを受領後、実寸・�
 
 ## TASK-110 — 原画受け渡し経路の確立・TASK-109再開
 AGがロイ原画の公開GitHubリポジトリ登録を承認。ChatGPT側でPNG実体確認：1024×1536 RGBA、2229743 bytes、alpha 0–254、SHA-256 4f940d4f8083bf4cab3df2bcab0be8d65245101df07277c95b2870be1386c193。バイナリ転送経路の制約によりAGが作業ブランチ task/001-water-art-study の art-direction/incoming/roy-original.png に手動アップロードする。Codexはremoteから取得しSHA-256一致を確認後TASK-109を再開。不一致・未登録なら停止。原画以外の追加公開、mainへのマージ、正式差替え、ゲーム公開、追加課金は禁止。今後の原画もincoming配下でID/形態別管理する案。WORK_REPORT更新・remote照合。
+
+
+### TASK-110 転送成功報告・TASK-109再開指示
+Workによる原画転送と全バイト/SHA-256一致の報告をAGから受領。ChatGPTは指定ブランチの原画パスとGit blob SHA d33e83b17531f940e29f05d47285b820e30cf92a を直接確認。接続APIのcontentは空のため独立SHA-256照合は未実施。Codexはremoteから原画を取得し、TASK-110記載のSHA-256・容量・寸法を独立照合。一致した場合のみTASK-109の透過検品、WebP候補、神殿仮配置、320/390/768比較、容量・デコード計測を実施。不一致なら停止し報告。Work経由の素材転送を今後の候補経路とする。正式差替え・量産・追加画像登録・mainマージ・ゲーム公開・追加課金は禁止。WORK_REPORT更新・remote照合。
