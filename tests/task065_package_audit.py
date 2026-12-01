@@ -22,7 +22,7 @@ with sync_playwright() as p:
    page.goto(url)
    page.wait_for_function("url=>navigator.serviceWorker.controller?.scriptURL.startsWith(url+'sw.js?')",arg=url,timeout=45000)
    assert page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")==url
-   assert page.evaluate('VERSION')==f'0.1.{int(version)}-test'
+   assert page.evaluate('VERSION')==('0.1.81-test' if version=='079' else f'0.1.{int(version)}-test')
   assert old.evaluate("async()=>{await saveReady;return commitSave({...S,gem:4173,pity:19,stage:46})}")
   old_save=old.evaluate('saveStore.read(activeSaveKey())')
   new.locator('.home-settings').click()

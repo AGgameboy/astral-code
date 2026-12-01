@@ -805,3 +805,9 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 共有実装 `9dba4139e3a6cb8ca68918594d26422ef95fa80f` を対象に、採用SPECと既存の320／390／768px比較およびTASK-079試験結果を照合。1〜5枚の原寸横並び、取得元非表示、複数交換停止は既存試験で確認済み。画面端では保持列全体が収まるよう左座標を制限するため、指と先頭パネルの横オフセットが変わる。この候補挙動は実機評価待ち。[採用SPEC](https://github.com/AGgameboy/astral-code/blob/main/art-direction/specs/task-079/SPEC.md)
 - **攻略上の予告の視認性と構想図に重大な差異があるため、配備候補の作成を停止。** 実行時の◆・◆◆・♥は縦に積まれ、既存自動試験では実発動と一致。一方、3幅すべてで構想図の横長バーが実装では記号幅の小片に縮み、特に320／390pxで種類と属性色を判別しにくい。要因は `.field-forecast` をgrid化した後も残る `justify-content: center` によって、列が記号幅に縮むこと。修正候補は枠内の余白を除いた幅へ列を伸ばし、5〜6マーカー時も配置アイコンと重ならないことを確認する案。[320px](art-direction/reviews/task-079/comparison-320.jpg)・[390px](art-direction/reviews/task-079/comparison-390.jpg)・[768px](art-direction/reviews/task-079/comparison-768.jpg)
 - 079の配布アーカイブ作成、076からのコピーと復帰の試験、追加公開は未実施。既存比較と試験記録を再利用し、追加の操作試験・画像生成・長時間試験は0回。端処理、配置寸法、特殊攻撃と案内線の設計範囲は変更せず、076公開・既存セーブ・原本を保全。iPhone実機は未確認。
+
+## TASK-081 — 攻撃予告の3段構造と配備候補
+
+- mainのSPEC.md、attack.svg、訂正図attack-layout-v2.svgを再取得。最新版をChromiumで描画し比較画像に併記。0.1.81-test（実装 `9eda5d15be9c29fb964a574f91ee4c19d8445cd1`）で、予告を敵描画領域の下部へ移し、配置枠と手札は正方形5列。予告は操作を遮らず、敵HP表示の外側。空列に装飾なし。枠内積層は廃止。◆・◆◆・♥と既存の発動判定を維持。端処理と配置済みアイコンの幅・操作ロジックは維持。
+- 暫定寸法はバー高さ10px、縦間隔1px、列内左右2px、敵画像下端から2px。320／390／768pxの有効列幅とバー幅は各52.80／66.80／124.80px（各100%）。5列の中心誤差0.25px未満、正方形の幅高差0.25px未満。最大6本を同列に置いても見切れ・横溢れ・重なり・HPへの侵入なし。Chromium 3幅・Linux WebKit 390pxで通常3・強2・回復1の実発動と照合。iPhone実機と横長画面の従来2カラム配置は評価対象外。[修正前](art-direction/reviews/task-079/comparison-390.jpg)・[修正後320px](art-direction/reviews/task-081/comparison-320.jpg)・[390px](art-direction/reviews/task-081/comparison-390.jpg)・[768px](art-direction/reviews/task-081/comparison-768.jpg)
+- 独立 /astral-code/playtest-079/ 候補の284点と個別SHA-256を照合。画像272点は076とバイト一致。Chromium／Linux WebKitで076からの空き枠コピー、上書き拒否、保存・Worker・キャッシュ分離、復帰を確認。公開は明示承認待ち。特殊攻撃・案内線は設計のみ。画像生成、長時間試験、経済変更は0回。[配備・復帰手順](art-direction/reviews/task-081/DEPLOY.md)
