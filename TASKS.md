@@ -944,3 +944,8 @@ TASK-091報告確認。公開repo、main既定、push権限あり、workflowな�
 
 ### TASK-092 設定確認追記
 AG提供の設定画面でActions有効、所有者および選択外部Actions許可、GitHub公式Actions許可、Marketplace verified creators未選択、Workflow既定読み取り権限、PR作成承認未許可を確認。Save反映は未確認。保存済みなら既存設定でTASK-092を進める。workflow書込権限と実行可否は実際に確認し、拒否時は具体的な理由を報告。設定拡大・有料利用・公開は禁止。
+
+
+## TASK-093 — 初回Actions実行結果の確認
+TASK-092報告およびmain workflow実物確認。手動起動、固定087、標準Ubuntu24.04、15分、contents:read、成果物なし。現行試験範囲はHTTP/両ブラウザ起動と3幅の寸法のみ。AGがActions画面からtask/001-water-art-studyを選択して1回起動するまで待機。新規dispatch機能なし。
+- 実行URL/ID取得後、jobログを確認し起動・各幅の結果を記録。失敗時は原因を特定し、必要な最小修正案を報告、無断再試行禁止。成功時も操作・SE・保存分離・目視は未検証として、次の試験設計を報告。配備合格扱い禁止。ゲーム本体・公開物・保存・設定変更禁止。WORK_REPORT更新とremote照合。公開別承認。
