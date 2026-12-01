@@ -20,7 +20,7 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
-out=ROOT/'art-direction/reviews/task-079'
+out=ROOT/'art-direction/reviews/task-081'
 out.mkdir(parents=True,exist_ok=True)
 
 with sync_playwright() as p:
@@ -28,7 +28,7 @@ with sync_playwright() as p:
   browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']) if engine=='chromium' else p.webkit.launch()
   if engine=='chromium':
    spec=browser.new_page(viewport={'width':340,'height':240})
-   for name in ('hold','attack','special'):
+   for name in ('hold','attack-layout-v2','special'):
     svg=(SPEC/f'{name}.svg').read_text()
     spec.set_content('<style>body{margin:0}svg{display:block;width:340px}</style>'+svg)
     spec.locator('svg').screenshot(path=str(SPEC/f'{name}.png'))
@@ -71,7 +71,30 @@ with sync_playwright() as p:
    assert page.locator('[data-kind="通常攻撃"]').first.inner_text()=='◆'
    assert page.locator('[data-kind="強攻撃"]').first.inner_text()=='◆◆'
    assert page.locator('[data-kind="回復"]').first.inner_text()=='♥'
-   preview=page.locator('.battle-board').screenshot()
+   geometry=page.evaluate("""()=>{
+    const before=B.slots[0];const party=S.party;
+    S.party=units.filter(u=>u.e===1).slice(0,5).map(u=>u.id);
+    B.slots[0]=[1,1,6,6];renderBattle();
+    const rect=(n)=>n.getBoundingClientRect();
+    const layer=document.querySelector('.forecast-layer'), visual=rect(document.querySelector('.arena-visual'));
+    const hp=rect(document.querySelector('.arena-enemy'));
+    const cols=[...layer.children], slots=[...document.querySelectorAll('[data-slot]')];
+    const hands=[...document.querySelectorAll('[data-hand]')], center=r=>r.left+r.width/2;
+    const bars=[...cols[0].children].map(rect);
+    const col=rect(cols[0]);
+    const ratios=bars.map(b=>b.width/(col.width-4));
+    const aligned=cols.every((c,i)=>Math.abs(center(rect(c))-center(rect(slots[i])))<.25&&
+     Math.abs(center(rect(c))-center(rect(hands[i])))<.25);
+    const square=[...slots,...hands].every(n=>Math.abs(rect(n).width-rect(n).height)<.25);
+    const fit=bars.every((b,i)=>b.top>=visual.top&&b.bottom<=hp.top&&b.left>=col.left&&b.right<=col.right&&
+     (i===0||bars[i-1].bottom<=b.top));
+    B.slots[0]=before;S.party=party;renderBattle();
+    return [bars.length,aligned,square,fit,Math.min(...ratios),col.width-4,bars[0].width,visual.height];
+   }""")
+   assert geometry[:5]==[6,True,True,True,1], geometry
+   print(engine,width,'6 bars',geometry,flush=True)
+   shot=page.screenshot(animations='disabled')
+   preview=shot
    assert page.evaluate("""()=>{
     const expected=[...document.querySelectorAll('.forecast-marker')].filter(n=>n.dataset.element!=='6')
       .map(n=>[+n.dataset.element,n.dataset.kind==='強攻撃'].join());
@@ -84,10 +107,10 @@ with sync_playwright() as p:
     return actual?.join('|')===expected.join('|')&&count===1&&B.hp>previous;
    }""")
    if engine=='chromium':
-    comparison=Image.new('RGB',(width+350,1200),'#131320')
+    comparison=Image.new('RGB',(width+350,2100),'#131320')
     draw=ImageDraw.Draw(comparison)
     y=0
-    for label,screen,specname in [('Normal',normal,None),('Two held',held,'hold'),('Forecast',preview,'attack')]:
+    for label,screen,specname in [('Normal',normal,None),('Two held',held,'hold'),('Forecast',preview,'attack-layout-v2')]:
      frame=Image.open(BytesIO(screen)).convert('RGB')
      draw.text((5,y+5),label,fill='white')
      comparison.paste(frame,(5,y+23))

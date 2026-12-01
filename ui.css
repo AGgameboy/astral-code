@@ -1353,18 +1353,30 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .panel-drag { display: flex; gap: 3px; }
 .panel-drag .sigil { flex: 0 0 var(--held-width); width: var(--held-width); }
 .battle-board .panel.collected .sigil { visibility: hidden; }
-.battle-field { position: relative; }
-.battle-board .slot { min-height: 87px; align-items: end; }
-.battle-board .slot:has(.slot-mark) { align-items: center; }
-.battle-board .field-forecast {
+.arena-visual {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 67px;
+}
+.forecast-layer {
   position: absolute;
-  z-index: 1;
-  top: 4px;
-  inset-inline: 4px;
+  z-index: 10;
+  inset-inline: -5px;
+  bottom: 2px;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  align-items: end;
+  gap: 3px;
+  pointer-events: none;
+}
+.forecast-layer .field-forecast {
   height: auto;
   display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-content: stretch;
   gap: 1px;
-  pointer-events: none;
+  padding-inline: 2px;
   text-align: center;
 }
 .field-forecast .forecast-marker {
