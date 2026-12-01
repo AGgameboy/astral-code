@@ -17,70 +17,384 @@ jobs:
           ref: b6b95346ceef30011ec3ba84db1559a7d27ea5a6
           path: game
           persist-credentials: false
+      - name: Check out the published 084 fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d0bd05082caf5dc76566fe639c22dae52a891e51
+          path: published
+          sparse-checkout: playtest-084
+          persist-credentials: false
       - name: Install Chromium and WebKit
         run: |
           python -m venv "$RUNNER_TEMP/astral-browser"
           "$RUNNER_TEMP/astral-browser/bin/pip" install playwright==1.52.0
           "$RUNNER_TEMP/astral-browser/bin/python" -m playwright install --with-deps chromium webkit
-      - name: Check local HTTP and battle layout
+      - name: Check 087 touch, sound events, packaging and save isolation
         run: |
-          "$RUNNER_TEMP/astral-browser/bin/python" -u - <<'PY'
-          import functools
+          "$RUNNER_TEMP/astral-browser/bin/python" -u - game published/playtest-084 <<'PY'
+          from contextlib import closing
+          from functools import partial
+          from hashlib import sha256
           from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          import json
+          from pathlib import Path
+          import sys
+          from tempfile import TemporaryDirectory
           from threading import Thread
 
           from playwright.sync_api import sync_playwright
 
-          class Handler(SimpleHTTPRequestHandler):
-              def log_message(self, *args):
-                  pass
 
-          with ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory="game")) as server:
-              Thread(target=server.serve_forever, daemon=True).start()
-              url = f"http://127.0.0.1:{server.server_port}/"
-              with sync_playwright() as playwright:
-                  for engine in (playwright.chromium, playwright.webkit):
-                      with engine.launch() as browser:
-                          page = browser.new_page()
-                          response = page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                          assert response and response.ok
-                          assert page.evaluate("async () => { await saveReady; return VERSION; }") == "0.1.87-test"
-                          print(f"PASS HTTP and {engine.name} startup", flush=True)
+          def digest(data):
+              return sha256(data).hexdigest()
 
-                  for engine in (playwright.chromium, playwright.webkit):
-                      with engine.launch() as browser:
-                          for width, height in ((320, 568), (390, 844), (768, 1024)):
-                              page = browser.new_page(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True)
-                              page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                              geometry = page.evaluate("""async () => {
-                                  await saveReady;
-                                  start(1, 'normal');
-                                  S.party = units.filter(unit => unit.e === 1).slice(0, 5).map(unit => unit.id);
-                                  B.slots[0] = [1, 1, 6, 6];
-                                  renderBattle();
-                                  const rect = node => node.getBoundingClientRect();
-                                  const center = node => rect(node).left + rect(node).width / 2;
-                                  const layer = document.querySelector('.forecast-layer');
-                                  const columns = [...layer.children];
-                                  const slots = [...document.querySelectorAll('[data-slot]')];
-                                  const hands = [...document.querySelectorAll('[data-hand]')];
-                                  const hp = rect(document.querySelector('.arena-hp'));
-                                  const bars = [...columns[0].children].map(rect);
-                                  return {
-                                      width: innerWidth,
-                                      hpAboveForecast: hp.height > 0 && hp.bottom <= rect(layer).top + 1,
-                                      aligned: columns.length === 5 && slots.length === 5 && hands.length === 5 &&
-                                          columns.every((column, index) => Math.abs(center(column) - center(slots[index])) < 0.5 &&
-                                              Math.abs(center(column) - center(hands[index])) < 0.5),
-                                      square: [...slots, ...hands].every(tile => Math.abs(rect(tile).width - rect(tile).height) < 0.5),
-                                      bars: bars.length,
-                                      barWidth: bars[0]?.width,
-                                      fit: bars.every((bar, index) => bar.top >= 0 && bar.bottom <= innerHeight &&
-                                          bar.left >= 0 && bar.right <= innerWidth && (!index || bars[index - 1].bottom <= bar.top + 0.5))
-                                  };
-                              }""")
-                              print(engine.name, width, geometry, flush=True)
-                              assert geometry["width"] == width and geometry["bars"] == 6, geometry
-                              assert all(geometry[key] for key in ("hpAboveForecast", "aligned", "square", "fit")), geometry
-                              page.close()
+
+          def replace(text, old, new):
+              assert old in text, old
+              return text.replace(old, new)
+
+
+          def build_candidate(game, published, site):
+              previous = site / "playtest-084"
+              candidate = site / "playtest-087"
+              manifest = json.loads((game / "art-direction/reviews/task-085/deploy-manifest.json").read_text())
+              allowlist = manifest["files"]
+              assert len(allowlist) == 284
+              assert {p.relative_to(published).as_posix() for p in published.rglob("*") if p.is_file()} == set(allowlist)
+              revised = {"index.html", "ui.css", "audio.js", "battle-effects.js", "save-store.js", "sw.js"}
+              old_index = (published / "index.html").read_text()
+              fieldset = old_index[old_index.index('  <fieldset id="preview-import"'):old_index.index('  <button id="close-settings"')]
+              handler = old_index[old_index.index("async function import079Save()"):old_index.index("</script></body></html>")]
+              fieldset = replace(replace(fieldset, "import079Save", "import084Save"), "081からコピー", "084からコピー")
+              handler = replace(replace(replace(handler, "import079Save", "import084Save"), "astral079Save", "astral084Save"),
+                                "astral-preview079-saves", "astral-preview084-saves")
+              hashes = {}
+              for name, expected in allowlist.items():
+                  old_data = (published / name).read_bytes()
+                  assert digest(old_data) == expected, ("084 hash", name)
+                  old_path = previous / name
+                  old_path.parent.mkdir(parents=True, exist_ok=True)
+                  old_path.write_bytes(old_data)
+                  data = old_data
+                  if name in revised:
+                      text = (game / name).read_text()
+                      if name == "index.html":
+                          for suffix in ("Save", "Player", "RaidDelivery", "ReduceEffects", "-summon"):
+                              text = replace(text, "astral" + suffix, "astral087" + suffix)
+                          text = replace(text, '  <button id="close-settings"', fieldset + '  <button id="close-settings"')
+                          text = replace(text, "  $('developer-settings').hidden = inBattle;",
+                                         "  $('preview-import').hidden = inBattle || testMode;\n  $('developer-settings').hidden = inBattle;")
+                          text = replace(text, "</script></body></html>", handler + "</script></body></html>")
+                      elif name == "audio.js":
+                          text = replace(text, "key: 'astral-code'", "key: 'astral-code-preview087'")
+                      elif name == "save-store.js":
+                          text = replace(text, "'astral-saves'", "'astral-preview087-saves'")
+                      elif name == "sw.js":
+                          text = replace(text, "astral-v", "astral-preview087-v")
+                      data = text.encode()
+                  if name.startswith("art/"):
+                      assert digest((game / name).read_bytes()) == expected, ("087 asset changed", name)
+                  hashes[name] = digest(data)
+                  target = candidate / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+
+              actual = {p.relative_to(candidate).as_posix(): digest(p.read_bytes())
+                        for p in candidate.rglob("*") if p.is_file()}
+              assert actual == hashes
+              print("PASS package 084/087: 284 allowlisted paths and individual SHA-256 hashes", flush=True)
+              for name, checksum in sorted(hashes.items()):
+                  print(f"SHA256 {checksum}  {name}")
+
+
+          AUDIO_PROBE = """
+          (() => {
+              const probe = window.audioProbe = {now: 0, voices: [], levels: []};
+              const parameter = () => ({
+                  value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}
+              });
+              let nextBus = 0;
+              class AudioContext {
+                  constructor() { this.state = 'running'; this.sampleRate = 8000; this.destination = {}; }
+                  get currentTime() { return probe.now; }
+                  createGain() {
+                      const id = nextBus++, gain = parameter();
+                      gain.setTargetAtTime = value => probe.levels.push([id, value]);
+                      return {id, gain, connect(target) { this.target = target; return target; }, disconnect() {}};
+                  }
+                  createBuffer(_, length) { return {getChannelData: () => new Float32Array(length)}; }
+                  createBiquadFilter() {
+                      return {frequency: parameter(), connect(target) { this.target = target; return target; }, disconnect() {}};
+                  }
+                  source() {
+                      return {
+                          frequency: parameter(), connect(target) { this.target = target; return target; },
+                          start() {
+                              let node = this.target;
+                              while (node && node.id !== 0 && node.id !== 1) node = node.target;
+                              probe.voices.push(node?.id);
+                          },
+                          stop() {}, disconnect() {}
+                      };
+                  }
+                  createOscillator() { return this.source(); }
+                  createBufferSource() { return this.source(); }
+              }
+              window.AudioContext = AudioContext;
+          })();
+          """
+
+
+          COMBAT = """
+          async () => {
+              await saveReady;
+              const check = (condition, name, detail) => {
+                  if (!condition) throw Error(name + ': ' + JSON.stringify(detail));
+              };
+              const events = [];
+              const command = gameAudio.effect;
+              gameAudio.effect = name => {
+                  events.push({name, markers: [...document.querySelectorAll('.forecast-marker')].map(n => n.dataset.kind)});
+                  command(name);
+              };
+              const names = () => events.splice(0).map(event => event.name);
+              const equal = (got, wanted, label) => check(JSON.stringify(got) === JSON.stringify(wanted), label, got);
+              start(1, 'normal');
+              S.party = units.filter(unit => unit.e === 1 && !['時間拡張', '時間支配'].includes(unit.a))
+                  .slice(0, 3).map(unit => unit.id);
+              check(S.party.length === 3 && turnSeconds() === 5, 'five-second fixture', S.party);
+              B.enemy = B.emax = 100000000;
+              B.enemyTurns = 99;
+              B.hp = 1;
+              B.hand = [0, 1, 2, 3, 4];
+              renderBattle();
+              names();
+              const positions = name => [...document.querySelectorAll(name)].map(node => {
+                  const {x, y, width, height} = node.getBoundingClientRect();
+                  return [x + width / 2, y + height / 2];
+              });
+              const send = (type, [clientX, clientY], target = document) => target.dispatchEvent(new PointerEvent(type, {
+                  bubbles: true, cancelable: true, pointerId: 92, pointerType: 'touch',
+                  isPrimary: true, button: 0, clientX, clientY
+              }));
+              const hand = index => document.querySelector('[data-hand="' + index + '"]');
+              let tiles = positions('[data-hand]');
+              const pick = index => send('pointerdown', tiles[index], hand(index));
+              const move = index => send('pointermove', tiles[index]);
+              pick(0);
+              move(1);
+              equal(B.hand, [1, 0, 2, 3, 4], 'first adjacent swap');
+              move(3);
+              equal(B.hand, [1, 2, 3, 0, 4], 'ordered multi-slot crossing');
+              equal(names(), ['panelMove', 'panelMove', 'panelMove', 'panelMove'], 'movement and swap cue counts');
+              move(0);
+              equal(B.hand, [0, 1, 2, 3, 4], 'reverse crossing');
+              move(2);
+              names();
+              send('pointercancel', tiles[2]);
+              equal(B.hand, [0, 1, 2, 3, 4], 'cancel restored original order');
+              equal(names(), [], 'cancel cues');
+              check(!drag && !document.querySelector('.panel-drag'), 'cancel cleared held panels');
+
+              B.slots[0] = [0, 1, 2];
+              renderBattle();
+              const placedSelector = '[data-slot="0"] [data-placed]';
+              const placed = positions(placedSelector);
+              send('pointerdown', placed[0], document.querySelector(placedSelector));
+              send('pointermove', placed[2]);
+              send('pointerup', placed[2]);
+              equal(B.slots[0], [1, 2, 0], 'placed-slot crossings commit in order');
+              equal(names(), ['panelMove', 'panelMove', 'panelMove'], 'placed-slot cues');
+              B.slots[0] = [];
+              B.hand = [1, 1, 1, 1, 1];
+              renderBattle();
+              tiles = positions('[data-hand]');
+              pick(0);
+              move(4);
+              const stacked = [...document.querySelectorAll('.panel-drag img')].map(node => node.getBoundingClientRect());
+              const tile = hand(0).getBoundingClientRect();
+              check(drag.chaining && stacked.length === 5 &&
+                  stacked.every((r, i) => Math.abs(r.width - tile.width) < .1 && Math.abs(r.height - tile.height) < .1 &&
+                      Math.abs(Math.abs(r.left - stacked[0].left) - 5 * i) < .1 &&
+                      Math.abs(Math.abs(r.top - stacked[0].top) - 5 * i) < .1), 'five full-size stacked panels');
+              equal(names(), ['panelMove', 'panelCollect', 'panelCollect', 'panelCollect', 'panelCollect'], 'collect cues');
+              send('pointercancel', tiles[4]);
+              equal(names(), [], 'chain cancel cues');
+
+              B.hand = [1, 1, 2, 6, 6];
+              renderBattle();
+              tiles = positions('[data-hand]');
+              const slots = positions('[data-slot]');
+              pick(0);
+              move(1);
+              move(2);
+              equal(B.hand, [1, 1, 2, 6, 6], 'multi-hold prohibits swap');
+              check(drag.indices.length === 2, 'two panels held', drag.indices);
+              send('pointerup', slots[0]);
+              equal(B.slots[0], [1, 1], 'single drop target for chain');
+              equal(events.at(-1).markers, ['通常攻撃', '通常攻撃', '通常攻撃'], 'forecast rendered before cue');
+              equal(names(), ['panelMove', 'panelCollect', 'chain', 'forecastNormal'], 'three forecasts give one normal cue');
+              const startedAt = performance.now();
+              check(B.end >= startedAt + 4500 && B.end <= startedAt + 5000, 'real timer started', B.end - startedAt);
+              B.hand[0] = 1;
+              B.hand[1] = 1;
+              check(place([0], 0), 'single placement');
+              equal(names(), ['panel'], 'no cue when existing normal forecast is unchanged');
+              check(place([1], 0), 'strong placement');
+              equal(events.at(-1).markers, ['強攻撃', '強攻撃', '強攻撃'], 'strong forecast rendered before cue');
+              equal(names(), ['panel', 'forecastStrong'], 'three strong forecasts give one strong cue');
+              check(place([3, 4], 1), 'healing placement');
+              equal(events.at(-1).markers, ['強攻撃', '強攻撃', '強攻撃', '回復'], 'heal forecast rendered before cue');
+              equal(names(), ['chain', 'forecastHeal'], 'heal cue order');
+              renderBattle();
+              equal(names(), [], 'rerender has no cue');
+
+              const expected = [...document.querySelectorAll('.forecast-marker:not([data-element="6"])')]
+                  .map(node => [+node.dataset.element, node.dataset.kind === '強攻撃', +node.parentNode.dataset.forecastSlot]);
+              const originalPlay = battleEffects.play;
+              let actual;
+              battleEffects.play = (main, effect) => {
+                  if (effect.attacks) actual = {
+                      attacks: effect.attacks.map(({element, strong, field}) => [element, strong, field]),
+                      heal: effect.heal
+                  };
+                  return originalPlay(main, effect);
+              };
+              window.verifyResolvedTurn = () => {
+                  equal(actual?.attacks, expected, 'forecast matches resolved attacks');
+                  check(actual?.heal > 0 && B.hp > 1 && B.end === 0, 'real five-second turn resolved with healing', actual);
+                  names();
+                  B.hand[0] = B.hand[1] = 1;
+                  check(place([0, 1], 0), 'forecast can recur next turn');
+                  equal(names(), ['chain', 'forecastNormal'], 'forecast re-established next turn');
+                  clearInterval(timer);
+                  return actual;
+              };
+              return B.turn;
+          }
+          """
+
+
+          AUDIO = """
+          () => {
+              const probe = audioProbe;
+              const assert = (truth, label) => { if (!truth) throw Error(label); };
+              const sound = channel => probe.voices.filter(bus => bus === channel).length;
+              const set = (id, value) => {
+                  const input = document.getElementById(id);
+                  input.value = value;
+                  input.dispatchEvent(new Event('input'));
+              };
+              document.dispatchEvent(new PointerEvent('pointerup'));
+              const music = sound(0);
+              assert(music > 0, 'BGM scheduled after audio initialization');
+              const start = sound(1);
+              gameAudio.effect('panelMove');
+              probe.now = .064;
+              gameAudio.effect('panelMove');
+              assert(sound(1) === start + 1, 'same cue suppressed within 65 ms');
+              probe.now = .065;
+              gameAudio.effect('panelMove');
+              assert(sound(1) === start + 2, 'same cue accepted at 65 ms');
+              set('effects-volume', 0);
+              probe.now = .2;
+              gameAudio.effect('panelMove');
+              assert(sound(1) === start + 2 && probe.levels.some(([bus, gain]) => bus === 1 && gain === 0), 'SE mute');
+              set('effects-volume', 25);
+              set('music-volume', 0);
+              const reduced = document.getElementById('reduce-effects');
+              reduced.checked = true;
+              reduced.dispatchEvent(new Event('change'));
+              gameAudio.effect('panelMove');
+              assert(sound(1) === start + 3 && document.getElementById('app').classList.contains('reduce-effects'), 'SE works in lightweight mode');
+              assert(probe.levels.some(([bus, gain]) => bus === 1 && gain === .25), 'SE volume routing');
+              const mutedMusic = sound(0);
+              gameAudio.setTrack('quests');
+              assert(sound(0) === mutedMusic && probe.levels.some(([bus, gain]) => bus === 0 && gain === 0), 'BGM muted independently');
+              set('music-volume', 40);
+              assert(sound(0) > mutedMusic && probe.levels.some(([bus, gain]) => bus === 0 && gain === .4), 'BGM resumes with configured gain');
+              const next = sound(0);
+              gameAudio.setTrack('battle');
+              assert(sound(0) > next, 'BGM track changes in lightweight mode');
+              return {effects: sound(1) - start, music: sound(0), gainEvents: probe.levels};
+          }
+          """
+
+
+          def check_combat(browser, url):
+              with closing(browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)) as context:
+                  page = context.new_page()
+                  page.goto(url)
+                  turn = page.evaluate(COMBAT)
+                  page.wait_for_function("turn => B.turn === turn + 1", arg=turn, timeout=7000)
+                  result = page.evaluate("verifyResolvedTurn()")
+                  print(f"PASS {browser.browser_type.name} touch, five-second commit, forecasts and SE events: {result}")
+              with closing(browser.new_context()) as context:
+                  context.add_init_script(AUDIO_PROBE)
+                  page = context.new_page()
+                  page.goto(url)
+                  print(f"PASS {browser.browser_type.name} mocked audio scheduling: {page.evaluate(AUDIO)}")
+
+
+          def check_saves(browser, root):
+              with closing(browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)) as context:
+                  old, new = context.new_page(), context.new_page()
+                  old_url, new_url = (root + f"/astral-code/playtest-{version}/" for version in ("084", "087"))
+                  for page, url, version in ((old, old_url, "084"), (new, new_url, "087")):
+                      assert page.goto(url).ok
+                      page.wait_for_function("url => navigator.serviceWorker.controller?.scriptURL.startsWith(url + 'sw.js?')",
+                                             arg=url, timeout=45000)
+                      assert page.evaluate("navigator.serviceWorker.ready.then(registration => registration.scope)") == url
+                      assert page.evaluate("async () => { await saveReady; return VERSION; }") == f"0.1.{version}-test"
+                  assert old.evaluate("commitSave({...S, gem:4173, pity:19, stage:46})")
+                  previous = old.evaluate("saveStore.read(activeSaveKey())")
+                  assert new.evaluate("saveStore.read(activeSaveKey())") is None
+                  new.locator(".home-settings").click()
+                  new.get_by_role("button", name="084からコピー").click()
+                  new.get_by_text("旧試遊セーブをこの試遊版にコピーしました。").wait_for()
+                  new.reload()
+                  assert new.evaluate("async () => { await saveReady; return S.gem === 4173 && S.pity === 19 && S.stage === 46; }")
+                  assert new.evaluate("commitSave({...S, gem:6001})")
+                  candidate = new.evaluate("saveStore.read(activeSaveKey())")
+                  new.locator(".home-settings").click()
+                  new.get_by_role("button", name="084からコピー").click()
+                  new.get_by_text("この試遊セーブ枠には既にデータがあります。").wait_for()
+                  assert new.evaluate("saveStore.read(activeSaveKey())") == candidate
+                  assert old.evaluate("saveStore.read(activeSaveKey())") == previous
+                  assert new.evaluate("""async ([oldURL, newURL]) => {
+                      const names = await caches.keys();
+                      return await Promise.all([[oldURL, newURL, '084'], [newURL, oldURL, '087']].map(async ([own, other, version]) => {
+                          const name = names.find(key => key.startsWith('astral-preview' + version + '-v'));
+                          if (!name) return false;
+                          const cache = await caches.open(name);
+                          return Boolean(await cache.match(own + 'index.html')) && !await cache.match(other + 'index.html');
+                      })).then(results => results.every(Boolean));
+                  }""", [old_url, new_url])
+                  new.goto(old_url)
+                  assert new.evaluate("async () => { await saveReady; return VERSION === '0.1.84-test' && S.gem === 4173; }")
+                  assert new.evaluate("saveStore.read(activeSaveKey())") == previous
+                  print(f"PASS {browser.browser_type.name} 084 copy, reload, refusal, recovery, worker/cache/save isolation")
+
+
+          def main():
+              game, published = (Path(arg).resolve() for arg in sys.argv[1:])
+              with TemporaryDirectory() as temporary:
+                  root = Path(temporary)
+                  build_candidate(game, published, root / "astral-code")
+                  handler = partial(SimpleHTTPRequestHandler, directory=root)
+                  with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+                      Thread(target=server.serve_forever, daemon=True).start()
+                      origin = f"http://127.0.0.1:{server.server_port}"
+                      try:
+                          with sync_playwright() as playwright:
+                              for engine in (playwright.chromium, playwright.webkit):
+                                  with engine.launch() as browser:
+                                      check_combat(browser, origin + "/astral-code/playtest-087/")
+                                      check_saves(browser, origin)
+                      finally:
+                          server.shutdown()
+
+
+          if __name__ == "__main__":
+              main()
           PY
