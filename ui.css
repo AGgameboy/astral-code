@@ -1395,3 +1395,19 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   color: #fff;
   background: color-mix(in srgb, var(--shot) 35%, #151321);
 }
+
+/* TASK-087: HP overlays the art; forecasts use the row below enemy details. */
+.arena-hp {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 10;
+  padding: 3px 5px;
+  font-size: .75rem;
+  background: #100d19e8;
+  pointer-events: none;
+}
+.battle-arena .forecast-layer {
+  position: relative;
+  inset: auto;
+  margin-inline: -5px;
+}
