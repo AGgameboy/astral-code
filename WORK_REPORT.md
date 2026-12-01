@@ -909,3 +909,9 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 承認後の案は、標準Ubuntu 24.04の手動実行1回で同じ候補を再構築し、実行 #3 の個別SHA-256と284点すべてを照合した後、Chromiumで320／390／768pxの敵HP数値・敵情報・最大6予告・保持時の見切れを撮影。戦闘画面を切り出した画像だけを、合計1MiB以下を上限として1件の成果物にまとめ、保存期間は最短の1日。ゲーム本体や保存データはアップロード対象外。既存の操作・SE・引き継ぎ試験は再実行しない。
 - 公開リポジトリの標準ランナーは無料。成果物保管は別枠で、利用可能な無料ストレージ残量は未確認。アップロードには固定コミットのGitHub公式 `actions/upload-artifact` がリポジトリポリシーで許可されていることとAGの別承認が必要。ダウンロードにはGitHubログインとリポジトリの読み取り権限が必要。公開リポジトリのため、その条件を満たす利用者も閲覧できる。[料金](https://docs.github.com/en/billing/concepts/product-billing/github-actions)・[保存期間](https://github.com/actions/upload-artifact)・[ダウンロード権限](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 - 目視・候補の再構築と再照合・配備判定は保留。実機音質とiOS音声解放は未確認。Node.js 20廃止警告は将来保守として記録。ワークフロー・ゲーム本体・旧公開物・実セーブ・設定の変更、新規実行、成果物アップロード、公開は0回。
+
+## TASK-098 — 画像取得承認と無料枠の確認待ち
+
+- AGの承認を確認。対象は固定087の320／390／768pxの戦闘画像のみ、1成果物、合計1MiB以下、保存1日、無料枠内。実行 #3 の284点のSHA-256を照合してから撮影し、既存の操作・SE・保存試験は繰り返さない。公開リポジトリの成果物はGitHubにログインした読み取り権限のある利用者も取得可能。[ダウンロード条件](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
+- 公開リポジトリの標準Ubuntuランナーは無料。成果物ストレージはGitHub Packagesと共有され、所有者アカウントの残枠はGitHub連携から確認できなかった。TASK-092の設定記録ではGitHub公式Actionsの許可が選択されていたが、保存反映と現行ポリシーでの `actions/upload-artifact` の許可は未確認。所有者の請求画面で1MiB分の無料枠、リポジトリの Settings → Actions → General で公式Actionの許可を確認できれば再開可能。[課金条件](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- 費用未確定時の停止条件に従い、画像取得ワークフローの登録・起動・アップロードは未実施。目視と候補確定は保留。実行 #3 の自動試験結果を維持し、既存公開・ゲーム本体・実セーブ・設定の変更および公開は0回。
