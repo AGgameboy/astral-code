@@ -1,0 +1,2424 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
+</style><link rel="stylesheet" href="ui.css?v=0.1.84-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+  <h2 id="battle-menu-title">戦闘メニュー</h2>
+  <fieldset class="audio-settings">
+  <legend>音量（0で消音）</legend>
+  <label for="music-volume">BGM</label><input id="music-volume" type="range" min="0" max="100" step="5">
+  <label for="effects-volume">SE</label><input id="effects-volume" type="range" min="0" max="100" step="5">
+</fieldset>
+  <label><input type="checkbox" id="reduce-effects"> 演出を控えめにする</label>
+  <button id="leave-raid" onclick="leaveRaid()" hidden>降臨を中断</button>
+  <button id="resume-battle" onclick="resumeBattle()" autofocus>戦闘を再開</button>
+  <details id="developer-settings" hidden>
+    <summary>開発者用</summary>
+    <form id="developer-unlock">
+      <label for="developer-pin">パスワード</label>
+      <input id="developer-pin" type="password" inputmode="numeric" autocomplete="off" required>
+      <button type="submit">解除</button>
+    </form>
+    <div id="developer-tools" hidden>
+      <p class="small">補充はテスト用セーブに反映されます。</p>
+      <button type="button" onclick="refillTestFunds()">補充 G100,000・星石10,000</button>
+      <button type="button" onclick="exitTestMode()">通常セーブに戻る</button>
+    </div>
+    <p id="developer-status" class="small" role="status"></p>
+  </details>
+  <fieldset id="raid-delivery-settings" hidden>
+    <legend>降臨画像の試験配信</legend>
+    <button id="raid-download-all" type="button">降臨画像をすべてダウンロード</button>
+    <output id="raid-download-status" role="status"></output>
+    <button id="raid-use-eager" type="button">一括取得方式に戻す</button>
+  </fieldset>
+  <fieldset id="preview-import" hidden>
+    <legend>試遊セーブの引継ぎ</legend>
+    <button type="button" onclick="import079Save()">081からコピー</button>
+    <output id="preview-import-status" role="status"></output>
+  </fieldset>
+  <button id="close-settings" onclick="$('battle-menu').close()" hidden>閉じる</button>
+  <div class="battle-menu-actions">
+  <button onclick="go('stage')">撤退してクエストへ</button>
+  <button onclick="go('home')">撤退してホームへ</button>
+  <p class="small">途中の戦闘は終了します。保存済みの進行は引き継がれます。</p></div>
+</dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+  <div id="unit-info-content"></div>
+  <form method="dialog"><button autofocus>閉じる</button></form>
+</dialog></div><script src="audio.js?v=0.1.84-test"></script><script src="battle-effects.js?v=0.1.84-test"></script><script src="portrait-motion.js?v=0.1.84-test"></script><script src="roster-expansion.js?v=0.1.84-test"></script><script src="save-store.js?v=0.1.84-test"></script><script>
+const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+const units=names.flatMap((ns,e)=>ns.map((n,r)=>({id:e*4+r,e,r:r+3,n,a:abilities[e][r],atk:85+r*42,hp:250+r*100,skill:['紅蓮斬','潮流の祈り','疾風連矢','聖域展開','月蝕の呪い','世界再構築'][e]})));
+units.push(
+  {id:24, e:0, r:4, n:'熾火技師ラーカ', a:'会心', atk:135, hp:335, skill:'灼炉の一撃'},
+  {id:25, e:1, r:5, n:'潮境の守人ネリオ', a:'自動回復', atk:154, hp:485, skill:'深潮の加護'},
+  {id:26, e:2, r:4, n:'風舞のセナ', a:'時間拡張', atk:124, hp:360, skill:'双扇の旋風'},
+  {id:27, e:3, r:5, n:'暁灯の番人ソレル', a:'自動回復', atk:158, hp:490, skill:'暁光の障壁'},
+  {id:28, e:4, r:6, n:'影録の司書ヴェラ', a:'吸血', atk:220, hp:510, skill:'禁書・影縫い'},
+  {id:29, e:5, r:6, n:'遺構執行機レクス', a:'連撃', atk:209, hp:575, skill:'零式再構成'},
+  {id:30, e:0, r:3, n:'炉脈竜士アグナ', a:'火傷', atk:82, hp:270, skill:'炉脈穿ち'},
+  {id:31, e:1, r:4, n:'潮紋精霊ミレア', a:'障壁', atk:116, hp:375, skill:'潮紋の輪'},
+  {id:32, e:2, r:5, n:'疾風獣騎ヴァラン', a:'防御貫通', atk:159, hp:420, skill:'風標の疾駆'},
+  {id:33, e:3, r:6, n:'曙鐘神ルミナ', a:'守護', atk:196, hp:560, skill:'曙鐘の結界'},
+  {id:34, e:4, r:3, n:'宵渡りのネーヴ', a:'毒撃', atk:78, hp:265, skill:'宵灯のまどい'},
+  {id:35, e:5, r:4, n:'測界機オルビス', a:'属性誘導', atk:112, hp:365, skill:'測界の照準'},
+);
+for (const unit of rosterExpansion) units[unit.id] = unit;
+// Trial classification by existing unit ID. Omitted IDs remain unclassified.
+const trialSpecies = {
+  人間: [0,1,2,3,4,5,6,8,11,12,13,14,15,16,18,20,21,24,25,26,27],
+  機械: [22,23,29,35],
+  竜: [30], 精霊: [31], 獣: [32], 神: [33], 魔: [34],
+};
+const speciesByUnit = new Map(Object.entries(trialSpecies)
+  .flatMap(([species, ids]) => ids.map(id => [id, species])));
+for (const unit of rosterExpansion) speciesByUnit.set(unit.id,unit.species);
+const speciesTiers = [0, 0, 5, 10, 15, 20];
+function speciesCounts(party) {
+  const counts = new Map();
+  for (const id of new Set(party)) {
+    const species = speciesByUnit.get(id);
+    if (species) counts.set(species, (counts.get(species) || 0) + 1);
+  }
+  return counts;
+}
+function speciesBonus(count) {
+  return speciesTiers[Math.min(count || 0, 5)];
+}
+function speciesLabel(unit) {
+  const species = speciesByUnit.get(unit.id);
+  return species ? `${species}（暫定）` : '未分類';
+}
+const variantSkillNames = {
+  0:'炉火撃発', 1:'焔の残響', 4:'潮流の祈り', 5:'潮の結界', 6:'氷槍の封陣', 7:'蒼海の凪',
+  8:'疾風連矢', 9:'追い風の詠唱', 11:'千羽の疾風', 12:'癒しの聖歌', 13:'盾の誓い',
+  14:'星辰の加護', 16:'夜影の奪命', 17:'闇蝕の印', 18:'影刃吸魂', 21:'機巧連射', 22:'演算加速',
+};
+for (const [id,name] of Object.entries(variantSkillNames)) units[id].skill = name;
+const fresh=()=>({gem:3000,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12,null],levels:{},stage:1,pity:0});
+let testMode = false;
+const DEVELOPER_PIN = '2718';
+const saveKeys = ['astral084Save', 'astral084Save.player2'];
+let player = 0;
+try { player = localStorage.getItem('astral084Player') === '1' ? 1 : 0; } catch {}
+function activeSaveKey() {
+  return saveKeys[player] + (testMode ? '.test' : '');
+}
+let saveRevision = 0;
+function normalizeSave(state) {
+  state.materials ??= {};
+  state.party = Array.from({length:5}, (_, index) => state.party[index] ?? null);
+  return state;
+}
+function legacySave(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+function loadSave() {
+  return normalizeSave(legacySave(activeSaveKey()) || (testMode && legacySave(saveKeys[player])) || fresh());
+}
+let saveReady;
+let loadEpoch = 0;
+function syncSave() {
+  const key = activeSaveKey(), epoch = ++loadEpoch;
+  saveRevision = 0;
+  document.getElementById('app').inert = true;
+  saveReady = (async () => {
+    const record = await saveStore.read(key);
+    const template = !record && testMode ? await saveStore.read(saveKeys[player]) : null;
+    if (epoch !== loadEpoch) return false;
+    if (record || template) S = normalizeSave(JSON.parse((record || template).payload));
+    saveRevision = record?.revision ?? 0;
+    render();
+    return true;
+  })().catch(error => {
+    console.warn('Save database unavailable',error);
+    return false;
+  }).finally(() => {
+    if (epoch === loadEpoch) document.getElementById('app').inert = false;
+  });
+}
+// A missing form on an owned ID is the legacy, already-evolved form.
+const evolutionIds = new Set([3,7,11,15,19,23]);
+const evolutionMaterials = new Set([36,38,45,48,58]);
+const evolutionSpecies = ['共通','人間','機械','竜','精霊','獣','神','魔'];
+let S = loadSave();
+function isBaseForm(unit, state = S) {
+  return evolutionIds.has(unit.id) && (!state.owned[unit.id] || state.evolutionForms?.[unit.id] === 0);
+}
+function levelCap(unit) {
+  return evolutionIds.has(unit.id) && !isBaseForm(unit) ? 70 : 50;
+}
+function unitHealth(unit) {
+  if (isBaseForm(unit)) return Math.floor(unit.hp * .95);
+  return unit.hp + (levelCap(unit) === 70 ? Math.max(0,(S.levels[unit.id] || 1)-50)*2 : 0);
+}
+function formLabel(unit) {
+  return evolutionIds.has(unit.id) ? (isBaseForm(unit) ? '進化前' : '進化後') : '';
+}
+let screen='home',partySlot=null,B=null,timer=null,drag=null,selected=null;
+const $=id=>document.getElementById(id),main=$('main');
+function save() {
+  const draft = S;
+  return withSaveLock(() => commitSave(draft),'セーブ');
+}
+function selectPlayer(value) {
+  if (screen !== 'home') return;
+  player = value === '1' ? 1 : 0;
+  if (!testMode) {
+    try { localStorage.setItem('astral084Player', String(player)); } catch {}
+  }
+  S = loadSave();
+  render();
+  syncSave();
+}
+function refillTestFunds() {
+  if (!testMode || screen !== 'home') return;
+  return withSaveLock(async () => {
+    if (!await commitSave({...S,gold:S.gold+100000,gem:S.gem+10000})) return;
+    renderHeader();
+    $('developer-status').textContent = `補充しました。ゴールド ${S.gold.toLocaleString('ja-JP')}・星石 ${S.gem.toLocaleString('ja-JP')}`;
+  },'補充');
+}
+function updateDeveloperSettings() {
+  $('developer-unlock').hidden = testMode;
+  $('developer-tools').hidden = !testMode;
+  $('developer-status').textContent = '';
+}
+function exitTestMode() {
+  if (!testMode || screen !== 'home') return;
+  testMode = false;
+  try { player = localStorage.getItem('astral084Player') === '1' ? 1 : 0; } catch {}
+  S = loadSave();
+  render();
+  syncSave();
+  updateDeveloperSettings();
+  $('developer-pin').focus();
+}
+$('developer-unlock').addEventListener('submit', event => {
+  event.preventDefault();
+  if (screen !== 'home' || !$('battle-menu').open || testMode) return;
+  const input = $('developer-pin');
+  const valid = input.value.trim() === DEVELOPER_PIN;
+  input.value = '';
+  if (!valid) {
+    $('developer-status').textContent = 'パスワードが違います。';
+    input.focus();
+    return;
+  }
+  testMode = true;
+  S = loadSave();
+  render();
+  syncSave();
+  updateDeveloperSettings();
+  $('developer-tools').querySelector('button').focus();
+});
+const VERSION = '0.1.84-test';
+const trialOptions = new URLSearchParams(location.search);
+const orbaFieldTrial = trialOptions.get('orbaField') === '1';
+const zephyraFieldTrial = trialOptions.get('zephyraField') === '1';
+const raidFieldBatch = trialOptions.get('raidFieldBatch') === '1';
+const raidDeliveryTrial = (() => {
+  const selected = trialOptions.get('raidDelivery');
+  try {
+    if (selected === 'lazy' || selected === 'eager') localStorage.setItem('astral084RaidDelivery',selected);
+    return localStorage.getItem('astral084RaidDelivery') === 'lazy';
+  } catch {
+    return selected === 'lazy';
+  }
+})();
+const destinations = [
+  { key: 'stage', label: 'クエスト', symbol: '✧', caption: '遺跡を探索する' },
+  { key: 'gacha', label: '召喚', symbol: '☾', caption: '星界の仲間を迎える' },
+  { key: 'units', label: '図鑑', symbol: '◇', caption: 'ユニットを見る' },
+  { key: 'growth', label: '強化', symbol: '✧', caption: '所持ユニットを育成' },
+  { key: 'party', label: '編成', symbol: '❖', caption: '出撃メンバーを選ぶ' },
+];
+
+function renderHeader() {
+  $('head').innerHTML = `${screen !== "home" && screen !== "battle" ? `<button class="back-home" onclick="go('home')">ホーム</button>` : ""}<b class="brand">ASTRAL <span>CODE</span></b>
+    <div class="wallet">${screen === 'home' ? `<span title="通常クエスト進行を表示">RANK ${S.stage}</span>` : ''}${testMode ? '<span class="test-badge">テスト中</span>' : ''}${screen === 'home' ? `<select class="player-picker" aria-label="セーブするプレイヤー" onchange="selectPlayer(this.value)"><option value="0" ${player === 0 ? 'selected' : ''}>プレイヤー1</option><option value="1" ${player === 1 ? 'selected' : ''}>プレイヤー2</option></select>` : `<span class="player-label">P${player+1}</span>`}<span aria-label="星石 ${S.gem}">◆ ${S.gem}</span>
+    <span aria-label="ゴールド ${S.gold}">G ${S.gold}</span></div>`;
+}
+
+let homePortraitIndex = 0;
+let homePartyKey;
+function resetHomePortrait() {
+  const key = `${player}:${testMode}:${S.party.join(',')}`;
+  if (key === homePartyKey) return;
+  homePartyKey = key;
+  homePortraitIndex = 0;
+}
+function shiftHomePortrait(step) {
+  const count = activeParty().length;
+  if (count < 2) return;
+  homePortraitIndex = (homePortraitIndex + step + count) % count;
+  renderHome();
+  main.querySelector(step < 0 ? '#home-portrait-prev' : '#home-portrait-next')?.focus();
+}
+function renderHome() {
+  resetHomePortrait();
+  const party = activeParty();
+  homePortraitIndex = Math.min(homePortraitIndex, Math.max(0,party.length-1));
+  const unit = units[party[homePortraitIndex]];
+  main.innerHTML = `<section class="home-scene" aria-labelledby="home-title">
+    <div class="home-backdrop" aria-hidden="true"></div>
+    ${unit ? art(unit,true,'home-character') : ''}
+    <div class="home-title">
+      <h1 id="home-title">ASTRAL CODE</h1>
+      <span>Ver.${VERSION}</span><button class="home-settings" onclick="showGameSettings(false)">設定</button>
+    </div>
+    ${unit ? `<div class="home-portrait-controls">
+      ${party.length > 1 ? '<button id="home-portrait-prev" aria-label="前の編成キャラ" onclick="shiftHomePortrait(-1)">‹</button>' : '<span></span>'}
+      <div><b aria-live="polite">${unit.n}</b>
+        <div class="home-position" aria-label="${party.length}人中${homePortraitIndex+1}人目">${party.map((_,index) =>
+          `<i class="${index===homePortraitIndex ? 'current' : ''}" aria-hidden="true"></i>`).join('')}</div>
+      </div>
+      ${party.length > 1 ? '<button id="home-portrait-next" aria-label="次の編成キャラ" onclick="shiftHomePortrait(1)">›</button>' : '<span></span>'}
+    </div>` : ''}
+
+    <div class="home-menu" role="group" aria-label="メインメニュー">
+      ${destinations.map(({ key, label, symbol, caption }) => `<button onclick="go('${key}')">
+        <span class="menu-symbol" aria-hidden="true">${symbol}</span>
+        <span><strong>${label}</strong><small>${caption}</small></span>
+      </button>`).join('')}
+    </div>
+  </section>`;
+  const scene = main.querySelector('.home-scene');
+  let swipe;
+  scene.addEventListener('pointerdown',event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  scene.addEventListener('pointercancel',() => { swipe = null; });
+  scene.addEventListener('pointerup',event => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const x=event.clientX-swipe.x, y=event.clientY-swipe.y;
+    swipe = null;
+    if (Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.4) shiftHomePortrait(x<0 ? 1 : -1);
+  });
+}
+
+const enemyNames = ['紅蓮獣','氷晶巨兵','嵐翼竜','星界の番人','影獣','機神の守護者'];
+function elementIcon(e) {
+  return `<img class="sigil" src="art/panels/${e}.webp" alt="${E[e]}" draggable="false">`;
+}
+const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
+function art(unit, featured = false, className = 'portrait') {
+  const featuredName = unit.kind ? `unit-${unit.id}` : featuredPortraits[unit.id];
+  const src = isBaseForm(unit) ? `art/evolution/${unit.id}-${featured ? 'full' : 'card'}.webp`
+    : featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
+  return `<img class="${className}" src="${src}" alt="" draggable="false">`;
+}
+function detailPortrait(unit, animate) {
+  const image = art(unit,true);
+  return animate && !isBaseForm(unit) && (unit.id === 3 || unit.id === 15)
+    ? `<div class="portrait-motion" data-portrait-motion="${unit.id}">${image}</div>` : image;
+}
+function enemyIndex(n) {
+  return n % 5 === 0 ? 5 : Math.floor((n - 1) / 5) % 5;
+}
+function enemyArtFor(id, featured = false, title = enemyNames[id]) {
+  const src = featured && id === 5 ? 'art/featured/guardian.webp' : `art/enemies/${id}.webp`;
+  return `<img src="${src}" alt="${title}" draggable="false">`;
+}
+const screenTracks = {gacha:'summonHall','summon-result':'summonHall','summon-pool':'summonHall',stage:'quests'};
+function go(target) {
+  battleEffects.stop();
+  if ($('battle-menu').open) $('battle-menu').close();
+  clearInterval(timer);
+  clearTimeout(B?.waveTimer);
+  clearDrag();
+  selected = null;
+  B = null;
+  gameAudio.pause(false);
+  gameAudio.setTrack(screenTracks[target] || 'home');
+  screen = target;
+  partySlot = null;
+  render();
+}
+function rarity(unit) {
+  return `<span class="rarity rarity-${unit.r}" aria-label="レアリティ 星${unit.r}">★${unit.r}</span>`;
+}
+function unitTraits(unit) {
+  return `<span class="element-label"><span class="element-chip" data-element="${unit.e}">
+    <span aria-hidden="true">${elementIcon(unit.e)}</span>${E[unit.e]}属性</span>${rarity(unit)}</span>`;
+}
+const summonRates = [
+  {rank:6, rate:0.1}, {rank:5, rate:12}, {rank:4, rate:35}, {rank:3, rate:52.9},
+];
+const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !evolutionMaterials.has(unit.id))]));
+function drawRank(chance) {
+  let cumulative = 0;
+  for (const {rank,rate} of summonRates) {
+    cumulative += Math.round(rate * 10);
+    if (chance < cumulative / 1000) return rank;
+  }
+  return 3;
+}
+function showSummonPool() {
+  screen = 'summon-pool';
+  render();
+}
+function renderSummonPool() {
+  main.innerHTML = `<h2>召喚の排出一覧</h2><p class="small">通常時の提供割合。同じレアリティ内のユニットは均等です。天井では★6を召喚します。</p>
+    <div class="scrolling summon-pool">${summonRates.map(({rank,rate}) => `<section>
+      <h3>★${rank} <span>${rate}%</span></h3>
+      <div class="cards character-list">${summonPools.get(rank).map(unit => unitCard(unit,'showSummonUnitInfo')).join('')}</div>
+    </section>`).join('')}</div><button onclick="go('gacha')">召喚へ戻る</button>`;
+}
+function unitCard(unit, action) {
+  return `<button class="unit rarity-card rarity-${unit.r}" ${action === 'equip' || screen === 'growth' ? `data-unit-info="${unit.id}"` : ''} onclick="${action}(${unit.id})">
+    ${art(unit)}
+    <span class="unit-label"><b>${unit.n}</b>${unitTraits(unit)}${formLabel(unit) ? `<small>${formLabel(unit)}</small>` : ''}
+    <small>${S.owned[unit.id] ? '所持 ' + S.owned[unit.id] : '未所持'}</small>
+    ${action === 'equip' ? `<small>種族：${speciesLabel(unit)}</small>` : ''}</span>
+  </button>`;
+}
+function render() {
+  portraitMotion.stop();
+  renderHeader();
+  main.className = screen + '-screen';
+  if (screen === 'home') renderHome();
+  if (screen === 'stage') renderQuests();
+  if (screen === 'summon-result') renderSummonResults();
+  if (screen === 'gacha') main.innerHTML = `<h2>星界召喚</h2><div class="summon-banner"><img class="hero summon-art" src="art/featured/noctis.webp" alt=""><div><b>${units[19].n}</b> ${unitTraits(units[19])}</div></div><div class="line"><p>${summonRates.map(({rank,rate}) => `★${rank} ${rate}%`).join(' / ')}</p><button onclick="showSummonPool()">排出一覧</button></div><p>天井まで ${100-S.pity} 回</p><div class="line">${S.summon ? '<button class="primary-action" onclick="go(\'summon-result\')">召喚結果を再開</button>' : '<button onclick="pull(1)">1回 ◆100</button><button onclick="pull(10)">10連 ◆1000</button>'}</div>`;
+  if (screen === 'summon-pool') renderSummonPool();
+  if (screen === 'units' || screen === 'growth') renderUnitList();
+  if (screen === 'party') renderParty();
+}
+const partyLabels = ['リーダー', 'キャラ1', 'キャラ2', 'キャラ3', 'キャラ4'];
+function activeParty() {
+  return S.party.filter(id => id != null);
+}
+// Indexed by the existing unit IDs. The optional target is an element ID, species, or distinct element count.
+const leaderSkills = [
+  ['炉火の号令','element',12,0], ['残火の陣','element',15,0],
+  ['赫鎧の戦列','hp',12,0], ['炎冠の進軍','element',18,0],
+  ['水兵の補給','heal',10], ['潮医の備え','hp',12,1],
+  ['氷槍の連携','element',10,1], ['蒼海の潮目','element',15,1],
+  ['斥候の連絡網','mixed',10,4], ['風紋の追い風','element',13,2],
+  ['嵐翼の布陣','hp',12,2], ['千羽の戦列','element',18,2],
+  ['癒し手の巡礼','heal',13], ['盾列の誓い','hp',10],
+  ['星図の連携','mixed',12,4], ['聖騎士の庇護','hp',15,3],
+  ['影路の先導','element',12,4], ['月蝕の同盟','mixed',12,3],
+  ['影刃の号令','element',16,4], ['冥月の行進','element',18,4],
+  ['整備班の標準化','species',10,'機械'], ['機巧の共同作業','mixed',10,3],
+  ['無音の機列','species',13,'機械'], ['機神の同期','element',16,5],
+  ['技師隊の連携','species',10,'人間'], ['潮境の防陣','hp',10,1],
+  ['風渡りの連携','mixed',12,4], ['暁光の救護','heal',15],
+  ['影録の異盟','mixed',15,4], ['遺構の統率','species',15,'機械'],
+  ['炉脈の温度','element',10,0], ['潮紋のやすらぎ','hp',10,1],
+  ['風標の隊列','element',14,2], ['曙鐘の響き','mixed',13,4],
+  ['宵灯の案内','element',10,4], ['測界の基準','species',11,'機械'],
+];
+function leaderFor(party) {
+  const skill = units[party[0]]?.leader ?? leaderSkills[party[0]];
+  if (!skill) return null;
+  const [,kind,,target] = skill;
+  if (kind === 'mixed' && new Set(party.filter(id => id != null).map(id => units[id].e)).size < target) return null;
+  return skill;
+}
+function leaderRate(skill, kind, unit) {
+  if (!skill) return 0;
+  const [,effect,rate,target] = skill;
+  if (kind === 'attack') {
+    return (effect === 'element' && unit.e === target ||
+      effect === 'species' && speciesByUnit.get(unit.id) === target || effect === 'mixed') ? rate : 0;
+  }
+  return effect === kind && (kind === 'heal' || target === undefined || unit.e === target) ? rate : 0;
+}
+function partyMaxHp(party, skill = leaderFor(party)) {
+  return party.filter(id => id != null).reduce((total,id) => {
+    const unit = units[id];
+    const rate = leaderRate(skill,'hp',unit);
+    return total + Math.floor(unitHealth(unit) * (100 + rate) / 100);
+  },0);
+}
+function leaderDescription(skill) {
+  const [,kind,rate,target] = skill;
+  if (kind === 'heal') return `回復パネルの回復量 +${rate}%`;
+  if (kind === 'hp') return `${target === undefined ? '全員' : E[target] + '属性'}の最大HP +${rate}%`;
+  const condition = kind === 'mixed' ? `編成が${target}属性以上なら全員` :
+    kind === 'species' ? `${target}（暫定種族）` : `${E[target]}属性`;
+  return `${condition}の通常・強攻撃 +${rate}%`;
+}
+function leaderStatus(id) {
+  if (S.party[0] !== id) return '未発動（リーダー枠に編成すると判定）';
+  const skill = leaderFor(S.party);
+  if (!skill) return '未発動（編成条件未達）';
+  if (skill[1] === 'species' && !activeParty().some(id => speciesByUnit.get(id) === skill[3])) return '発動・対象なし';
+  return '発動中';
+}
+function renderParty() {
+  const groups = [...speciesCounts(S.party)].map(([species, count]) => {
+    const bonus = speciesBonus(count);
+    return `${species} ${count}体：${bonus ? `通常攻撃 +${bonus}%` : '未発動'}`;
+  });
+  const leader = units[S.party[0]];
+  const skill = leader && (leader.leader ?? leaderSkills[leader.id]);
+  main.innerHTML = `<h2>出撃編成</h2><div class="formation">${partyLabels.map((label,index) => {
+    const unit = units[S.party[index]];
+    return `<button class="rarity-card ${unit ? `rarity-${unit.r}` : ''}" ${unit ? `data-unit-info="${unit.id}"` : ''} aria-pressed="${partySlot === index}" onclick="selectPartySlot(${index})">
+      ${unit ? art(unit) : ''}<span class="slot-number">${label}</span>
+      ${unit ? `<b>${unit.n}</b>${unitTraits(unit)}${formLabel(unit) ? `<small>${formLabel(unit)}</small>` : ''}<small>${speciesLabel(unit)}</small>` : '<b>空き</b>'}</button>`;
+  }).join('')}</div>
+    <p class="small party-synergy">種族シナジー（試験） ${groups.join(' / ') || '対象なし'}<br>同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）</p>
+    <p class="small party-leader">編成HP <b>${partyMaxHp(S.party)}</b> · ${skill ?
+      `リーダースキル「${skill[0]}」 ${leaderDescription(skill)} · ${leaderStatus(leader.id)}` : 'リーダー枠は空き'}</p>
+    <p class="small">長押しでスキル・アビリティ詳細</p>
+    ${partySlot === null ? '<p>編成枠をタップしてください。</p>' : `<div class="line"><p>${partyLabels[partySlot]}に入れるユニットを選択</p>
+      ${partySlot > 0 && S.party[partySlot] != null ? '<button onclick="unequip()">外す</button>' : ''}</div>
+      <label>順序 <select aria-label="編成の順序" onchange="setPartySort(this.value)">${sortChoices(partySort)}</select></label>
+      <div class="cards scrolling character-list">${partyCandidates()}</div>`}`;
+}
+function selectPartySlot(index) {
+  partySlot = index;
+  renderParty();
+}
+function equip(id) {
+  const slot = partySlot;
+  if (slot === null || !S.owned[id]) return;
+  return withSaveLock(async () => {
+    if (slot !== partySlot) return;
+    const party = [...S.party], previous = party.indexOf(id);
+    if (previous === 0 && party[slot] == null) return;
+    if (previous >= 0) party[previous] = party[slot];
+    party[slot] = id;
+    if (!await commitSave({...S,party})) return;
+    partySlot = null;
+    renderParty();
+  },'編成');
+}
+function unequip() {
+  const slot = partySlot;
+  if (!slot) return;
+  return withSaveLock(async () => {
+    if (slot !== partySlot) return;
+    const party = [...S.party];
+    party[slot] = null;
+    if (!await commitSave({...S,party})) return;
+    partySlot = null;
+    renderParty();
+  },'編成');
+}
+const abilityDescriptions = {
+  '会心':'通常攻撃時に25%の確率でダメージ2倍。',
+  '火傷':'攻撃したターンの確定時、攻撃力の30%を追加ダメージ。',
+  '瀕死覚醒':'味方HPが30%以下なら通常攻撃のダメージ50%増加。',
+  '連撃':'通常攻撃のダメージ25%増加。',
+  '回復増幅':'癒パネルによる回復量を25%増加。',
+  '凍結':'4枚以上で強攻撃すると、次の敵攻撃を1ターン遅らせる。',
+  '遅延':'戦闘中の最初の攻撃で、次の敵攻撃を1ターン遅らせる。',
+  '召喚':'固有技で回復したとき、手札の先頭1枚を癒パネルに変える。',
+  '回避':'敵の攻撃を15%の確率で回避。',
+  '追撃':'2コンボ以上なら攻撃力の50%を追加ダメージ。',
+  '防御貫通':'ボスおよびイベントの敵への通常攻撃を30%強化。',
+  '時間拡張':'パネル操作時間を1秒延長。',
+  '自動回復':'ターン確定時に味方HPを50回復。',
+  '障壁':'戦闘中の最初の被ダメージを40%軽減。',
+  '守護':'味方HPが35%以下なら敵からのダメージ25%軽減。',
+  '根性':'戦闘中1回、致死ダメージをHP1で耐える。',
+  '吸血':'通常攻撃のダメージの15%分、味方HPを回復。',
+  '毒撃':'攻撃すると、ターン確定時に攻撃力の20%の毒ダメージ。2ターン持続。',
+  '侵食':'攻撃すると、そのターンの敵攻撃ダメージ20%軽減。',
+  '呪縛':'強攻撃で、そのターンの敵攻撃を封じる。',
+  '属性誘導':'戦闘開始時の手札の先頭1枚を自身の属性にする。',
+  'パネル変換':'攻撃後、次の手札の先頭1枚を自身の属性にする。',
+  '高速詠唱':'固有技が2ターン目から使用可能。',
+  '時間支配':'パネル操作時間を0.5秒延長。時間拡張と併用可能。',
+};
+const skillKinds = {
+  strike: {recast:3, text:'攻撃力の3倍のダメージ。', apply:(u,fx)=>{fx.damage=power(u)*3;}},
+  blaze: {recast:5, text:'攻撃力の2倍のダメージを与え、続く2回のターン確定時に攻撃力の45%を追加ダメージ。', apply:(u,fx)=>{fx.damage=power(u)*2; setPoison(power(u)*.45);}},
+  heal: {recast:5, text:'味方HPを最大350回復。', apply:(_u,fx)=>healSkill(fx,350)},
+  tide: {recast:5, text:'味方HPを最大260回復し、次の敵攻撃を1ターン遅らせる。', apply:(_u,fx)=>{healSkill(fx,260); B.enemyTurns++;}},
+  frost: {recast:4, text:'攻撃力の2倍のダメージを与え、次の敵攻撃を1ターン遅らせる。', apply:(u,fx)=>{fx.damage=power(u)*2; B.enemyTurns++;}},
+  barrage: {recast:5, text:'攻撃力の2倍のダメージ。手札の先頭2枚を自身の属性に変える。', apply:(u,fx)=>{fx.damage=power(u)*2; B.hand[0]=B.hand[1]=u.e;}},
+  barrier: {recast:4, text:'次に受ける敵の攻撃ダメージを70%軽減。', apply:()=>{B.guard=Math.max(.7,B.guard);}},
+  sanctuary: {recast:6, text:'味方HPを最大220回復し、次に受ける敵の攻撃ダメージを50%軽減。', apply:(_u,fx)=>{healSkill(fx,220); B.guard=Math.max(.5,B.guard);}},
+  siphon: {recast:4, text:'攻撃力の2.5倍のダメージを与え、その25%分を回復。', apply:(u,fx)=>{fx.damage=power(u)*2.5; fx.drainRate=.25;}},
+  curse: {recast:4, text:'攻撃力の2倍のダメージ。次の敵の攻撃を30%弱める。', apply:(u,fx)=>{fx.damage=power(u)*2;B.weaken=Math.max(B.weaken,.3);}},
+  convert: {recast:6, text:'手札をすべて自身の属性に変える。', apply:u=>{B.hand=B.hand.map(()=>u.e);}},
+  amplify: {recast:4, text:'次に確定するターンの通常攻撃ダメージを35%強化。', apply:()=>{B.attackUp=.35;}},
+};
+const unitSkillKinds = [
+  'strike','blaze','strike','blaze', 'heal','sanctuary','frost','tide',
+  'barrage','amplify','strike','barrage', 'heal','barrier','amplify','barrier',
+  'siphon','curse','siphon','curse', 'convert','barrage','amplify','convert',
+  'blaze','tide','barrage','sanctuary','curse','convert',
+  'blaze','sanctuary','barrage','sanctuary','curse','amplify',
+];
+function healSkill(effect, amount) {
+  effect.heal = Math.min(amount, B.max - B.hp);
+  B.hp += effect.heal;
+}
+function setPoison(amount) {
+  B.poisonDamage = Math.max(B.poisonDamage || 0, Math.floor(amount));
+  B.poison = 2;
+}
+function firstSkillTurn(unit) {
+  return unit.a === '高速詠唱' ? 2 : 3;
+}
+function skillFor(unit) {
+  return skillKinds[unit.kind ?? unitSkillKinds[unit.id]];
+}
+function skillRemaining(unit) {
+  const usedAt = B.skillUsedAt[unit.id];
+  if (usedAt === undefined) return Math.max(0, firstSkillTurn(unit) - B.turn);
+  return Math.max(0, skillFor(unit).recast - Math.max(0, B.turn - usedAt - 1));
+}
+function skillStatus(unit) {
+  const remaining = skillRemaining(unit);
+  if (!remaining) return B.end ? '次の操作前に使用可' : '使用可能';
+  return `${B.skillUsedAt[unit.id] === undefined ? '初回まで' : '再使用まで'} ${remaining}ターン`;
+}
+function partyHas(ability) {
+  return activeParty().some(id=>units[id].a === ability);
+}
+function unitEffects(unit) {
+  const species = speciesByUnit.get(unit.id);
+  const equipped = S.party.includes(unit.id);
+  const count = speciesCounts(S.party).get(species) || 0;
+  const bonus = equipped ? speciesBonus(count) : 0;
+  const synergy = !species ? '対象外' : !equipped ? '現在の編成外' :
+    `${count}体・通常攻撃 +${bonus}%`;
+  const leader = unit.leader ?? leaderSkills[unit.id];
+  return `<dl class="unit-effects">
+    <dt><span>種族</span> ${speciesLabel(unit)}</dt><dd>現在の編成：${synergy}。同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）。</dd>
+    <dt><span>リーダースキル（試験）</span> ${leader[0]}</dt><dd>${leaderDescription(leader)}。現在の編成：${leaderStatus(unit.id)}。</dd>
+    <dt><span>固有技</span> ${unit.skill}</dt><dd>${skillFor(unit).text} 初回は${firstSkillTurn(unit)}ターン目。使用ターンの次から${skillFor(unit).recast}ターン終了で再使用できます。</dd>
+    <dt><span>アビリティ</span> ${unit.a}</dt><dd>${abilityDescriptions[unit.a]}</dd>
+  </dl><p class="small">同じ属性を1枠に2枚以上で攻撃、4枚以上で強攻撃。</p>`;
+}
+function showSummonUnitInfo(id) {
+  showUnitInfo(id, true);
+}
+function showUnitInfo(id, featured = false, inBattle = false) {
+  const unit = units[id];
+  const dialog = $('unit-info');
+  $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${unit.n}</h2>
+    <div class="unit-info-profile${featured ? ' unit-info-featured' : ''}">${art(unit, featured)}<div>${unitTraits(unit)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(unit)}　HP ${unitHealth(unit)} ${formLabel(unit)}</p></div></div>
+    ${inBattle ? `<p>固有技：${skillStatus(unit)}</p>` : ''}
+    ${unitEffects(unit)}`;
+  if (!dialog.open) dialog.showModal();
+}
+let press, suppressPressClick, infoBattle;
+function cancelUnitPress() {
+  if (press) clearTimeout(press.timer);
+  press = null;
+}
+function showEnemyInfo() {
+  const {quest, enemy, emax, enemyTurns} = B;
+  const special = quest.id ? `<dt>特殊行動</dt><dd>HP${quest.phase}%以下で覚醒。強撃の予告を見て回復・防御。${allowsThirdPhase() ? 'HP20%以下で最終形態。' : ''}</dd>` : quest.rank ? `<dt>特殊行動</dt><dd>HP50%以下で第二段階。炎獄ブレス（基礎ダメージ ${quest.burst}）を予告して使用。${allowsThirdPhase() ? 'HP20%以下で第三形態・炎獄臨界。' : ''}${raidBurstReady() ? ` 次のブレスまで ${enemyTurns}ターン。` : ''}</dd>` : '';
+  $('unit-info-content').innerHTML = `<h2 id="unit-info-title">${quest.title}</h2>
+    ${enemyAffinityLabel(quest.element)}
+    <dl class="unit-effects"><dt>敵HP</dt><dd>${Math.max(0, enemy)} / ${emax}</dd>
+    <dt>攻撃間隔</dt><dd>${B.quest.interval}ターン（次の攻撃まで ${enemyTurns}ターン）</dd>${special}
+    ${raidMechanics() ? `<dt>現在の予告・効果</dt><dd>${raidMechanics()}。封印は対象の1ターンのみ。${quest.rank && !quest.id ? '障壁は水属性の攻撃で解除、2ターンで消滅。' : ''}</dd>` : ''}</dl>`;
+  $('unit-info').showModal();
+}
+function showPressInfo(card) {
+  if (screen === 'party' || screen === 'growth') {
+    showUnitInfo(+card.dataset.unitInfo);
+    return true;
+  }
+  if (screen !== 'battle' || drag || $('unit-info').open || !suspendBattle()) return false;
+  infoBattle = B;
+  if (card.hasAttribute('data-enemy-info')) showEnemyInfo();
+  else showUnitInfo(+card.dataset.unitInfo, false, true);
+  return true;
+}
+$('unit-info').addEventListener('close', () => {
+  if (B && B === infoBattle) continueBattle();
+  infoBattle = null;
+});
+const infoSelector = '[data-unit-info], [data-enemy-info]';
+document.addEventListener('pointerdown', () => { suppressPressClick = false; }, true);
+main.addEventListener('pointerdown', event => {
+  if (press) {
+    cancelUnitPress();
+    return;
+  }
+  const card = event.target.closest(infoSelector);
+  if (!card || !event.isPrimary || event.button !== 0 || drag) return;
+  press = {pointer: event.pointerId, x: event.clientX, y: event.clientY};
+  press.timer = setTimeout(() => {
+    press = null;
+    if (card.isConnected && showPressInfo(card)) suppressPressClick = true;
+  }, 500);
+});
+document.addEventListener('pointermove', event => {
+  if (press?.pointer === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 9) {
+    cancelUnitPress();
+    suppressPressClick = true;
+  }
+});
+for (const type of ['pointerup','pointercancel']) {
+  document.addEventListener(type, event => {
+    if (press?.pointer === event.pointerId) cancelUnitPress();
+  });
+}
+document.addEventListener('click', event => {
+  if (!suppressPressClick || event.detail === 0) return;
+  suppressPressClick = false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}, true);
+main.addEventListener('keydown', event => {
+  const card = event.target.closest(infoSelector);
+  if (!card || !(event.key === 'ContextMenu' || event.shiftKey && event.key === 'F10' ||
+    (card.hasAttribute('data-enemy-info') && event.key === 'Enter'))) return;
+  event.preventDefault();
+  showPressInfo(card);
+});
+window.addEventListener('scroll', cancelUnitPress, true);
+window.addEventListener('blur', cancelUnitPress);
+let unitScroll = 0;
+const unitSortOptions = {id:'図鑑順',rank:'レア度',level:'レベル',name:'名前'};
+let partySort = 'id';
+function sortUnits(list, sort) {
+  const compare = {
+    rank:(a,b)=>b.r-a.r,
+    level:(a,b)=>(S.levels[b.id] || 1)-(S.levels[a.id] || 1),
+    name:(a,b)=>a.n.localeCompare(b.n,'ja'),
+  }[sort];
+  return list.sort((a,b)=>(compare?.(a,b) || 0) || a.id-b.id);
+}
+function sortChoices(sort) {
+  return Object.entries(unitSortOptions).map(([value,label]) =>
+    `<option value="${value}" ${sort===value ? 'selected' : ''}>${label}</option>`).join('');
+}
+function setPartySort(sort) {
+  partySort = sort;
+  main.querySelector('.character-list').innerHTML = partyCandidates();
+}
+function partyCandidates() {
+  return sortUnits(units.filter(unit => S.owned[unit.id] &&
+    (unit.id !== S.party[0] || S.party[partySlot] != null)),partySort)
+    .map(unit => unitCard(unit,'equip')).join('');
+}
+const unitFilters = {units:{owned:'all',element:'all',sort:'id'},growth:{owned:'owned',element:'all',sort:'id'}};
+function renderUnitList() {
+  const growing = screen === 'growth';
+  const filters = unitFilters[screen];
+  const option = (value,label,key) => `<option value="${value}" ${filters[key]===String(value) ? 'selected' : ''}>${label}</option>`;
+  main.innerHTML = `<h2>${growing ? 'ユニット強化' : 'ユニット図鑑'}</h2>
+    <div class="unit-filters">
+      ${growing ? '' : `<label>所持 <select data-unit-filter="owned">${option('all','すべて','owned')}${option('owned','所持','owned')}${option('unowned','未所持','owned')}</select></label>`}
+      <label>属性 <select data-unit-filter="element">${option('all','すべて','element')}${E.slice(0,6).map((element,i)=>option(i,element,'element')).join('')}</select></label>
+      <label>順序 <select data-unit-filter="sort">${sortChoices(filters.sort)}</select></label>
+    </div>
+    <div class="cards scrolling character-list">${unitListCards(filters)}</div>`;
+  for (const control of main.querySelectorAll('[data-unit-filter]')) {
+    control.addEventListener('change',() => {
+      const key = control.dataset.unitFilter;
+      filters[key] = control.value;
+      unitScroll = 0;
+      const list = main.querySelector('.character-list');
+      list.innerHTML = unitListCards(filters);
+      list.scrollTop = 0;
+    });
+  }
+}
+function unitListCards(filters) {
+  const visible = units.filter(unit =>
+    (filters.owned === 'all' || Boolean(S.owned[unit.id]) === (filters.owned === 'owned')) &&
+    (filters.element === 'all' || unit.e === Number(filters.element)));
+  return sortUnits(visible,filters.sort).map(unit=>unitCard(unit,'detail')).join('') ||
+    '<p>該当するユニットはいません。</p>';
+}
+function returnToUnits() {
+  render();
+  main.querySelector('.scrolling').scrollTop = unitScroll;
+}
+function detail(id) {
+  const list = main.querySelector('.character-list.scrolling');
+  if (list) unitScroll = list.scrollTop;
+  const u = units[id];
+  const level = S.levels[id] || 1;
+  main.innerHTML = `<h2>${u.n}</h2>
+    <div class="scrolling unit-detail">
+      <div class="unit-detail-profile">${detailPortrait(u,true)}<div>${unitTraits(u)}<p>Lv.${S.levels[id] || 1}<br>攻撃 ${power(u)}　HP ${unitHealth(u)} ${formLabel(u)}</p></div></div>
+      ${evolutionMaterials.has(id) ? '<p class="small">進化素材としてドロップ。既存所持ユニットは引き続き編成できます。</p>' : ''}
+      ${screen === 'growth' ? evolutionPanel(u) : ''}
+      ${screen === 'growth' && S.owned[id] ? `<section class="unit-effects upgrade-box"><h3>ユニット強化</h3>
+        <p>所持 G ${S.gold}／${E[u.e]}属性鉱 ${materialCount(u.e)}／星塵 ${materialCount('dust')}</p>
+        ${level < levelCap(u) ? `<label>強化段階数 <input id="upgrade-steps" type="number" min="1" max="${levelCap(u)-level}" step="1" value="1" oninput="renderUpgrade(${id})"></label>
+          <p id="upgrade-cost" aria-live="polite"></p>
+          <button id="upgrade-confirm" onclick="upgrade(${id},$('upgrade-steps').valueAsNumber)">強化する</button>` : `<p>Lv${levelCap(u)}上限に到達</p>`}
+        <button onclick="openGather(${u.e})">素材採取へ</button></section>` : ''}
+      ${unitEffects(u)}
+    </div>
+    <div class="detail-actions"><button onclick="returnToUnits()">${screen === 'growth' ? '強化一覧' : '図鑑'}へ戻る</button></div>`;
+  if ($('upgrade-steps')) renderUpgrade(id);
+  portraitMotion.mount(main);
+}
+function evolutionPanel(unit) {
+  if (!S.owned[unit.id] || !isBaseForm(unit)) return '';
+  const {pieces, element, species, ready} = evolutionRecipe(unit);
+  const speciesName = evolutionSpecies[evolutionSpeciesIndex(unit)];
+  return `<section class="unit-effects"><h3>ユニット進化</h3>
+    <p>条件 Lv50／進化片 ${pieces.length}/2／${E[unit.e]}印 ${Math.min(1,element)}/1／${speciesName}印 ${Math.min(1,species)}/1</p>
+    ${pieces.length ? `<p>消費する進化片 ${pieces.map(key => units[Number(key.slice(1))].n).join('／')}</p>` : ''}
+    <p>進化でLv70まで強化できます。技とレアリティを維持します。</p>
+    <button id="evolve-confirm" ${ready ? '' : 'disabled'} onclick="evolve(${unit.id})">進化する</button>
+    <button onclick="openEvolutionQuests(${unit.id})">進化素材の入手先へ</button></section>`;
+}
+function evolutionSpeciesIndex(unit) {
+  return Math.max(0,evolutionSpecies.indexOf(speciesByUnit.get(unit.id)));
+}
+function evolutionRecipe(unit) {
+  const stock = S.evolutionStock ?? {};
+  const elementKey = 'e' + unit.e;
+  const speciesKey = 's' + evolutionSpeciesIndex(unit);
+  const pieces = [...evolutionMaterials].flatMap(id => Array(Math.min(stock['p'+id] ?? 0,2)).fill('p'+id)).slice(0,2);
+  const element = stock[elementKey] ?? 0, species = stock[speciesKey] ?? 0;
+  const ready = Boolean(S.owned[unit.id] && isBaseForm(unit) && S.levels[unit.id] >= 50 &&
+    pieces.length === 2 && element && species);
+  return {pieces, element, species, elementKey, speciesKey, ready};
+}
+function evolve(id) {
+  const unit = units[id];
+  if (screen !== 'growth' || !unit || !$('evolve-confirm')) return;
+  return withSaveLock(async () => {
+    const {pieces,elementKey,speciesKey,ready} = evolutionRecipe(unit);
+    if (!ready) return;
+    const evolutionStock = {...S.evolutionStock};
+    for (const key of [...pieces,elementKey,speciesKey]) evolutionStock[key]--;
+    if (await commitSave({...S, evolutionStock, evolutionForms:{...S.evolutionForms,[id]:1}})) detail(id);
+  },'進化');
+}
+function evolutionRoute(mode,n) {
+  if (mode === 'raid') return [58,.5,3];
+  if (mode === 'event') return [38,.35,4];
+  return [[36,45,48][(n - 1) % 3],.25,5];
+}
+function awardEvolutionDrops(battle,next) {
+  const {element,species} = battle.evolutionDrop;
+  const [piece,rate,cap] = evolutionRoute(battle.mode,battle.n);
+  const slots = [
+    ['p'+piece,rate,cap,units[piece].n+'の進化片'],
+    ['e'+element,.4,4,E[element]+'属性印'],
+    ['s'+species,.5,3,evolutionSpecies[species]+'種族印'],
+  ];
+  next.evolutionStock = {...S.evolutionStock};
+  next.evolutionMisses = {...S.evolutionMisses};
+  const drops = [];
+  for (const [key,chance,limit,label] of slots) {
+    const misses = (next.evolutionMisses[key] ?? 0) + 1;
+    if (misses >= limit || Math.random() < chance) {
+      next.evolutionStock[key] = (next.evolutionStock[key] ?? 0) + 1;
+      next.evolutionMisses[key] = 0;
+      drops.push(label + ' +1');
+    } else next.evolutionMisses[key] = misses;
+  }
+  return drops;
+}
+function power(u) { return (isBaseForm(u) ? Math.floor(u.atk * .95) : u.atk) + ((S.levels[u.id] || 1) - 1) * 12; }
+function materialCount(key) { return S.materials?.[key] ?? 0; }
+function upgradeCost(start, steps) {
+  let ore = 0, dust = 0, gold = 0;
+  for (let level = start + 1; level <= start + steps; level++) {
+    gold += level > 50 ? 400 : 200;
+    if (level > 50) { ore += 4; dust += 3; }
+    else if (level <= 20) ore++;
+    else if (level <= 35) { ore += 2; dust++; }
+    else { ore += 3; dust += 2; }
+  }
+  return {gold, ore, dust};
+}
+function upgradeStatus(unit, steps) {
+  const level = S.levels[unit.id] || 1;
+  if (!S.owned[unit.id] || !Number.isInteger(steps) || steps < 1 || level + steps > levelCap(unit)) return null;
+  const cost = upgradeCost(level, steps);
+  const missing = [
+    ['ゴールド',cost.gold - S.gold],
+    [E[unit.e] + '属性鉱',cost.ore - materialCount(unit.e)],
+    ['星塵',cost.dust - materialCount('dust')],
+  ].filter(([,n]) => n > 0);
+  return {cost,missing,level};
+}
+function renderUpgrade(id) {
+  const unit = units[id];
+  const steps = $('upgrade-steps').valueAsNumber;
+  const status = upgradeStatus(unit,steps);
+  $('upgrade-confirm').disabled = !status || Boolean(status.missing.length);
+  if (!status) {
+    $('upgrade-cost').textContent = '強化できる段階数を入力してください。';
+    return;
+  }
+  const {cost,missing} = status;
+  const shortage = missing.length ? ' · 不足 ' + missing.map(([key,n]) => key + ' ' + n).join('、') : '';
+  $('upgrade-cost').textContent = `G ${cost.gold}／${E[unit.e]}属性鉱 ${cost.ore}／星塵 ${cost.dust}${shortage}`;
+}
+function upgrade(id,steps = 1) {
+  if (screen !== 'growth' || !upgradeStatus(units[id],steps)) return;
+  return withSaveLock(async () => {
+    const status = upgradeStatus(units[id],steps);
+    if (!status || status.missing.length) return;
+    const {cost,level} = status, element = units[id].e;
+    const next = {...S, gold:S.gold-cost.gold, levels:{...S.levels,[id]:level+steps},
+      materials:{...S.materials,[element]:materialCount(element)-cost.ore,dust:materialCount('dust')-cost.dust}};
+    if (!await commitSave(next)) return;
+    renderHeader();
+    detail(id);
+  },'強化');
+}
+async function commitSave(next) {
+  const key = activeSaveKey(), epoch = loadEpoch;
+  const payload = JSON.stringify(next);
+  const record = await saveStore.write(key,saveRevision,payload);
+  if (!record) {
+    alert('別のタブでセーブが更新されました。再読み込みしてから操作してください。');
+    return false;
+  }
+  try { localStorage.setItem(key,payload); } catch (error) {
+    console.warn('Legacy save mirror unavailable',error);
+  }
+  if (epoch !== loadEpoch) return false;
+  saveRevision = record.revision;
+  S = next;
+  return true;
+}
+let saveBusy = false;
+async function withSaveLock(action,operation = '召喚') {
+  if (saveBusy) return;
+  if (!navigator.locks) {
+    alert(`このブラウザでは${operation}セーブの排他制御を利用できません。`);
+    return;
+  }
+  const key = activeSaveKey(), state = S, expectedScreen = screen, epoch = loadEpoch;
+  saveBusy = true;
+  try {
+    if (!await saveReady) throw new Error('Save database unavailable');
+    await navigator.locks.request(`astral084-summon:${key}`, {ifAvailable:true}, async lock => {
+      if (epoch !== loadEpoch || key !== activeSaveKey() || state !== S || expectedScreen !== screen) return;
+      if (!lock) {
+        alert('別のタブで保存中です。再読み込みしてから操作してください。');
+        return;
+      }
+      await action();
+    });
+  } catch {
+    alert(`${operation}セーブを確認できませんでした。ブラウザの保存設定を確認してください。`);
+  } finally {
+    saveBusy = false;
+  }
+}
+function pull(count, continuing = false) {
+  const available = () => continuing
+    ? screen === 'summon-result' && S.summon?.every(item => item.opened) && !$('unit-info').open
+    : screen === 'gacha' && !S.summon;
+  if (!available() || ![1, 10].includes(count)) return;
+  return withSaveLock(async () => {
+    if (!available()) return;
+    if (S.gem < count * 100) return alert('石が不足しています');
+    if (summonRates.some(({rank}) => !summonPools.get(rank)?.length)) {
+      return alert('排出候補が空のレアリティがあるため、召喚を停止しました。');
+    }
+    const next = {...S, gem:S.gem - count * 100, owned:{...S.owned},
+      evolutionForms:{...S.evolutionForms}};
+    next.summon = Array.from({length:count}, () => {
+      const chance = Math.random();
+      const rank = ++next.pity >= 100 ? 6 : drawRank(chance);
+      if (rank === 6) next.pity = 0;
+      const pool = summonPools.get(rank);
+      const {id} = pool[Math.floor(Math.random() * pool.length)];
+      const first = !next.owned[id];
+      if (first && evolutionIds.has(id)) next.evolutionForms[id] = 0;
+      next.owned[id] = (next.owned[id] || 0) + 1;
+      return {id, first, opened:false};
+    });
+    if (await commitSave(next)) go('summon-result');
+  });
+}
+function renderSummonResults() {
+  const batch = S.summon;
+  if (!batch) return;
+  const remaining = batch.filter(item => !item.opened).length;
+  main.className = 'summon-result-screen';
+  main.innerHTML = `<div class="line"><h2>召喚結果</h2><span>${batch.length - remaining} / ${batch.length} 開封</span></div>
+    <div class="summon-chambers scrolling ${batch.length === 1 ? 'single-chamber' : ''}">${batch.map((item,index) => {
+      if (!item.opened) return `<button class="summon-seal" onclick="showSummonSeal(${index})" aria-label="未開封 ${index+1}"><span aria-hidden="true">◇</span></button>`;
+      const unit = units[item.id];
+      return `<button data-summon-index="${index}" class="summon-opened rarity-card rarity-${unit.r}" onclick="showSummonIdentity(${index})">
+        ${art(unit)}<b>${unit.n}</b>${rarity(unit)}${item.first ? '<small class="summon-new">NEW</small>' : ''}</button>`;
+    }).join('')}</div>
+    <div class="summon-result-actions">${remaining ? '<button class="primary-action" onclick="openAllSummons()">一括開封・演出スキップ</button>' :
+      '<button onclick="pull(1,true)">続けて1回 ◆100</button><button onclick="pull(10,true)">続けて10連 ◆1000</button><button class="primary-action" onclick="finishSummon()">確認完了</button>'}</div>`;
+}
+function showSummonSeal(index) {
+  if (screen !== 'summon-result' || !S.summon?.[index] || $('unit-info').open) return;
+  return withSaveLock(async () => {
+    const item = S.summon?.[index];
+    if (screen !== 'summon-result' || !item || item.opened || $('unit-info').open) return;
+    const summon = S.summon.map((entry,i) => i === index ? {...entry, opened:true} : entry);
+    if (!await commitSave({...S, summon}) || screen !== 'summon-result') return;
+    renderSummonResults();
+    main.querySelector(`[data-summon-index="${index}"]`)?.focus();
+    gameAudio.effect(units[item.id].r === 6 ? 'rare' : 'summon');
+  });
+}
+function showSummonIdentity(index) {
+  const item = S.summon?.[index];
+  if (screen === 'summon-result' && item?.opened) showOpenedSummon(index,item);
+}
+function showOpenedSummon(index, item) {
+  const unit = units[item.id];
+  const dialog = $('unit-info');
+  $('unit-info-content').innerHTML = `<div class="summon-identity rarity-${unit.r}">
+    <h2 id="unit-info-title">${unit.n}</h2>
+    ${unitTraits(unit)}${item.first ? '<strong class="summon-new">NEW</strong>' : ''}
+    ${detailPortrait(unit,item.first)}
+    ${item.first && !featuredPortraits[unit.id] && !unit.kind ? '<p class="small">既存カード画像を拡大表示</p>' : ''}
+    <div class="summon-unit-effects">${unitEffects(unit)}</div></div>`;
+  if (!dialog.open) dialog.showModal();
+  else dialog.querySelector('button[autofocus]').focus();
+  portraitMotion.mount(dialog);
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) portraitMotion.stop(dialog);
+    main.querySelector(`[data-summon-index="${index}"]`)?.focus();
+  }, {once:true});
+}
+function openAllSummons() {
+  if (screen !== 'summon-result' || !S.summon?.some(item => !item.opened) || $('unit-info').open) return;
+  return withSaveLock(async () => {
+    if ($('unit-info').open) return;
+    const summon = S.summon.map(item => ({...item, opened:true}));
+    if (await commitSave({...S, summon})) renderSummonResults();
+  });
+}
+function finishSummon() {
+  if (screen !== 'summon-result' || !S.summon || S.summon.some(item => !item.opened)) return;
+  return withSaveLock(async () => {
+    if (screen !== 'summon-result' || !S.summon?.every(item => item.opened)) return;
+    const next = {...S};
+    delete next.summon;
+    if (await commitSave(next)) go('gacha');
+  });
+}
+function rand(){return Math.floor(Math.random()*7)}
+// Explicit trial assignments in stage order, independent of enemy artwork.
+const normalEnemyElements = [
+  0,0,0,0,5, 1,1,1,1,5, 2,2,2,2,5,
+  3,3,3,3,5, 4,4,4,4,5, 0,0,0,0,5,
+  1,1,1,1,5, 2,2,2,2,5, 3,3,3,3,5,
+];
+const legacyNormalLimit = normalEnemyElements.length;
+// Each chapter rotates through terrain-specific formations. Numbers are per wave,
+// before the small within-chapter increase; boss templates have their own actions.
+const normalChapters = [
+  {end:45, title:'星界の入口'},
+  {end:60, title:'灰潮の街道', route:[0,1,5,2,4,3], hp:5200, hit:620, reward:[220,2,1]},
+  {end:75, title:'逆風の渡り場', route:[2,5,1,0,3,4], hp:5900, hit:690, reward:[220,2,1]},
+  {end:90, title:'薄明の環礁', route:[3,1,4,2,5,0], hp:6600, hit:760, reward:[270,3,1]},
+  {end:110, title:'黒砂の工房', route:[4,0,5,3,2,1], hp:7200, hit:800, reward:[270,3,1]},
+  {end:130, title:'白稜の関門', route:[1,3,0,5,4,2], hp:7800, hit:870, reward:[320,3,2]},
+  {end:150, title:'天蓋の終端', route:[5,4,2,1,0,3], hp:8500, hit:940, reward:[320,3,2]},
+];
+const normalLimit = normalChapters.at(-1).end;
+let selectedNormalChapter = null;
+
+function normalChapterIndex(n) {
+  return normalChapters.findIndex(chapter => n <= chapter.end);
+}
+function expandedNormalWaves(n) {
+  const index = normalChapterIndex(n);
+  const {end,title,route,hp,hit} = normalChapters[index];
+  const offset = n - normalChapters[index-1].end - 1;
+  const boss = n === end;
+  const formations = [
+    [[0,1,1,2]], [[2,.58,.65,3],[0,.81,.82,2]],
+    [[0,1.06,.79,1]], [[3,.73,.92,3],[1,.78,.75,2]],
+    [[1,1.14,1.2,3]], [[4,.59,.67,2],[0,.92,.93,2]],
+  ];
+  const opening = index < 5 ? [[2,.56,.65,3]] : [[2,.43,.58,3],[4,.53,.72,2]];
+  const formation = boss ? [...opening,[5,1.27,1.26,2]] : formations[offset % formations.length];
+  return formation.map(([slot,health,damage,interval], wave) => {
+    const element = route[(offset + slot) % route.length];
+    const isBoss = boss && wave === formation.length-1;
+    return {title:isBoss ? title+'の守護者' : enemyNames[element], art:isBoss ? 5 : element, element, interval, boss:isBoss,
+      hp:Math.round((hp + offset*45)*health), hit:Math.round(hit*damage),
+      seal:index >= 3 && (isBoss || offset%6 === 3 && wave === 1),
+      rush:index >= 2 && (isBoss || offset%6 === 2),
+    };
+  });
+}
+function expandedNormalReward(n, element, state = S) {
+  const [gold,ore,dust] = normalChapters[normalChapterIndex(n)].reward;
+  return {gem:state.normalFirstClears?.[n] ? 0 : 100,gold,ore,dust,element};
+}
+const matchups = [
+  [1,.75,1.5,1,1,1],
+  [1.5,1,.75,1,1,1],
+  [.75,1.5,1,1,1,1],
+  [1,1,1,1,1.5,1],
+  [1,1,1,1.5,1,1],
+  [1,1,1,1,1,1],
+];
+function affinity(attackElement, enemyElement) {
+  return matchups[attackElement]?.[enemyElement] ?? 1;
+}
+function enemyAffinityLabel(element) {
+  if (!matchups[element]) return '<small class="enemy-affinity">敵属性 未設定 · 等倍</small>';
+  const namesAt = multiplier => matchups
+    .map((_, attack) => affinity(attack, element) === multiplier ? E[attack] : '')
+    .filter(Boolean).join('・') || 'なし';
+  return `<small class="enemy-affinity">${elementIcon(element)}<span>敵 ${E[element]}属性 · 有利 ${namesAt(1.5)} · 不利 ${namesAt(.75)}</span></small>`;
+}
+const eventQuests = [
+  {title:'灰燼の回廊', art:0, element:0, hp:1050, hit:185, interval:2},
+  {title:'氷晶の封印', art:1, element:1, hp:1550, hit:245, interval:2},
+  {title:'暴風の祭壇', art:2, element:2, hp:1850, hit:230, interval:1},
+  {title:'星界の裁き', art:3, element:3, hp:2500, hit:360, interval:2},
+  {title:'影蝕の門', art:4, element:4, hp:3100, hit:420, interval:2},
+  {title:'機神の覚醒', art:5, element:5, hp:4200, hit:480, interval:2},
+];
+const eventGroups = [
+  {title:'旧イベント',end:6},
+  {title:'霧港の灯火',end:12,route:[1,0,4,1,5,3],hp:1800,hit:220},
+  {title:'風渡りの護送',end:18,route:[2,1,3,5,2,0],hp:2400,hit:275},
+  {title:'古樹の夜祭',end:24,route:[4,2,3,0,4,1],hp:2850,hit:310},
+  {title:'紅炉の救援',end:30,route:[0,5,1,3,0,2],hp:3300,hit:350},
+  {title:'深潮の回収',end:36,route:[1,4,2,5,1,3],hp:3850,hit:395},
+  {title:'白稜の観測',end:42,route:[3,1,0,2,3,4],hp:4300,hit:440},
+  {title:'零番工房の停止',end:48,route:[5,0,4,1,5,2],hp:4750,hit:490},
+  {title:'薄暮の護衛',end:54,route:[4,3,5,2,4,1],hp:5200,hit:535},
+  {title:'天門の防衛',end:60,route:[3,2,0,1,4,5],hp:5700,hit:590},
+];
+const eventLimit = eventGroups.at(-1).end;
+let selectedEventGroup = null;
+const eventPatterns = [
+  [[0,1,1,3]], [[1,.52,.63,3],[0,.94,.87,2]], [[0,1.12,.70,1]],
+  [[2,.57,.58,2],[0,.88,1.05,3]], [[0,1.20,1,2]],
+];
+function eventGroupIndex(n) {
+  return eventGroups.findIndex(group => n <= group.end);
+}
+function expandedEventWaves(n) {
+  const index = eventGroupIndex(n);
+  const {title,route,hp,hit,end} = eventGroups[index];
+  const offset = n - eventGroups[index-1].end - 1;
+  const boss = n === end;
+  const escort = index % 3 === 2;
+  const bossWaves = escort ? [[1,.48,.60,3],[2,.55,.78,2],[0,1.32,1.10,2]]
+    : [[3,.62,.78,3],[0,1.35,1.10,2]];
+  const formation = boss ? bossWaves : eventPatterns[(offset + index - 1) % eventPatterns.length];
+  return formation.map(([shift,health,damage,interval],wave) => {
+    const element = route[(offset+shift) % route.length];
+    const isBoss = boss && wave === formation.length-1;
+    return {title:isBoss ? title+'の主' : enemyNames[element], art:isBoss ? 5 : element, element, interval,
+      hp:Math.round((hp+offset*85)*health), hit:Math.round(hit*damage), boss:isBoss,
+      rush:escort && !isBoss && wave > 0,
+      seal:index >= 4 && isBoss && index % 3 === 1,
+      veil:index >= 3 && element !== 5 && (isBoss || offset === 4 && index % 3 === 0),
+    };
+  });
+}
+function expandedEventReward(n,element,state = S) {
+  const tier = Math.floor((eventGroupIndex(n)-1)/3);
+  return {gem:state.eventFirstClears?.[n] ? 0 : 150, gold:340+50*tier,
+    ore:2+tier,dust:1+Number(tier>0),points:1+tier,element};
+}
+const eventExchangeCost = 6;
+function exchangeEventOre() {
+  if (screen !== 'stage' || questMode !== 'event') return;
+  return withSaveLock(async () => {
+    const points = S.eventPoints ?? 0;
+    if (points < eventExchangeCost) return;
+    const element = evolutionTarget.element;
+    if (await commitSave({...S,eventPoints:points-eventExchangeCost,
+      materials:{...S.materials,[element]:materialCount(element)+3}})) {
+      renderHeader();
+      renderQuests();
+    }
+  },'イベント交換');
+}
+const raidArt = 'art/raids/valgas.webp';
+const valgasTrialArt = {
+  2:'art/raids/valgas-phase-2.webp',
+  3:'art/raids/valgas-phase-3.webp',
+};
+const raidQuests = [
+  {rank:'初級', hp:650, hit:90, interval:3, burst:165, cycle:3},
+  {rank:'中級', hp:1500, hit:155, interval:3, burst:280, cycle:3},
+  {rank:'上級', hp:3200, hit:230, interval:3, burst:420, cycle:2},
+  {rank:'超級', hp:5400, hit:310, interval:2, burst:570, cycle:3},
+  {rank:'神級', hp:8200, hit:400, interval:2, burst:720, cycle:2},
+  {rank:'絶級', hp:11500, hit:480, interval:2, burst:900, cycle:2},
+].map(quest => ({...quest, title:'炎獄竜ヴァルガス', element:0}));
+// Persistent IDs are append-only. Existing Valgas remains raid IDs 1–6.
+const trialRaidBosses = [
+  {id:1,title:'深鐘鯨オルバ',element:1,route:[1,4,3,2], tactic:'veil',phase:60,tempo:3,weight:1.02},
+  {id:2,title:'裂帆の山猫ゼフィラ',element:2,route:[2,0,1,5], tactic:'rush',phase:45,tempo:2,weight:.92},
+  {id:3,title:'炉脈蟹カグロ',element:0,route:[0,5,3,1], tactic:'seal',phase:55,tempo:3,weight:1.06},
+  {id:4,title:'氷杭蛇ネーヴァ',element:1,route:[5,1,2,4], tactic:'seal',phase:50,tempo:3,weight:1},
+  {id:5,title:'鏡冠鹿エルディア',element:3,route:[3,1,4,0], tactic:'veil',phase:50,tempo:3,weight:1},
+  {id:6,title:'蝕蔵蛾モルヴァ',element:4,route:[4,2,5,3], tactic:'rush',phase:65,tempo:2,weight:.96},
+  {id:7,title:'零軸巨機アルクス',element:5,route:[5,3,0,2], tactic:'seal',phase:45,tempo:3,weight:1.09},
+  {id:8,title:'風環クラゲルゥナ',element:2,route:[2,4,1,3], tactic:'veil',phase:65,tempo:2,weight:.94},
+  {id:9,title:'暁籠の獅子ルシオン',element:3,route:[0,3,2,5], tactic:'rush',phase:40,tempo:2,weight:.98},
+  {id:10,title:'影綴の多腕獣ネブラ',element:4,route:[3,4,1,5], tactic:'seal',phase:60,tempo:3,weight:1.06},
+  {id:11,title:'無響の回廊龍ソマ',element:5,route:[2,5,4,0], tactic:'rush',phase:55,tempo:3,weight:1.12},
+];
+const raidLimit = (trialRaidBosses.length+1)*raidQuests.length;
+let selectedRaidBoss = 0;
+const trialRaidWaveCounts = [2,3,3,4,5,5];
+function trialRaidFor(n) {
+  const boss = trialRaidBosses[Math.floor((n-1)/raidQuests.length)-1];
+  if (!boss) return null;
+  const tier = (n-1)%raidQuests.length;
+  const base = raidQuests[tier];
+  const interval = tier < 2 ? 3 : boss.tempo;
+  return {...boss,rank:base.rank,tier,interval,
+    hp:Math.round([650,1700,3600,7800,17000,33500][tier]*boss.weight),
+    hit:[120,230,355,600,850,1260][tier],
+    burst:[165,315,510,840,1275,1950][tier],cycle:boss.tempo,
+  };
+}
+function trialRaidReward(n,quest,state = S) {
+  return {gem:state.trialRaidFirstClears?.[n] ? 0 : 150,
+    gold:280+quest.tier*100,ore:2+quest.tier,dust:1+Math.floor(quest.tier/2),element:quest.element};
+}
+const raidApproaches = [[0], [2, 0], [0, 2], [2, 0, 4], [0, 2, 4, 5], [2, 0, 5, 4]];
+const raidHatchling = {title:'熔岩の幼竜', banner:'art/raids/hatchling.webp'};
+const raidArmouredBeast = {title:'炎獄の装甲獣', banner:'art/raids/armoured-beast.webp'};
+const raidGateGuardian = {title:'竜門の守護竜', banner:'art/raids/gate-guardian.webp'};
+const raidVanguard = {0:raidHatchling, 2:raidGateGuardian, 4:raidArmouredBeast, 5:raidArmouredBeast};
+function enemyStrength(quest, hpBonus, hitBonus) {
+  return {...quest, hp:Math.round(quest.hp * (1 + hpBonus)), hit:Math.round(quest.hit * (1 + hitBonus))};
+}
+function raidDifficultyProgress(n) {
+  return ((n - 1) / (raidQuests.length - 1)) ** 4;
+}
+function raidBossFor(n) {
+  const boss = raidQuests[n - 1];
+  if (!boss) return trialRaidFor(n);
+  const progress = raidDifficultyProgress(n);
+  const hitBonus = 2.7 * progress;
+  return {...enemyStrength(boss, 5.2 * progress, hitBonus),
+    burst:Math.round(boss.burst * (1 + hitBonus))};
+}
+const dedicatedRaidArt = {
+  1:{slug:'orba',vanguard:['潮孔魚','深泥アンコウ','灯貝','泡帆エイ']},
+  2:{slug:'zephyra',vanguard:['峡谷ムササビ','火口トカゲ','霧梟','懸橋ドローン']},
+  10:{slug:'nebula',vanguard:['街灯の傘鳥', '黒糸カワウソ', '雨樋ナメクジ', '縫軸多脚機']},
+  9:{slug:'lucion',vanguard:['砂火サソリ', '暁鬣の仔獅子', '砂丘ヒバリ', '測光甲蟲']},
+  8:{slug:'luna',vanguard:['雲糸虫', '雷影イカ', '霧鱗魚', '薄陽ヒトデ']},
+  7:{slug:'arcus',vanguard:['巻線蜘蛛', '整備灯球', '鋳鉄カート', '排気扇機']},
+  11:{slug:'soma',vanguard:['空洞ツバメ', '浮柱の礫機', '石割りヤスデ', '燈火ヤモリ']},
+  5:{slug:'eldia',vanguard:['鏡角の子鹿', '塩湖カモ', '曇鏡の蝙蝠', '陽炎トカゲ']},
+  4:{slug:'neva',vanguard:['氷底掘削機', '霜ワカサギ', '吹雪カラス', '雪穴ムカデ']},
+  6:{slug:'morva',vanguard:['紙喰い虫', '栞トンボ', '書棚鍵機', '頁灯ホタル']},
+  3:{slug:'kaguro',vanguard:['火花ヤドカリ', '炉灰搬送機', '白銅甲虫', '蒸気ウツボ']},
+};
+function raidWaves(n) {
+  const trial = trialRaidFor(n);
+  if (trial) {
+    const count = trialRaidWaveCounts[trial.tier];
+    const vanguard = trial.route.slice(0,count-1).map((element, index) => ({
+      title:dedicatedRaidArt[trial.id]?.vanguard[index] ?? `${trial.title}の前衛 ${index+1}`,
+      trial:true, artBoss:trial.id, artWave:index, element,
+      hp:Math.round(trial.hp*(.10+.025*index)), hit:Math.round(trial.hit*(.36+.06*index)),
+      interval:index%2 ? 2 : 3, rush:trial.tier>=3 && trial.tactic==='rush' && index===1,
+    }));
+    return [...vanguard,trial];
+  }
+  const boss = raidQuests[n - 1];
+  const progress = raidDifficultyProgress(n);
+  const vanguard = raidApproaches[n - 1].map(element => enemyStrength({
+    ...raidVanguard[element], element, interval:3,
+    hp:Math.round(boss.hp * .09), hit:Math.round(boss.hit * .35),
+  }, 5.2 * .45 * progress, 2.7 * progress));
+  return [...vanguard, raidBossFor(n)];
+}
+const gatherTiers = [
+  {label:'初級',unlock:5,waves:[[520,110,3]],ore:2,dust:1,gold:180},
+  {label:'中級',unlock:20,waves:[[1800,230,3],[3150,350,3]],ore:3,dust:2,gold:300},
+  {label:'上級',unlock:40,waves:[[3300,340,3],[4800,450,2],[6800,570,2]],ore:5,dust:3,gold:550},
+];
+let gatherElement = 0;
+function gatherWaves(tier, element) {
+  return tier.waves.map(([hp,hit,interval],index) => {
+    const art = (element + index * 2) % 6;
+    return {hp,hit,interval,element:art,art,title:enemyNames[art]};
+  });
+}
+function openGather(element) {
+  gatherElement = element;
+  questMode = 'gather';
+  go('stage');
+}
+function selectGatherElement(element) {
+  if (!Number.isInteger(element) || element < 0 || element > 5) return;
+  gatherElement = element;
+  renderQuests();
+}
+function renderGatherQuests() {
+  return `<div class="gather-inventory"><p>素材所持　星塵 ${materialCount('dust')}</p>
+    <div class="gather-elements" aria-label="採取する属性鉱">${E.slice(0,6).map((label,element)=>
+      `<button aria-pressed="${element === gatherElement}" onclick="selectGatherElement(${element})">${label}鉱 ${materialCount(element)}</button>`).join('')}</div></div>
+    <div class="quest-list scrolling">${gatherTiers.map((tier,i)=>`<button class="quest gather-quest" ${S.stage < tier.unlock ? 'disabled' : ''}
+      onclick="start(${i+1},'gather')">${elementIcon(gatherElement)}<span><b>${tier.label} · 全${tier.waves.length}戦</b>
+      <small>ノーマル STAGE ${tier.unlock} 到達 · 無料</small>
+      <small>勝利　${E[gatherElement]}鉱+${tier.ore}／星塵+${tier.dust}／G ${tier.gold}</small></span></button>`).join('')}</div>`;
+}
+let questMode = 'normal';
+function questFor(n, mode) {
+  if (!Number.isInteger(n) || n < 1) return null;
+  if (mode === 'raid') return raidBossFor(n);
+  if (mode === 'gather') return gatherTiers[n-1];
+  if (mode === 'event') {
+    if (n > eventLimit) return null;
+    if (n > eventQuests.length) return expandedEventWaves(n).at(-1);
+    const quest = eventQuests[n - 1];
+    const progress = (n - 1) / (eventQuests.length - 1);
+    return quest && enemyStrength(quest, .12 * progress, .06 * progress);
+  }
+  if (n > normalLimit) return null;
+  if (n > legacyNormalLimit) return expandedNormalWaves(n).at(-1);
+  const boss = n % 5 === 0;
+  const art = enemyIndex(n);
+  const progress = Math.max(0, (n - 5) / (legacyNormalLimit - 5));
+  return enemyStrength({
+    title:enemyNames[art], art, element:normalEnemyElements[n - 1],
+    hp:Math.round((365 + n * 105 + (boss ? 600 : 0)) * (1 + (n-1) / 90)),
+    hit:Math.round(110 + n * 22 + (boss ? 35 : 0)), interval:2,
+  }, .12 * progress, .06 * progress);
+}
+function eventFrontier() {
+  return Math.min(eventLimit, (S.eventCleared || 0) + 1);
+}
+function raidFrontier(boss = 0) {
+  const cleared = boss ? S.trialRaidProgress?.[boss] : S.raidCleared;
+  return boss*raidQuests.length + Math.min(raidQuests.length,(cleared || 0)+1);
+}
+function canStart(n, mode) {
+  if (mode === 'gather') return Boolean(gatherTiers[n-1] && S.stage >= gatherTiers[n-1].unlock);
+  if (mode === 'raid') return S.stage >= 5 && n >= 1 && n <= raidLimit && n <= raidFrontier(Math.floor((n-1)/raidQuests.length));
+  if (mode === 'event') return S.stage >= 5 && n <= eventFrontier();
+  return Number.isInteger(n) && n >= 1 && n <= Math.min(S.stage,normalLimit);
+}
+function dedicatedRaidImage(quest, phase = 1) {
+  const art = dedicatedRaidArt[quest.id ?? quest.artBoss];
+  if (!art) return null;
+  const suffix = quest.trial ? '-' + (quest.artWave+4) : phase === 1 ? '' : '-' + phase;
+  return `art/raids/trial-${art.slug}${suffix}.webp`;
+}
+function raidImageTag(quest, src) {
+  return `<img src="${src}" alt="${quest.title}" draggable="false"
+    onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+    <span hidden class="raid-art-fallback">${elementIcon(quest.element)}<small>画像を読み込めません</small></span>`;
+}
+function questArt(quest, featured = false) {
+  const src = dedicatedRaidImage(quest);
+  if (src) return raidImageTag(quest,src);
+  if (quest.id || quest.trial) return `<span class="raid-placeholder">${elementIcon(quest.element)}<small>試験・仮表示</small></span>`;
+  return quest.rank ? `<img src="${raidArt}" alt="${quest.title}" draggable="false">` :
+    enemyArtFor(quest.art, featured, featured ? quest.title : undefined);
+}
+function battleEnemyArt() {
+  const phase = B.thirdPhase ? 3 : B.awakened ? 2 : 1;
+  const field = B.mode === 'raid' ? raidField(B.quest,phase,B.wave) : null;
+  const composite = battleEnemyComposite(phase);
+  return field ? raidFieldArt(composite,B.quest.title,field) : composite;
+}
+function battleEnemyComposite(phase) {
+  const {banner,title} = B.quest;
+  if (banner) {
+    return `<div class="raid-vanguard" style="--raid-banner:url('${banner}')">
+      <img src="${banner}" alt="${title}" draggable="false"
+        onload="this.parentElement.classList.add('vanguard-loaded')" onerror="this.hidden=true">
+      <span class="vanguard-fallback">${title}<small>画像を読み込めません</small></span>
+    </div>`;
+  }
+  const dedicated = dedicatedRaidImage(B.quest,phase);
+  if (dedicated) {
+    const layout = B.quest.id === 1 && !B.awakened ? ' raid-orba-base' : '';
+    return `<div class="dedicated-raid-art${layout}">${raidImageTag(B.quest,dedicated)}</div>`;
+  }
+  const original = questArt(B.quest,true);
+  if (!B.quest.rank || !B.awakened || B.quest.id) return original;
+  if (B.failedValgasArt?.has(phase)) return original;
+  return `<div class="valgas-art" data-valgas-phase="${phase}" style="--raid-banner:url('${valgasTrialArt[phase]}')">
+    <img class="valgas-variant" src="${valgasTrialArt[phase]}" alt="" draggable="false"
+      onload="showValgasVariant(this)" onerror="useOriginalValgas(this)">
+    ${original}
+  </div>`;
+}
+const raidFieldLayouts = {
+  0: {slug:'valgas', enabled:raidFieldBatch, places:['大噴火口','火山灰の入口','溶岩峡間','火山祭壇','竜門']},
+  1: {slug:'orba', enabled:orbaFieldTrial, places:['深鐘の聖域','海底遺跡入口','水没回廊','深海神殿','最深部の門']},
+  2: {slug:'zephyra', enabled:zephyraFieldTrial, places:['風の聖域','峡谷入口','風の狭間','懸橋の基部','最深部の門']},
+  3: {slug:'kaguro', enabled:raidFieldBatch, places:['大炉床','廃工房','圧力回廊','鋳造搬送橋','炉心隔壁']},
+  4: {slug:'neva', enabled:raidFieldBatch, places:['大氷棚','降雪地','氷裂','氷橋の残骸','最深部の氷門']},
+};
+const valgasVanguardFronts = {
+  [raidHatchling.banner]:4, [raidGateGuardian.banner]:5, [raidArmouredBeast.banner]:6,
+};
+function raidField(quest,phase,wave) {
+  const boss = quest.artBoss ?? quest.id ?? 0;
+  const layout = raidFieldLayouts[boss];
+  if (!layout?.enabled) return null;
+  const legacyFront = valgasVanguardFronts[quest.banner];
+  const approach = legacyFront ? wave+1 : quest.trial ? quest.artWave+1 : 0;
+  const front = legacyFront ?? (approach ? approach+3 : phase);
+  const {slug,places} = layout;
+  const base = `art/raids/field-${slug}-`;
+  const layers = [['background',base+'bg-base.webp']];
+  if (approach) layers.push(['depth',base+'bg-depth-'+approach+'.webp']);
+  layers.push(['foreground',base+'front-'+front+'.webp']);
+  return {slug,front,approach,place:places[approach],layers};
+}
+function raidFieldArt(composite,title,{slug,front,approach,place,layers}) {
+  const image = ([kind,src]) => `<img class="orba-field-${kind}" src="${src}"
+    alt="" draggable="false" onload="orbaLayerLoaded(this)">`;
+  return `<div class="orba-field-trial">${composite}
+    <div class="orba-field-layers" data-field="${slug}" data-front="${front}" data-approach="${approach}" role="img" aria-label="${title}：${place}">
+      ${layers.slice(0,-1).map(image).join('')}
+      <span class="orba-field-shadow" aria-hidden="true"></span>
+      ${image(layers.at(-1))}
+    </div>
+  </div>`;
+}
+function warmNextRaidArt() {
+  if (!raidDeliveryTrial || B?.mode !== 'raid') return;
+  const controller = navigator.serviceWorker?.controller;
+  if (!controller?.scriptURL.includes('raidDelivery=lazy')) return;
+  const battle = B;
+  const wave = B.wave;
+  if (battle.raidPreloadWave === wave) return;
+  battle.raidPreloadWave = wave;
+  const next = battle.waves[wave+1];
+  const targets = next ? [[next,1]] : [[battle.quest,2],[battle.quest,3]];
+  const urls = targets.flatMap(([quest,phase]) => [
+    dedicatedRaidImage(quest,phase) || quest.banner || valgasTrialArt[phase] || raidArt,
+    ...((raidField(quest,phase,next ? wave+1 : wave)?.layers ?? []).map(([,src])=>src)),
+  ]);
+  // Start loading the next wave only after current wave requests complete.
+  const current = [...main.querySelectorAll('.enemy-art img')]
+    .filter(node=>node.getAttribute('src')?.startsWith('art/raids/'));
+  if (!current.length) return;
+  Promise.allSettled(current.map(node=>node.decode())).then(()=>{
+    if (B === battle && B.wave === wave) controller.postMessage({type:'raid-prefetch',urls});
+  });
+}
+function orbaLayerLoaded(image) {
+  if (!B || !image.isConnected) return;
+  image.dataset.ready = '';
+  const layers = image.parentElement;
+  if (layers.querySelector('img:not([data-ready])')) return;
+  layers.classList.add('orba-field-ready');
+  if (B.orbaShownWave === B.wave) return;
+  if (B.wave > 0) layers.classList.add('orba-field-enter');
+  B.orbaShownWave = B.wave;
+}
+function showValgasVariant(image) {
+  if (!B || !image.isConnected) return;
+  const phase = Number(image.parentElement.dataset.valgasPhase);
+  image.parentElement.classList.add('valgas-loaded');
+  if (B.shownValgasPhase !== phase) image.parentElement.classList.add('valgas-reveal');
+  B.shownValgasPhase = phase;
+}
+function useOriginalValgas(image) {
+  if (!B || !image.isConnected) return;
+  (B.failedValgasArt ??= new Set()).add(Number(image.parentElement.dataset.valgasPhase));
+  image.remove();
+}
+let evolutionTarget = {element:0, species:0};
+function openEvolutionQuests(id) {
+  const unit = units[id];
+  evolutionTarget = {element:unit.e,species:evolutionSpeciesIndex(unit)};
+  questMode = 'normal';
+  go('stage');
+}
+function evolutionTargets() {
+  return `<div class="evolution-targets small">
+    <label>進化属性印 <select aria-label="進化属性印" onchange="evolutionTarget.element=this.selectedIndex">${E.slice(0,6).map((label,i) =>
+      `<option ${i === evolutionTarget.element ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <label>進化種族印 <select aria-label="進化種族印" onchange="evolutionTarget.species=this.selectedIndex">${evolutionSpecies.map((label,i) =>
+      `<option ${i === evolutionTarget.species ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <details class="evolution-stock"><summary>進化素材の所持数・抽選率</summary>
+      <small>属性印40%（4勝目までに確定）／種族印50%（3勝目までに確定）</small>
+      <small>${[...evolutionMaterials].map(id => units[id].n + 'の進化片 ' + (S.evolutionStock?.['p'+id] ?? 0)).join('／')}</small>
+      <small>${E.slice(0,6).map((label,i) => label + '印 ' + (S.evolutionStock?.['e'+i] ?? 0)).join('／')}</small>
+      <small>${evolutionSpecies.map((label,i) => label + '印 ' + (S.evolutionStock?.['s'+i] ?? 0)).join('／')}</small>
+    </details>
+  </div>`;
+}
+function renderQuests() {
+  const mode = questMode;
+  const limit = mode === 'raid' ? raidLimit : mode === 'event' ? eventLimit : normalLimit;
+  const unlocked = Array.from({length:limit}, (_, i) => i + 1).filter(n => canStart(n, mode)).length;
+  const frontierChapter = normalChapterIndex(Math.min(S.stage,normalLimit));
+  const chapter = selectedNormalChapter ?? frontierChapter;
+  const eventGroup = selectedEventGroup ?? eventGroupIndex(eventFrontier());
+  const groups = mode === 'normal' ? normalChapters : mode === 'event' ? eventGroups : null;
+  const group = mode === 'normal' ? chapter : eventGroup;
+  const first = mode === 'raid' ? selectedRaidBoss*raidQuests.length+1 : groups && group > 0 ? groups[group-1].end+1 : 1;
+  const last = mode === 'raid' ? first+raidQuests.length-1 : groups ? groups[group].end : limit;
+  main.innerHTML = `<h2>クエスト</h2><div class="quest-tabs">
+    <button aria-pressed="${mode === 'normal'}" onclick="selectQuestMode('normal')">ノーマル</button>
+    <button aria-pressed="${mode === 'event'}" onclick="selectQuestMode('event')">イベント</button>
+    <button aria-pressed="${mode === 'raid'}" onclick="selectQuestMode('raid')">降臨試験</button>
+    <button aria-pressed="${mode === 'gather'}" onclick="selectQuestMode('gather')">素材採取</button>
+    </div>${mode === 'gather' ? renderGatherQuests() : `${evolutionTargets()}<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
+    ${mode === 'raid' ? `<label class="normal-chapter">降臨ボス <select aria-label="降臨ボス" onchange="selectRaidBoss(this.selectedIndex)">${[raidQuests[0],...trialRaidBosses].map(({title},index) =>
+      `<option ${index === selectedRaidBoss ? 'selected' : ''}>${title}</option>`).join('')}</select></label>` : ''}
+    ${mode === 'normal' ? `<label class="normal-chapter">章 <select aria-label="ノーマルの章" onchange="selectNormalChapter(this.selectedIndex)">${normalChapters.map(({title,end},index) =>
+      `<option ${index === chapter ? 'selected' : ''}>${title}（${index ? normalChapters[index-1].end+1 : 1}–${end}）</option>`).join('')}</select></label>` : ''}
+    ${mode === 'event' ? `<label class="normal-chapter">テーマ <select aria-label="イベントのテーマ" onchange="selectEventGroup(this.selectedIndex)">${eventGroups.map(({title,end},index) =>
+      `<option ${index === eventGroup ? 'selected' : ''}>${title}（${index ? eventGroups[index-1].end+1 : 1}–${end}）</option>`).join('')}</select></label>
+      <details class="evolution-stock"><summary>試験交換 · ${S.eventPoints ?? 0} Pt</summary>
+      <p class="small">6 Ptで選択中の属性印と同じ属性の強化鉱3個に交換。</p>
+      <button ${(S.eventPoints ?? 0) < eventExchangeCost ? 'disabled' : ''} onclick="exchangeEventOre()">強化鉱に交換</button></details>` : ''}
+    <div class="quest-list scrolling">${Array.from({length:last-first+1},(_,i)=>{
+      const n = first + i, q = questFor(n, mode);
+      const expanded = mode === 'normal' && n > legacyNormalLimit;
+      const addedEvent = mode === 'event' && n > eventQuests.length;
+      const reward = q.id ? trialRaidReward(n,q) : expanded ? expandedNormalReward(n,q.element) : addedEvent ? expandedEventReward(n,q.element) : null;
+      const boss = expanded || addedEvent ? q.boss : mode === 'event' ? n === eventQuests.length : n % 5 === 0;
+      const waveCount = expanded ? expandedNormalWaves(n).length : addedEvent ? expandedEventWaves(n).length :
+        mode === 'raid' ? (q.id ? trialRaidWaveCounts[q.tier] : raidApproaches[i].length+1) : 1;
+      const [piece,rate,guarantee] = evolutionRoute(mode,n);
+      const label = q.rank || `${mode === 'event' ? 'EVENT' : 'STAGE'} ${n}${boss ? '　BOSS' : ''}`;
+      return `<button class="quest" ${groups && n === unlocked ? 'data-frontier' : ''} ${!canStart(n,mode) ? 'disabled' : ''} onclick="start(${n},'${mode}')">
+        ${questArt(q)}<span><b>${label}</b>
+        <small>${q.title}${waveCount > 1 ? ` · 全${waveCount}戦` : ''}${!canStart(n,mode) ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element)}<small>進化片 ${units[piece].n} · ${rate*100}%／${guarantee}勝目までに確定</small>
+        ${reward ? `<small>${reward.gem ? '初回 星石'+reward.gem : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}${reward.points ? '／'+reward.points+' Pt' : ''}</small>` : ''}</span></button>`;
+    }).join('')}</div>`}`;
+  const list = main.querySelector('.quest-list');
+  if (groups) list.querySelector('[data-frontier]')?.scrollIntoView({block:'nearest'});
+  else if (mode === 'raid' && raidFrontier(selectedRaidBoss)-first >= 4) list.scrollTop = list.children[raidFrontier(selectedRaidBoss)-first].offsetTop;
+}
+function selectRaidBoss(index) {
+  selectedRaidBoss = index;
+  renderQuests();
+}
+function selectNormalChapter(index) {
+  selectedNormalChapter = index;
+  renderQuests();
+}
+function selectEventGroup(index) {
+  selectedEventGroup = index;
+  renderQuests();
+}
+function selectQuestMode(mode) {
+  selectedEventGroup = null;
+  selectedNormalChapter = null;
+  questMode = mode;
+  gameAudio.effect('switch');
+  renderQuests();
+}
+function start(n, mode = questMode) {
+  const quest = questFor(n, mode);
+  if (!quest || !canStart(n, mode)) return;
+  if (mode === 'raid') selectedRaidBoss = quest.id ?? 0;
+  battleEffects.stop();
+  questMode = mode;
+  selectedEventGroup = null;
+  selectedNormalChapter = null;
+  gameAudio.setTrack(mode === 'raid' ? 'boss' : mode === 'event' ? 'event' : (n > legacyNormalLimit ? quest.boss : n % 5 === 0) ? 'boss' : 'battle');
+  gameAudio.effect('battleStart');
+  screen = 'battle';
+  main.className = 'battle-screen';
+  const leader = leaderFor(S.party);
+  const max = partyMaxHp(S.party,leader);
+  const waves = mode === 'raid' ? raidWaves(n) : mode === 'gather' ? gatherWaves(quest,gatherElement) :
+    mode === 'normal' && n > legacyNormalLimit ? expandedNormalWaves(n) :
+    mode === 'event' && n > eventQuests.length ? expandedEventWaves(n) : [quest];
+  B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
+  if (mode !== 'gather') {
+    B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
+  }
+  if (mode === 'gather') {
+    B.gather = {element:gatherElement,tier:quest,key:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')};
+  }
+  loadWave();
+  renderBattle();
+  warmNextRaidArt();
+}
+function loadWave() {
+  const quest = B.waves[B.wave];
+  const hand = Array.from({length:5},rand);
+  const guide = activeParty().find(id=>units[id].a === '属性誘導');
+  if (guide !== undefined) hand[0] = units[guide].e;
+  Object.assign(B, {
+    quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+    end:0, log:'',
+    guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
+    attackUp:0, weaken:0, awakened:false, thirdPhase:false, shownValgasPhase:1, failedValgasArt:null, sealAt:quest.seal ? B.turn+2 : 0, barrierAt:quest.veil ? B.turn : 0, barrierBroken:false, raidAttacks:0, intermission:false, finished:false,
+  });
+  selected = null;
+}
+function nextRaidWave() {
+  if (!B?.intermission) return;
+  clearTimeout(B.waveTimer);
+  battleEffects.stop();
+  B.wave++;
+  loadWave();
+  main.className = 'battle-screen';
+  gameAudio.effect('battleStart');
+  renderBattle();
+  warmNextRaidArt();
+}
+function leaveRaid() {
+  if ((B?.intermission || B?.paused && ['raid','gather'].includes(B.mode)) &&
+      window.confirm('この挑戦の進行を破棄してクエスト一覧へ戻りますか？')) go('stage');
+}
+function renderRaidIntermission() {
+  const next = B.waves[B.wave + 1];
+  main.className = 'result-screen';
+  main.innerHTML = `<section class="result-card scrolling" aria-labelledby="wave-title">
+    <h2 id="wave-title">戦闘 ${B.wave + 1} / ${B.waves.length} 突破</h2>
+    <p>味方HP ${B.hp} / ${B.max} · TURN ${B.turn}</p>
+    <p>次戦　${next.title}</p>${enemyAffinityLabel(next.element)}
+    <p class="small">味方HPと固有技の待ち時間を引き継ぎます。</p>
+  </section>
+  <div class="detail-actions result-actions">
+    <p role="status">次の階層へ進んでいます…</p>
+    <button onclick="leaveRaid()">挑戦を中断</button>
+  </div>`;
+}
+function allowsThirdPhase() {
+  return B.quest.rank && (B.quest.id ? B.quest.tier >= 4 : B.n >= 5) && B.wave === B.waves.length - 1;
+}
+function awakenRaid() {
+  if (!B.quest.rank || B.enemy <= 0) return;
+  const {id,tactic,phase} = B.quest;
+  if (!B.awakened && B.enemy * 100 <= B.emax * (phase ?? 50)) {
+    B.awakened = true;
+    B.enemyTurns = Math.max(2, B.enemyTurns);
+    if (id && tactic === 'seal') B.sealAt = B.turn+2;
+    if (id && tactic === 'veil') B.barrierAt = B.turn+1;
+    if (id && tactic === 'rush') B.enemyTurns = 2;
+  }
+  if (!allowsThirdPhase() || B.thirdPhase || B.enemy * 5 > B.emax) return;
+  B.thirdPhase = true;
+  if (!id) {
+    B.sealAt = B.barrierAt = B.turn+2;
+  } else if (tactic === 'seal') {
+    B.sealAt = B.turn+2;
+  } else if (tactic === 'veil') {
+    B.barrierBroken = false;
+    B.barrierAt = B.turn+2;
+  } else {
+    B.enemyTurns = Math.min(B.enemyTurns,2);
+  }
+}
+function sealField() {
+  return B.sealAt ? Math.floor(B.sealAt / 4) % 5 : -1;
+}
+function sealedField() {
+  return B.turn === B.sealAt ? sealField() : -1;
+}
+function barrierActive() {
+  return B.barrierAt && !B.barrierBroken && B.turn >= B.barrierAt && B.turn < B.barrierAt + 2;
+}
+function againstBarrier(damage, elements) {
+  if (!barrierActive() || damage <= 0) return damage;
+  if (elements.some(element => affinity(element,B.quest.element) > 1)) {
+    B.barrierBroken = true;
+    return damage;
+  }
+  return Math.floor(damage * .75);
+}
+function raidMechanics() {
+  const cues = [];
+  if (B.sealAt) {
+    cues.push(B.turn === B.sealAt ? `枠${sealField()+1}封印中（このターン）` :
+      `枠${sealField()+1}封印まで ${B.sealAt-B.turn}`);
+  }
+  const weakness = B.quest.veil || B.quest.id ? E[matchups.findIndex(row => row[B.quest.element] > 1)] : '水';
+  if (barrierActive()) cues.push(`属性障壁（${weakness}で解除・残り${B.barrierAt+2-B.turn}）`);
+  else if (B.barrierAt > B.turn) cues.push(`属性障壁まで ${B.barrierAt-B.turn}（${weakness}で解除）`);
+  return cues.join(' · ');
+}
+function raidBurstReady() {
+  return B.awakened && B.raidAttacks % B.quest.cycle === 0;
+}
+function fieldActions(slot, party) {
+  const counts = Array(7).fill(0);
+  for (const element of slot) counts[element]++;
+  return {
+    attacks: party.map(id => units[id]).filter(unit => counts[unit.e] >= 2)
+      .map(unit => ({unit, strong:counts[unit.e] >= 4})),
+    heals: Math.floor(counts[6] / 2),
+  };
+}
+function fieldForecast({attacks, heals}) {
+  const marker = (element, kind, glyph) =>
+    `<span class="forecast-marker" data-kind="${kind}" data-element="${element}"
+      style="--shot:${C[element]}" role="img" aria-label="${element === 6 ? '回復' : E[element] + kind}">${glyph}</span>`;
+  return attacks.map(({unit,strong}) => marker(unit.e,strong ? '強攻撃' : '通常攻撃',strong ? '◆◆' : '◆')).join('') +
+    Array.from({length:heals},() => marker(6,'回復','♥')).join('');
+}
+const faceCrops = [
+  [47,36,1.9],[64,41,2],[45,33,2],[49,30,2],[59,37,2],[42,40,2],[48,35,2],[46,36,2.1],
+  [61,38,2],[48,38,2],[47,37,2],[58,27,2.4],[49,41,1.9],[50,30,2],[61,38,2],[53,28,2.2],
+  [58,48,2],[59,40,2],[54,38,2],[54,43,2],[57,36,2],[65,39,2],[61,39,2],[51,33,2.1],
+  [63,33,2.4],[52,28,2.4],[59,25,2.4],[58,24,2.4],[49,39,2.2],[51,28,2.4],
+  [56,46,1.4],[57,49,1.4],[48,41,1.4],[50,39,1.4],[54,38,1.4],[61,34,1.4],
+];
+const baseFaceCrops = {
+  3:[51,19,1.8], 7:[37,33,1.8], 11:[49,29,1.8], 15:[57,27,1.8], 19:[51,24,1.8], 23:[51,30,1.8],
+};
+function battleAlly(index, effect) {
+  const unit = units[S.party[index]];
+  const role = partyLabels[index];
+  if (!unit) return `<span class="ally-empty" aria-label="${role} 空き">空き</span>`;
+  const id = unit.id;
+  const ready = !skillRemaining(unit) && !B.end && !B.paused && !B.finished;
+  const [x,y,scale] = (isBaseForm(unit) ? baseFaceCrops[id] : faceCrops[id]) ?? [50,43,1.3];
+  const remaining = skillRemaining(unit);
+  return `<button data-unit-info="${id}" class="${effect.actors?.includes(id) ? 'unit-action' : ''} ${ready ? 'skill-ready' : ''}"
+    onclick="active(${id})" aria-disabled="${!ready}" aria-label="${role} ${unit.n} ${E[unit.e]}属性 ${skillStatus(unit)}">
+    <span class="ally-face" style="--face-x:${x}%;--face-y:${y}%;--face-size:${scale * 100}%">${art(unit)}</span>
+    <span class="ally-state">${index === 0 ? '<b>隊長</b>' : ''}${elementIcon(unit.e)}
+      <small title="${skillStatus(unit)}">${remaining ? `${B.skillUsedAt[id] === undefined ? '初' : '再'}${remaining}` : ready ? '可' : '待'}</small></span>
+  </button>`;
+}
+function placedPanel(element, index) {
+  return `<span class="dot" data-placed="${index}">${elementIcon(element)}</span>`;
+}
+function updateBattleSelection() {
+  main.querySelector('.slot-placed')?.classList.remove('slot-placed');
+  for (const icon of main.querySelectorAll('.dot .sigil')) {
+    icon.getAnimations().forEach(animation => animation.cancel());
+  }
+  main.querySelectorAll('[data-hand]').forEach(button => {
+    const pressed = +button.dataset.hand === selected;
+    button.classList.toggle('panel-selected', pressed);
+    button.setAttribute('aria-pressed', pressed);
+  });
+}
+function updateBattlePlacement(indices, slot, starting) {
+  if (starting) {
+    main.querySelector('.battle-confirm')?.remove();
+    for (const button of main.querySelectorAll('.battle-team button.skill-ready')) {
+      button.classList.remove('skill-ready');
+      button.setAttribute('aria-disabled', 'true');
+      const unit = units[button.dataset.unitInfo];
+      const state = button.querySelector('small');
+      state.textContent = '待';
+      state.title = skillStatus(unit);
+      const role = partyLabels[S.party.indexOf(unit.id)];
+      button.setAttribute('aria-label', `${role} ${unit.n} ${E[unit.e]}属性 ${skillStatus(unit)}`);
+    }
+    // The full render previously cleared these short-lived effects on first input.
+    for (const node of main.querySelectorAll('.damage-number,.skill-banner,.heal-number,.hit-number')) node.remove();
+    main.querySelector('.enemy-art').classList.remove('enemy-hit','enemy-strike','enemy-burst');
+    main.querySelector('.party').classList.remove('party-hit','party-heal');
+    main.querySelectorAll('.unit-action').forEach(node => node.classList.remove('unit-action'));
+    for (const bar of main.querySelectorAll('.enemy-hp-bar i,.battle-hp .bar i')) {
+      bar.getAnimations().forEach(animation => animation.cancel());
+    }
+  }
+  updateBattleSelection();
+  const field = main.querySelector(`[data-slot="${slot}"]`);
+  const panels = B.slots[slot];
+  field.querySelector('.slot-mark')?.remove();
+  field.insertAdjacentHTML('beforeend', panels.slice(-indices.length).map(
+    (element, index) => placedPanel(element, panels.length - indices.length + index)).join(''));
+  const forecast = fieldForecast(fieldActions(panels, activeParty()));
+  main.querySelector(`[data-forecast-slot='${slot}']`).innerHTML = forecast;
+  field.classList.toggle('attack-ready', Boolean(forecast));
+  field.setAttribute('aria-label', `配置枠 ${slot+1}、${panels.length}枚`);
+  for (const index of indices) {
+    const button = main.querySelector(`[data-hand="${index}"]`);
+    const element = B.hand[index];
+    if (button.dataset.element === String(element)) continue;
+    button.dataset.element = element;
+    button.setAttribute('aria-label',E[element]);
+    button.style.setProperty('--panel-color', C[element]);
+    button.innerHTML = `${elementIcon(element)}`;
+  }
+}
+function renderBattle(effect = {}) {
+  renderHeader();
+  const remaining = B.end ? Math.max(0, (B.paused ? B.remaining : B.end - performance.now()) / 1000) : turnSeconds();
+  const enemy = B.quest.title;
+  const arenaLabel = B.gather ? `採取・${B.gather.tier.label} ${B.wave + 1}/${B.waves.length}` : B.mode === 'raid'
+    ? `${B.waves.at(-1).rank} · 戦闘 ${B.wave + 1}/${B.waves.length}`
+    : `${B.mode === 'event' ? 'EVENT' : 'STAGE'} ${B.n}${B.waves.length > 1 ? ` · ${B.wave+1}/${B.waves.length}戦` : ''}`;
+  main.innerHTML = `<section class="battle-arena">
+    <div class="arena-top"><b>${arenaLabel} <span> / TURN ${B.turn}</span></b><button ${B.finished ? 'disabled' : ''} onclick="pauseBattle()">メニュー</button></div>
+    <div class="arena-visual">
+    <div data-enemy-info tabindex="0" role="button" aria-label="${enemy}の情報（長押し）" class="enemy enemy-art ${B.mode === 'raid' ? 'raid-enemy-art' : ''} ${B.thirdPhase ? 'raid-third' : ''} ${barrierActive() ? 'raid-barrier' : ''} ${effect.damage ? 'enemy-hit' : ''} ${effect.hit ? 'enemy-strike' : ''} ${effect.burst ? 'enemy-burst' : ''}" style="--strike-color:${C[effect.element] || '#e6c093'}">
+      ${battleEnemyArt()}
+      ${effect.damage ? `<strong class="damage-number">−${effect.damage}</strong>` : ''}
+      ${effect.skill ? `<span class="skill-banner">${effect.skill}</span>` : ''}
+    </div>
+    <div class="forecast-layer" role="group" aria-label="攻撃と回復の予告">
+      ${B.slots.map((slot,i)=>`<div class="field-forecast" data-forecast-slot="${i}" aria-label="枠 ${i+1} の予告">${sealedField() === i ? '' : fieldForecast(fieldActions(slot,activeParty()))}</div>`).join('')}
+    </div>
+    </div>
+    <div class="arena-enemy"><div class="line"><b>${enemy}</b><span class="enemy-next">攻撃まで ${B.enemyTurns}</span></div>
+      ${B.quest.rank ? `<small class="raid-warning">${B.thirdPhase ? (B.quest.id ? '最終形態' : '第三形態・炎獄臨界') : B.awakened ? '第二段階' : '第一段階'}${raidBurstReady() ? ` · ${B.quest.id ? '強撃' : '炎獄ブレス'}まで ${B.enemyTurns}（回復・防御で対処）` : ''}</small>` : ''}
+      ${raidMechanics() ? `<small class="raid-mechanics">${raidMechanics()}</small>` : ''}
+      ${enemyAffinityLabel(B.quest.element)}
+      <div class="line"><span>敵HP</span><b>${Math.max(0,B.enemy)} / ${B.emax}</b></div><div class="bar enemy-hp-bar"><i style="width:${100*Math.max(0,B.enemy)/B.emax}%"></i></div>
+    </div>
+  </section>
+  <section class="battle-board" aria-label="パネル操作">
+    <div class="board-command">
+      <div class="battle-clock"><div class="line"><b>操作時間</b><strong id="clock">${remaining.toFixed(2)}</strong></div>
+        <div class="bar"><i id="clock-bar" style="width:${remaining * 100 / turnSeconds()}%"></i></div>
+      </div>
+      ${!B.end && !B.finished ? '<button class="battle-confirm" onclick="resolve()">パス</button>' : ''}
+    </div>
+    <div class="slots">${B.slots.map((slot,i) => {
+      const sealed = sealedField() === i;
+      const actions = fieldActions(slot, activeParty());
+      const ready = !sealed && (actions.attacks.length || actions.heals);
+      return `<div class="battle-field">
+        <button class="slot ${sealed ? 'slot-sealed' : ''} ${ready ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${sealed ? '封印中' : slot.length + '枚'}" aria-disabled="${sealed}"
+          onclick="placeSelected(${i})">${sealed ? '<span aria-hidden="true">×</span>' : slot.map(placedPanel).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>
+      </div>`;
+    }).join('')}</div>
+    <div class="hand">${B.hand.map((e,i) => `<button class="panel ${selected === i ? 'panel-selected' : ''}" data-hand="${i}" data-element="${e}" aria-label="${E[e]}" aria-pressed="${selected === i}" style="--panel-color:${C[e]}" onclick="selectHand(event,${i})">${elementIcon(e)}</button>`).join('')}</div>
+    <div class="battle-status" role="status">${B.log}</div>
+  </section>
+  <section class="battle-team" aria-label="味方">
+    <div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">
+      <div class="battle-hp"><span>HP <b>${Math.max(0,B.hp)} / ${B.max}</b></span>
+        <div class="bar"><i style="width:${100*Math.max(0,B.hp)/B.max}%"></i></div>
+        ${effect.heal ? `<strong class="heal-number">+${effect.heal}</strong>` : ''}
+        ${effect.hit ? `<strong class="hit-number">−${effect.hit}</strong>` : ''}
+      </div>
+      ${[1,2,0,3,4].map(index => battleAlly(index, effect)).join('')}
+    </div>
+  </section>`;
+  battleEffects.bars(main, effect, B);
+  battleEffects.play(main, effect);
+}
+function turnSeconds() {
+  return 5 + (partyHas('時間拡張') ? 1 : 0) + (partyHas('時間支配') ? .5 : 0);
+}
+function selectHand(event, index) {
+  if (event.detail !== 0 || !B || B.paused || B.finished) return;
+  selected = index;
+  updateBattleSelection();
+  main.querySelector(`[data-hand="${index}"]`).focus();
+}
+function runBattleClock() {
+  timer = setInterval(() => {
+    if (!B || B.paused) return;
+    const left = B.end - performance.now();
+    if (left <= 0) resolve();
+    else if ($('clock')) {
+      $('clock').textContent = (left / 1000).toFixed(2);
+      $('clock-bar').style.width = (left / (turnSeconds() * 10)) + '%';
+    }
+  }, 40);
+}
+function begin() {
+  if (B.end) return;
+  B.end = performance.now() + turnSeconds() * 1000;
+  runBattleClock();
+}
+function suspendBattle() {
+  if (!B || B.paused || B.finished || (B.end && performance.now() >= B.end)) return false;
+  B.paused = true;
+  battleEffects.stop();
+  B.remaining = B.end ? Math.max(0, B.end - performance.now()) : null;
+  clearInterval(timer);
+  clearDrag();
+  if (B.remaining !== null) {
+    $('clock').textContent = (B.remaining / 1000).toFixed(2);
+    $('clock-bar').style.width = (B.remaining / (turnSeconds() * 10)) + '%';
+  }
+  gameAudio.pause(true);
+  return true;
+}
+function pauseBattle() {
+  if (suspendBattle()) showGameSettings(true);
+}
+function showGameSettings(inBattle) {
+  const dialog = $('battle-menu');
+  $('battle-menu-title').textContent = inBattle ? '戦闘メニュー' : '設定';
+  dialog.classList.toggle('home-settings-menu', !inBattle);
+  $('resume-battle').hidden = !inBattle;
+  $('close-settings').hidden = inBattle;
+  $('leave-raid').hidden = !inBattle || !['raid','gather'].includes(B.mode);
+  $('leave-raid').textContent = B?.gather ? '採取を中断' : '降臨を中断';
+  $('raid-delivery-settings').hidden = inBattle || !raidDeliveryTrial || !('serviceWorker' in navigator);
+  $('preview-import').hidden = inBattle || testMode;
+  $('developer-settings').hidden = inBattle;
+  $('developer-settings').open = !inBattle && testMode;
+  $('developer-pin').value = '';
+  updateDeveloperSettings();
+  dialog.showModal();
+}
+function resumeBattle() {
+  if (!B?.paused) return;
+  $('battle-menu').close();
+  continueBattle();
+}
+function continueBattle() {
+  B.paused = false;
+  gameAudio.pause(false);
+  if (B.remaining !== null) {
+    B.end = performance.now() + B.remaining;
+    runBattleClock();
+  }
+  renderBattle();
+}
+const effectControl = $('reduce-effects');
+try { effectControl.checked = localStorage.getItem('astral084ReduceEffects') === '1'; } catch {}
+$('app').classList.toggle('reduce-effects', effectControl.checked);
+effectControl.onchange = () => {
+  $('app').classList.toggle('reduce-effects', effectControl.checked);
+  portraitMotion.sync();
+  try { localStorage.setItem('astral084ReduceEffects', effectControl.checked ? '1' : '0'); } catch {}
+};
+$('battle-menu').addEventListener('cancel', event => {
+  if (B?.paused) {
+    event.preventDefault();
+    resumeBattle();
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.repeat && B && !$('battle-menu').open && !$('unit-info').open) {
+    event.preventDefault();
+    pauseBattle();
+  }
+});
+function canPlace(slot, count) {
+  return B && !B.paused && !B.finished && (!B.end || performance.now() < B.end) &&
+    slot !== sealedField() && B.slots[slot].length + count <= 5;
+}
+function place(indices, slot, pointer) {
+  if (!canPlace(slot, indices.length)) return false;
+  const starting = !B.end;
+  begin();
+  gameAudio.effect(indices.length > 1 ? 'chain' : 'panel');
+  B.slots[slot].push(...indices.map(index => B.hand[index]));
+  indices.forEach(index => { B.hand[index] = rand(); });
+  selected = null;
+  updateBattlePlacement(indices, slot, starting);
+  const field = main.querySelector(`[data-slot="${slot}"]`);
+  field?.classList.add('slot-placed');
+  if (pointer && field) {
+    const icons = [...field.querySelectorAll('.dot .sigil')].slice(-indices.length);
+    for (const icon of icons) {
+      const to = battleEffects.point(icon);
+      battleEffects.spring(icon, pointer.x - to.x, pointer.y - to.y);
+    }
+  }
+  return true;
+}
+function placeSelected(slot) {
+  if (selected !== null) place([selected], slot);
+}
+function clearDrag() {
+  if (!drag) return;
+  if (drag.order && !drag.committed) restorePanelOrder();
+  drag.field?.querySelector('.panel-held')?.classList.remove('panel-held');
+  drag.motion?.forEach(animation => animation.cancel());
+  drag.ghost?.remove();
+  drag.candidate?.classList.remove('slot-drop-target');
+  drag.indices?.forEach(index => main.querySelector(`[data-hand="${index}"]`)?.classList.remove('collected'));
+  drag = null;
+}
+function addToDrag(index) {
+  if (drag.indices.includes(index) || (drag.indices.length && drag.order[index] !== drag.order[drag.indices[0]])) return;
+  if (drag.indices.length && !drag.indices.some(held => Math.abs(held - index) === 1)) return;
+  drag.indices.push(index);
+  drag.ghost.insertAdjacentHTML('beforeend',elementIcon(drag.order[index]));
+  drag.ghost.lastElementChild.style.setProperty('--held-index',drag.indices.length - 1);
+  if (drag.indices.length === 2) {
+    restorePanelOrder();
+    drag.motion?.forEach(animation => animation.cancel());
+    drag.field.querySelector('.panel-held')?.classList.remove('panel-held');
+    drag.field.querySelector(`[data-hand="${drag.indices[0]}"]`).classList.add('panel-held');
+    drag.chaining = true;
+    drag.field.querySelector(`[data-hand="${drag.indices[0]}"]`).classList.add('collected');
+  }
+  main.querySelector(`[data-hand="${index}"]`).classList.add('collected');
+}
+function dropTarget(x, y) {
+  const slots = [...main.querySelectorAll('[data-slot]')];
+  const distances = slots.map(slot => {
+    const rect = slot.getBoundingClientRect();
+    const dx = Math.max(rect.left - x, 0, x - rect.right);
+    const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+    return {slot, distance: Math.hypot(dx, dy)};
+  }).sort((a, b) => a.distance - b.distance);
+  const [nearest, next] = distances;
+  if (!nearest || nearest.distance > 10) return null;
+  // Preserve direct hits. Leave the center of a gutter unassigned.
+  if (nearest.distance && next && next.distance - nearest.distance <= 1) return null;
+  return nearest.slot;
+}
+function updateGhost(event) {
+  const count = drag.indices?.length ?? 1;
+  const spread = (count - 1) * 5;
+  const position = (anchor, tile, limit) => {
+    if (count === 1) return [anchor,5];
+    const step = anchor + tile + spread > limit ? -5 : 5;
+    const shift = step < 0 ? spread : 0;
+    return [Math.max(shift,Math.min(anchor,limit-tile-spread+shift)),step];
+  };
+  const [left,stepX] = position(event.clientX - drag.grabX,drag.width,innerWidth);
+  const [top,stepY] = position(event.clientY - drag.grabY,drag.height,innerHeight);
+  drag.ghost.style.left = left + 'px';
+  drag.ghost.style.top = top + 'px';
+  drag.ghost.style.setProperty('--hold-step-x',stepX + 'px');
+  drag.ghost.style.setProperty('--hold-step-y',stepY + 'px');
+  if (!drag.indices) return;
+  const target = dropTarget(event.clientX, event.clientY);
+  const candidate = target && canPlace(+target.dataset.slot, drag.indices.length) ? target : null;
+  if (drag.candidate !== candidate) {
+    drag.candidate?.classList.remove('slot-drop-target');
+    candidate?.classList.add('slot-drop-target');
+    drag.candidate = candidate;
+  }
+}
+document.addEventListener('pointerdown', event => {
+  const hand = event.target.closest('[data-hand]');
+  const placed = event.target.closest('[data-placed]');
+  const tile = placed ?? hand;
+  if (!tile || !B || B.paused || B.finished || drag || event.button !== 0 ||
+      (B.end && performance.now() >= B.end)) return;
+  const field = placed ? placed.closest('[data-slot]') : hand.parentElement;
+  const slot = placed ? +field.dataset.slot : undefined;
+  if (placed && (B.slots[slot].length < 2 || !canPlace(slot,0))) return;
+  event.preventDefault();
+  const order = [...(placed ? B.slots[slot] : B.hand)];
+  const index = +(placed ? placed.dataset.placed : hand.dataset.hand);
+  const box = tile.getBoundingClientRect();
+  const ghost = document.createElement('div');
+  ghost.className = 'panel-drag';
+  ghost.setAttribute('aria-hidden','true');
+  if (placed) ghost.innerHTML = elementIcon(order[index]);
+  ghost.style.setProperty('--held-width',box.width + 'px');
+  ghost.style.height = box.height + 'px';
+  drag = {field,slot,order,index,ghost,pointer:event.pointerId,x:event.clientX,y:event.clientY,
+    width:box.width,height:box.height,grabX:event.clientX-box.left,grabY:event.clientY-box.top};
+  if (hand) {
+    drag.indices = [];
+    addToDrag(index);
+  }
+  tile.classList.add('panel-held');
+  updateGhost(event);
+  document.body.append(ghost);
+});
+function orderingNodes() {
+  return [...drag.field.querySelectorAll(drag.slot === undefined ? '[data-hand]' : '[data-placed]')];
+}
+function orderingArray() {
+  return drag.slot === undefined ? B.hand : B.slots[drag.slot];
+}
+function repaintOrderedPanel(node, element) {
+  if (drag.slot !== undefined) {
+    node.innerHTML = elementIcon(element);
+    return;
+  }
+  node.dataset.element = element;
+  node.setAttribute('aria-label',E[element]);
+  node.style.setProperty('--panel-color', C[element]);
+  node.innerHTML = `${elementIcon(element)}`;
+}
+function restorePanelOrder() {
+  const order = orderingArray();
+  orderingNodes().forEach((node,index) => {
+    if (order[index] === drag.order[index]) return;
+    order[index] = drag.order[index];
+    repaintOrderedPanel(node,order[index]);
+  });
+}
+function inOrderingRow(event) {
+  const rect = drag.field.getBoundingClientRect();
+  return event.clientY >= rect.top && event.clientY <= rect.bottom &&
+    event.clientX >= rect.left && event.clientX <= rect.right;
+}
+function moveThroughPanels(event) {
+  if (!inOrderingRow(event)) return;
+  const nodes = orderingNodes();
+  const order = orderingArray();
+  // Layout centers stay fixed even while a tile is visually sliding.
+  const centers = drag.centers ??= nodes.map(node => {
+    const rect = node.getBoundingClientRect();
+    return (rect.left + rect.right) / 2;
+  });
+  while (drag.index > 0 && event.clientX < (centers[drag.index-1] + centers[drag.index]) / 2) cross(-1);
+  while (drag.index + 1 < nodes.length && event.clientX > (centers[drag.index] + centers[drag.index+1]) / 2) cross(1);
+
+  function cross(direction) {
+    const current = drag.index;
+    const next = current + direction;
+    drag.index = next;
+    if (drag.indices) addToDrag(next);
+    if (drag.chaining) return;
+    [order[current],order[next]] = [order[next],order[current]];
+    repaintOrderedPanel(nodes[current],order[current]);
+    repaintOrderedPanel(nodes[next],order[next]);
+    nodes[current].classList.remove('panel-held','collected');
+    nodes[next].classList.add('panel-held');
+    if (!effectControl.checked && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const distance = centers[next] - centers[current];
+      const motion = drag.motion ??= new Map();
+      motion.get(nodes[next])?.cancel();
+      motion.get(nodes[current])?.cancel();
+      motion.set(nodes[current],nodes[current].animate(
+        [{transform:`translateX(${distance}px)`},{transform:'none'}],
+        {duration:95,easing:'ease-out'}));
+    }
+    drag.moved = true;
+  }
+}
+document.addEventListener('pointermove', event => {
+  if (!drag || event.pointerId !== drag.pointer || (B.end && performance.now() >= B.end)) return;
+  for (const sample of [...(event.getCoalescedEvents?.() ?? []),event]) moveThroughPanels(sample);
+  updateGhost(event);
+});
+function drop(event) {
+  if (!drag || event.pointerId !== drag.pointer) return;
+  const cancelled = event.type === 'pointercancel';
+  const expired = B.end && performance.now() >= B.end;
+  if (!cancelled && !expired && inOrderingRow(event)) {
+    moveThroughPanels(event);
+    if (drag.moved && !drag.chaining) {
+      drag.committed = true;
+      suppressPressClick = true;
+      selected = null;
+      updateBattleSelection();
+      clearDrag();
+      return;
+    }
+  }
+  const {indices,x,y} = drag;
+  const slot = indices && !cancelled ? dropTarget(event.clientX,event.clientY) : null;
+  clearDrag();
+  if (!indices || cancelled || expired) return;
+  const pointer = {x:event.clientX,y:event.clientY};
+  if (slot) {
+    if (!place(indices, +slot.dataset.slot, pointer)) {
+      B.log = +slot.dataset.slot === sealedField() ? 'この枠は封印中です' : '空きのある枠へ移動してください';
+      main.querySelector('.battle-status').textContent = B.log;
+    }
+  } else if (indices.length === 1 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
+    selected = indices[0];
+    updateBattleSelection();
+  }
+}
+document.addEventListener('pointerup', drop);
+document.addEventListener('pointercancel', drop);
+window.addEventListener('blur', clearDrag);
+window.addEventListener('scroll', clearDrag, true);
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('dragstart', event => {
+  if (event.target.closest('img')) event.preventDefault();
+});
+document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
+function active(id) {
+  if (!B || B.paused || B.finished || drag || B.end || !S.party.includes(id)) return;
+  const u = units[id];
+  if (skillRemaining(u)) return;
+  const effect = {actors:[id], element:u.e, skill:u.skill, hpBefore:B.hp, enemyBefore:B.enemy};
+  const barrierWasActive = barrierActive();
+  B.skillUsedAt[id] = B.turn;
+  skillFor(u).apply(u,effect);
+  if (effect.damage !== undefined) {
+    effect.damage = Math.floor(effect.damage * affinity(u.e, B.quest.element));
+    effect.damage = againstBarrier(effect.damage,[u.e]);
+    if (effect.drainRate) healSkill(effect, Math.floor(effect.damage * effect.drainRate));
+  }
+  if (u.a === '召喚' && effect.heal) B.hand[0] = 6;
+  B.enemy -= effect.damage || 0;
+  awakenRaid();
+  gameAudio.effect(`skill${u.e}`);
+  playBattleSounds(effect);
+  B.log = u.skill + (barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : '');
+  if (B.enemy <= 0) finish(true,effect);
+  else renderBattle(effect);
+}
+function resolve() {
+  if (!B || B.paused || B.finished) return;
+  clearInterval(timer);
+  clearDrag();
+  const enemyBefore = B.enemy;
+  const barrierWasActive = barrierActive();
+  const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
+  const attacks = forecasts.flatMap(({attacks},field) => attacks.map(attack => ({...attack, field})));
+  const actors = new Set(attacks.map(({unit}) => unit.id));
+  let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
+  if (partyHas('回復増幅')) heal = Math.floor(heal*1.25);
+  const leaderHeal = leaderRate(B.leader,'heal');
+  if (leaderHeal) heal = Math.floor(heal * (100 + leaderHeal) / 100);
+  const countsBySpecies = speciesCounts(S.party);
+  let damage = 0, bonus = 0, delay = false, bind = false, erosion = false;
+  for (const {unit,strong} of attacks) {
+    const ability = unit.a, atk = power(unit);
+    let amount = atk * (strong ? 3 : 1);
+    if (ability === '会心' && Math.random() < .25) amount *= 2;
+    if (ability === '連撃') amount *= 1.25;
+    if (ability === '瀕死覚醒' && B.hp <= B.max*.30) amount *= 1.5;
+    if (ability === '防御貫通' && (B.n % 5 === 0 || B.mode !== 'normal')) amount *= 1.3;
+    amount *= affinity(unit.e, B.quest.element);
+    if (ability === '吸血') heal += Math.floor(amount*.15);
+    const synergy = speciesBonus(countsBySpecies.get(speciesByUnit.get(unit.id)));
+    if (synergy) amount = amount * (100 + synergy) / 100;
+    const leaderAttack = leaderRate(B.leader,'attack',unit);
+    if (leaderAttack) amount = amount * (100 + leaderAttack) / 100;
+    if (ability === '火傷') bonus += Math.floor(atk*.3);
+    if (ability === '追撃' && attacks.length >= 2) bonus += Math.floor(atk*.5);
+    if (ability === '毒撃') setPoison(atk*.2);
+    if (ability === '凍結' && strong) delay = true;
+    if (ability === '遅延' && !B.delay) { delay = true; B.delay = true; }
+    if (ability === '呪縛' && strong) bind = true;
+    if (ability === '侵食') erosion = true;
+    damage += amount;
+  }
+  if (B.poison) {
+    bonus += B.poisonDamage;
+    if (!--B.poison) B.poisonDamage = 0;
+  }
+  damage = againstBarrier(Math.floor(damage*(1+Math.max(0,attacks.length-1)*.1)*(1+B.attackUp)),
+    attacks.map(({unit}) => unit.e)) + bonus;
+  B.attackUp = 0;
+  B.enemy -= damage;
+  awakenRaid();
+  const hpBeforeHeal = B.hp;
+  B.hp = Math.min(B.max, B.hp + heal + (partyHas('自動回復') ? 50 : 0));
+  const effect = {damage,bonus,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e,
+    hpBefore:hpBeforeHeal,enemyBefore,
+    attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
+  if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
+  if (delay) B.enemyTurns++;
+  let hit = 0;
+  let burst = false;
+  if (--B.enemyTurns <= 0) {
+    B.enemyTurns = B.quest.interval;
+    if (!bind && !(partyHas('回避') && Math.random() < .15)) {
+      burst = raidBurstReady();
+      hit = burst ? B.quest.burst : B.quest.hit;
+      if (B.awakened) B.raidAttacks++;
+      if (B.guard) { hit *= 1-B.guard; B.guard = 0; }
+      if (B.weaken) { hit *= 1-B.weaken; B.weaken = 0; }
+      if (erosion) hit *= .8;
+      if (!B.ward && partyHas('障壁')) { hit *= .6; B.ward = 1; }
+      if (partyHas('守護') && B.hp <= B.max*.35) hit *= .75;
+      hit = Math.floor(hit);
+    }
+  }
+  B.hp -= hit;
+  if (B.hp <= 0 && !B.revived && partyHas('根性')) { B.revived = true; B.hp = 1; gameAudio.effect('guard'); }
+  if (delay || bind) gameAudio.effect('guard');
+  if (attacks.length >= 2) gameAudio.effect('combo');
+  effect.hit = hit;
+  effect.burst = burst;
+  playBattleSounds(effect);
+  if (B.hp <= 0) return finish(false,effect);
+  B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
+  if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
+  B.turn++;
+  B.end = 0;
+  B.slots = Array.from({length:5},()=>[]);
+  if (hit > 0) B.hand = Array.from({length:5},rand);
+  const converter = [...actors].find(id=>units[id].a === 'パネル変換');
+  if (converter !== undefined) B.hand[0] = units[converter].e;
+  selected = null;
+  renderBattle(effect);
+}
+function playBattleSounds(effect) {
+  if (effect.damage) gameAudio.effect('attack');
+  if (effect.heal) gameAudio.effect('heal');
+  if (effect.hit) gameAudio.effect('hit');
+}
+const normalRewards = {gem:100,gold:150};
+const eventRewards = {gem:150,gold:300};
+async function finish(win, effect, turnResolved = false) {
+  if (!B || B.finished) return;
+  clearInterval(timer);
+  clearDrag();
+  const battle = B;
+  battle.finished = true;
+  const isEvent = battle.mode === 'event';
+  const isRaid = battle.mode === 'raid';
+  const trialRaid = isRaid && battle.waves.at(-1).id;
+  if (win && battle.wave + 1 < battle.waves.length) {
+    if (turnResolved) battle.turn++;
+    battle.intermission = true;
+    battleEffects.play(main,effect);
+    renderRaidIntermission();
+    const reduced = effectControl.checked || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    battle.waveTimer = setTimeout(() => {
+      if (B === battle && screen === 'battle' && battle.intermission) nextRaidWave();
+    }, reduced ? 0 : 680);
+    return;
+  }
+  const expanded = battle.mode === 'normal' && battle.n > legacyNormalLimit;
+  const addedEvent = isEvent && battle.n > eventQuests.length;
+  let rewards = isRaid || battle.gather ? null : isEvent ? eventRewards : normalRewards;
+  const frontier = () => isRaid ? raidFrontier(trialRaid || 0) : isEvent ? eventFrontier() : S.stage;
+  const before = frontier();
+  if (win && battle.gather) {
+    const {key,element,tier} = battle.gather;
+    await withSaveLock(async () => {
+      if (B !== battle || S.lastGatherReceipt === key) return;
+      const next = {...S, gold:S.gold+tier.gold, lastGatherReceipt:key,
+        materials:{...S.materials,[element]:materialCount(element)+tier.ore,dust:materialCount('dust')+tier.dust}};
+      battle.gatherRewardSaved = await commitSave(next);
+    },'採取');
+    if (B !== battle) return;
+  } else if (win) {
+    await withSaveLock(async () => {
+      if (B !== battle || S.lastEvolutionReceipt === battle.evolutionDrop.key) return;
+      if (expanded) rewards = expandedNormalReward(battle.n,battle.quest.element);
+      if (addedEvent) rewards = expandedEventReward(battle.n,battle.quest.element);
+      if (trialRaid) rewards = trialRaidReward(battle.n,battle.quest);
+      const next = {...S, gem:S.gem + (rewards?.gem ?? 0), gold:S.gold + (rewards?.gold ?? 0),
+        lastEvolutionReceipt:battle.evolutionDrop.key};
+      if (trialRaid) next.trialRaidProgress = {...S.trialRaidProgress,
+        [trialRaid]:Math.max(S.trialRaidProgress?.[trialRaid] ?? 0,battle.quest.tier+1)};
+      else if (isRaid) next.raidCleared = Math.max(S.raidCleared || 0, battle.n);
+      else if (isEvent) next.eventCleared = Math.max(S.eventCleared || 0,battle.n);
+      else if (battle.n === S.stage) next.stage = Math.min(normalLimit,battle.n + 1);
+      if (expanded || addedEvent || trialRaid) {
+        const {element,ore,dust,gem,points} = rewards;
+        next.materials = {...S.materials,[element]:materialCount(element)+ore,dust:materialCount('dust')+dust};
+        if (addedEvent) {
+          next.eventPoints = (S.eventPoints ?? 0) + points;
+          if (gem) next.eventFirstClears = {...S.eventFirstClears,[battle.n]:true};
+        } else if (trialRaid) {
+          if (gem) next.trialRaidFirstClears = {...S.trialRaidFirstClears,[battle.n]:true};
+        } else if (gem) next.normalFirstClears = {...S.normalFirstClears,[battle.n]:true};
+      }
+      const drops = awardEvolutionDrops(battle,next);
+      if (await commitSave(next)) battle.savedDrops = drops;
+    },'勝利報酬');
+    if (B !== battle) return;
+  }
+  renderBattle(effect);
+  const reduced = effectControl.checked || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    if (B !== battle) return;
+    battleEffects.stop();
+    B = null;
+    screen = 'result';
+    gameAudio.setTrack('results');
+    gameAudio.effect(win ? 'victory' : 'defeat');
+    main.className = 'result-screen';
+    renderHeader();
+    renderBattleResult(battle, win, frontier() > before, rewards);
+  }, reduced ? 0 : 620);
+}
+function renderBattleResult(battle, win, unlockedNext, rewards) {
+  const nextStage = battle.n + 1;
+  const raidLastTier = battle.mode === 'raid' && battle.n%raidQuests.length===0;
+  const canAdvance = win && !raidLastTier && battle.savedDrops && !battle.gather && questFor(nextStage,battle.mode) && canStart(nextStage,battle.mode);
+  const prefix = battle.mode === 'event' ? 'EVENT' : 'STAGE';
+  main.innerHTML = `<section class="result-card ${win ? 'result-victory' : 'result-defeat'} scrolling" aria-labelledby="result-title">
+    <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
+    <p class="result-stage">${battle.mode === 'raid' ? `${battle.waves.at(-1).rank} · 戦闘 ${battle.wave + 1}/${battle.waves.length}` : `${prefix} ${battle.n}`}　${battle.quest.title}</p>
+    <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
+    <div class="result-roster" aria-label="出撃ユニット">${activeParty().map(id => art(units[id])).join('')}</div>
+    ${win && battle.gather ? (battle.gatherRewardSaved
+      ? `<p>獲得　${E[battle.gather.element]}鉱+${battle.gather.tier.ore}／星塵+${battle.gather.tier.dust}／G ${battle.gather.tier.gold}</p>`
+      : '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>')
+      : win && !battle.savedDrops ? '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>'
+      : win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
+      ${rewards.ore ? `<div><span>初回星石</span><strong>${rewards.gem ? '◆ '+rewards.gem : '受領済み'}</strong></div>` :
+      `<div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>`}
+      <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
+      ${rewards.ore ? `<div><span>毎回の強化素材</span><strong>${E[rewards.element]}鉱+${rewards.ore}／星塵+${rewards.dust}${rewards.points ? `／${rewards.points} Pt` : ''}</strong></div>` : ''}
+    </div>` : '<p>降臨試験のクリアを記録しました。</p>') : '<p>編成を見直して、もう一度挑戦できます。</p>'}
+    ${battle.savedDrops?.length ? `<p>進化素材　${battle.savedDrops.join('／')}</p>` : ''}
+    ${win && battle.mode === 'normal' && battle.n === normalLimit && battle.savedDrops ? '<p>ノーマル最終面クリア</p>' : ''}
+    ${unlockedNext ? `<p class="result-unlocked">${questFor(nextStage,battle.mode)?.rank || `${prefix} ${nextStage}`} 解放</p>` : ''}
+  </section>
+  <div class="detail-actions result-actions">
+    ${canAdvance ? `<button class="primary-action" onclick="start(${nextStage},'${battle.mode}')">次のステージへ</button>` : !win || battle.gather || !battle.savedDrops ? `<button class="primary-action" onclick="start(${battle.n},'${battle.mode}')">再挑戦</button>` : ''}
+    <button onclick="go('stage')">クエスト一覧へ</button>
+  </div>`;
+}
+gameAudio.bind($('music-volume'), $('effects-volume'));
+gameAudio.setTrack('home');
+render();
+syncSave();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  const workerQuery = raidDeliveryTrial ? '&raidDelivery=lazy' : '';
+  navigator.serviceWorker.register(`sw.js?v=${VERSION}${workerQuery}`, { updateViaCache: 'none' }).catch(error => {
+    console.warn('Service worker registration failed', error);
+  });
+}
+if (raidDeliveryTrial && 'serviceWorker' in navigator) {
+  $('raid-use-eager').onclick = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('raidDelivery','eager');
+    location.assign(url);
+  };
+  $('raid-download-all').onclick = () => {
+    const controller = navigator.serviceWorker.controller;
+    const output = $('raid-download-status');
+    if (!controller?.scriptURL.includes('raidDelivery=lazy')) {
+      output.textContent = '試験配信の準備中です';
+      return;
+    }
+    const button = $('raid-download-all');
+    button.disabled = true;
+    output.textContent = '取得を開始しています';
+    const channel = new MessageChannel();
+    const report = ({data}) => {
+      output.textContent = `取得済み ${data.saved} / ${data.total}${data.done && data.saved < data.total ? '（未取得分は再試行できます）' : ''}`;
+      if (data.done) {
+        button.disabled = false;
+        channel.port1.close();
+      }
+    };
+    channel.port1.onmessage = report;
+    controller.postMessage({type:'raid-download-all'},[channel.port2]);
+  };
+}
+async function import079Save() {
+  if (screen !== 'home' || testMode) return;
+  const status = $('preview-import-status');
+  const legacyKey = player ? 'astral079Save.player2' : 'astral079Save';
+  const key = activeSaveKey();
+  const epoch = loadEpoch;
+  status.textContent = '旧試遊セーブを確認しています…';
+  await withSaveLock(async () => {
+    if (epoch !== loadEpoch || await saveStore.read(key) || localStorage.getItem(key) !== null) {
+      status.textContent = 'この試遊セーブ枠には既にデータがあります。';
+      return;
+    }
+    const payload = await new Promise((resolve,reject) => {
+      const opening = indexedDB.open('astral-preview079-saves');
+      opening.onupgradeneeded = () => opening.transaction.abort();
+      opening.onblocked = () => reject(Error('旧データベースを読み込めません'));
+      opening.onerror = () => {
+        if (opening.error?.name === 'AbortError') resolve(null);
+        else reject(opening.error);
+      };
+      opening.onsuccess = () => {
+        const db = opening.result;
+        if (!db.objectStoreNames.contains('slots')) {
+          db.close();
+          return resolve(null);
+        }
+        const request = db.transaction('slots','readonly').objectStore('slots').get(legacyKey);
+        request.onsuccess = () => { db.close(); resolve(request.result?.payload ?? null); };
+        request.onerror = () => { db.close(); reject(request.error); };
+      };
+    }) ?? localStorage.getItem(legacyKey);
+    if (!payload) {
+      status.textContent = '選択中のプレイヤーに旧試遊セーブがありません。';
+      return;
+    }
+    const parsed = JSON.parse(payload);
+    if (!parsed || !Number.isFinite(parsed.gem) || !Array.isArray(parsed.party) ||
+        !parsed.owned || typeof parsed.owned !== 'object') {
+      status.textContent = '旧試遊セーブを確認できませんでした。';
+      return;
+    }
+    if (epoch !== loadEpoch || screen !== 'home' || testMode || activeSaveKey() !== key) return;
+    if (!await commitSave(normalizeSave(parsed))) return;
+    render();
+    status.textContent = '旧試遊セーブをこの試遊版にコピーしました。';
+  },'旧試遊セーブの引継ぎ');
+  if (status.textContent === '旧試遊セーブを確認しています…') {
+    status.textContent = '引継ぎを完了できませんでした。';
+  }
+}
+</script></body></html>
