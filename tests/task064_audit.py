@@ -1,4 +1,4 @@
-"""Short Chromium touch and UI regression for TASK-072."""
+"""Short Chromium touch and UI regression for TASK-076."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -9,7 +9,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'art-direction/reviews/task-072'
+REPORT = ROOT / 'art-direction/reviews/task-076'
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         page.evaluate('saveReady')
-        assert page.evaluate("VERSION === '0.1.72-test'")
+        assert page.evaluate("VERSION === '0.1.76-test'")
         page.evaluate("go('stage');start(1,'normal');B.hand=[0,1,2,3,4];renderBattle()")
         board = page.locator('.battle-board')
         source = page.locator('[data-hand="0"]')

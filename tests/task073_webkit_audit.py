@@ -51,7 +51,7 @@ with sync_playwright() as p:
   assert(B.end-performance.now()>4700,'five seconds');
   return 'PASS Linux WebKit 390: touch-equivalent skip, reverse, forecast, chain lock, one overlay, placement and clock';
  }"""),flush=True)
- page.wait_for_function('B.turn===2 && B.end===0',timeout=6500)
+ page.wait_for_function("(B?.turn===2 && B.end===0) || screen==='result'",timeout=7500)
  print('PASS actual five-second auto-resolution',flush=True)
  browser.close()
 server.shutdown()

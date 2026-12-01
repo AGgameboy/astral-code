@@ -1,0 +1,107 @@
+[
+  {
+    "element": "炎",
+    "source": "1-写真1.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "80ac051dc1664f50a185fcb6b7fc407bcdfc086b3e7ac736392263dcc4f7ee50",
+    "file": "art/panels/0.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "26ac30d56f4a233ce4fbd1980da6c20867bf2561e0b6bbe908fe07ff27483e5f"
+  },
+  {
+    "element": "水",
+    "source": "2-写真3.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "2e5269a2976de32ea50895c34686ae418e80f9a5eb28e85e8e3fbb19f2911dc3",
+    "file": "art/panels/1.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "9d8ed2ff45ddd1bd8f31490f464992bbb09cbd878da215e219a6959ec00a032c"
+  },
+  {
+    "element": "風",
+    "source": "1-写真2.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "826207a9171e56933bb296ad6d00110c08fba308dc708cbdb446ed3d894dca31",
+    "file": "art/panels/2.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "48aea05e9afeec7dfbf07e17760df102923c0e835a6b742c0ac2db93b5dc3ed3"
+  },
+  {
+    "element": "光",
+    "source": "1-写真1.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "4e9d1cb43bc0a3c9d8006493cb72b384023d1b5e1469a5b0b0a8eab5af6a4659",
+    "file": "art/panels/3.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "1316008a8ef8c5b9e45b76df207b6a6806f72af2f281de9ee72f71e5e92bdf3b"
+  },
+  {
+    "element": "闇",
+    "source": "3-写真4.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "5c78191e3f72413a1214bcf4cb3d92ccf060e5ffd8adfcac42c5041afe88ce58",
+    "file": "art/panels/4.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "c19462a64d755cf38fbda16fe375129d15b9242335583f31c6598d4c36473de4"
+  },
+  {
+    "element": "無",
+    "source": "2-写真2.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "84944ebff45658873e96e325b61b3d7926fedb3b698970fa24a564e16103e2aa",
+    "file": "art/panels/5.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "8d799e77a597a0912a92e56477b57c192eeddc0ef1aca376c37aa11e8c1348e9"
+  },
+  {
+    "element": "回復",
+    "source": "3-写真3.jpg",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "42a9478621a18611b3bf4c9145a83de8754be7617d8b541d7ebee9b1fed5661f",
+    "file": "art/panels/6.webp",
+    "size": [
+      192,
+      192
+    ],
+    "sha256": "3ecf87f380ad4e4245db908b4e4a3212539c2abb2fa45001cd179d3cb544940c"
+  }
+]
