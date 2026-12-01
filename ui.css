@@ -1348,3 +1348,31 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   white-space: nowrap;
 }
 .battle-board .panel.panel-selected:not(:focus-visible) { outline: none; }
+
+/* TASK-079: the held row reuses each tile's measured width. */
+.panel-drag { display: flex; gap: 3px; }
+.panel-drag .sigil { flex: 0 0 var(--held-width); width: var(--held-width); }
+.battle-board .panel.collected .sigil { visibility: hidden; }
+.battle-field { position: relative; }
+.battle-board .slot { min-height: 87px; align-items: end; }
+.battle-board .slot:has(.slot-mark) { align-items: center; }
+.battle-board .field-forecast {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  inset-inline: 4px;
+  height: auto;
+  display: grid;
+  gap: 1px;
+  pointer-events: none;
+  text-align: center;
+}
+.field-forecast .forecast-marker {
+  border: 1px solid var(--shot);
+  border-radius: 2px;
+  height: 10px;
+  line-height: 8px;
+  font-size: 8px;
+  color: #fff;
+  background: color-mix(in srgb, var(--shot) 35%, #151321);
+}
