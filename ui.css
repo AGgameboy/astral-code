@@ -10,9 +10,6 @@
 #app {
   background: radial-gradient(ellipse at top, #32263f, var(--ink) 72%);
 }
-#app:has(.home-scene) {
-  max-width: 1000px;
-}
 [hidden] { display: none; }
 
 header {
@@ -50,115 +47,6 @@ button:not(:disabled):active {
 }
 nav button { min-height: 44px; }
 h2 { color: #fae7c2; font-family: var(--title-font); }
-
-.home-scene {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 0;
-  padding: clamp(12px, 3vw, 28px);
-  overflow: hidden;
-  border: 1px solid var(--edge);
-  border-radius: 8px;
-  background: #171125;
-}
-.home-backdrop {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 18% 27%, #f3dcb8 0 1px, transparent 2px),
-    radial-gradient(circle at 75% 13%, #e8d8fc 0 1px, transparent 2px),
-    radial-gradient(circle at 87% 37%, #f3dcb8 0 1px, transparent 2px),
-    radial-gradient(circle at 38% 43%, #e8d8fc 0 1px, transparent 2px),
-    radial-gradient(ellipse at 61% 51%, #624969 0%, #2d223e 49%, #161222 80%);
-}
-.home-backdrop::before {
-  position: absolute;
-  inset: 8% 4% 5%;
-  content: "";
-  background: repeating-radial-gradient(circle at 60% 50%, transparent 0 64px, #dbc09835 65px 66px, transparent 67px 82px);
-  mask-image: radial-gradient(ellipse, #000 30%, transparent 74%);
-}
-.home-scene::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(0deg, #120f1feb 4%, transparent 49%),
-    linear-gradient(90deg, #17112580, transparent 58%);
-}
-.home-character {
-  position: absolute;
-  z-index: -1;
-  inset: 9% 0 7% auto;
-  width: 72%;
-  height: 84%;
-  object-fit: contain;
-  object-position: center;
-  pointer-events: none;
-  filter: drop-shadow(0 0 22px #170f27);
-}
-
-.home-title { text-shadow: 0 2px 12px #100b1b; }
-.home-title p, .home-title span { color: #ebcfa1; }
-.home-title p { font-size: .875rem; letter-spacing: .18em; }
-.home-title h1 {
-  margin: .18em 0;
-  color: #fff2d9;
-  font: 400 clamp(2.6rem, 9vw, 6rem)/.87 var(--title-font);
-  letter-spacing: .1em;
-}
-.home-title span { font-size: .8125rem; letter-spacing: .12em; }
-
-.home-menu {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-.home-menu button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 58px;
-  padding: 8px;
-  color: #fff3db;
-  text-align: left;
-  border-color: #a28675;
-  background: linear-gradient(145deg, #392d48f5, #1b1628fa);
-}
-.menu-symbol {
-  display: grid;
-  place-items: center;
-  flex: 0 0 1.55em;
-  aspect-ratio: 1;
-  border: 1px solid #a78b70;
-  border-radius: 50%;
-  color: var(--gold);
-  font-size: 1.125rem;
-}
-.home-menu strong, .home-menu small { display: block; }
-.home-menu strong { font-size: .9375rem; }
-.home-menu small { color: var(--muted); font-size: .75rem; }
-
-@media (max-width: 640px) {
-  .home-character {
-    inset: 13% 0 15% 0;
-    width: 100%;
-    height: 72%;
-  }
-  .home-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-height: 460px) {
-  .home-scene { padding: 10px; }
-  .home-title h1 { font-size: clamp(1.75rem, 7vh, 3rem); }
-  .home-menu button { min-height: 44px; padding-block: 4px; }
-}
 
 :root {
   --edge: #56476c;
@@ -263,10 +151,6 @@ main > h2 {
   .battle-screen .panel { height: 40px; }
   .battle-screen .log { min-height: 20px; }
 }
-.home-character {
-  filter: drop-shadow(0 0 26px #5a397b);
-  mask-image: radial-gradient(ellipse at 50% 46%, #000 44%, transparent 78%);
-}
 .units-screen > .portrait { align-self: center; max-width: 420px; }
 .stage-screen > h2, .units-screen > h2, .party-screen > h2, .gacha-screen > h2 {
   padding: 10px 12px;
@@ -277,11 +161,6 @@ main > h2 {
 .quest, .formation button, .unit {
   box-shadow: inset 0 1px #d6afd226;
 }
-.home-menu button {
-  border-color: #b68e67;
-  box-shadow: inset 0 0 0 2px #191427, inset 0 0 0 3px #b68e6740;
-}
-
 .player-picker {
   font: inherit;
   color: #fae7c2;
@@ -407,7 +286,6 @@ main > h2 {
 
 .battle-menu-actions { display: grid; gap: 8px; }
 .home-settings-menu .battle-menu-actions { display: none; }
-.home-settings { display: block; margin-top: 8px; padding: 6px 14px; }
 
 .character-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1237,16 +1115,6 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 }
 .reduce-effects .result-screen:has(#wave-title) .result-card { animation: none; }
 
-.home-scene { touch-action: pan-y; }
-.home-character { filter: none; mask-image: none; object-fit: scale-down; }
-.home-portrait-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-.home-portrait-controls b { font-size: .8rem; }
-.home-portrait-controls button { min-height: 36px; min-width: 36px; padding: 2px; }
 .unit-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1276,24 +1144,6 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   object-position: center 34%;
   flex: none;
 }
-.home-scene { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
-.home-title h1 { font-size: clamp(1.1rem, 4vw, 2rem); }
-.home-scene .home-character { inset: 7% 8% 28%; width: 84%; height: 65%; }
-.home-scene .home-portrait-controls {
-  display: grid;
-  grid-template-columns: 42px 1fr 42px;
-  align-self: end;
-  text-align: center;
-  margin-bottom: 8px;
-}
-.home-position { display: flex; gap: 5px; justify-content: center; padding-top: 5px; }
-.home-position i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #e7ceab; }
-.home-position .current { background: #ffe7a5; }
-.home-menu { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
-.home-menu button { display: grid; justify-items: center; padding: 3px; gap: 1px; text-align: center; }
-.home-menu strong { font-size: .7rem; white-space: nowrap; }
-.home-menu small { display: none; }
-#app:has(.home-scene) .wallet { flex-wrap: wrap; justify-content: end; }
 .summon-result-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* TASK-068: the existing sigil is the playing surface. */
@@ -1410,4 +1260,264 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   position: relative;
   inset: auto;
   margin-inline: -5px;
+}
+
+/* TASK-105: the Star Temple home screen. */
+#app:has(> .home-screen) {
+  --temple-night: #0c1324;
+  --temple-blue: #192a42;
+  --temple-gold: #b69a65;
+  --temple-silver: #d8dfe8;
+  --temple-light: #73bcd4;
+  --temple-violet: #665080;
+  max-width: 680px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--temple-night);
+  color: var(--temple-silver);
+}
+
+#app:has(> .home-screen) > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px;
+  min-height: clamp(68px, 12.42dvh, 82px);
+  align-items: center;
+  gap: 8px;
+  padding: 4px clamp(10px, 4vw, 24px);
+  border-bottom: 1px solid var(--temple-gold);
+  position: relative;
+  letter-spacing: 0;
+}
+#app:has(> .home-screen) > header::after {
+  position: absolute;
+  inset: auto 10px -5px;
+  border-bottom: 1px solid #b69a654d;
+  content: "";
+  pointer-events: none;
+  z-index: 1;
+}
+.home-progress { display: grid; justify-items: start; min-width: 0; }
+.home-progress b { color: var(--temple-gold); }
+.home-progress b span { margin-inline-start: .2em; font-size: 1.1em; color: var(--temple-silver); }
+.home-progress .player-picker {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 2px;
+  color: var(--temple-silver);
+  border: 0;
+  background: transparent;
+}
+#app:has(> .home-screen) .wallet { display: grid; gap: 2px; justify-items: end; min-width: 0; }
+#app:has(> .home-screen) .wallet span {
+  padding: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 0;
+  background: transparent;
+  color: var(--temple-silver);
+  font-variant-numeric: tabular-nums;
+}
+#app:has(> .home-screen) .wallet .test-badge { color: #f2deff; background: var(--temple-violet); padding-inline: 4px; }
+
+#app > .home-screen {
+  display: block;
+  overflow: auto;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.home-scene {
+  --star: #d8dfe874;
+  display: grid;
+  grid-template-rows: 58px minmax(138px, 1fr) minmax(61px, auto) minmax(67px, auto) minmax(67px, auto);
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 14% 18%, var(--star) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 61% 24%, var(--star) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 26% 58%, var(--star) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 41%, var(--star) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 74% 66%, var(--star) 0 1px, transparent 1.5px),
+    linear-gradient(var(--temple-night), var(--temple-blue) 50%, var(--temple-night) 90%);
+}
+.home-title { text-align: center; padding: 15px 8px 0; }
+.home-title h1 {
+  margin: 0 auto;
+  max-width: 18rem;
+  width: max-content;
+  max-inline-size: 100%;
+  padding: 0 8px 3px;
+  border-bottom: 1px solid var(--temple-gold);
+  color: #e6d8b9;
+  font: 400 clamp(1.15rem, 5.5vw, 1.55rem)/1.15 var(--title-font);
+  letter-spacing: .16em;
+}
+.home-title span { font-size: .625rem; color: var(--temple-silver); }
+.home-stage {
+  --portrait-width: min(62%, 360px);
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.home-stage::before, .home-stage::after {
+  position: absolute;
+  z-index: -1;
+  inset-block: 15%;
+  width: clamp(12px, 5%, 24px);
+  background: linear-gradient(var(--temple-gold), var(--temple-silver) 6% 94%, var(--temple-gold));
+  clip-path: polygon(15% 0, 85% 0, 100% 6%, 75% 6%, 75% 94%, 100% 94%, 100% 100%,
+    0 100%, 0 94%, 25% 94%, 25% 6%, 0 6%);
+  opacity: .16;
+  content: "";
+  pointer-events: none;
+}
+.home-stage::before { inset-inline-start: 6%; }
+.home-stage::after { inset-inline-end: 6%; }
+.home-orrery {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: min(78%, 65dvh, 420px);
+  height: 100%;
+  max-height: min(78vw, 65dvh, 420px);
+  margin: auto;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, #b69a6560 52.4%, transparent 52.8%,
+    transparent 61%, #b69a6560 61.4%, transparent 61.8%, transparent 68%, #b69a6560 68.4%, transparent 68.8%);
+}
+.home-orrery::before, .home-orrery::after {
+  position: absolute;
+  inset: 34% 1%;
+  content: "";
+  border: 1px solid #73bcd480;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+}
+.home-orrery::after { transform: rotate(30deg); border-color: #b69a6580; }
+.home-dais {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 max(4px, calc((100% - min(62vw, 360px)) / 2 - 22px));
+  width: min(71%, 360px);
+  height: min(12%, 42px);
+  margin: auto;
+  border: 1px solid var(--temple-gold);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #111c2d 58%, #73bcd460 60%, #111c2d 63%);
+}
+.home-character {
+  position: absolute;
+  inset: 0 0 5%;
+  margin: auto;
+  width: var(--portrait-width);
+  height: 95%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+.home-stage .home-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--temple-silver);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+#home-portrait-prev { inset-inline-start: clamp(3px, 2vw, 14px); }
+#home-portrait-next { inset-inline-end: clamp(3px, 2vw, 14px); }
+
+.home-identity { display: grid; align-content: start; justify-items: center; padding: 0 10px; }
+.home-name {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: min(75%, 360px);
+  min-height: 34px;
+  padding: 2px 12px;
+  color: var(--temple-silver);
+  background: var(--temple-gold);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+  overflow-wrap: anywhere;
+}
+.home-name::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: var(--temple-night);
+  clip-path: inherit;
+  content: "";
+}
+.home-name span { color: var(--temple-gold); font-size: .625rem; }
+.home-name b { font-size: .875rem; }
+.home-position { display: flex; gap: 12px; justify-content: center; padding-block: 10px; }
+.home-position i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--temple-gold); }
+.home-position .current { background: var(--temple-gold); }
+
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  padding: 7px clamp(12px, 4vw, 26px) 10px;
+}
+#app .home-cut {
+  --cut: 8px;
+  --cut-shape: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+    100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%,
+    0 calc(100% - var(--cut)), 0 var(--cut));
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  margin: 0;
+  padding: 3px 8px;
+  border: 0;
+  color: var(--temple-silver);
+  background: var(--temple-gold);
+  clip-path: var(--cut-shape);
+}
+#app .home-cut::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  content: "";
+  background: var(--temple-blue);
+  clip-path: var(--cut-shape);
+}
+.home-settings { font-size: 1.15rem; }
+.home-menu {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  background: var(--temple-night);
+  border-top: 1px solid var(--temple-gold);
+}
+.home-menu button, .home-menu button[aria-current="page"] {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--temple-silver);
+}
+.home-menu button[aria-current="page"] {
+  color: #e6d8b9;
+  box-shadow: inset 0 -2px var(--temple-gold);
+}
+.home-menu span { font-size: 1.25rem; line-height: 1; }
+.home-menu strong { font-size: .6875rem; overflow-wrap: anywhere; }
+.home-stage button:focus-visible, .home-menu button:focus-visible,
+#app .home-cut:focus-visible, .home-progress select:focus-visible {
+  outline: 2px solid var(--temple-light);
+  outline-offset: -5px;
 }
