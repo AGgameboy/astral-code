@@ -915,3 +915,10 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - AGの承認を確認。対象は固定087の320／390／768pxの戦闘画像のみ、1成果物、合計1MiB以下、保存1日、無料枠内。実行 #3 の284点のSHA-256を照合してから撮影し、既存の操作・SE・保存試験は繰り返さない。公開リポジトリの成果物はGitHubにログインした読み取り権限のある利用者も取得可能。[ダウンロード条件](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 - 公開リポジトリの標準Ubuntuランナーは無料。成果物ストレージはGitHub Packagesと共有され、所有者アカウントの残枠はGitHub連携から確認できなかった。TASK-092の設定記録ではGitHub公式Actionsの許可が選択されていたが、保存反映と現行ポリシーでの `actions/upload-artifact` の許可は未確認。所有者の請求画面で1MiB分の無料枠、リポジトリの Settings → Actions → General で公式Actionの許可を確認できれば再開可能。[課金条件](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 - 費用未確定時の停止条件に従い、画像取得ワークフローの登録・起動・アップロードは未実施。目視と候補確定は保留。実行 #3 の自動試験結果を維持し、既存公開・ゲーム本体・実セーブ・設定の変更および公開は0回。
+
+## TASK-098 — 無料枠確認後の目視ワークフロー登録
+
+- mainの追記でAG提供の請求確認（Actions請求$0、ストレージ0GB／0.5GB）と、GitHub公式Actionsの許可が選択されていることを確認。設定変更がない前提で、公式 `actions/upload-artifact` を固定コミットで使用する。ランナーは公開リポジトリの無料標準Ubuntu 24.04。許可拒否時は停止する。
+- [手動ワークフロー](https://github.com/AGgameboy/astral-code/blob/main/.github/workflows/task-098-visual-review.yml) を作業ブランチ `f72aeb94463338dd61dc0709fe821c109d59415f` とmain `631e23fa5b8eaed7968339bec466d452654b171f` に登録し、両方の内容をリモート照合。YAML、埋め込みPython・JavaScriptの構文、実行 #3 ログ由来の重複なし284点の期待ハッシュを確認。
+- 固定087と固定084公開元から候補を再構築し、284点すべてを実行 #3 の個別ハッシュと照合してから、Chromiumの320／390／768pxで最大6予告と5枚保持を同時に表示した戦闘画面を撮影する。JPEG 3枚のみを1成果物、1日保存とし、ZIPの余裕を含めて1MiB以内に制限する。公開リポジトリのため、GitHubにログインし読み取り権限を持つ他の利用者もダウンロードできる。実セーブ・ゲーム本体は成果物に含めない。
+- AGによる [TASK-098 ASTRAL CODE 087 visual review](https://github.com/AGgameboy/astral-code/actions/workflows/task-098-visual-review.yml) の手動起動1回を待つ。標準ランナーでの実行、画像取得・目視と候補確定は未実施。合格済み操作・SE・保存試験の再実行、設定・ゲーム本体・公開物・実セーブの変更、087公開は0回。
