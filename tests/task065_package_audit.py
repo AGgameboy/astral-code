@@ -12,6 +12,9 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=Path(argv[1])
 Thread(target=server.serve_forever,daemon=True).start()
 root=f'http://127.0.0.1:{server.server_port}/'
 previous, target = argv[2:] or ['060','064']
+def runtime_version(path):
+    return '0.1.81-test' if path == '079' else f'0.1.{int(path)}-test'
+
 with sync_playwright() as p:
  for name in ('chromium','webkit'):
   browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']) if name=='chromium' else p.webkit.launch()
@@ -22,7 +25,7 @@ with sync_playwright() as p:
    page.goto(url)
    page.wait_for_function("url=>navigator.serviceWorker.controller?.scriptURL.startsWith(url+'sw.js?')",arg=url,timeout=45000)
    assert page.evaluate("navigator.serviceWorker.ready.then(r=>r.scope)")==url
-   assert page.evaluate('VERSION')==('0.1.81-test' if version=='079' else f'0.1.{int(version)}-test')
+   assert page.evaluate('VERSION')==runtime_version(version)
   assert old.evaluate("async()=>{await saveReady;return commitSave({...S,gem:4173,pity:19,stage:46})}")
   old_save=old.evaluate('saveStore.read(activeSaveKey())')
   new.locator('.home-settings').click()
@@ -84,7 +87,7 @@ with sync_playwright() as p:
     return integrated && locked && moved;
    }""")
   new.goto(root+f'playtest-{previous}/')
-  assert new.evaluate("async version=>{await saveReady;return VERSION===version&&S.gem===4173}",f'0.1.{int(previous)}-test')
+  assert new.evaluate("async version=>{await saveReady;return VERSION===version&&S.gem===4173}",runtime_version(previous))
   assert old.evaluate('saveStore.read(activeSaveKey())')==old_save
   assert old.evaluate("async versions=>{const keys=await caches.keys();return versions.every(v=>keys.some(k=>k.startsWith('astral-preview'+v+'-v')))}",[previous,target])
   print('PASS',name,'version, scope, copy, no overwrite, old save/cache, restore, touch-pointer ordering',flush=True)

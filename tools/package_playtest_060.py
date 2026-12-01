@@ -11,7 +11,7 @@ RUNTIME_UPDATES = ('index.html', 'audio.js', 'battle-effects.js', 'sw.js')
 
 
 def build(directory, revision, version="060"):
-    assert version in ("060", "064", "068", "076", "079")
+    assert version in ("060", "064", "068", "076", "079", "084")
     hashes = package(directory)
     candidate = {}
     for name in RUNTIME_UPDATES + (('ui.css',) if version != '060' else ()):
@@ -39,16 +39,18 @@ def build(directory, revision, version="060"):
             text = text.replace('astral-v', f'astral-preview{version}-v')
         candidate[name] = text
     if version != '060':
-        previous = {'064':'060', '068':'064', '076':'068', '079':'076'}[version]
+        previous = {'064':'060', '068':'064', '076':'068', '079':'076', '084':'079'}[version]
         candidate['index.html'] = (candidate['index.html'].replace('import057sSave',f'import{previous}Save')
                                   .replace('057Sからコピー',f'{previous}からコピー')
                                   .replace('astral057sSave',f'astral{previous}Save')
                                   .replace('astral-preview057s-saves',f'astral-preview{previous}-saves'))
+    if version == '084':
+        candidate['index.html'] = candidate['index.html'].replace('079からコピー', '081からコピー')
     for name, text in candidate.items():
         path = directory / name
         path.write_text(text)
         hashes[name] = sha256(path.read_bytes()).hexdigest()
-    if version in ('076', '079'):
+    if version in ('076', '079', '084'):
         for index in range(7):
             name = f'art/panels/{index}.webp'
             data = subprocess.check_output(['git', 'show', f'{revision}:{name}'], cwd=ROOT)
@@ -61,7 +63,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('directory', type=Path)
     parser.add_argument('revision')
-    parser.add_argument('--version', choices=('060', '064', '068', '076', '079'), default='060')
+    parser.add_argument('--version', choices=('060', '064', '068', '076', '079', '084'), default='060')
     parser.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
     revision = subprocess.check_output(
