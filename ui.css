@@ -1356,7 +1356,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
   position: relative;
   isolation: isolate;
   min-height: 0;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
 }
 .home-stage::before, .home-stage::after {
   position: absolute;
@@ -1406,10 +1406,10 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 }
 .home-character {
   position: absolute;
-  inset: 0 0 5%;
+  inset: 8px 0 5%;
   margin: auto;
   width: var(--portrait-width);
-  height: 95%;
+  height: calc(95% - 8px);
   object-fit: contain;
   object-position: center;
   pointer-events: none;
