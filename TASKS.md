@@ -979,3 +979,7 @@ TASK-097報告を確認。固定087の自動試験合格維持。画像取得案
 
 ### TASK-098 承認反映
 AGが無料枠内・保存期間1日・合計1MiB以下の画像取得を明示承認。上記TASK-098の条件で進行可。無料枠と公式Action許可を確認し、費用不明なら停止。手動workflow準備・remote照合後AGに起動を依頼。画像のみ、実セーブなし、公開別承認。取得後に目視結果を報告すること。
+
+
+### TASK-098 無料枠確認・再開
+AG提供の2026-12-01請求画面でActions請求$0、Compute $0/$12、Actions storage 0GB/0.5GB includedを確認。以前の設定画像ではAllow actions created by GitHubが有効。現設定の変更がないことを前提に公式upload-artifactのみ使用し、拒否時は停止。既承認の1MiB以下・1日・手動1回・無料限定でworkflow準備とremote照合を進め、AGに起動を依頼。追加課金・公開・ゲーム変更禁止。
