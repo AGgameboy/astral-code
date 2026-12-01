@@ -340,12 +340,19 @@ jobs:
               with closing(browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)) as context:
                   old, new = context.new_page(), context.new_page()
                   old_url, new_url = (root + f"/astral-code/playtest-{version}/" for version in ("084", "087"))
-                  for page, url, version in ((old, old_url, "084"), (new, new_url, "087")):
+                  for page, url, expected in (
+                      (old, old_url, "0.1.84-test"),
+                      (new, new_url, "0.1.87-test"),
+                  ):
                       assert page.goto(url).ok
                       page.wait_for_function("url => navigator.serviceWorker.controller?.scriptURL.startsWith(url + 'sw.js?')",
                                              arg=url, timeout=45000)
                       assert page.evaluate("navigator.serviceWorker.ready.then(registration => registration.scope)") == url
-                      assert page.evaluate("async () => { await saveReady; return VERSION; }") == f"0.1.{version}-test"
+                      actual = page.evaluate("async () => { await saveReady; return VERSION; }")
+                      details = {"browser": browser.browser_type.name, "url": page.url,
+                                 "actual": actual, "expected": expected}
+                      print(f"Save fixture version: {details}", flush=True)
+                      assert actual == expected, details
                   assert old.evaluate("commitSave({...S, gem:4173, pity:19, stage:46})")
                   previous = old.evaluate("saveStore.read(activeSaveKey())")
                   assert new.evaluate("saveStore.read(activeSaveKey())") is None
