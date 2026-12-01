@@ -20,7 +20,7 @@ class Quiet(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=ROOT))
 Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
-out=ROOT/'art-direction/reviews/task-081'
+out=ROOT/'art-direction/reviews/task-084'
 out.mkdir(parents=True,exist_ok=True)
 
 with sync_playwright() as p:
@@ -28,7 +28,7 @@ with sync_playwright() as p:
   browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']) if engine=='chromium' else p.webkit.launch()
   if engine=='chromium':
    spec=browser.new_page(viewport={'width':340,'height':240})
-   for name in ('hold','attack-layout-v2','special'):
+   for name in ('hold-v2','attack-layout-v2','special'):
     svg=(SPEC/f'{name}.svg').read_text()
     spec.set_content('<style>body{margin:0}svg{display:block;width:340px}</style>'+svg)
     spec.locator('svg').screenshot(path=str(SPEC/f'{name}.png'))
@@ -55,6 +55,24 @@ with sync_playwright() as p:
       nodes.every(i=>Math.abs(i.getBoundingClientRect().width-source.width)<.1&&Math.abs(i.getBoundingClientRect().height-source.height)<.1),
       nodes.every(i=>i.getBoundingClientRect().left>=-.1&&i.getBoundingClientRect().right<=innerWidth+.1), B.hand.join()];}""")
     assert result==[n,n,n,True,True,'0,0,0,0,0'], result
+    if n > 1:
+     assert page.evaluate("""() => {
+      const nodes=[...document.querySelectorAll('.panel-drag img')];
+      const first=nodes[0].getBoundingClientRect();
+      return nodes.slice(1).every((node,i)=>{
+       const r=node.getBoundingClientRect(), distance=5*(i+1);
+       return Math.abs(Math.abs(r.x-first.x)-distance)<.1&&Math.abs(Math.abs(r.y-first.y)-distance)<.1;
+      });
+     }""")
+     for x,y in ((1,1),(width-1,height-1)):
+      assert page.evaluate("""([x,y])=>{
+       document.dispatchEvent(new PointerEvent('pointermove',{pointerId:10,clientX:x,clientY:y}));
+       return [...document.querySelectorAll('.panel-drag img')].every(node=>{
+        const r=node.getBoundingClientRect();
+        return r.left>=-.1&&r.top>=-.1&&r.right<=innerWidth+.1&&r.bottom<=innerHeight+.1;
+       });
+      }""",[x,y])
+
     page.evaluate("sendTile('pointercancel',0)")
     assert page.locator('.panel-drag').count()==0
    page.evaluate("B.hand=[4,6,6,1,4];renderBattle();sendTile('pointerdown',1);sendTile('pointermove',2)")
@@ -62,7 +80,17 @@ with sync_playwright() as p:
     document.dispatchEvent(new PointerEvent('pointermove',{pointerId:10,clientX:r.x+r.width/2,clientY:r.bottom-10}));
    }""")
    held=page.locator('.battle-board').screenshot()
-   page.evaluate("sendTile('pointercancel',1)")
+   assert page.evaluate("""()=>{
+    const target=document.querySelector('[data-slot="2"]');
+    const r=target.getBoundingClientRect();
+    const dispatch=type=>document.dispatchEvent(new PointerEvent(type,{pointerId:10,
+      clientX:r.x+r.width/2,clientY:r.y+r.height/2}));
+    dispatch('pointermove');
+    if (!target.classList.contains('slot-drop-target')) return false;
+    dispatch('pointerup');
+    return !drag&&B.slots[2].join()==='6,6'&&B.slots.filter(a=>a.length).length===1;
+   }""")
+   page.evaluate("go('stage');start(1,'normal')")
    page.evaluate("""()=>{
     S.party=[...units.filter(u=>u.e===1).slice(0,3),...units.filter(u=>u.e===2).slice(0,2)].map(u=>u.id);
     B.slots[0]=[1,1,1];B.slots[1]=[2,2,2,2];B.slots[2]=[6,6];
@@ -110,7 +138,7 @@ with sync_playwright() as p:
     comparison=Image.new('RGB',(width+350,2100),'#131320')
     draw=ImageDraw.Draw(comparison)
     y=0
-    for label,screen,specname in [('Normal',normal,None),('Two held',held,'hold'),('Forecast',preview,'attack-layout-v2')]:
+    for label,screen,specname in [('Normal',normal,None),('Two held',held,'hold-v2'),('Forecast',preview,'attack-layout-v2')]:
      frame=Image.open(BytesIO(screen)).convert('RGB')
      draw.text((5,y+5),label,fill='white')
      comparison.paste(frame,(5,y+23))
@@ -120,7 +148,7 @@ with sync_playwright() as p:
       comparison.paste(spec,(width+7,y+23));spec_height=spec.height
      y+=max(frame.height,spec_height)+27
     comparison.crop((0,0,width+350,y)).save(out/f'comparison-{width}.jpg',quality=87,optimize=True)
-   print('PASS',engine,width,'1–5 full size, no duplicates, lock, actual attack types and recovery',flush=True)
+   print('PASS',engine,width,'1–5 full-size stack, edges, no duplicates, lock, actual attack types and recovery',flush=True)
    page.close()
   browser.close()
 server.shutdown()
