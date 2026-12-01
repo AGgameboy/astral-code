@@ -860,3 +860,9 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - 新Cloud環境は稼働中。作業用チェックアウトがなく、標準権限でのGitHub HTTPS cloneはプロキシの8080番ポートへの接続失敗で終了。GitHub連携経由で指示書と作業報告を取得した。
 - 標準権限でループバックHTTPサーバーの起動確認を1回実施。ソケット作成時に `PermissionError: [Errno 1] Operation not permitted` が発生したため、TASK-090に従い停止。権限や環境設定の変更は0回。
 - TASK-088のChromium／WebKit操作・SE、320／390／768px比較、084セーブのコピー・上書き拒否・復帰、Worker／キャッシュ／保存分離、配布許可リストとハッシュは未検証。再開にはローカルHTTPと両ブラウザを起動できる正式な実行経路が必要。既存の静的試験の再実行、実装・素材・セーブの変更、配備候補の作成と公開は0回。
+
+## TASK-091 — GitHub Actions検証経路の事前確認
+
+- mainのTASKS.mdでTASK-091を確認。固定対象は0.1.87-testの `b6b95346ceef30011ec3ba84db1559a7d27ea5a6`。リポジトリは公開、既定ブランチはmain。GitHub連携のリポジトリ情報ではpush権限あり。main・作業ブランチの `.github/workflows` はいずれもGitHub Contents APIで404。ワークフロー固有の書込権限は未確認。
+- GitHubの標準ホストLinuxランナーは公開リポジトリで無料。成果物ストレージには別の無料枠・課金条件がある。GitHubのActions設定ページは未ログイン状態で404となり、このリポジトリのActions有効化・許可ポリシーとアカウントの成果物ストレージ残枠を確認できなかった。[課金条件](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- 手動起動には既定ブランチにワークフローが必要。費用条件未確認のため指示どおり事前確認で停止。ワークフローファイル・実行URL・試験成果物・087配備候補は未作成。設定変更、Cloudでの再試行、実装・公開物・セーブ変更、公開は0回。iOS実機音質・音声解放は未確認。[手動起動の要件](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
