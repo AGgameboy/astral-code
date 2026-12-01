@@ -1295,3 +1295,37 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .home-menu small { display: none; }
 #app:has(.home-scene) .wallet { flex-wrap: wrap; justify-content: end; }
 .summon-result-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* TASK-068: the existing sigil is the playing surface. */
+.battle-board .panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.battle-board .panel .sigil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.battle-board .panel small {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2px 0;
+  background: linear-gradient(transparent, #100c18e8);
+  text-shadow: 0 1px 2px #000;
+}
+.battle-board :is(.panel,.dot).panel-held {
+  z-index: 2;
+  outline: 1px solid #ffe6a5;
+  outline-offset: 1px;
+  filter: brightness(1.2);
+}

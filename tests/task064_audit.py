@@ -1,4 +1,4 @@
-"""Short Chromium touch and UI regression for TASK-064."""
+"""Short Chromium touch and UI regression for TASK-068 P0 and TASK-064."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -9,7 +9,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'art-direction/reviews/task-064'
+REPORT = ROOT / 'art-direction/reviews/task-068'
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         page.evaluate('saveReady')
-        assert page.evaluate("VERSION === '0.1.64-test'")
+        assert page.evaluate("VERSION === '0.1.68-test'")
         page.evaluate("start(1,'normal');B.slots[0]=[0,1,2,3,0];B.hand=[0,1,2,3,4];renderBattle()")
         field = '[data-slot="0"]'
         forecast = page.locator('.field-forecast').first.inner_html()
@@ -92,10 +92,16 @@ with sync_playwright() as p:
         battle = page.screenshot(animations='disabled')
         page.wait_for_function('B.turn===2 && B.end===0',timeout=6500)
         page.evaluate("start(1,'normal');B.hand=[0,0,2,3,4];renderBattle()")
-        hand = [center(page,f'[data-hand="{i}"]') for i in range(2)]
+        hand = [center(page,f'[data-hand="{i}"]') for i in range(5)]
         touch(cdp,'touchStart',hand[0])
         touch(cdp,'touchMove',hand[1])
         page.wait_for_function('drag.indices.length===2',timeout=2500)
+        touch(cdp,'touchMove',hand[4])
+        page.wait_for_function('drag.index===4',timeout=2500)
+        assert page.evaluate('B.hand.join() === "0,0,2,3,4"')
+        touch(cdp,'touchMove',hand[0])
+        page.wait_for_function('drag.index===0',timeout=2500)
+        assert page.evaluate('drag.chaining && B.hand.join() === "0,0,2,3,4"')
         touch(cdp,'touchMove',center(page,'[data-slot="0"]'))
         touch(cdp,'touchEnd')
         assert page.evaluate('B.slots[0].join()==="0,0"')
