@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#17152d"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>ASTRAL CODE</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
-</style><link rel="stylesheet" href="ui.css?v=0.1.68-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+</style><link rel="stylesheet" href="ui.css?v=0.1.72-test"></head><body><div id="app"><header id="head"></header><main id="main"></main><dialog id="battle-menu" aria-labelledby="battle-menu-title">
   <h2 id="battle-menu-title">戦闘メニュー</h2>
   <fieldset class="audio-settings">
   <legend>音量（0で消音）</legend>
@@ -38,7 +38,7 @@
 </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
   <div id="unit-info-content"></div>
   <form method="dialog"><button autofocus>閉じる</button></form>
-</dialog></div><script src="audio.js?v=0.1.68-test"></script><script src="battle-effects.js?v=0.1.68-test"></script><script src="portrait-motion.js?v=0.1.68-test"></script><script src="roster-expansion.js?v=0.1.68-test"></script><script src="save-store.js?v=0.1.68-test"></script><script>
+</dialog></div><script src="audio.js?v=0.1.72-test"></script><script src="battle-effects.js?v=0.1.72-test"></script><script src="portrait-motion.js?v=0.1.72-test"></script><script src="roster-expansion.js?v=0.1.72-test"></script><script src="save-store.js?v=0.1.72-test"></script><script>
 const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
 const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
 const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
@@ -206,7 +206,7 @@ $('developer-unlock').addEventListener('submit', event => {
   updateDeveloperSettings();
   $('developer-tools').querySelector('button').focus();
 });
-const VERSION = '0.1.68-test';
+const VERSION = '0.1.72-test';
 const trialOptions = new URLSearchParams(location.search);
 const orbaFieldTrial = trialOptions.get('orbaField') === '1';
 const zephyraFieldTrial = trialOptions.get('zephyraField') === '1';
@@ -1539,7 +1539,7 @@ function loadWave() {
   if (guide !== undefined) hand[0] = units[guide].e;
   Object.assign(B, {
     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
-    end:0, log:B.wave ? '次の戦闘が始まりました' : '隣り合う同じ属性をなぞると、まとめて運べます',
+    end:0, log:'',
     guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
     attackUp:0, weaken:0, awakened:false, thirdPhase:false, shownValgasPhase:1, failedValgasArt:null, sealAt:quest.seal ? B.turn+2 : 0, barrierAt:quest.veil ? B.turn : 0, barrierBroken:false, raidAttacks:0, intermission:false, finished:false,
   });
@@ -1722,8 +1722,9 @@ function updateBattlePlacement(indices, slot, starting) {
     const element = B.hand[index];
     if (button.dataset.element === String(element)) continue;
     button.dataset.element = element;
+    button.setAttribute('aria-label',E[element]);
     button.style.setProperty('--panel-color', C[element]);
-    button.innerHTML = `${elementIcon(element)}<small aria-hidden="true">${E[element]}</small>`;
+    button.innerHTML = `${elementIcon(element)}`;
   }
 }
 function renderBattle(effect = {}) {
@@ -1763,8 +1764,8 @@ function renderBattle(effect = {}) {
           onclick="placeSelected(${i})">${sealed ? '<span aria-hidden="true">×</span>' : slot.map(placedPanel).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>
       </div>`;
     }).join('')}</div>
-    <div class="hand">${B.hand.map((e,i) => `<button class="panel ${selected === i ? 'panel-selected' : ''}" data-hand="${i}" data-element="${e}" aria-pressed="${selected === i}" style="--panel-color:${C[e]}" onclick="selectHand(event,${i})">${elementIcon(e)}<small aria-hidden="true">${E[e]}</small></button>`).join('')}</div>
-    <div class="log">${B.log}</div>
+    <div class="hand">${B.hand.map((e,i) => `<button class="panel ${selected === i ? 'panel-selected' : ''}" data-hand="${i}" data-element="${e}" aria-label="${E[e]}" aria-pressed="${selected === i}" style="--panel-color:${C[e]}" onclick="selectHand(event,${i})">${elementIcon(e)}</button>`).join('')}</div>
+    <div class="battle-status" role="status">${B.log}</div>
   </section>
   <section class="battle-team" aria-label="味方">
     <div class="party ${effect.hit ? 'party-hit' : ''} ${effect.heal ? 'party-heal' : ''}">
@@ -1900,7 +1901,6 @@ function placeSelected(slot) {
 function clearDrag() {
   if (!drag) return;
   if (drag.order && !drag.committed) restorePanelOrder();
-  drag.field?.classList.remove('reordering');
   drag.field?.querySelector('.panel-held')?.classList.remove('panel-held');
   drag.motion?.forEach(animation => animation.cancel());
   drag.ghost?.remove();
@@ -1916,6 +1916,7 @@ function addToDrag(index) {
     restorePanelOrder();
     drag.motion?.forEach(animation => animation.cancel());
     drag.field.querySelector('.panel-held')?.classList.remove('panel-held');
+    drag.field.querySelector(`[data-hand="${drag.indices[0]}"]`).classList.add('panel-held');
     drag.chaining = true;
     drag.field.querySelector(`[data-hand="${drag.indices[0]}"]`).classList.add('collected');
   }
@@ -1936,10 +1937,9 @@ function dropTarget(x, y) {
   return nearest.slot;
 }
 function updateGhost(event) {
-  drag.ghost.style.left = event.clientX + 'px';
-  drag.ghost.style.top = event.clientY + 'px';
-  drag.ghost.innerHTML = elementIcon(drag.order[drag.indices[0]]) +
-    (drag.indices.length > 1 ? `<b>×${drag.indices.length}</b>` : '');
+  drag.ghost.style.left = event.clientX - drag.grabX + 'px';
+  drag.ghost.style.top = event.clientY - drag.grabY + 'px';
+  if (!drag.indices) return;
   const target = dropTarget(event.clientX, event.clientY);
   const candidate = target && canPlace(+target.dataset.slot, drag.indices.length) ? target : null;
   if (drag.candidate !== candidate) {
@@ -1949,30 +1949,33 @@ function updateGhost(event) {
   }
 }
 document.addEventListener('pointerdown', event => {
-  const panel = event.target.closest('[data-hand]');
+  const hand = event.target.closest('[data-hand]');
   const placed = event.target.closest('[data-placed]');
-  if ((!panel && !placed) || !B || B.paused || B.finished || drag || event.button !== 0) return;
-  if (placed) {
-    const field = placed.closest('[data-slot]');
-    const slot = +field.dataset.slot;
-    if (B.slots[slot].length < 2 || !canPlace(slot, 0)) return;
-    event.preventDefault();
-    drag = {field, slot, order:[...B.slots[slot]], index:+placed.dataset.placed, pointer:event.pointerId};
-    field.classList.add('reordering');
-    placed.classList.add('panel-held');
-    return;
-  }
+  const tile = placed ?? hand;
+  if (!tile || !B || B.paused || B.finished || drag || event.button !== 0 ||
+      (B.end && performance.now() >= B.end)) return;
+  const field = placed ? placed.closest('[data-slot]') : hand.parentElement;
+  const slot = placed ? +field.dataset.slot : undefined;
+  if (placed && (B.slots[slot].length < 2 || !canPlace(slot,0))) return;
   event.preventDefault();
+  const order = [...(placed ? B.slots[slot] : B.hand)];
+  const index = +(placed ? placed.dataset.placed : hand.dataset.hand);
+  const box = tile.getBoundingClientRect();
   const ghost = document.createElement('div');
-  ghost.className = 'ghost';
-  ghost.setAttribute('aria-hidden', 'true');
-  document.body.append(ghost);
-  const index = +panel.dataset.hand;
-  drag = {indices:[], ghost, field:panel.parentElement, order:[...B.hand], index,
-    pointer:event.pointerId, x:event.clientX, y:event.clientY};
-  addToDrag(index);
-  panel.classList.add('panel-held');
+  ghost.className = 'panel-drag';
+  ghost.setAttribute('aria-hidden','true');
+  ghost.innerHTML = elementIcon(order[index]);
+  ghost.style.width = box.width + 'px';
+  ghost.style.height = box.height + 'px';
+  drag = {field,slot,order,index,ghost,pointer:event.pointerId,x:event.clientX,y:event.clientY,
+    grabX:event.clientX-box.left,grabY:event.clientY-box.top};
+  if (hand) {
+    drag.indices = [];
+    addToDrag(index);
+  }
+  tile.classList.add('panel-held');
   updateGhost(event);
+  document.body.append(ghost);
 });
 function orderingNodes() {
   return [...drag.field.querySelectorAll(drag.slot === undefined ? '[data-hand]' : '[data-placed]')];
@@ -1986,8 +1989,9 @@ function repaintOrderedPanel(node, element) {
     return;
   }
   node.dataset.element = element;
+  node.setAttribute('aria-label',E[element]);
   node.style.setProperty('--panel-color', C[element]);
-  node.innerHTML = `${elementIcon(element)}<small aria-hidden="true">${E[element]}</small>`;
+  node.innerHTML = `${elementIcon(element)}`;
 }
 function restorePanelOrder() {
   const order = orderingArray();
@@ -2018,7 +2022,7 @@ function moveThroughPanels(event) {
     const current = drag.index;
     const next = current + direction;
     drag.index = next;
-    if (drag.ghost) addToDrag(next);
+    if (drag.indices) addToDrag(next);
     if (drag.chaining) return;
     [order[current],order[next]] = [order[next],order[current]];
     repaintOrderedPanel(nodes[current],order[current]);
@@ -2028,11 +2032,11 @@ function moveThroughPanels(event) {
     if (!effectControl.checked && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const distance = centers[next] - centers[current];
       const motion = drag.motion ??= new Map();
-      for (const [node, offset] of [[nodes[current],distance],[nodes[next],-distance]]) {
-        motion.get(node)?.cancel();
-        motion.set(node,node.animate([{transform:`translateX(${offset}px)`},{transform:'none'}],
-          {duration:95,easing:'ease-out'}));
-      }
+      motion.get(nodes[next])?.cancel();
+      motion.get(nodes[current])?.cancel();
+      motion.set(nodes[current],nodes[current].animate(
+        [{transform:`translateX(${distance}px)`},{transform:'none'}],
+        {duration:95,easing:'ease-out'}));
     }
     drag.moved = true;
   }
@@ -2040,8 +2044,6 @@ function moveThroughPanels(event) {
 document.addEventListener('pointermove', event => {
   if (!drag || event.pointerId !== drag.pointer || (B.end && performance.now() >= B.end)) return;
   for (const sample of [...(event.getCoalescedEvents?.() ?? []),event]) moveThroughPanels(sample);
-  if (!drag.ghost) return;
-  drag.ghost.hidden = inOrderingRow(event) && !drag.chaining;
   updateGhost(event);
 });
 function drop(event) {
@@ -2059,31 +2061,20 @@ function drop(event) {
       return;
     }
   }
-  const {indices,x,y,ghost} = drag;
-  const slot = ghost && !cancelled ? dropTarget(event.clientX,event.clientY) : null;
+  const {indices,x,y} = drag;
+  const slot = indices && !cancelled ? dropTarget(event.clientX,event.clientY) : null;
   clearDrag();
-  if (!ghost || cancelled || expired) return;
-  ghost.hidden = false;
+  if (!indices || cancelled || expired) return;
   const pointer = {x:event.clientX,y:event.clientY};
   if (slot) {
     if (!place(indices, +slot.dataset.slot, pointer)) {
       B.log = +slot.dataset.slot === sealedField() ? 'この枠は封印中です' : '空きのある枠へ移動してください';
-      main.querySelector('.battle-board .log').textContent = B.log;
-      returnHandGhost(ghost, indices[0], pointer);
+      main.querySelector('.battle-status').textContent = B.log;
     }
   } else if (indices.length === 1 && Math.hypot(event.clientX - x, event.clientY - y) < 12) {
     selected = indices[0];
     updateBattleSelection();
-  } else returnHandGhost(ghost, indices[0], pointer);
-}
-function returnHandGhost(ghost, index, pointer) {
-  const to = battleEffects.point(main.querySelector(`[data-hand="${index}"]`));
-  if (!to) return;
-  ghost.style.left = to.x + 'px';
-  ghost.style.top = to.y + 'px';
-  ghost.classList.add('ghost-returning');
-  document.body.append(ghost);
-  battleEffects.spring(ghost,pointer.x-to.x,pointer.y-to.y,() => ghost.remove());
+  }
 }
 document.addEventListener('pointerup', drop);
 document.addEventListener('pointercancel', drop);

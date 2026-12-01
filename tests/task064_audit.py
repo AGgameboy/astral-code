@@ -1,4 +1,4 @@
-"""Short Chromium touch and UI regression for TASK-068 P0 and TASK-064."""
+"""Short Chromium touch and UI regression for TASK-072."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -9,7 +9,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'art-direction/reviews/task-068'
+REPORT = ROOT / 'art-direction/reviews/task-072'
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -40,7 +40,7 @@ def touch(cdp, operation, point=None):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
-    for width, height in ((320, 568), (390, 844)):
+    for width, height in ((320, 568), (390, 844), (768, 1024)):
         ctx = browser.new_context(viewport={'width':width,'height':height}, has_touch=True, is_mobile=True)
         page = ctx.new_page()
         cdp = ctx.new_cdp_session(page)
@@ -48,8 +48,45 @@ with sync_playwright() as p:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         page.evaluate('saveReady')
-        assert page.evaluate("VERSION === '0.1.68-test'")
-        page.evaluate("start(1,'normal');B.slots[0]=[0,1,2,3,0];B.hand=[0,1,2,3,4];renderBattle()")
+        assert page.evaluate("VERSION === '0.1.72-test'")
+        page.evaluate("go('stage');start(1,'normal');B.hand=[0,1,2,3,4];renderBattle()")
+        board = page.locator('.battle-board')
+        source = page.locator('[data-hand="0"]')
+        source.locator('img').evaluate('image=>image.decode()')
+        box = source.bounding_box()
+        point = {'x':box['x']+box['width']*.3,'y':box['y']+box['height']*.35}
+        states = [board.screenshot()]
+        touch(cdp,'touchStart',point)
+        overlay = page.locator('.panel-drag')
+        overlay.wait_for()
+        held = overlay.bounding_box()
+        assert all(abs(box[key]-held[key]) < 0.8 for key in box), (box,held)
+        assert source.locator('img').evaluate("i=>getComputedStyle(i).visibility==='hidden'")
+        assert overlay.evaluate("""n=>{
+          const c=getComputedStyle(n), i=getComputedStyle(n.firstElementChild);
+          return c.outlineStyle==='none'&&c.borderTopWidth==='0px'&&c.boxShadow==='none'&&i.objectFit==='contain';
+        }""")
+        assert board.locator('.panel small,.dot small,.log').count()==0
+        states.append(board.screenshot())
+        target = center(page,'[data-slot="1"]')
+        touch(cdp,'touchMove',target)
+        page.wait_for_function("x=>Math.abs(document.querySelector('.panel-drag').getBoundingClientRect().left-x)<1.5",
+                               arg=target['x']-box['width']*.3,timeout=2500)
+        states.append(board.screenshot())
+        touch(cdp,'touchEnd')
+        page.wait_for_function('B.slots[1].join()==="0"')
+        assert overlay.count()==0
+        placed_box = page.locator('[data-slot="1"] [data-placed]').bounding_box()
+        assert abs(placed_box['width']-placed_box['height'])<1
+        states.append(board.screenshot(animations='disabled'))
+        frames = [Image.open(BytesIO(data)).convert('RGB') for data in states]
+        grid = Image.new('RGB',(frames[0].width*2,frames[0].height*2),'#10101e')
+        for index,frame in enumerate(frames):
+            grid.paste(frame,(index%2 * frames[0].width,index//2 * frames[0].height))
+        grid.save(REPORT/f'panel-states-{width}.jpg',quality=88,optimize=True)
+        print(f"GEOMETRY {width} normal {box['width']:.2f}×{box['height']:.2f} held {held['width']:.2f}×{held['height']:.2f} placed {placed_box['width']:.2f}×{placed_box['height']:.2f}",flush=True)
+
+        page.evaluate("go('stage');start(1,'normal');B.slots[0]=[0,1,2,3,0];B.hand=[0,1,2,3,4];renderBattle()")
         field = '[data-slot="0"]'
         forecast = page.locator('.field-forecast').first.inner_html()
         boxes = [center(page,f'{field} [data-placed="{i}"]') for i in range(5)]
@@ -91,7 +128,7 @@ with sync_playwright() as p:
         assert page.evaluate('B.slots[1].join() === "1" && B.end-performance.now()>4600')
         battle = page.screenshot(animations='disabled')
         page.wait_for_function('B.turn===2 && B.end===0',timeout=6500)
-        page.evaluate("start(1,'normal');B.hand=[0,0,2,3,4];renderBattle()")
+        page.evaluate("go('stage');start(1,'normal');B.hand=[0,0,2,3,4];renderBattle()")
         hand = [center(page,f'[data-hand="{i}"]') for i in range(5)]
         touch(cdp,'touchStart',hand[0])
         touch(cdp,'touchMove',hand[1])
