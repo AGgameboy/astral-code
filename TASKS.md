@@ -940,3 +940,7 @@ AG明示承認済み。TASK-090新Cloudでもソケット拒否、HTTPS cloneプ
 TASK-091報告確認。公開repo、main既定、push権限あり、workflowなし。標準Linux runner無料との調査報告。Actions有効化・許可ポリシー・workflow書込権限・成果物残枠未確認。
 - TASK-091の成果物アップロードを初回のみ撤回。標準GitHub-hosted Linux runner、手動起動のみ、15分上限、キャッシュ/成果物アップロードなし、秘密情報なし、contents:read、固定087コミットb6b95346ceef30011ec3ba84db1559a7d27ea5a6、信頼できる固定Action版。ログに寸法・試験結果を記録し画像比較は保留。課金対象runnerや有料機能は禁止。
 - 既存権限でActions有効状態とworkflow作成可否を確認し、許可されていればTASK-091承認範囲内で最小workflowを作成し手動起動1回。権限不足・設定変更・費用不明なら停止し、AGが操作すべき具体的設定と必要権限を報告。無断設定変更禁止。起動成功時のみTASK-088の短時間試験、結果と実行URLをWORK_REPORTへ記録。画像目視未確認のまま配備合格扱い禁止。公開・ゲーム変更・長時間試験禁止。旧公開・保存保全。
+
+
+### TASK-092 設定確認追記
+AG提供の設定画面でActions有効、所有者および選択外部Actions許可、GitHub公式Actions許可、Marketplace verified creators未選択、Workflow既定読み取り権限、PR作成承認未許可を確認。Save反映は未確認。保存済みなら既存設定でTASK-092を進める。workflow書込権限と実行可否は実際に確認し、拒否時は具体的な理由を報告。設定拡大・有料利用・公開は禁止。
