@@ -1132,3 +1132,6 @@ AG承認2026-12-02。正式設定資料 art-direction/worldbuilding/WORLD_BIBLE_
 
 ## TASK-123 — 六大勢力デザイン規格正式登録・既制作原画整合確認
 AG承認2026-12-02。art-direction/worldbuilding/FACTION_DESIGN_V1.md をmain登録、commit fbc9e75da03f83797e29b586b79b02510e408975、全文再取得一致。取得可能な原画を目視確認：ガルド（201475acd264a9ce94e1c386992bf0878eaa8ff147f6ace41bdbe7eb5075824c）、ミラ縦長（820da8e8fc20dabb29ecb6c9efdf73342135314554f49e8c6dce0cd4c5d4d4b0）、イグニス進化後（69399598cddd5977282256fc469e412b41980a895e3da18c9d51eb485979b7a7）、ピリカ（caa477554fc3297ed1f58a63d574bd49186be284326d05ce8330b5a0a058cb66）は規格の方向性と整合。ガルドはAG承認待ち。ミラ・ガルドのハッシュは今回取得ファイルの値で、生成IDとの独立照合未実施。ロイ原画は今回環境に存在せず目視未確認。紋章の厳密一致は未確認、最終ベクター未制作。既承認素材の再制作を強制しない。制作再開はAG判断待ち。Codex/Work待機、ゲーム変更・素材転送・公開なし。
+
+### TASK-120 再開・第2体承認（2026-12-02）
+AGが赫鎧将ガルドの新規デザインを承認。第1弾2/10承認。WORLD_BIBLE_V1.md・FACTION_DESIGN_V1.mdに従いID4水兵ノアの原画制作を再開。未承認素材転送禁止、10体承認までCodex/Work待機。ゲーム変更・公開なし。
