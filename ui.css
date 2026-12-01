@@ -924,7 +924,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .raid-vanguard:has(img[hidden]) .vanguard-fallback small { visibility: visible; }
 .vanguard-loaded .vanguard-fallback { display: none; }
 
-.quest-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.quest-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .quest-tabs button { font-size: .8rem; }
 .gather-inventory { padding-block: 4px; }
 .gather-elements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
@@ -1328,7 +1328,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .home-scene {
   --star: #d8dfe874;
   display: grid;
-  grid-template-rows: 58px minmax(138px, 1fr) minmax(61px, auto) minmax(67px, auto) minmax(67px, auto);
+  grid-template-rows: 58px minmax(138px, 1fr) minmax(61px, auto) minmax(67px, auto);
   min-height: 100%;
   background:
     radial-gradient(circle at 14% 18%, var(--star) 0 1px, transparent 1.5px),
@@ -1459,13 +1459,20 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 .home-position i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--temple-gold); }
 .home-position .current { background: var(--temple-gold); }
 
-.home-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 10px;
-  padding: 7px clamp(12px, 4vw, 26px) 10px;
+.home-catalog {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--temple-silver);
+  font-size: .8rem;
 }
+.quest-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.quest-section button, .quest-tabs button { min-height: 44px; }
 #app .home-cut {
   --cut: 8px;
   --cut-shape: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
@@ -1516,7 +1523,7 @@ header:has(.test-badge), .wallet:has(.test-badge) { flex-wrap: wrap; }
 }
 .home-menu span { font-size: 1.25rem; line-height: 1; }
 .home-menu strong { font-size: .6875rem; overflow-wrap: anywhere; }
-.home-stage button:focus-visible, .home-menu button:focus-visible,
+.home-stage button:focus-visible, .home-menu button:focus-visible, .home-catalog:focus-visible,
 #app .home-cut:focus-visible, .home-progress select:focus-visible {
   outline: 2px solid var(--temple-light);
   outline-offset: -5px;
