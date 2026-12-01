@@ -983,3 +983,7 @@ AGが無料枠内・保存期間1日・合計1MiB以下の画像取得を明示�
 
 ### TASK-098 無料枠確認・再開
 AG提供の2026-12-01請求画面でActions請求$0、Compute $0/$12、Actions storage 0GB/0.5GB includedを確認。以前の設定画像ではAllow actions created by GitHubが有効。現設定の変更がないことを前提に公式upload-artifactのみ使用し、拒否時は停止。既承認の1MiB以下・1日・手動1回・無料限定でworkflow準備とremote照合を進め、AGに起動を依頼。追加課金・公開・ゲーム変更禁止。
+
+
+## TASK-099 — 目視用Actions結果確認
+TASK-098報告と両ブランチのtask-098-visual-review.yml同一blob 3ed8c35997f6ddfded499ea016dcd5da6f2b779cを確認。AGのmainからの手動起動1回を待つ。実行後、ログ・固定元・284点照合・JPEG3枚・1成果物・合計1MiB以下・保存1日を確認。実画像を取得可能な正式経路で目視しHP/敵情報/最大6予告/5枚保持の見切れを幅別に報告。取得不能ならAGにダウンロードと共有を依頼し停止。失敗時は原因報告、無断再実行禁止。既存合格試験反復・追加課金・ゲーム変更・公開禁止。目視合格後のみ候補確定案を報告、公開別承認。WORK_REPORT更新・remote照合。
