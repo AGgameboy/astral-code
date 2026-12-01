@@ -866,3 +866,10 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - mainのTASKS.mdでTASK-091を確認。固定対象は0.1.87-testの `b6b95346ceef30011ec3ba84db1559a7d27ea5a6`。リポジトリは公開、既定ブランチはmain。GitHub連携のリポジトリ情報ではpush権限あり。main・作業ブランチの `.github/workflows` はいずれもGitHub Contents APIで404。ワークフロー固有の書込権限は未確認。
 - GitHubの標準ホストLinuxランナーは公開リポジトリで無料。成果物ストレージには別の無料枠・課金条件がある。GitHubのActions設定ページは未ログイン状態で404となり、このリポジトリのActions有効化・許可ポリシーとアカウントの成果物ストレージ残枠を確認できなかった。[課金条件](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 - 手動起動には既定ブランチにワークフローが必要。費用条件未確認のため指示どおり事前確認で停止。ワークフローファイル・実行URL・試験成果物・087配備候補は未作成。設定変更、Cloudでの再試行、実装・公開物・セーブ変更、公開は0回。iOS実機音質・音声解放は未確認。[手動起動の要件](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+
+## TASK-092 — 標準ランナー用の手動ワークフロー登録
+
+- AG提供の設定確認をTASKS.mdで照合。GitHub連携で `.github/workflows/task-092-browser-checks.yml` の書込に成功し、作業ブランチ `b6734f32dd335c45d3f4fcdb665cb9c6a4421497` と、手動起動に必要なmain `396ff39c3f6cf6e4483ce6b57174aa62c0422438` に同一内容を登録。両ブランチのリモート内容を照合した。
+- 公開リポジトリの標準GitHub-hosted Ubuntu 24.04、手動起動専用、15分上限、重複並行実行を抑止、`contents: read`、キャッシュ・成果物アップロードなし。公式checkoutをコミットで固定。対象は `b6b95346ceef30011ec3ba84db1559a7d27ea5a6`。ローカルHTTPとChromium／WebKitの起動を先に確認し、成功時に320／390／768pxのHP・予告・5列・正方形・6本の寸法をログへ記録する構成。
+- 手動起動は未実施。GitHub連携に新規dispatch機能がなく、CloudのGitHub CLIによる読み取り確認はプロキシ接続時のソケット拒否で終了。Actions設定の反映・実行可否・実行URLは未確認。GitHubのActions画面で `TASK-092 ASTRAL CODE 087 browser checks` を選び、作業ブランチを指定して1回起動するには、既存のリポジトリ書込権限が必要。
+- 操作・SE・084コピーと保存分離、画面目視、iOS実機は未検証。配備判定は保留。ゲーム本体、既存公開版、セーブ、Actions設定の変更および087の公開は0回。
