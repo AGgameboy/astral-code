@@ -811,3 +811,10 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 - mainのSPEC.md、attack.svg、訂正図attack-layout-v2.svgを再取得。最新版をChromiumで描画し比較画像に併記。0.1.81-test（実装 `9eda5d15be9c29fb964a574f91ee4c19d8445cd1`）で、予告を敵描画領域の下部へ移し、配置枠と手札は正方形5列。予告は操作を遮らず、敵HP表示の外側。空列に装飾なし。枠内積層は廃止。◆・◆◆・♥と既存の発動判定を維持。端処理と配置済みアイコンの幅・操作ロジックは維持。
 - 暫定寸法はバー高さ10px、縦間隔1px、列内左右2px、敵画像下端から2px。320／390／768pxの有効列幅とバー幅は各52.80／66.80／124.80px（各100%）。5列の中心誤差0.25px未満、正方形の幅高差0.25px未満。最大6本を同列に置いても見切れ・横溢れ・重なり・HPへの侵入なし。Chromium 3幅・Linux WebKit 390pxで通常3・強2・回復1の実発動と照合。iPhone実機と横長画面の従来2カラム配置は評価対象外。[修正前](art-direction/reviews/task-079/comparison-390.jpg)・[修正後320px](art-direction/reviews/task-081/comparison-320.jpg)・[390px](art-direction/reviews/task-081/comparison-390.jpg)・[768px](art-direction/reviews/task-081/comparison-768.jpg)
 - 独立 /astral-code/playtest-079/ 候補の284点と個別SHA-256を照合。画像272点は076とバイト一致。Chromium／Linux WebKitで076からの空き枠コピー、上書き拒否、保存・Worker・キャッシュ分離、復帰を確認。公開は明示承認待ち。特殊攻撃・案内線は設計のみ。画像生成、長時間試験、経済変更は0回。[配備・復帰手順](art-direction/reviews/task-081/DEPLOY.md)
+
+## TASK-082 — 0.1.81-test 独立試遊公開
+
+- AGから /astral-code/playtest-079/ の明示承認を受領。配備コミット `111d525d05cbba69787ce6c718d3103c7401ee4c` で `playtest-079/` 以下の照合済み284点のみ追加。[試遊URL](https://aggameboy.github.io/astral-code/playtest-079/)
+- 実URLはHTTP 200。入口、Worker、CSS、音声、保存、戦闘演出、主要素材を含む14点のSHA-256が照合済み配布物と一致。本番と057S／060／064／068／076の公開入口は変更前とバイト一致。
+- 独立Chromium 390pxで0.1.81-test起動、専用Workerスコープ、5秒入力、076から空き枠へのコピー、再読込、上書き拒否、旧セーブ保全、076と本番への復帰を確認。iPhone実機と横長レイアウトは未検証。画像生成と長時間試験は0回。
+- 初回はオンラインで開き、ホームの設定で「076からコピー」。復帰は076のURLを開く。サイトデータの削除は不要。配備を撤回する場合は上記追加コミットだけを取り消す。[076試遊版](https://aggameboy.github.io/astral-code/playtest-076/)
