@@ -1201,3 +1201,6 @@ AGがID10 嵐翼騎士レオ（★5・風・獣／天翼人・天翼騎士団隊
 
 ### 正式原画の命名規則改定（2026-12-02 AG指示）
 保存名は `ID_勢力_名前-original.png` とする。IDは正式キャラクターID、勢力と名前は正式設定の表記を使用する。例：`8_翠天諸国_斥候フィン-original.png`、`9_翠天諸国_風術師エル-original.png`、`10_翠天諸国_嵐翼騎士レオ-original.png`。旧命名規則に優先する。既承認原画の旧名は照合用に保持し、移行時は同一SHA-256・全バイト一致を確認する。既存GitHub素材の無断改名・上書きは禁止。
+
+### 原画命名規則のASCII化（2026-12-02 AG指示）
+直前の日本語ファイル名規則を改定。正式保存名は `ID_faction_name-original.png` とし、ASCII小文字英字・数字・区切りのハイフンとアンダースコアのみ使用（拡張子のドットを除く）。勢力は正式英語名の固定slug、名前は既存英字名を優先し、IDと正式設定を照合する。翠天諸国は `verdant-alliance`。例：`8_verdant-alliance_finn-original.png`、`9_verdant-alliance_el-original.png`、`10_verdant-alliance_leo-original.png`。旧名からの移行はSHA-256と全バイト一致を検証し、既存原画の上書き禁止。日本語ファイル名は使用しない。
