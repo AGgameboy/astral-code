@@ -170,3 +170,6 @@ AGがTASK-145-05修正後の召喚入口を正式承認。承認範囲は独立0
 
 ## TASK-147 — 実機試遊用の独立HTTPS配信計画・安全性検証（2026-12-03）
 担当: Codex。TASK-146のREADME.md、ZIP_SHA256.txt、SHA256SUMS.txt、isolation.pyとTASK-139の停止理由を直接確認。承認済み296ファイルのZIPを再取得照合し、既存公開版と完全に別オリジンとなるHTTPS静的配信候補を調査。無料枠・アクセス制御・iPhone/iPad Safari対応・Workerスコープ・IndexedDB・キャッシュ・削除/撤退手順を比較し、実際に利用可能な候補と必要権限を明記。既存サイトと同一オリジンのサブパスは不採用。可能な範囲でローカル隔離再試験を実行し、実HTTPS未検証を区別する。実配信先の作成・公開・Pages設定変更・mainマージ・課金・正式ゲーム変更・実セーブ変更は禁止。AGの別承認まで公開停止維持。推奨1案、具体的な配信手順、実機20分試遊チェックリスト、停止条件を art-direction/reviews/task-147/README.md に保存しWORK_REPORT.md追記、push後照合。統括の独立操作試験は未実施。Work待機。
+
+## TASK-148 — 独立HTTPS試遊環境の事前準備（2026-12-03）
+担当: Codex。TASK-147のREADME.mdを直接参照。Cloudflare Workers Static Assets + Accessを統括推奨案とする。既存アカウントへの認証・権限・無料枠・専用ホスト利用可否を確認可能な範囲で調査し、未確認は明記。固定TASK-146 ZIPを使用するローカルWrangler設定、認証先行の手順、プレビュー無効化、未認証直URL拒否試験、撤退手順を準備。可能ならローカルdry-runのみ実施。アカウント作成、外部設定変更、Worker作成・deploy、課金、公開、mainマージ、正式ゲーム・実セーブ変更は禁止。認証情報をGitHubに記録しない。AGの配信別承認と必要な権限・試遊者指定が揃うまで実配信停止。結果を art-direction/reviews/task-148/README.md とWORK_REPORT.mdに記録しpush後照合。TASK-139停止維持。統括はTASK-147報告を確認したが外部サービス仕様・実HTTPS・独立操作試験は未検証。Work待機。
