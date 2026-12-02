@@ -1271,3 +1271,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `fbfcb52db367bca8210d97b3d5b3021f255f9abc`。TASK-147を直接確認し、固定TASK-146 ZIPと展開済み296件を再照合。公開ルートとプレビューを無効にしたローカルWrangler設定を保存。
 - Wrangler 4.170.0のローカルdry-runは終了コード0。既存の回帰試験は再実行せず。認証を先行する手順、未認証・未許可の直URL拒否試験、撤退手順を準備。 [事前準備と手順](art-direction/reviews/task-148/README.md)
 - Cloudflareの認証と対象アカウントの無料枠・権限・専用ホストは未確認。実HTTPS・認証拒否・実機・統括独立操作は未検証。アカウント作成、外部設定変更、Worker作成・配信、課金、公開、mainマージ、ゲーム・実セーブ変更なし。TASK-139停止を維持し、AGの別承認、必要権限、試遊者指定を待つ。Work待機。
+
+## TASK-149 — 編成画面の参照素材取得（2026-12-03、Work）
+
+- 固定コミット `b6208d3de677a37c1590434ec80ff8d68bab0d8c` のTASK-146から、ホーム・編成・召喚の390×844px撮影画像3枚と独立0.1.145-testの固定版ZIPを取得。撮影画像はGit blobと照合。固定版ZIP本体と収録296件のSHA-256は公式一覧と全件一致。
+- 固定版からHTML/CSS、共通枠・アイコン、属性アイコン、ユニット画像60体と進化・詳細用素材を抽出。撮影画像を含む124件を梱包し、展開後のSHA-256は全件一致。
+- [TASK-149-party-reference-assets.zip](https://chatgpt.com/library?file_id=libfile_b70aa8ca9ef08191af04783b0ea44387&account_id=personal)。ZIP本体SHA-256 `56b5e9d74da09f7adf434e12edbb97dc0af99a8048c9ed52e01f6d102ab55d43`。取得元と個別ハッシュを同梱。
+- 素材再生成・加工、編成見本制作、実装、公開、mainマージは未実施。TASK-148に変更なし。次は制作統括が390×844pxの編成見本を制作し、AGに提示。
