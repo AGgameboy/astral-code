@@ -1,0 +1,3794 @@
+[
+  {
+    "mode": "normal",
+    "stage": 1,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 2,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 3,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 4,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 5,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 6,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 7,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 8,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 9,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 10,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 11,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 12,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 13,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 14,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 15,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 16,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 17,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 18,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 19,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 20,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 21,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 22,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 23,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 24,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 25,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 26,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 27,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 28,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 29,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 30,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 31,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 32,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 33,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 34,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 35,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 36,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 37,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 38,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 39,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 40,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 41,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 42,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 43,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 44,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 45,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 150
+    },
+    "repeat": {
+      "gem": 100,
+      "gold": 150
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 46,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 47,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 48,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 49,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 50,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 51,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 52,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 53,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 54,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 55,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 56,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 57,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 58,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 59,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 60,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 61,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 62,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 63,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 64,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 65,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 66,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 67,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 68,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 69,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 70,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 71,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 72,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 73,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 74,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 75,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 220,
+      "ore": 2,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 76,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 77,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 78,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 79,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 80,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 81,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 82,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 83,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 84,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 85,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 86,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 87,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 88,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 89,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 90,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 91,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 92,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 93,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 94,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 95,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 96,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 97,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 98,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 99,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 100,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 101,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 102,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 103,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 104,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 105,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 106,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 107,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 108,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 109,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 110,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 270,
+      "ore": 3,
+      "dust": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 111,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 112,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 113,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 114,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 115,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 116,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 117,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 118,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 119,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 120,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 121,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 122,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 123,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 124,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 125,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 126,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 127,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 128,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 129,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 130,
+    "element": 1,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 131,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 132,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 133,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 134,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 135,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 136,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 137,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 138,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 139,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 140,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 141,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 142,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 143,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 144,
+    "element": 4,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 145,
+    "element": 2,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 146,
+    "element": 0,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 147,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 148,
+    "element": 3,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 149,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "normal",
+    "stage": 150,
+    "element": 5,
+    "first": {
+      "gem": 100,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 320,
+      "ore": 3,
+      "dust": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 1,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 2,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 3,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 4,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 5,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 6,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 300
+    },
+    "repeat": {
+      "gem": 150,
+      "gold": 300
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 7,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 8,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 9,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 10,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 11,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 12,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 13,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 14,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 15,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 16,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 17,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 18,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 19,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 20,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 21,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 22,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 23,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 24,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 340,
+      "ore": 2,
+      "dust": 1,
+      "points": 1,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 25,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 26,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 27,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 28,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 29,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 30,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 31,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 32,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 33,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 34,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 35,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 36,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 37,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 38,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 39,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 40,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 41,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 42,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 390,
+      "ore": 3,
+      "dust": 2,
+      "points": 2,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 43,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 44,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 45,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 46,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 47,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 48,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 49,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 50,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 51,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 52,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 53,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 54,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 55,
+    "element": 3,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 3
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 3
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 56,
+    "element": 2,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 2
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 57,
+    "element": 0,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 0
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 0
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 58,
+    "element": 1,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 1
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 59,
+    "element": 4,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 4
+    }
+  },
+  {
+    "mode": "event",
+    "stage": 60,
+    "element": 5,
+    "first": {
+      "gem": 150,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    },
+    "repeat": {
+      "gem": 0,
+      "gold": 440,
+      "ore": 4,
+      "dust": 2,
+      "points": 3,
+      "element": 5
+    }
+  }
+]

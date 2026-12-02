@@ -13,7 +13,8 @@ const box = vm.createContext({
   localStorage: { getItem: () => null }, performance: { now: () => 1000 },
   gameAudio: { setTrack: noop, effect: noop }, battleEffects: { stop: noop },
   clearInterval: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
-  trials: n, assert, console,
+  trials: n, raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
+  raidFocus: process.argv.includes('--raid-focus'), assert, console,
 });
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = html.split('<script>').at(-1).split('</script>')[0].split("gameAudio.bind($('music-volume')")[0];
@@ -70,19 +71,22 @@ const data = vm.runInContext(`
   B.slots[0]=[0,0,0,0,0];assert.equal(canPlace(0,1),false);
   B.end=1000;assert.equal(canPlace(1,1),false);
   const affinityMatrix=units.slice(0,6).map((_,a)=>units.slice(0,6).map((_,e)=>affinity(a,e)));
-  const teams=[
+  const teams=raidSweep ? [['mixed',[15,7,29,11,28],30]] : [
     ['starter',[0,4,8,12,null],1],['mixed',[15,7,29,11,28],30],
     ['water',[7,25,6,5,31],50],['dark',[19,28,18,17,34],50],
   ];
-  const scenarios=[['normal',1],['normal',20],['normal',normalLimit],
+  const scenarios=raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
     ['event',1],['event',eventLimit],['gather',1],['gather',3],
     ...Array.from({length:raidQuests.length},(_,i)=>['raid',i+1]),
     ['raid',raidQuests.length+1],['raid',raidLimit]];
   const rows=[];
   for(const [team,party,level] of teams) for(const [mode,stage] of scenarios){
+    if(raidSweep) state=0x130a4201;
     const row={team,party,level,mode,stage,trials,wins:0,defeats:0,turnCaps:0,
       turns:0,damageTaken:0,healing:0,attackMarkers:0,healMarkers:0,skills:0};
+    if(raidSweep) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
     for(let j=0;j<trials;j++){
+      if(raidSweep) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
       init(party,level);start(stage,mode);
       assert(B && B.mode===mode && B.n===stage);
       let turns=0;
@@ -132,10 +136,12 @@ const data = vm.runInContext(`
         assert.equal(effect.attacks.map(a=>a.element+':'+a.strong+':'+a.field).join('|'),expected.join('|'));
         row.attackMarkers+=expected.length;
         row.damageTaken+=effect.hit??0;
+        if(raidSweep){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
         row.healing+=effect.heal??0;
         if(pendingWave){pendingWave=false;B.wave++;loadWave();}
       }
       row.turns+=turns;
+      if(raidSweep)row.finalHp+=Math.max(0,B.hp);
       if(result==='win')row.wins++;
       else if(result==='defeat')row.defeats++;
       else row.turnCaps++;

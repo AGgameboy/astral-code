@@ -1,0 +1,53 @@
+{
+  "invalidRejected": {
+    "missing": true,
+    "badParty": true,
+    "badId": true,
+    "negative": true,
+    "fractional": true,
+    "infinity": true,
+    "huge": true
+  },
+  "legacyPreserved": true,
+  "indexedDBPreserved": true,
+  "otherSlotRecovered": true,
+  "shortLegacyPartyMigrated": true,
+  "staleRevisionRejected": true,
+  "invalidEvolutionRefused": true,
+  "evolutionCostsConsumedOnceAndReloaded": true,
+  "panels": {
+    "handSwap": true,
+    "held": true,
+    "cancelled": true,
+    "placedSwap": true,
+    "expired": true
+  },
+  "recovery": [
+    {
+      "name": "base",
+      "markers": 1,
+      "gain": 180
+    },
+    {
+      "name": "cap",
+      "markers": 1,
+      "gain": 20
+    },
+    {
+      "name": "auto",
+      "markers": 1,
+      "gain": 230
+    },
+    {
+      "name": "all multipliers",
+      "markers": 1,
+      "gain": 297
+    },
+    {
+      "name": "sealed plus auto",
+      "markers": 0,
+      "gain": 50
+    }
+  ],
+  "shortProfile": null
+}

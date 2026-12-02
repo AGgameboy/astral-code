@@ -22,7 +22,10 @@ const saveStore = (() => {
     const db = await open();
     return new Promise((resolve,reject) => {
       const request = db.transaction('slots').objectStore('slots').get(key);
-      request.onsuccess = () => resolve(request.result ?? null);
+      request.onsuccess = () => {
+        const record = request.result;
+        resolve(record === undefined ? null : record === null ? {} : record);
+      };
       request.onerror = () => reject(request.error);
     });
   }
@@ -36,7 +39,8 @@ const saveStore = (() => {
       let committed = null;
       request.onsuccess = () => {
         const current = request.result;
-        if ((current?.revision ?? 0) !== revision) return;
+        if (!Number.isSafeInteger(revision) || revision < 0 || revision >= Number.MAX_SAFE_INTEGER - 1 ||
+            (current === undefined ? 0 : current?.revision) !== revision) return;
         committed = {revision:revision+1,payload};
         slots.put(committed,key);
       };

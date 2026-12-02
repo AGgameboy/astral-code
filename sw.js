@@ -1,17 +1,17 @@
-importScripts('roster-expansion.js?v=0.1.126-test');
+importScripts('roster-expansion.js?v=0.1.131-test');
 const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
-const eagerCache = 'astral-v0126-test';
+const eagerCache = 'astral-v0131-test';
 const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
-if (lazyRaids) importScripts('raid-assets.js?v=0.1.126-test');
+if (lazyRaids) importScripts('raid-assets.js?v=0.1.131-test');
 const shell = new URL('index.html', self.registration.scope).href;
 const assets = [
-  'ui.css?v=0.1.126-test',
-  'save-store.js?v=0.1.126-test',
-  'audio.js?v=0.1.126-test',
-  'battle-effects.js?v=0.1.126-test',
-  'portrait-motion.js?v=0.1.126-test',
+  'ui.css?v=0.1.131-test',
+  'save-store.js?v=0.1.131-test',
+  'audio.js?v=0.1.131-test',
+  'battle-effects.js?v=0.1.131-test',
+  'portrait-motion.js?v=0.1.131-test',
   'manifest.json',
-  'roster-expansion.js?v=0.1.126-test',
+  'roster-expansion.js?v=0.1.131-test',
   ...rosterExpansion.flatMap(({id}) => [`art/units/${id}.webp`, `art/featured/unit-${id}.webp`]),
   ...[3,7,11,15,19,23].flatMap(id => [`art/evolution/${id}-card.webp`, `art/evolution/${id}-full.webp`]),
   'icon-192.png',

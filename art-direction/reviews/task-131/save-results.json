@@ -1,0 +1,91 @@
+{
+  "invalidRejected": {
+    "missing": true,
+    "badParty": true,
+    "badId": true,
+    "negative": true,
+    "fractional": true,
+    "infinity": true,
+    "huge": true
+  },
+  "legacyPreserved": true,
+  "indexedDBPreserved": true,
+  "otherSlotRecovered": true,
+  "shortLegacyPartyMigrated": true,
+  "staleRevisionRejected": true,
+  "invalidEvolutionRefused": true,
+  "evolutionCostsConsumedOnceAndReloaded": true,
+  "panels": {
+    "handSwap": true,
+    "held": true,
+    "cancelled": true,
+    "placedSwap": true,
+    "expired": true
+  },
+  "recovery": [
+    {
+      "name": "base",
+      "markers": 1,
+      "gain": 180
+    },
+    {
+      "name": "cap",
+      "markers": 1,
+      "gain": 20
+    },
+    {
+      "name": "auto",
+      "markers": 1,
+      "gain": 230
+    },
+    {
+      "name": "all multipliers",
+      "markers": 1,
+      "gain": 297
+    },
+    {
+      "name": "sealed plus auto",
+      "markers": 0,
+      "gain": 50
+    }
+  ],
+  "shortProfile": {
+    "iterations": 30,
+    "before": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1311,
+        "jsEventListeners": 131
+      },
+      "performance": {
+        "LayoutCount": 0,
+        "LayoutDuration": 0,
+        "JSHeapUsedSize": 1568720
+      }
+    },
+    "after": {
+      "dom": {
+        "documents": 1,
+        "nodes": 5009,
+        "jsEventListeners": 533
+      },
+      "performance": {
+        "LayoutCount": 60,
+        "LayoutDuration": 0.161287,
+        "JSHeapUsedSize": 1719620
+      }
+    },
+    "settled": {
+      "dom": {
+        "documents": 1,
+        "nodes": 2734,
+        "jsEventListeners": 228
+      },
+      "performance": {
+        "LayoutCount": 60,
+        "LayoutDuration": 0.161287,
+        "JSHeapUsedSize": 1693564
+      }
+    }
+  }
+}
