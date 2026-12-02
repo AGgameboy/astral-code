@@ -1,0 +1,143 @@
+{
+  "before": {
+    "gem": 3000,
+    "gold": 1500,
+    "stage": 1
+  },
+  "first": {
+    "revision": 1,
+    "gem": 3100,
+    "gold": 1650,
+    "stage": 2
+  },
+  "recovery": {
+    "markers": 1,
+    "hpBefore": 600,
+    "hpAfter": 875
+  },
+  "invalid": [
+    {
+      "label": "missing party",
+      "error": "TypeError"
+    },
+    {
+      "label": "negative recipe stock",
+      "error": "RangeError"
+    },
+    {
+      "label": "short legacy party",
+      "value": [
+        0,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "growth": {
+    "1→50": {
+      "gold": 9800,
+      "ore": 94,
+      "dust": 45
+    },
+    "50→70": {
+      "gold": 8000,
+      "ore": 80,
+      "dust": 60
+    }
+  },
+  "rewardSamples": {
+    "normal": {
+      "first": {
+        "gem": 100,
+        "gold": 220,
+        "ore": 2,
+        "dust": 1,
+        "element": 0
+      },
+      "repeat": {
+        "gem": 0,
+        "gold": 220,
+        "ore": 2,
+        "dust": 1,
+        "element": 0
+      }
+    },
+    "event": {
+      "first": {
+        "gem": 150,
+        "gold": 340,
+        "ore": 2,
+        "dust": 1,
+        "points": 1,
+        "element": 1
+      },
+      "repeat": {
+        "gem": 0,
+        "gold": 340,
+        "ore": 2,
+        "dust": 1,
+        "points": 1,
+        "element": 1
+      }
+    },
+    "gather": [
+      {
+        "label": "初級",
+        "unlock": 5,
+        "ore": 2,
+        "dust": 1,
+        "gold": 180
+      },
+      {
+        "label": "中級",
+        "unlock": 20,
+        "ore": 3,
+        "dust": 2,
+        "gold": 300
+      },
+      {
+        "label": "上級",
+        "unlock": 40,
+        "ore": 5,
+        "dust": 3,
+        "gold": 550
+      }
+    ]
+  },
+  "sortCheck": true,
+  "repeatProjection": [
+    {
+      "days": 30,
+      "assumedStage1Wins": 30,
+      "gem": 3000,
+      "gold": 4500,
+      "summonsFromEarnedGem": 30
+    },
+    {
+      "days": 90,
+      "assumedStage1Wins": 90,
+      "gem": 9000,
+      "gold": 13500,
+      "summonsFromEarnedGem": 90
+    }
+  ],
+  "pityAt100": {
+    "rank": 6,
+    "cost": 100,
+    "pity": 0,
+    "revision": 3
+  },
+  "reloaded": {
+    "gem": 3100,
+    "gold": 1650,
+    "stage": 2
+  },
+  "separateStage1Replay": {
+    "revision": 2,
+    "gem": 3200,
+    "gold": 1800,
+    "stage": 2
+  }
+}

@@ -1,0 +1,2644 @@
+{
+  "seed": "0x130a4201",
+  "profiles": [
+    {
+      "id": 0,
+      "name": "火工兵ロイ",
+      "form": null,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "炉火の号令",
+        "element",
+        12,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "焔術師ミラ",
+      "form": null,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "残火の陣",
+        "element",
+        15,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "赫鎧将ガルド",
+      "form": null,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "赫鎧の戦列",
+        "hp",
+        12,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "炎剣姫イグニス",
+      "form": 0,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "炎冠の進軍",
+        "element",
+        18,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "炎剣姫イグニス",
+      "form": 1,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "炎冠の進軍",
+        "element",
+        18,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "水兵ノア",
+      "form": null,
+      "element": 1,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "水兵の補給",
+        "heal",
+        10
+      ]
+    },
+    {
+      "id": 5,
+      "name": "潮医師リネ",
+      "form": null,
+      "element": 1,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "潮医の備え",
+        "hp",
+        12,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "name": "氷槍士カイ",
+      "form": null,
+      "element": 1,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "氷槍の連携",
+        "element",
+        10,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "name": "蒼海のセレス",
+      "form": 0,
+      "element": 1,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "蒼海の潮目",
+        "element",
+        15,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "name": "蒼海のセレス",
+      "form": 1,
+      "element": 1,
+      "species": null,
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "蒼海の潮目",
+        "element",
+        15,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "name": "斥候フィン",
+      "form": null,
+      "element": 2,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "斥候の連絡網",
+        "mixed",
+        10,
+        4
+      ]
+    },
+    {
+      "id": 9,
+      "name": "風術師エル",
+      "form": null,
+      "element": 2,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "風紋の追い風",
+        "element",
+        13,
+        2
+      ]
+    },
+    {
+      "id": 10,
+      "name": "嵐翼騎士レオ",
+      "form": null,
+      "element": 2,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "嵐翼の布陣",
+        "hp",
+        12,
+        2
+      ]
+    },
+    {
+      "id": 11,
+      "name": "疾風弓姫シルフィ",
+      "form": 0,
+      "element": 2,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "千羽の戦列",
+        "element",
+        18,
+        2
+      ]
+    },
+    {
+      "id": 11,
+      "name": "疾風弓姫シルフィ",
+      "form": 1,
+      "element": 2,
+      "species": "人間",
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "千羽の戦列",
+        "element",
+        18,
+        2
+      ]
+    },
+    {
+      "id": 12,
+      "name": "修道士ユリ",
+      "form": null,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "癒し手の巡礼",
+        "heal",
+        13
+      ]
+    },
+    {
+      "id": 13,
+      "name": "盾兵オル",
+      "form": null,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "盾列の誓い",
+        "hp",
+        10
+      ]
+    },
+    {
+      "id": 14,
+      "name": "星詠師ルナ",
+      "form": null,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "星図の連携",
+        "mixed",
+        12,
+        4
+      ]
+    },
+    {
+      "id": 15,
+      "name": "聖騎士アステル",
+      "form": 0,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "聖騎士の庇護",
+        "hp",
+        15,
+        3
+      ]
+    },
+    {
+      "id": 15,
+      "name": "聖騎士アステル",
+      "form": 1,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "聖騎士の庇護",
+        "hp",
+        15,
+        3
+      ]
+    },
+    {
+      "id": 16,
+      "name": "夜盗レン",
+      "form": null,
+      "element": 4,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "影路の先導",
+        "element",
+        12,
+        4
+      ]
+    },
+    {
+      "id": 17,
+      "name": "呪術師ネラ",
+      "form": null,
+      "element": 4,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "月蝕の同盟",
+        "mixed",
+        12,
+        3
+      ]
+    },
+    {
+      "id": 18,
+      "name": "影刃士ヴァン",
+      "form": null,
+      "element": 4,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "影刃の号令",
+        "element",
+        16,
+        4
+      ]
+    },
+    {
+      "id": 19,
+      "name": "冥月魔女ノクティス",
+      "form": 0,
+      "element": 4,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "冥月の行進",
+        "element",
+        18,
+        4
+      ]
+    },
+    {
+      "id": 19,
+      "name": "冥月魔女ノクティス",
+      "form": 1,
+      "element": 4,
+      "species": null,
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "冥月の行進",
+        "element",
+        18,
+        4
+      ]
+    },
+    {
+      "id": 20,
+      "name": "整備士ジン",
+      "form": null,
+      "element": 5,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 673,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "整備班の標準化",
+        "species",
+        10,
+        "機械"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "機巧師メイ",
+      "form": null,
+      "element": 5,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 715,
+      "healthAtCap": 350,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "機巧の共同作業",
+        "mixed",
+        10,
+        3
+      ]
+    },
+    {
+      "id": 22,
+      "name": "無音兵器アーク",
+      "form": null,
+      "element": 5,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 757,
+      "healthAtCap": 450,
+      "initial": 2,
+      "recast": 4,
+      "leader": [
+        "無音の機列",
+        "species",
+        13,
+        "機械"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "機神人形ゼロ",
+      "form": 0,
+      "element": 5,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 788,
+      "healthAtCap": 522,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "機神の同期",
+        "element",
+        16,
+        5
+      ]
+    },
+    {
+      "id": 23,
+      "name": "機神人形ゼロ",
+      "form": 1,
+      "element": 5,
+      "species": "機械",
+      "levelCap": 70,
+      "attackAtCap": 1039,
+      "healthAtCap": 590,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "機神の同期",
+        "element",
+        16,
+        5
+      ]
+    },
+    {
+      "id": 24,
+      "name": "熾火技師ラーカ",
+      "form": null,
+      "element": 0,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 723,
+      "healthAtCap": 335,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "技師隊の連携",
+        "species",
+        10,
+        "人間"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "潮境の守人ネリオ",
+      "form": null,
+      "element": 1,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 742,
+      "healthAtCap": 485,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "潮境の防陣",
+        "hp",
+        10,
+        1
+      ]
+    },
+    {
+      "id": 26,
+      "name": "風舞のセナ",
+      "form": null,
+      "element": 2,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 712,
+      "healthAtCap": 360,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "風渡りの連携",
+        "mixed",
+        12,
+        4
+      ]
+    },
+    {
+      "id": 27,
+      "name": "暁灯の番人ソレル",
+      "form": null,
+      "element": 3,
+      "species": "人間",
+      "levelCap": 50,
+      "attackAtCap": 746,
+      "healthAtCap": 490,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "暁光の救護",
+        "heal",
+        15
+      ]
+    },
+    {
+      "id": 28,
+      "name": "影録の司書ヴェラ",
+      "form": null,
+      "element": 4,
+      "species": null,
+      "levelCap": 50,
+      "attackAtCap": 808,
+      "healthAtCap": 510,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "影録の異盟",
+        "mixed",
+        15,
+        4
+      ]
+    },
+    {
+      "id": 29,
+      "name": "遺構執行機レクス",
+      "form": null,
+      "element": 5,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 797,
+      "healthAtCap": 575,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "遺構の統率",
+        "species",
+        15,
+        "機械"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "炉脈竜士アグナ",
+      "form": null,
+      "element": 0,
+      "species": "竜",
+      "levelCap": 50,
+      "attackAtCap": 670,
+      "healthAtCap": 270,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "炉脈の温度",
+        "element",
+        10,
+        0
+      ]
+    },
+    {
+      "id": 31,
+      "name": "潮紋精霊ミレア",
+      "form": null,
+      "element": 1,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 704,
+      "healthAtCap": 375,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "潮紋のやすらぎ",
+        "hp",
+        10,
+        1
+      ]
+    },
+    {
+      "id": 32,
+      "name": "疾風獣騎ヴァラン",
+      "form": null,
+      "element": 2,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 747,
+      "healthAtCap": 420,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "風標の隊列",
+        "element",
+        14,
+        2
+      ]
+    },
+    {
+      "id": 33,
+      "name": "曙鐘神ルミナ",
+      "form": null,
+      "element": 3,
+      "species": "神",
+      "levelCap": 50,
+      "attackAtCap": 784,
+      "healthAtCap": 560,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "曙鐘の響き",
+        "mixed",
+        13,
+        4
+      ]
+    },
+    {
+      "id": 34,
+      "name": "宵渡りのネーヴ",
+      "form": null,
+      "element": 4,
+      "species": "魔",
+      "levelCap": 50,
+      "attackAtCap": 666,
+      "healthAtCap": 265,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "宵灯の案内",
+        "element",
+        10,
+        4
+      ]
+    },
+    {
+      "id": 35,
+      "name": "測界機オルビス",
+      "form": null,
+      "element": 5,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 700,
+      "healthAtCap": 365,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "測界の基準",
+        "species",
+        11,
+        "機械"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "灰路犬トリグ",
+      "form": null,
+      "element": 0,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 663,
+      "healthAtCap": 290,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "守りの陣",
+        "hp",
+        10,
+        0
+      ]
+    },
+    {
+      "id": 37,
+      "name": "火花の糸守サナ",
+      "form": null,
+      "element": 0,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 704,
+      "healthAtCap": 330,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "属性の号令",
+        "element",
+        12,
+        0
+      ]
+    },
+    {
+      "id": 38,
+      "name": "鍛界炉機フォルジュ",
+      "form": null,
+      "element": 0,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 736,
+      "healthAtCap": 460,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "同族の誓い",
+        "species",
+        12,
+        "機械"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "焔書の審官ジャラ",
+      "form": null,
+      "element": 0,
+      "species": "魔",
+      "levelCap": 50,
+      "attackAtCap": 802,
+      "healthAtCap": 510,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "星界の陣",
+        "mixed",
+        14,
+        4
+      ]
+    },
+    {
+      "id": 40,
+      "name": "浅瀬の梟漁師レンカ",
+      "form": null,
+      "element": 1,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 667,
+      "healthAtCap": 270,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "巡礼の恵み",
+        "heal",
+        10
+      ]
+    },
+    {
+      "id": 41,
+      "name": "鏡鱗の水守ラキ",
+      "form": null,
+      "element": 1,
+      "species": "竜",
+      "levelCap": 50,
+      "attackAtCap": 703,
+      "healthAtCap": 380,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "同族の誓い",
+        "species",
+        11,
+        "竜"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "水圧機ペルナ",
+      "form": null,
+      "element": 1,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 744,
+      "healthAtCap": 430,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "属性の号令",
+        "element",
+        13,
+        1
+      ]
+    },
+    {
+      "id": 43,
+      "name": "沈星神オルナ",
+      "form": null,
+      "element": 1,
+      "species": "神",
+      "levelCap": 50,
+      "attackAtCap": 781,
+      "healthAtCap": 540,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "守りの陣",
+        "hp",
+        13,
+        1
+      ]
+    },
+    {
+      "id": 44,
+      "name": "葉道精霊イリ",
+      "form": null,
+      "element": 2,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 672,
+      "healthAtCap": 250,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "星界の陣",
+        "mixed",
+        10,
+        4
+      ]
+    },
+    {
+      "id": 45,
+      "name": "滑空機ピリカ",
+      "form": null,
+      "element": 2,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 661,
+      "healthAtCap": 285,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "属性の号令",
+        "element",
+        10,
+        2
+      ]
+    },
+    {
+      "id": 46,
+      "name": "天架の鱗走リト",
+      "form": null,
+      "element": 2,
+      "species": "竜",
+      "levelCap": 50,
+      "attackAtCap": 708,
+      "healthAtCap": 360,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "同族の誓い",
+        "species",
+        11,
+        "竜"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "嵐境の宰主ザフィル",
+      "form": null,
+      "element": 2,
+      "species": "魔",
+      "levelCap": 50,
+      "attackAtCap": 796,
+      "healthAtCap": 525,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "属性の号令",
+        "element",
+        17,
+        2
+      ]
+    },
+    {
+      "id": 48,
+      "name": "灯標機シエラ",
+      "form": null,
+      "element": 3,
+      "species": "機械",
+      "levelCap": 50,
+      "attackAtCap": 664,
+      "healthAtCap": 280,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "守りの陣",
+        "hp",
+        10,
+        3
+      ]
+    },
+    {
+      "id": 49,
+      "name": "銀枝鹿の案内ルッカ",
+      "form": null,
+      "element": 3,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 707,
+      "healthAtCap": 365,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "同族の誓い",
+        "species",
+        11,
+        "獣"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "星彩の薬篭ノアラ",
+      "form": null,
+      "element": 3,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 740,
+      "healthAtCap": 435,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "巡礼の恵み",
+        "heal",
+        13
+      ]
+    },
+    {
+      "id": 51,
+      "name": "白稜の竜衛サフィ",
+      "form": null,
+      "element": 3,
+      "species": "竜",
+      "levelCap": 50,
+      "attackAtCap": 739,
+      "healthAtCap": 475,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "同族の誓い",
+        "species",
+        12,
+        "竜"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "薄影の案内ミア",
+      "form": null,
+      "element": 4,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 663,
+      "healthAtCap": 280,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "星界の陣",
+        "mixed",
+        10,
+        3
+      ]
+    },
+    {
+      "id": 53,
+      "name": "幻角猟士キュロ",
+      "form": null,
+      "element": 4,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 705,
+      "healthAtCap": 365,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "同族の誓い",
+        "species",
+        11,
+        "獣"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "黒窟の竜番ゼナ",
+      "form": null,
+      "element": 4,
+      "species": "竜",
+      "levelCap": 50,
+      "attackAtCap": 743,
+      "healthAtCap": 452,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "守りの陣",
+        "hp",
+        11,
+        4
+      ]
+    },
+    {
+      "id": 55,
+      "name": "忘名神エレブ",
+      "form": null,
+      "element": 4,
+      "species": "神",
+      "levelCap": 50,
+      "attackAtCap": 804,
+      "healthAtCap": 520,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "同族の誓い",
+        "species",
+        14,
+        "神"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "零拍のミルド",
+      "form": null,
+      "element": 5,
+      "species": "魔",
+      "levelCap": 50,
+      "attackAtCap": 668,
+      "healthAtCap": 275,
+      "initial": 3,
+      "recast": 3,
+      "leader": [
+        "属性の号令",
+        "element",
+        10,
+        5
+      ]
+    },
+    {
+      "id": 57,
+      "name": "無響精霊シェル",
+      "form": null,
+      "element": 5,
+      "species": "精霊",
+      "levelCap": 50,
+      "attackAtCap": 738,
+      "healthAtCap": 425,
+      "initial": 3,
+      "recast": 4,
+      "leader": [
+        "同族の誓い",
+        "species",
+        13,
+        "精霊"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "星喰いの守獣イオル",
+      "form": null,
+      "element": 5,
+      "species": "獣",
+      "levelCap": 50,
+      "attackAtCap": 782,
+      "healthAtCap": 570,
+      "initial": 3,
+      "recast": 6,
+      "leader": [
+        "同族の誓い",
+        "species",
+        14,
+        "獣"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "境界神ラミエ",
+      "form": null,
+      "element": 5,
+      "species": "神",
+      "levelCap": 50,
+      "attackAtCap": 801,
+      "healthAtCap": 515,
+      "initial": 3,
+      "recast": 5,
+      "leader": [
+        "属性の号令",
+        "element",
+        16,
+        5
+      ]
+    }
+  ],
+  "affinityMatrix": [
+    [
+      1,
+      0.75,
+      1.5,
+      1,
+      1,
+      1
+    ],
+    [
+      1.5,
+      1,
+      0.75,
+      1,
+      1,
+      1
+    ],
+    [
+      0.75,
+      1.5,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1.5,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "rows": [
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "normal",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3378,
+      "damageTaken": 137412,
+      "healing": 67346,
+      "attackMarkers": 4016,
+      "healMarkers": 985,
+      "skills": 2643
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "normal",
+      "stage": 20,
+      "trials": 1667,
+      "wins": 244,
+      "defeats": 1423,
+      "turnCaps": 0,
+      "turns": 15421,
+      "damageTaken": 3895970,
+      "healing": 2141452,
+      "attackMarkers": 17812,
+      "healMarkers": 4523,
+      "skills": 10663
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "normal",
+      "stage": 150,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1617,
+      "turnCaps": 50,
+      "turns": 35095,
+      "damageTaken": 6169625,
+      "healing": 4262853,
+      "attackMarkers": 37485,
+      "healMarkers": 8770,
+      "skills": 25750
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "event",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 7011,
+      "damageTaken": 435120,
+      "healing": 328945,
+      "attackMarkers": 8610,
+      "healMarkers": 2061,
+      "skills": 6631
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "event",
+      "stage": 60,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1482,
+      "turnCaps": 185,
+      "turns": 38447,
+      "damageTaken": 6310185,
+      "healing": 4359098,
+      "attackMarkers": 42076,
+      "healMarkers": 9666,
+      "skills": 27919
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "gather",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3570,
+      "damageTaken": 9350,
+      "healing": 4940,
+      "attackMarkers": 4274,
+      "healMarkers": 1059,
+      "skills": 3020
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "gather",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 448,
+      "turnCaps": 1219,
+      "turns": 47771,
+      "damageTaken": 6388490,
+      "healing": 5278850,
+      "attackMarkers": 52394,
+      "healMarkers": 12587,
+      "skills": 34818
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 5397,
+      "damageTaken": 54180,
+      "healing": 30770,
+      "attackMarkers": 7785,
+      "healMarkers": 1515,
+      "skills": 5314
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 2,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 15180,
+      "damageTaken": 573443,
+      "healing": 462927,
+      "attackMarkers": 16859,
+      "healMarkers": 3599,
+      "skills": 12435
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1655,
+      "defeats": 0,
+      "turnCaps": 12,
+      "turns": 32891,
+      "damageTaken": 2265638,
+      "healing": 1996725,
+      "attackMarkers": 32406,
+      "healMarkers": 7461,
+      "skills": 25508
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 4,
+      "trials": 1667,
+      "wins": 1,
+      "defeats": 928,
+      "turnCaps": 738,
+      "turns": 43556,
+      "damageTaken": 5805587,
+      "healing": 4371770,
+      "attackMarkers": 50898,
+      "healMarkers": 12004,
+      "skills": 31613
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 5,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 905,
+      "turnCaps": 762,
+      "turns": 47937,
+      "damageTaken": 4826730,
+      "healing": 3204271,
+      "attackMarkers": 49128,
+      "healMarkers": 11845,
+      "skills": 35104
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 6,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1276,
+      "turnCaps": 391,
+      "turns": 28563,
+      "damageTaken": 4629546,
+      "healing": 3091430,
+      "attackMarkers": 28500,
+      "healMarkers": 6677,
+      "skills": 20563
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 7,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 4583,
+      "damageTaken": 19290,
+      "healing": 9435,
+      "attackMarkers": 7129,
+      "healMarkers": 1340,
+      "skills": 5483
+    },
+    {
+      "team": "starter",
+      "party": [
+        0,
+        4,
+        8,
+        12,
+        null
+      ],
+      "level": 1,
+      "mode": "raid",
+      "stage": 72,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1099,
+      "turnCaps": 568,
+      "turns": 39628,
+      "damageTaken": 6623448,
+      "healing": 5023689,
+      "attackMarkers": 45306,
+      "healMarkers": 10492,
+      "skills": 28737
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "normal",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 1740,
+      "damageTaken": 4092,
+      "healing": 4092,
+      "attackMarkers": 3932,
+      "healMarkers": 354,
+      "skills": 124
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "normal",
+      "stage": 20,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3485,
+      "damageTaken": 691288,
+      "healing": 312479,
+      "attackMarkers": 6752,
+      "healMarkers": 1088,
+      "skills": 5388
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "normal",
+      "stage": 150,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 15680,
+      "damageTaken": 3880295,
+      "healing": 1390056,
+      "attackMarkers": 33568,
+      "healMarkers": 5323,
+      "skills": 15256
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "event",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 1935,
+      "damageTaken": 18130,
+      "healing": 18130,
+      "attackMarkers": 4144,
+      "healMarkers": 438,
+      "skills": 410
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "event",
+      "stage": 60,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 10781,
+      "damageTaken": 1307956,
+      "healing": 426398,
+      "attackMarkers": 21109,
+      "healMarkers": 3465,
+      "skills": 10129
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "gather",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 1752,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 3908,
+      "healMarkers": 324,
+      "skills": 144
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "gather",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 13126,
+      "damageTaken": 1302775,
+      "healing": 587416,
+      "attackMarkers": 26563,
+      "healMarkers": 3926,
+      "skills": 12376
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 7591,
+      "healMarkers": 630,
+      "skills": 894
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 2,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3408,
+      "damageTaken": 281,
+      "healing": 0,
+      "attackMarkers": 7753,
+      "healMarkers": 666,
+      "skills": 8335
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 5202,
+      "damageTaken": 10325,
+      "healing": 3642,
+      "attackMarkers": 12596,
+      "healMarkers": 788,
+      "skills": 8349
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 4,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 11911,
+      "damageTaken": 1424971,
+      "healing": 518791,
+      "attackMarkers": 23453,
+      "healMarkers": 3735,
+      "skills": 10709
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 5,
+      "trials": 1667,
+      "wins": 1666,
+      "defeats": 1,
+      "turnCaps": 0,
+      "turns": 26047,
+      "damageTaken": 4375344,
+      "healing": 2179887,
+      "attackMarkers": 54261,
+      "healMarkers": 8109,
+      "skills": 23644
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 6,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1666,
+      "turnCaps": 1,
+      "turns": 30628,
+      "damageTaken": 8924141,
+      "healing": 2511915,
+      "attackMarkers": 63647,
+      "healMarkers": 10360,
+      "skills": 27413
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 7,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 7587,
+      "healMarkers": 592,
+      "skills": 953
+    },
+    {
+      "team": "mixed",
+      "party": [
+        15,
+        7,
+        29,
+        11,
+        28
+      ],
+      "level": 30,
+      "mode": "raid",
+      "stage": 72,
+      "trials": 1667,
+      "wins": 1411,
+      "defeats": 19,
+      "turnCaps": 237,
+      "turns": 44539,
+      "damageTaken": 6525103,
+      "healing": 4319065,
+      "attackMarkers": 88935,
+      "healMarkers": 14221,
+      "skills": 39786
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2944,
+      "damageTaken": 100883,
+      "healing": 100883,
+      "attackMarkers": 1955,
+      "healMarkers": 368,
+      "skills": 3831
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 20,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 12473,
+      "damageTaken": 1003529,
+      "healing": 729260,
+      "attackMarkers": 4575,
+      "healMarkers": 1745,
+      "skills": 11415
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 150,
+      "trials": 1667,
+      "wins": 465,
+      "defeats": 57,
+      "turnCaps": 1145,
+      "turns": 45685,
+      "damageTaken": 5450747,
+      "healing": 4205474,
+      "attackMarkers": 15070,
+      "healMarkers": 4993,
+      "skills": 37119
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "event",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2971,
+      "damageTaken": 144744,
+      "healing": 144744,
+      "attackMarkers": 1815,
+      "healMarkers": 377,
+      "skills": 3912
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "event",
+      "stage": 60,
+      "trials": 1667,
+      "wins": 1363,
+      "defeats": 0,
+      "turnCaps": 304,
+      "turns": 31984,
+      "damageTaken": 2090079,
+      "healing": 1772892,
+      "attackMarkers": 10225,
+      "healMarkers": 3202,
+      "skills": 27326
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "gather",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2971,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 1825,
+      "healMarkers": 362,
+      "skills": 3912
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "gather",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 867,
+      "defeats": 0,
+      "turnCaps": 800,
+      "turns": 41188,
+      "damageTaken": 2440203,
+      "healing": 2113118,
+      "attackMarkers": 14140,
+      "healMarkers": 4420,
+      "skills": 34147
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 8395,
+      "damageTaken": 26973,
+      "healing": 26973,
+      "attackMarkers": 4880,
+      "healMarkers": 917,
+      "skills": 8093
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 2,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 13833,
+      "damageTaken": 93422,
+      "healing": 40496,
+      "attackMarkers": 7315,
+      "healMarkers": 1442,
+      "skills": 12347
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 18932,
+      "damageTaken": 261358,
+      "healing": 149664,
+      "attackMarkers": 8525,
+      "healMarkers": 1763,
+      "skills": 17277
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 4,
+      "trials": 1667,
+      "wins": 1531,
+      "defeats": 0,
+      "turnCaps": 136,
+      "turns": 29994,
+      "damageTaken": 1354643,
+      "healing": 1261140,
+      "attackMarkers": 13575,
+      "healMarkers": 3431,
+      "skills": 25353
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 5,
+      "trials": 1667,
+      "wins": 363,
+      "defeats": 0,
+      "turnCaps": 1304,
+      "turns": 47243,
+      "damageTaken": 4113782,
+      "healing": 3032513,
+      "attackMarkers": 17345,
+      "healMarkers": 4797,
+      "skills": 38226
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 6,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 161,
+      "turnCaps": 1506,
+      "turns": 49026,
+      "damageTaken": 3172606,
+      "healing": 2040934,
+      "attackMarkers": 15145,
+      "healMarkers": 4872,
+      "skills": 39238
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 7,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 8332,
+      "damageTaken": 35460,
+      "healing": 35460,
+      "attackMarkers": 4905,
+      "healMarkers": 993,
+      "skills": 8088
+    },
+    {
+      "team": "water",
+      "party": [
+        7,
+        25,
+        6,
+        5,
+        31
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 72,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 3,
+      "turnCaps": 1664,
+      "turns": 49991,
+      "damageTaken": 3108395,
+      "healing": 2654608,
+      "attackMarkers": 16240,
+      "healMarkers": 5229,
+      "skills": 39994
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2905,
+      "damageTaken": 163416,
+      "healing": 0,
+      "attackMarkers": 2145,
+      "healMarkers": 370,
+      "skills": 1238
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 20,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2934,
+      "damageTaken": 757666,
+      "healing": 599291,
+      "attackMarkers": 2015,
+      "healMarkers": 359,
+      "skills": 3801
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "normal",
+      "stage": 150,
+      "trials": 1667,
+      "wins": 602,
+      "defeats": 1065,
+      "turnCaps": 0,
+      "turns": 13253,
+      "damageTaken": 4148023,
+      "healing": 862802,
+      "attackMarkers": 10340,
+      "healMarkers": 2112,
+      "skills": 13096
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "event",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2924,
+      "damageTaken": 232545,
+      "healing": 0,
+      "attackMarkers": 2050,
+      "healMarkers": 371,
+      "skills": 1257
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "event",
+      "stage": 60,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 9307,
+      "damageTaken": 1320849,
+      "healing": 455780,
+      "attackMarkers": 6620,
+      "healMarkers": 1290,
+      "skills": 10505
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "gather",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 2932,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 2020,
+      "healMarkers": 352,
+      "skills": 1265
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "gather",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 12830,
+      "damageTaken": 1636392,
+      "healing": 857315,
+      "attackMarkers": 9425,
+      "healMarkers": 1779,
+      "skills": 14857
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 1,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 2425,
+      "healMarkers": 431,
+      "skills": 2849
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 2,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 2475,
+      "healMarkers": 450,
+      "skills": 4507
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 3,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 2370,
+      "healMarkers": 418,
+      "skills": 7864
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 4,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 9511,
+      "damageTaken": 858680,
+      "healing": 497525,
+      "attackMarkers": 6995,
+      "healMarkers": 1367,
+      "skills": 11191
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 5,
+      "trials": 1667,
+      "wins": 170,
+      "defeats": 1497,
+      "turnCaps": 0,
+      "turns": 16279,
+      "damageTaken": 5126327,
+      "healing": 1120689,
+      "attackMarkers": 10100,
+      "healMarkers": 1979,
+      "skills": 16102
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 6,
+      "trials": 1667,
+      "wins": 0,
+      "defeats": 1667,
+      "turnCaps": 0,
+      "turns": 22547,
+      "damageTaken": 6332359,
+      "healing": 1295477,
+      "attackMarkers": 13110,
+      "healMarkers": 2537,
+      "skills": 20905
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 7,
+      "trials": 1667,
+      "wins": 1667,
+      "defeats": 0,
+      "turnCaps": 0,
+      "turns": 3334,
+      "damageTaken": 0,
+      "healing": 0,
+      "attackMarkers": 2530,
+      "healMarkers": 475,
+      "skills": 2831
+    },
+    {
+      "team": "dark",
+      "party": [
+        19,
+        28,
+        18,
+        17,
+        34
+      ],
+      "level": 50,
+      "mode": "raid",
+      "stage": 72,
+      "trials": 1667,
+      "wins": 7,
+      "defeats": 1660,
+      "turnCaps": 0,
+      "turns": 30080,
+      "damageTaken": 7445547,
+      "healing": 2896713,
+      "attackMarkers": 18230,
+      "healMarkers": 3636,
+      "skills": 29238
+    }
+  ],
+  "base": {
+    "3": 53050,
+    "4": 34815,
+    "5": 12033,
+    "6": 102
+  },
+  "pulls": {
+    "3": 52529,
+    "4": 34499,
+    "5": 11925,
+    "6": 1047
+  },
+  "guarantee": 945,
+  "limits": {
+    "normal": 150,
+    "event": 60,
+    "raid": 72,
+    "gather": 3
+  },
+  "summonPoolSizes": {
+    "3": 12,
+    "4": 15,
+    "5": 14,
+    "6": 14
+  }
+}
