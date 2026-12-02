@@ -155,3 +155,6 @@ Workは既存の承認見本と承認済み背景原画（WORK_TRANSFER.md記載
 
 ## TASK-145-05 — 召喚画面の承認見本との差異修正（2026-12-03）
 担当: Codex。TASK-145-04のREADME.md、comparison.jpg、summon-390x844.pngとapproved/の承認見本を直接確認。報告済み差異（タイトル・人物上辺、背景切り取り、属性ラベル色、排出一覧ボタン枠）を独立0.1.145-testの召喚入口CSSで修正し、承認見本に近づける。操作性・安全領域・実データを犠牲にしない。変更前後の座標・色・差異と残存理由を記録。320/390/768pxのChromium/Linux WebKitで44px操作、見切れ、単発・10連・開封・続けて引く・保存分離・ホームと戦闘の非回帰を再確認。390×844の承認見本・修正前・修正後の比較を art-direction/reviews/task-145-05/ に保存しWORK_REPORT.md追記、push後照合。原画変更・再生成・正式ゲーム・実セーブ変更・公開・mainマージ禁止。TASK-139公開停止維持。統括の画像実視認・独立再試験は未実施。修正後AGレビュー待ち。Work待機。
+
+## TASK-145-06 — 召喚画面最終レビュー素材の取得（2026-12-03）
+担当: Work。art-direction/reviews/task-145-05/ の comparison.jpg、summon-390x844.png、metrics.json、README.md と task-145/approved/ の承認見本をGitHubから直接取得し、取得元コミット・各SHA-256を記録してChatGPT Libraryに共有可能なZIPとして保存。WORK_REPORT.mdに所在と照合結果を追記しpush後確認。画像加工・再生成・実装・公開・mainマージ禁止。統括は実画像を比較しAGに最終レビューを提示する。Codex待機。実機・発熱・統括独立再試験は未検証。TASK-139公開停止維持。
