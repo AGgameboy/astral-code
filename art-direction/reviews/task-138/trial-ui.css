@@ -1,0 +1,30 @@
+.home-progress .player-picker,
+.trial-missions-screen select {
+  appearance: none;
+  color: #f4ecda;
+  background: #242136;
+  border: 1px solid #77708b;
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+.trial-missions-screen select:disabled {
+  color: #ded1e3;
+  opacity: .85;
+}
+.trial-missions-screen label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin-block: 8px;
+}
+.trial-missions-screen button,
+.trial-missions-screen select,
+.home-identity button {
+  min-height: 44px;
+  max-width: 100%;
+}
+.trial-quest-status {
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}

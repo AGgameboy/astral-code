@@ -1,0 +1,76 @@
+{
+  "targetSeconds": 1200,
+  "operations": 297,
+  "samples": [
+    {
+      "label": "start",
+      "elapsed": 0.026,
+      "cycles": 0,
+      "dom": {
+        "documents": 1,
+        "nodes": 281,
+        "jsEventListeners": 58
+      },
+      "metrics": {
+        "JSHeapUsedSize": 920632,
+        "LayoutCount": 0,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 0,
+        "TaskDuration": 0.016889
+      },
+      "residue": {
+        "transitionTimers": 0,
+        "clock": false,
+        "canvas": 0,
+        "ghosts": 0
+      }
+    },
+    {
+      "label": "middle",
+      "elapsed": 600.678,
+      "cycles": 149,
+      "dom": {
+        "documents": 1,
+        "nodes": 1139,
+        "jsEventListeners": 97
+      },
+      "metrics": {
+        "JSHeapUsedSize": 1385076,
+        "LayoutCount": 2213,
+        "LayoutDuration": 2.670915,
+        "RecalcStyleDuration": 1.504115,
+        "TaskDuration": 15.535641
+      },
+      "residue": {
+        "transitionTimers": 0,
+        "clock": false,
+        "canvas": 0,
+        "ghosts": 0
+      }
+    },
+    {
+      "label": "end",
+      "elapsed": 1202.372,
+      "cycles": 297,
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "metrics": {
+        "JSHeapUsedSize": 1456612,
+        "LayoutCount": 4457,
+        "LayoutDuration": 4.792498,
+        "RecalcStyleDuration": 2.755798,
+        "TaskDuration": 27.919422
+      },
+      "residue": {
+        "transitionTimers": 0,
+        "clock": false,
+        "canvas": 0,
+        "ghosts": 0
+      }
+    }
+  ],
+  "fps": null
+}

@@ -1,0 +1,9 @@
+{
+  "archiveOfflineBoot": true,
+  "syntheticUpdateOfflineBoot": true,
+  "versionAfter": "0.1.139-test fixture",
+  "oldTrialCacheRemoved": true,
+  "neighborCachesPreserved": true,
+  "saveAndNeighborKeyPreserved": true,
+  "missingRelativeRequests": []
+}
