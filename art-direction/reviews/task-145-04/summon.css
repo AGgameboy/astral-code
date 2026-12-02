@@ -1,0 +1,73 @@
+#app:has(>.gacha-screen) {
+  background: #0b1324;
+}
+#app:has(>.gacha-screen)>header {
+  min-height: 62px;
+  padding: 8px 4px;
+  background: #0b1324;
+  border: 0;
+}
+#app:has(>.gacha-screen)>header :is(button,.wallet span) {
+  background: #0b1324;
+  border: 1px solid #c9ab72;
+}
+#app > .gacha-screen {
+  background: #0b1324;
+  gap: 8px;
+}
+.gacha-screen .summon-altar {
+  flex: 1 0 300px;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  padding: 10px 9px 0;
+  margin-inline: -8px;
+  background: url(summon-background-original.png) center 57% / cover no-repeat;
+}
+.gacha-screen .summon-altar h2,
+.gacha-screen .summon-banner > div {
+  margin: 0;
+  padding: 8px;
+  color: #fff2d7;
+  text-align: center;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+  background: #0b1529;
+}
+.gacha-screen .summon-altar h2 {
+  font: 700 24px/1.5 var(--title-font);
+}
+.gacha-screen .summon-altar .summon-banner {
+  min-height: 0;
+  height: auto;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding-top: clamp(8px,3.3dvh,28px);
+}
+.gacha-screen .summon-altar .summon-art {
+  width: auto;
+  max-width: 92%;
+  height: min(43dvh, 430px);
+  max-height: none;
+  object-fit: contain;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+}
+.gacha-screen .summon-banner > div { min-width: min(240px,90%); }
+.gacha-screen .summon-banner .element-chip .sigil { display: none; }
+.gacha-screen .summon-banner .element-label { margin-top: 0; }
+.gacha-screen .summon-rates p { font-size: 12px; line-height: 1.4; }
+.gacha-screen .summon-rates button { flex: none; }
+.gacha-screen .summon-actions button {
+  min-height: clamp(44px,8dvh,66px);
+  background: #152940;
+  color: #fff2d7;
+  border: 1px solid #d3b77b;
+}
+@media (max-height: 650px) {
+  .gacha-screen .summon-altar .summon-art { height: 33dvh; }
+}
