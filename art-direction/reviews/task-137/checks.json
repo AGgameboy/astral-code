@@ -1,0 +1,25 @@
+{
+  "320": "home, missions, growth, quest, battle",
+  "390": "home, missions, growth, quest, battle",
+  "duplicate_claims_and_failed_write": true,
+  "developer_slot_isolated": true,
+  "isolation": true,
+  "768": "home, missions, growth, quest, battle",
+  "default": {
+    "refill_energy": 8,
+    "boss": [
+      71300,
+      2,
+      2
+    ]
+  },
+  "candidate": {
+    "refill_energy": 26,
+    "boss": [
+      49910,
+      3,
+      3
+    ]
+  },
+  "malformed_fixture_preserved": true
+}

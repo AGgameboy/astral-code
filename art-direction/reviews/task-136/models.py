@@ -78,11 +78,11 @@ def upgrade(level, supported):
     return (140,(ore+1)//2,dust//2) if supported else (200,ore,dust)
 
 
-def simulate_growth():
+def simulate_growth(integrated=False):
     output=[]
     # Party of 5 owned and ready to train from day one, one unit each of elements 0–4.
     for label,(attempts,winrate) in activities.items():
-        for policy in ('baseline','starter_only','all_permanent'):
+        for policy in (('starter_only',) if integrated else ('baseline','starter_only','all_permanent')):
             levels=[1]*5
             ore=[0]*6
             gems,gold,dust=3000,1500,0
@@ -90,16 +90,36 @@ def simulate_growth():
             stage=event=1
             wins=carry=0
             first_day=full_day=None
+            rank,xp,spent=1,0,0
+            cumulative=set()
             for day in range(1,181):
+                daily_wins=0
+                energy=25+(rank-1)//4
                 for run in range(attempts):
+                    if integrated and attempts==10 and run==5:
+                        energy=25+(rank-1)//4  # 12h apart, natural recovery reaches cap.
                     mode=('normal','normal','normal','gather','event')[((day-1)*attempts+run)%5]
                     if stage<5:
                         mode='normal'
+                    price=4 if mode=='normal' else 5
+                    if integrated and energy<price:
+                        continue
+                    if integrated:
+                        energy-=price
+                        spent+=price
                     carry+=winrate
                     if carry<100:
                         continue
                     carry-=100
                     wins+=1
+                    daily_wins+=1
+                    if integrated and rank<50:
+                        xp+=25 if mode=='event' else 20
+                        while rank<50 and xp>=100+20*(rank-1):
+                            xp-=100+20*(rank-1)
+                            rank+=1
+                        if rank==50:
+                            xp=0
                     # Collect for the first unfinished unit; once complete, rotate all elements.
                     focus=next((i for i,lvl in enumerate(levels) if lvl<50), wins%6)
                     if mode=='gather':
@@ -116,13 +136,28 @@ def simulate_growth():
                         dust+=reward.get('dust',0)
                         gems+=reward['gem']
                         if mode=='normal':
-                            if policy in ('starter_only','all_permanent') and frontier<=18:
+                            if policy in ('starter_only','all_permanent') and frontier<=18 and (not integrated or levels[0]<50):
                                 ore[0]+=5
-                            if policy=='starter_only' and frontier in (5,10,15):
+                            if policy=='starter_only' and frontier in (5,10,15) and (not integrated or levels[0]<50):
                                 dust+=3
                             stage=min(151,stage+1)
                         else:
                             event=min(61,event+1)
+                if integrated:
+                    for threshold in (10,30,75):
+                        if wins>=threshold and threshold not in cumulative:
+                            gold+=500
+                            cumulative.add(threshold)
+                    target=next((i for i, lvl in enumerate(levels) if lvl<50),0)
+                    for threshold in (20,40):
+                        key=-threshold
+                        if stage>threshold and key not in cumulative:
+                            ore[target]+=2
+                            dust+=1
+                            cumulative.add(key)
+                    if levels[0]==50 and stage>=5 and daily_wins>=2 and day%5:
+                        ore[target]+=1
+                        dust+=1
                 for i in range(5):
                     while levels[i]<50:
                         cost_g,cost_o,cost_d=upgrade(levels[i]+1,policy=='all_permanent' or
@@ -147,6 +182,10 @@ def simulate_growth():
                                        levels=':'.join(map(str,levels)),first_day=first_day,full_day=full_day,
                                        gold=gold,ore=':'.join(map(str,ore)),dust=dust,gems=gems,
                                        paid_gold=paid_gold,paid_ore=paid_ore,paid_dust=paid_dust))
+                    if integrated:
+                        output[-1].update(rank=rank,xp=xp,stamina_spent=spent)
+    if integrated:
+        return output
     save('growth',output)
 
 
