@@ -1,0 +1,36 @@
+.home-actions .temple-button,
+.summon-actions button,
+:is(.home-player-name,.home-metrics,.home-settings,.choice-list button,.choice-trigger,.shop-altar,.shop-future,.result-reward-area),
+:is(.stage-screen,.gacha-screen,.shop-screen,.exchange-screen,.party-screen,.growth-screen,.units-screen,.trial-missions-screen) > h2 {
+  border: 11px solid transparent;
+  border-image: url(frame.svg) 22 fill stretch;
+  background-color: #101b2d;
+  background-clip: padding-box;
+  color: #f3e6c9;
+}
+.home-actions button, .home-settings, .choice-list button, .choice-trigger { padding: 3px 5px; }
+#app .home-settings { padding: 0; clip-path: none; }
+.home-settings svg { width: 22px; height: 22px; }
+.home-actions svg { width: 32px; height: 32px; }
+.home-menu svg { width: 27px; height: 27px; }
+.home-metrics { padding: 0; }
+:is(.stage-screen,.gacha-screen,.shop-screen,.exchange-screen,.party-screen,.growth-screen,.units-screen,.trial-missions-screen) > h2 {
+  padding: 2px 5px;
+  font: 700 clamp(22px,6vw,26px)/1.25 "Hiragino Mincho ProN","Yu Mincho",serif;
+}
+.choice-list { display: grid; grid-auto-rows: max-content; gap: 6px; }
+.choice-list button, .choice-trigger, .stage-screen button, .exchange-screen button { min-height: 44px; }
+.choice-list button { text-align: start; }
+.choice-list button[aria-pressed="true"] { outline: 2px solid #83c5db; outline-offset: -3px; }
+.choice-list button small { display: block; font-size: 13px; }
+.choice-list svg { vertical-align: middle; width: 26px; height: 26px; }
+#choice-dialog { width: min(90%,430px); max-height: 85dvh; background: #101b2d; color: #f3e6c9; border: 3px double #b99b62; }
+#choice-list { max-height: 58dvh; overflow: auto; margin: 8px 0; }
+#choice-dialog > button { min-height: 44px; }
+.stage-screen .quest-tabs { display: flex; flex-wrap: wrap; }
+.stage-screen .quest-tabs button { flex: 1; }
+.stage-screen .quest-list .quest { min-height: 72px; }
+.final-result { grid-template-rows: 46px 34px 65px clamp(40px,9dvh,78px) 112px; }
+.result-reward-area { padding: 0; }
+.unit-tile .tile-stats { font-size: 12px; }
+@media(max-width:340px) { .unit-tile .tile-stats { font-size: 11px; } }
