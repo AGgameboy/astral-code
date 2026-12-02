@@ -1,0 +1,93 @@
+#app:has(> .home-screen) > header {
+  grid-template-columns: minmax(0,1fr) 44px;
+  padding: 8px 12px 6px;
+  background: #0c1324;
+  gap: 7px;
+}
+.home-player-name {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 3px double #b69a65;
+  background: linear-gradient(145deg,#304761,#111c2d);
+  color: #f3dfac;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+#app .home-settings { grid-row: 1; min-width: 44px; min-height: 44px; }
+.home-metrics {
+  grid-row: 2;
+  border: 3px double #b69a65;
+  border-radius: 0;
+  background: linear-gradient(145deg,#304761,#111c2d);
+}
+.home-metrics strong, .home-assets { font-size: clamp(14px,4.6vw,20px); }
+.home-assets { overflow-wrap: anywhere; }
+.home-metrics progress { margin-block: 4px; }
+.home-scene { grid-template-rows: minmax(130px,1fr) auto auto auto; }
+.home-identity { padding-block: 4px; }
+.home-stage .home-arrow { min-width: 44px; min-height: 44px; }
+.home-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1fr;
+  gap: 7px;
+  padding: 5px 10px 9px;
+}
+.home-actions .temple-button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-height: 80px;
+  padding: 4px 1px;
+  color: #f3dfac;
+  background: radial-gradient(ellipse at 50% 15%,#73bcd440,transparent 65%),linear-gradient(#304761,#111c2d);
+  border: 3px double #b69a65;
+  border-radius: 10px 2px;
+  font: 700 clamp(13px,4vw,17px)/1.25 var(--title-font);
+}
+.home-actions .temple-button:nth-child(2) { border-radius: 16px 16px 4px 4px; }
+.home-actions svg { width: 26px; height: 26px; }
+.home-actions small { font: 600 12px/1.2 system-ui; }
+.home-menu svg { width: 23px; height: 23px; }
+.home-menu button strong { font-size: 12px; }
+#profile-editor { padding: 8px; border: 1px solid #b69a65; }
+#profile-editor input, #profile-editor button, #test-player-picker { min-height: 44px; max-width: 100%; }
+#profile-name-status:empty { display: none; }
+
+:is(.stage-screen,.party-screen,.growth-screen,.units-screen,.shop-screen,.gacha-screen) > h2 {
+  font: 700 clamp(22px,6vw,26px)/1.23 var(--title-font);
+  color: #f3dfac;
+  border: 3px double #b69a65;
+  background: linear-gradient(105deg,#344d68,#162339 66%,#192a42);
+}
+:is(.stage-screen,.party-screen,.growth-screen,.units-screen,.shop-screen,.gacha-screen) {
+  background: radial-gradient(ellipse at 50% 34%,#233951,#0c1324 75%);
+}
+.party-synergy-details summary { min-height: 44px; align-content: center; color: #f3dfac; }
+.gacha-screen .summon-banner {
+  border: 3px double #b69a65;
+  background:
+    repeating-radial-gradient(circle at 50% 48%,transparent 0 32px,#b69a6540 33px 34px),
+    radial-gradient(ellipse,#405475,#0c1324 75%);
+}
+.gacha-screen .summon-art { max-height: 42dvh; object-fit: contain; }
+.gacha-screen button, .shop-screen button, .back-home { min-height: 44px; }
+.summon-progress progress { display: block; width: 100%; margin-top: 5px; accent-color: #73bcd4; }
+.summon-actions button {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(#304761,#111c2d);
+  border: 3px double #b69a65;
+}
+.shop-altar, .shop-future {
+  padding: 12px;
+  border: 3px double #b69a65;
+  border-radius: 15px 3px;
+  background: radial-gradient(ellipse at 90% 10%,#42627e,#192a42 60%,#111c2d);
+}
+.shop-emblem { float: right; color: #f3dfac; }
+.shop-emblem svg { width: 32px; height: 32px; }
+.final-result { grid-template-rows: 46px 34px 65px clamp(40px,9dvh,78px) minmax(0,min(180px,30dvh)); align-content: safe center; }
