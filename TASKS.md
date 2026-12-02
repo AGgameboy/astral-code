@@ -158,3 +158,6 @@ Workは既存の承認見本と承認済み背景原画（WORK_TRANSFER.md記載
 
 ## TASK-145-06 — 召喚画面最終レビュー素材の取得（2026-12-03）
 担当: Work。art-direction/reviews/task-145-05/ の comparison.jpg、summon-390x844.png、metrics.json、README.md と task-145/approved/ の承認見本をGitHubから直接取得し、取得元コミット・各SHA-256を記録してChatGPT Libraryに共有可能なZIPとして保存。WORK_REPORT.mdに所在と照合結果を追記しpush後確認。画像加工・再生成・実装・公開・mainマージ禁止。統括は実画像を比較しAGに最終レビューを提示する。Codex待機。実機・発熱・統括独立再試験は未検証。TASK-139公開停止維持。
+
+## TASK-145-07 — 召喚入口の最終承認待ち（2026-12-03）
+統括がTASK-145-06のLibrary ZIPを取得し、ZIP本体SHA-256と内部5件を実計算して報告・同梱一覧と一致、承認見本ハッシュも一致。comparison.jpgを実視認し、人物・背景・タイトル配置と配色・ボタン配置を目視合格と判断。書体・背景切り取りの軽微な差は残る。GitHubからの各画像の独立直接取得照合、統括の操作再試験、実機・発熱は未実施。AGの最終画面承認までCodex・Work待機。承認後に次工程を別TASKで指示する。正式ゲーム変更・公開・mainマージ禁止、TASK-139公開停止維持。
