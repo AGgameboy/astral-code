@@ -12,8 +12,8 @@ const box = vm.createContext({
   window: { addEventListener: noop }, location: { search: '' }, URLSearchParams,
   localStorage: { getItem: () => null }, performance: { now: () => 1000 },
   gameAudio: { setTrack: noop, effect: noop }, battleEffects: { stop: noop },
-  clearInterval: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
-  trials: n, raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
+  clearInterval: noop, clearTimeout: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
+  trials: n, raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
   raidFocus: process.argv.includes('--raid-focus'), assert, console,
 });
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -71,27 +71,46 @@ const data = vm.runInContext(`
   B.slots[0]=[0,0,0,0,0];assert.equal(canPlace(0,1),false);
   B.end=1000;assert.equal(canPlace(1,1),false);
   const affinityMatrix=units.slice(0,6).map((_,a)=>units.slice(0,6).map((_,e)=>affinity(a,e)));
-  const teams=raidSweep ? [['mixed',[15,7,29,11,28],30]] : [
+  const teams=raidFactors ? [['mixed',[15,7,29,11,28],30],['water',[7,25,6,5,31],50],
+    ['dark',[19,28,18,17,34],50]] : raidSweep ? [['mixed',[15,7,29,11,28],30]] : [
     ['starter',[0,4,8,12,null],1],['mixed',[15,7,29,11,28],30],
     ['water',[7,25,6,5,31],50],['dark',[19,28,18,17,34],50],
   ];
-  const scenarios=raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
+  const variations=['baseline','final-element','final-hp','final-hit-burst','final-tempo-phase',
+    'vanguard','no-seal-veil','three-moves','healing-priority'];
+  const raidDefinitions=raidFactors ? [raidQuests.length,raidLimit].map(n=>raidWaves(n)) : undefined;
+  const scenarios=raidFactors ? [raidQuests.length,raidLimit].flatMap(n=>variations.map(v=>['raid',n,v])) : raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
     ['event',1],['event',eventLimit],['gather',1],['gather',3],
     ...Array.from({length:raidQuests.length},(_,i)=>['raid',i+1]),
     ['raid',raidQuests.length+1],['raid',raidLimit]];
   const rows=[];
-  for(const [team,party,level] of teams) for(const [mode,stage] of scenarios){
+  for(const [team,party,level] of teams) for(const [mode,stage,variation] of scenarios){
     if(raidSweep) state=0x130a4201;
     const row={team,party,level,mode,stage,trials,wins:0,defeats:0,turnCaps:0,
       turns:0,damageTaken:0,healing:0,attackMarkers:0,healMarkers:0,skills:0};
-    if(raidSweep) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
+    if(raidFactors) row.variation=variation;
+    if(raidSweep||raidFactors) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
     for(let j=0;j<trials;j++){
-      if(raidSweep) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
+      if(raidSweep||raidFactors) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
       init(party,level);start(stage,mode);
       assert(B && B.mode===mode && B.n===stage);
+      if(raidFactors && variation!=='baseline'){
+        const donor=raidDefinitions[stage===raidLimit?0:1], final={...B.waves.at(-1)};
+        const source=donor.at(-1);
+        const keys={
+          'final-element':['element'],'final-hp':['hp'],'final-hit-burst':['hit','burst'],
+          'final-tempo-phase':['interval','cycle','phase'],
+        }[variation] ?? [];
+        for(const key of keys) final[key]=source[key];
+        B.waves=[...(variation==='vanguard'?donor:B.waves).slice(0,-1),final];
+        // Keep initial hand identical to baseline, except where the first wave mechanics legitimately differ.
+        state=(0x130a4201+Math.imul(j,0x9e3779b1))>>>0;
+        loadWave();
+      }
       let turns=0;
       result=null;pendingWave=false;
       while(!result && turns<30){
+        if(variation==='no-seal-veil'){B.sealAt=0;B.barrierAt=0;}
         if(B.turn>=3){
           for(const id of activeParty()){
             if(!skillRemaining(units[id])){
@@ -104,7 +123,7 @@ const data = vm.runInContext(`
         if(pendingWave){pendingWave=false;B.wave++;loadWave();continue;}
         if(result)break;
         // Greedy placements: protect low HP, then match attack panels; rerolls are real.
-        for(let move=0;move<5;move++){
+        for(let move=0;move<(variation==='three-moves'?3:5);move++){
           let best;
           for(let e=0;e<7;e++){
             const indices=B.hand.flatMap((v,i)=>v===e?[i]:[]);
@@ -114,7 +133,7 @@ const data = vm.runInContext(`
               if(!canPlace(slot,indices.length)||B.slots[slot].some(v=>v!==e))continue;
               const count=B.slots[slot].length+indices.length;
               const score=(count>=2?3:0)+(count>=4?3:0)+indices.length+allies+
-                (e===6?(B.hp<.65*B.max?5:-3):affinity(e,B.quest.element));
+                (e===6?(B.hp<(variation==='healing-priority'?.9:.65)*B.max?5:-3):affinity(e,B.quest.element));
               if(!best||score>best.score) best={slot,indices,score};
             }
           }
@@ -136,12 +155,12 @@ const data = vm.runInContext(`
         assert.equal(effect.attacks.map(a=>a.element+':'+a.strong+':'+a.field).join('|'),expected.join('|'));
         row.attackMarkers+=expected.length;
         row.damageTaken+=effect.hit??0;
-        if(raidSweep){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
+        if(raidSweep||raidFactors){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
         row.healing+=effect.heal??0;
         if(pendingWave){pendingWave=false;B.wave++;loadWave();}
       }
       row.turns+=turns;
-      if(raidSweep)row.finalHp+=Math.max(0,B.hp);
+      if(raidSweep||raidFactors)row.finalHp+=Math.max(0,B.hp);
       if(result==='win')row.wins++;
       else if(result==='defeat')row.defeats++;
       else row.turnCaps++;
@@ -158,7 +177,7 @@ const data = vm.runInContext(`
     if(rank===6)pity=0;
     pulls[rank]++;
   }
-  return {seed:'0x130a4201',profiles,affinityMatrix,rows,base,pulls,guarantee,
+  return {seed:'0x130a4201',raidDefinitions,profiles,affinityMatrix,rows,base,pulls,guarantee,
     limits:{normal:normalLimit,event:eventLimit,raid:raidLimit,gather:gatherTiers.length},
     summonPoolSizes:Object.fromEntries([...summonPools].map(([rank,pool])=>[rank,pool.length]))};
 })()

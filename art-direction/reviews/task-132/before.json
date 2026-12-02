@@ -1,0 +1,96 @@
+[
+  {
+    "size": 30,
+    "before": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1083,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 0,
+      "metrics": {
+        "LayoutCount": 1,
+        "LayoutDuration": 0.00151,
+        "JSHeapUsedSize": 955964
+      }
+    },
+    "immediate": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 28,
+      "metrics": {
+        "LayoutCount": 91,
+        "LayoutDuration": 0.254279,
+        "JSHeapUsedSize": 1311276
+      }
+    },
+    "settled": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 0,
+      "metrics": {
+        "LayoutCount": 91,
+        "LayoutDuration": 0.254279,
+        "JSHeapUsedSize": 1264260
+      }
+    },
+    "active": {
+      "visualEffects": 30,
+      "pendingResults": 30,
+      "remainingCanvas": 0
+    }
+  },
+  {
+    "size": 100,
+    "before": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 0,
+      "metrics": {
+        "LayoutCount": 91,
+        "LayoutDuration": 0.254279,
+        "JSHeapUsedSize": 1264260
+      }
+    },
+    "immediate": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 28,
+      "metrics": {
+        "LayoutCount": 391,
+        "LayoutDuration": 0.906678,
+        "JSHeapUsedSize": 1400440
+      }
+    },
+    "settled": {
+      "dom": {
+        "documents": 1,
+        "nodes": 1084,
+        "jsEventListeners": 96
+      },
+      "pendingResult": 0,
+      "metrics": {
+        "LayoutCount": 391,
+        "LayoutDuration": 0.906678,
+        "JSHeapUsedSize": 1357088
+      }
+    },
+    "active": {
+      "visualEffects": 100,
+      "pendingResults": 100,
+      "remainingCanvas": 0
+    }
+  }
+]

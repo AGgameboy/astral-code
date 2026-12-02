@@ -11,9 +11,11 @@ const battleEffects = (() => {
   }
   function stop(clearGhosts = true) {
     cancelAnimationFrame(frame);
+    frame = null;
     canvas?.remove();
     if (clearGhosts) document.querySelectorAll('.ghost-returning').forEach(node => node.remove());
     canvas = null;
+    ctx = null;
     shots = [];
     particles = [];
     rings = [];
