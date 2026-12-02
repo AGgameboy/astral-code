@@ -13,7 +13,7 @@ const box = vm.createContext({
   localStorage: { getItem: () => null }, performance: { now: () => 1000 },
   gameAudio: { setTrack: noop, effect: noop }, battleEffects: { stop: noop },
   clearInterval: noop, clearTimeout: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
-  trials: n, valgasTuning: process.argv.includes('--valgas-tuning'), raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
+  trials: n, valgasFollowup: process.argv.includes('--valgas-followup'), valgasTuning: process.argv.includes('--valgas-tuning') || process.argv.includes('--valgas-followup'), raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
   raidFocus: process.argv.includes('--raid-focus'), assert, console,
 });
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -76,16 +76,18 @@ const data = vm.runInContext(`
     ['starter',[0,4,8,12,null],1],['mixed',[15,7,29,11,28],30],
     ['water',[7,25,6,5,31],50],['dark',[19,28,18,17,34],50],
   ];
+  if(valgasFollowup) teams.push(['mixed',[15,7,29,11,28],50],
+    ['water',[7,25,6,5,31],30],['dark',[19,28,18,17,34],30]);
   const variations=['baseline','final-element','final-hp','final-hit-burst','final-tempo-phase',
     'vanguard','no-seal-veil','three-moves','healing-priority'];
   const raidDefinitions=raidFactors ? [raidQuests.length,raidLimit].map(n=>raidWaves(n)) : undefined;
   const tuning=['baseline','hp-85','hp-70','tempo','hp-85-tempo','hp-70-tempo'];
-  const scenarios=valgasTuning ? [[ 'raid',raidQuests.length-1,'baseline'],
+  const scenarios=valgasFollowup ? ['baseline','hp-70-tempo'].map(v=>['raid',raidQuests.length,v]) : valgasTuning ? [[ 'raid',raidQuests.length-1,'baseline'],
     ...tuning.map(v=>['raid',raidQuests.length,v])] : raidFactors ? [raidQuests.length,raidLimit].flatMap(n=>variations.map(v=>['raid',n,v])) : raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
     ['event',1],['event',eventLimit],['gather',1],['gather',3],
     ...Array.from({length:raidQuests.length},(_,i)=>['raid',i+1]),
     ['raid',raidQuests.length+1],['raid',raidLimit]];
-  const rows=[];
+  const rows=[], followup=[];
   for(const [team,party,level] of teams) for(const [mode,stage,variation] of scenarios){
     if(raidSweep) state=0x130a4201;
     const row={team,party,level,mode,stage,trials,wins:0,defeats:0,turnCaps:0,
@@ -116,9 +118,13 @@ const data = vm.runInContext(`
         if(variation.endsWith('tempo')) Object.assign(final,{interval:3,cycle:3});
         B.waves=[...B.waves.slice(0,-1),final];
       }
-      let turns=0;
+      let turns=0, iterations=0;
+      const snapshots=[];
+      const before={damage:row.damageTaken,healing:row.healing,skills:row.skills};
+      const cap=valgasFollowup?120:30;
       result=null;pendingWave=false;
-      while(!result && turns<30){
+      while(!result && turns<cap){
+        assert(++iterations<=cap+B.waves.length,'Unexpected wave loop');
         if(variation==='no-seal-veil'){B.sealAt=0;B.barrierAt=0;}
         if(B.turn>=3){
           for(const id of activeParty()){
@@ -167,7 +173,14 @@ const data = vm.runInContext(`
         if(raidSweep||raidFactors||valgasTuning){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
         row.healing+=effect.heal??0;
         if(pendingWave){pendingWave=false;B.wave++;loadWave();}
+        if(valgasFollowup && (turns===30||turns===60||turns===120)){
+          snapshots.push({turns,outcome:result??'cutoff',wave:B.wave+1,enemyHp:Math.max(0,B.enemy)});
+        }
       }
+      if(valgasFollowup) followup.push({team,level,variation,trial:j,
+        seed:(0x130a4201+Math.imul(j,0x9e3779b1))>>>0, outcome:result??'cutoff',turns,
+        wave:B.wave+1,enemyHp:Math.max(0,B.enemy),damage:row.damageTaken-before.damage,
+        healing:row.healing-before.healing,skills:row.skills-before.skills,snapshots});
       row.turns+=turns;
       if(raidSweep||raidFactors||valgasTuning)row.finalHp+=Math.max(0,B.hp);
       if(result==='win'){row.wins++;if(valgasTuning)row.winTurns+=turns;}
@@ -186,7 +199,7 @@ const data = vm.runInContext(`
     if(rank===6)pity=0;
     pulls[rank]++;
   }
-  return {seed:'0x130a4201',raidDefinitions,profiles,affinityMatrix,rows,base,pulls,guarantee,
+  return {seed:'0x130a4201',raidDefinitions,followup:valgasFollowup?followup:undefined,profiles,affinityMatrix,rows,base,pulls,guarantee,
     limits:{normal:normalLimit,event:eventLimit,raid:raidLimit,gather:gatherTiers.length},
     summonPoolSizes:Object.fromEntries([...summonPools].map(([rank,pool])=>[rank,pool.length]))};
 })()
