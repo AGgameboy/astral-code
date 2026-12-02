@@ -1258,3 +1258,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `fc71657`。承認済み0.1.145-testを再構築し、既存ビルドと296ファイルが一致。固定Gitから承認素材を照合し、独立試遊ZIPとSHA-256一覧、390×844pxの21画面を保全。
 - Chromium／Linux WebKitの320・390・768pxで統合導線と召喚・保存の回帰を確認。Chromiumのlocalhostで同一オリジンのWorker捕捉、別オリジンの保存分離とオフライン再読込を確認。
 - 正式ゲーム、実セーブ、素材、Pages設定は変更なし。公開・mainマージ・画像生成0件。TASK-139公開停止継続。実機・発熱・実配信先・統括独立操作未検証。[成果物・再現手順](art-direction/reviews/task-146/README.md)
+
+## TASK-147 — 実機試遊用の独立HTTPS配信計画・安全性検証
+
+- 配信計画とローカル隔離検証を完了。開始HEAD `91cf97a0d77579be5505bc82b0d610ae1a7c9a4a` からTASK-146のZIPを再取得し、ZIP本体と収録296件すべてのSHA-256が一致。
+- Chromiumの別localhostオリジンで試遊Worker・DB・キャッシュの分離、既存側模擬データ保全、オフライン再読込を確認。同一オリジンの捕捉も再現。TASK-146の全画面回帰は再実行せず。
+- Cloudflare Workers Static Assets + Accessを推奨。無料枠・必要権限・候補比較、承認後の配信・撤退手順、iPhone/iPad各20分の試遊と停止条件を記録。[TASK-147計画](art-direction/reviews/task-147/README.md)
+- 配信先アカウント権限、実HTTPS、実機・発熱、制作統括の独立操作は未検証。配信先作成、公開、Pages設定変更、mainマージ、課金、正式ゲーム・実セーブ変更なし。TASK-139の公開停止を維持し、AGの別承認待ち。Work待機。
