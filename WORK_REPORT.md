@@ -1278,3 +1278,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 固定版からHTML/CSS、共通枠・アイコン、属性アイコン、ユニット画像60体と進化・詳細用素材を抽出。撮影画像を含む124件を梱包し、展開後のSHA-256は全件一致。
 - [TASK-149-party-reference-assets.zip](https://chatgpt.com/library?file_id=libfile_b70aa8ca9ef08191af04783b0ea44387&account_id=personal)。ZIP本体SHA-256 `56b5e9d74da09f7adf434e12edbb97dc0af99a8048c9ed52e01f6d102ab55d43`。取得元と個別ハッシュを同梱。
 - 素材再生成・加工、編成見本制作、実装、公開、mainマージは未実施。TASK-148に変更なし。次は制作統括が390×844pxの編成見本を制作し、AGに提示。
+
+### TASK-149 — 制作統括への参照素材の引き継ぎ確認（2026-12-03）
+
+- 保存先はAGのChatGPT Library直下 `/TASK-149-party-reference-assets.zip`。[既存ZIP](https://chatgpt.com/library?file_id=libfile_b70aa8ca9ef08191af04783b0ea44387&account_id=personal)。Library ID `libfile_b70aa8ca9ef08191af04783b0ea44387`、ファイルID `file_00000000971881fab4d41514e406ae04`。
+- Work環境でLibrary IDから既存ZIPの直接取得に成功。13169219バイトで、取得したZIPのSHA-256は既報と一致。
+- 制作統括の別チャットからの取得は未確認。確認できた権限はWorkの読み取り。共有権限の変更なし。制作統括は自身のチャットで上記Library IDを指定し、直接取得を確認する。AGによる再添付は不要。
+- 素材の再生成、再梱包、ゲーム実装は未実施。
