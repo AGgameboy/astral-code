@@ -1,0 +1,10 @@
+name = "astral-code-task-148-local"
+compatibility_date = "2026-12-02"
+workers_dev = false
+preview_urls = false
+send_metrics = false
+
+[assets]
+directory = "./site"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

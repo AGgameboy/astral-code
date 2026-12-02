@@ -1265,3 +1265,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - Chromiumの別localhostオリジンで試遊Worker・DB・キャッシュの分離、既存側模擬データ保全、オフライン再読込を確認。同一オリジンの捕捉も再現。TASK-146の全画面回帰は再実行せず。
 - Cloudflare Workers Static Assets + Accessを推奨。無料枠・必要権限・候補比較、承認後の配信・撤退手順、iPhone/iPad各20分の試遊と停止条件を記録。[TASK-147計画](art-direction/reviews/task-147/README.md)
 - 配信先アカウント権限、実HTTPS、実機・発熱、制作統括の独立操作は未検証。配信先作成、公開、Pages設定変更、mainマージ、課金、正式ゲーム・実セーブ変更なし。TASK-139の公開停止を維持し、AGの別承認待ち。Work待機。
+
+## TASK-148 — 独立HTTPS試遊環境の事前準備
+
+- 開始HEAD `fbfcb52db367bca8210d97b3d5b3021f255f9abc`。TASK-147を直接確認し、固定TASK-146 ZIPと展開済み296件を再照合。公開ルートとプレビューを無効にしたローカルWrangler設定を保存。
+- Wrangler 4.170.0のローカルdry-runは終了コード0。既存の回帰試験は再実行せず。認証を先行する手順、未認証・未許可の直URL拒否試験、撤退手順を準備。 [事前準備と手順](art-direction/reviews/task-148/README.md)
+- Cloudflareの認証と対象アカウントの無料枠・権限・専用ホストは未確認。実HTTPS・認証拒否・実機・統括独立操作は未検証。アカウント作成、外部設定変更、Worker作成・配信、課金、公開、mainマージ、ゲーム・実セーブ変更なし。TASK-139停止を維持し、AGの別承認、必要権限、試遊者指定を待つ。Work待機。
