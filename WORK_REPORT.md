@@ -1252,3 +1252,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - GitHub固定コミット `afcefb679b1cfb130b48500e2797e7d367f34b5d` から比較画像・修正後PNG・metrics.json・README.md・承認見本の5点を直接取得。全5点をGit blobと照合し、ZIP展開時の全バイト一致を確認。承認見本のSHA-256は承認記録の一覧と一致。修正後PNGと承認見本は各390×844px。
 - [TASK-145-06-summon-final-review.zip](https://chatgpt.com/library?file_id=libfile_8f68789c08808191a41aa6f2ef86bf9f&account_id=personal) に保存。ZIP本体 SHA-256 `564233b6e1c3bcc549b2928d47b76fe4c87a86e64c779d2e339d12f942444c1a`。取得元と各ファイルのSHA-256をZIPに同梱。
 - 画像加工・再生成・実装・公開・mainマージは未実施。TASK-139公開停止を維持。制作統括の比較とAG最終レビュー待ち。Codex待機。実機・発熱・統括の独立再試験は未検証。
+
+## TASK-146 — 承認済み独立試験版の統合検証・保全
+
+- 開始HEAD `fc71657`。承認済み0.1.145-testを再構築し、既存ビルドと296ファイルが一致。固定Gitから承認素材を照合し、独立試遊ZIPとSHA-256一覧、390×844pxの21画面を保全。
+- Chromium／Linux WebKitの320・390・768pxで統合導線と召喚・保存の回帰を確認。Chromiumのlocalhostで同一オリジンのWorker捕捉、別オリジンの保存分離とオフライン再読込を確認。
+- 正式ゲーム、実セーブ、素材、Pages設定は変更なし。公開・mainマージ・画像生成0件。TASK-139公開停止継続。実機・発熱・実配信先・統括独立操作未検証。[成果物・再現手順](art-direction/reviews/task-146/README.md)
