@@ -1,0 +1,8 @@
+{
+  "finn": {"centerX": 0.46, "groundY": 0.983, "scale": 1.02, "offsetX": 0, "offsetY": 0},
+  "el": {"centerX": 0.51, "groundY": 0.975, "scale": 1.01, "offsetX": 0, "offsetY": -12},
+  "leo": {"centerX": 0.50, "groundY": 0.963, "scale": 1.00, "offsetX": 0, "offsetY": 0},
+  "sylphi": {"centerX": 0.50, "groundY": 0.975, "scale": 1.02, "offsetX": 0, "offsetY": 0},
+  "varan": {"centerX": 0.60, "groundY": 0.985, "scale": 1.06, "offsetX": 0, "offsetY": 0},
+  "iri": {"centerX": 0.52, "groundY": 0.96, "scale": 0.96, "offsetX": 0, "offsetY": -14}
+}
