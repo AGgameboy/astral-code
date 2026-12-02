@@ -1246,3 +1246,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `376d84b`。独立0.1.145-testの召喚入口限定でタイトル・人物上辺を18px上へ移動し、背景位置、属性色、排出一覧の金枠を修正。390×844pxの比較と座標・色を保存。
 - Chromium／Linux WebKitの320・390・768pxで44px操作、見切れ、単発と続けて10連、開封、復帰、隔離保存、ホーム・戦闘の遷移を確認。実機・発熱未検証。AGレビュー待ち。
 - 原画変更・画像生成・正式ゲーム／実セーブ変更・公開・mainマージは0件。TASK-139公開停止維持。[検証・比較](art-direction/reviews/task-145-05/README.md)
+
+## TASK-145-06 — 召喚画面最終レビュー素材の取得（2026-12-03）
+
+- GitHub固定コミット `afcefb679b1cfb130b48500e2797e7d367f34b5d` から比較画像・修正後PNG・metrics.json・README.md・承認見本の5点を直接取得。全5点をGit blobと照合し、ZIP展開時の全バイト一致を確認。承認見本のSHA-256は承認記録の一覧と一致。修正後PNGと承認見本は各390×844px。
+- [TASK-145-06-summon-final-review.zip](https://chatgpt.com/library?file_id=libfile_8f68789c08808191a41aa6f2ef86bf9f&account_id=personal) に保存。ZIP本体 SHA-256 `564233b6e1c3bcc549b2928d47b76fe4c87a86e64c779d2e339d12f942444c1a`。取得元と各ファイルのSHA-256をZIPに同梱。
+- 画像加工・再生成・実装・公開・mainマージは未実施。TASK-139公開停止を維持。制作統括の比較とAG最終レビュー待ち。Codex待機。実機・発熱・統括の独立再試験は未検証。
