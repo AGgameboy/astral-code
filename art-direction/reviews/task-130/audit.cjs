@@ -7,13 +7,16 @@ const n = Number(process.argv[2] ?? 1667);
 assert(Number.isSafeInteger(n) && n > 0);
 const noop = () => {};
 const node = { addEventListener: noop, classList: { toggle: noop }, querySelector: () => null };
+const clock = { now: 1000 };
+const panelPolicies = process.argv.includes('--panel-policies');
 const box = vm.createContext({
+  clock, panelPolicies,
   document: { getElementById: () => node, addEventListener: noop },
   window: { addEventListener: noop }, location: { search: '' }, URLSearchParams,
-  localStorage: { getItem: () => null }, performance: { now: () => 1000 },
+  localStorage: { getItem: () => null }, performance: { now: () => clock.now },
   gameAudio: { setTrack: noop, effect: noop }, battleEffects: { stop: noop },
   clearInterval: noop, clearTimeout: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
-  trials: n, valgasBreakdown: process.argv.includes('--valgas-breakdown'), valgasFollowup: process.argv.includes('--valgas-followup') || process.argv.includes('--valgas-breakdown'), valgasTuning: process.argv.includes('--valgas-tuning') || process.argv.includes('--valgas-followup') || process.argv.includes('--valgas-breakdown'), raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
+  trials: n, valgasBreakdown: panelPolicies || process.argv.includes('--valgas-breakdown'), valgasFollowup: panelPolicies || process.argv.includes('--valgas-followup') || process.argv.includes('--valgas-breakdown'), valgasTuning: panelPolicies || process.argv.includes('--valgas-tuning') || process.argv.includes('--valgas-followup') || process.argv.includes('--valgas-breakdown'), raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
   raidFocus: process.argv.includes('--raid-focus'), assert, console,
 });
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -30,7 +33,7 @@ const data = vm.runInContext(`
   let effect, result, pendingWave;
   renderBattle=(fx)=>{effect=fx};
   warmNextRaidArt=()=>{};
-  begin=()=>{if(!B.end) B.end=1000+turnSeconds()*1000;};
+  begin=()=>{if(!B.end) B.end=performance.now()+turnSeconds()*1000;};
   updateBattlePlacement=()=>{};
   finish=(win,fx,resolved=false)=>{
     effect=fx;
@@ -79,7 +82,7 @@ const data = vm.runInContext(`
   if(valgasFollowup) teams.push(['mixed',[15,7,29,11,28],50],
     ['water',[7,25,6,5,31],30],['dark',[19,28,18,17,34],30]);
   if(valgasBreakdown) {
-    const matched=teams.filter(([team,,level])=>level===50 && (team==='mixed'||team==='water'));
+    const matched=teams.filter(([team,,level])=>level===50 && (panelPolicies||team==='mixed'||team==='water'));
     teams.splice(0,teams.length,...matched);
   }
   const variations=['baseline','final-element','final-hp','final-hit-burst','final-tempo-phase',
@@ -91,18 +94,22 @@ const data = vm.runInContext(`
     ['event',1],['event',eventLimit],['gather',1],['gather',3],
     ...Array.from({length:raidQuests.length},(_,i)=>['raid',i+1]),
     ['raid',raidQuests.length+1],['raid',raidLimit]];
+  const cases=panelPolicies ? scenarios.flatMap(([mode,stage,v])=>
+    ['legal-old','legal-redraw'].map(policy=>[mode,stage,v,policy])) : scenarios;
   const rows=[], followup=[];
   const waveRows=[];
-  for(const [team,party,level] of teams) for(const [mode,stage,variation] of scenarios){
+  for(const [team,party,level] of teams) for(const [mode,stage,variation,policy] of cases){
     if(raidSweep) state=0x130a4201;
     const row={team,party,level,mode,stage,trials,wins:0,defeats:0,turnCaps:0,
       turns:0,damageTaken:0,healing:0,attackMarkers:0,healMarkers:0,skills:0};
     if(raidFactors||valgasTuning) row.variation=variation;
+    if(panelPolicies) Object.assign(row,{policy,redraws:0,placements:0});
     if(valgasTuning) Object.assign(row,{winTurns:0,defeatTurns:0});
     if(raidSweep||raidFactors||valgasTuning) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
     const byWave=[];
     for(let j=0;j<trials;j++){
       if(raidSweep||raidFactors||valgasTuning) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
+      clock.now=1000;
       init(party,level);start(stage,mode);
       assert(B && B.mode===mode && B.n===stage);
       if(raidFactors && variation!=='baseline'){
@@ -154,8 +161,15 @@ const data = vm.runInContext(`
         // Greedy placements: protect low HP, then match attack panels; rerolls are real.
         for(let move=0;move<(variation==='three-moves'?3:5);move++){
           let best;
+          if(panelPolicies && move>0)clock.now+=900;
           for(let e=0;e<7;e++){
-            const indices=B.hand.flatMap((v,i)=>v===e?[i]:[]);
+            const indexes=B.hand.flatMap((v,i)=>v===e?[i]:[]);
+            const contiguous=[];
+            for(const index of indexes){
+              if(!contiguous.length || contiguous.at(-1).at(-1)+1!==index)contiguous.push([]);
+              contiguous.at(-1).push(index);
+            }
+            for(const indices of panelPolicies ? contiguous : [indexes]) {
             const allies=activeParty().filter(id=>units[id].e===e).length;
             if(!indices.length || (!allies && e!==6))continue;
             for(let slot=0;slot<5;slot++){
@@ -166,7 +180,21 @@ const data = vm.runInContext(`
               if(!best||score>best.score) best={slot,indices,score};
             }
           }
+          }
+          if((!best||best.score<2) && policy==='legal-redraw'){
+            const index=B.hand.findIndex(e=>e!==6 && !activeParty().some(id=>units[id].e===e));
+            if(index>=0){
+              // Reserve one field for off-color panels, away from normal scoring fields.
+              const slot=B.slots.findLastIndex((cells,s)=>canPlace(s,1) &&
+                cells.every(e=>e!==6 && !activeParty().some(id=>units[id].e===e)));
+              if(slot>=0){best={slot,indices:[index],score:2};row.redraws++;}
+            }
+          }
           if(!best||best.score<2)break;
+          if(panelPolicies){
+            assert(best.indices.every((i,k)=>k===0||i===best.indices[k-1]+1));
+            row.placements++;
+          }
           assert(place(best.indices,best.slot));
         }
         const expected=[];
@@ -198,7 +226,7 @@ const data = vm.runInContext(`
           snapshots.push({turns,outcome:result??'cutoff',wave:B.wave+1,enemyHp:Math.max(0,B.enemy)});
         }
       }
-      if(valgasFollowup) followup.push({team,level,variation,trial:j,
+      if(valgasFollowup) followup.push({team,level,variation,...(policy?{policy}:{}),trial:j,
         seed:(0x130a4201+Math.imul(j,0x9e3779b1))>>>0, outcome:result??'cutoff',turns,
         wave:B.wave+1,enemyHp:Math.max(0,B.enemy),damage:row.damageTaken-before.damage,
         healing:row.healing-before.healing,skills:row.skills-before.skills,snapshots});
@@ -208,7 +236,7 @@ const data = vm.runInContext(`
       else if(result==='defeat'){row.defeats++;if(valgasTuning)row.defeatTurns+=turns;}
       else row.turnCaps++;
     }
-    if(valgasBreakdown) byWave.forEach((metrics,i)=>waveRows.push({team,level,variation,wave:i+1,...metrics}));
+    if(valgasBreakdown) byWave.forEach((metrics,i)=>waveRows.push({team,level,variation,...(policy?{policy}:{}),wave:i+1,...metrics}));
     rows.push(row);
   }
   const pulls={3:0,4:0,5:0,6:0},base={3:0,4:0,5:0,6:0};
