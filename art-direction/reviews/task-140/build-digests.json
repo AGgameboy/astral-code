@@ -1,0 +1,14 @@
+{
+  "baselineFileCount": 285,
+  "unchangedFileCount": 283,
+  "changedFiles": {
+    "index.html": {
+      "before": "0ed70fce5d3662ca25c28ffbaebf40c6ca81336fa3fcd3c03f0d65d19e3e60d4",
+      "after": "354c99f9e52066d9a488375d65df61f994702a7b21aa374a414b7da1716c96ee"
+    },
+    "sw.js": {
+      "before": "bb04ac0c127cb7237eb53776ea1f3f20753e71c3c7c52f400e36bb9260d43e3e",
+      "after": "8ae0bd8ca806b4659a61eea986e898996349a6ff67764317e348cfb88cefac21"
+    }
+  }
+}
