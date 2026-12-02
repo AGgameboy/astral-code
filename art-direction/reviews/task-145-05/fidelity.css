@@ -1,0 +1,29 @@
+#app:has(>.gacha-screen) {
+  padding-top: env(safe-area-inset-top,0px);
+}
+#app:has(>.gacha-screen)>header {
+  min-height: 54px;
+  padding-block: 5px;
+}
+.gacha-screen .summon-altar {
+  margin-inline: -16px;
+  padding-inline: 17px;
+  background-position: center 20%;
+}
+.gacha-screen .summon-banner .element-label,
+.gacha-screen .summon-banner .element-chip[data-element="4"],
+.gacha-screen .summon-banner .rarity {
+  color: #efd49c;
+}
+.gacha-screen .summon-banner .element-chip[data-element="4"] { font-weight: 500; }
+.gacha-screen .summon-banner .rarity {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.gacha-screen .summon-rates button {
+  color: #fff2d7;
+  background: #0b1529;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+}
