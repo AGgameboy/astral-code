@@ -13,7 +13,7 @@ const box = vm.createContext({
   localStorage: { getItem: () => null }, performance: { now: () => 1000 },
   gameAudio: { setTrack: noop, effect: noop }, battleEffects: { stop: noop },
   clearInterval: noop, clearTimeout: noop, crypto: { randomUUID: () => 'isolated-audit', getRandomValues: a => a },
-  trials: n, raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
+  trials: n, valgasTuning: process.argv.includes('--valgas-tuning'), raidFactors: process.argv.includes('--raid-factors'), raidSweep: process.argv.includes('--raid-sweep') || process.argv.includes('--raid-focus'),
   raidFocus: process.argv.includes('--raid-focus'), assert, console,
 });
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -71,7 +71,7 @@ const data = vm.runInContext(`
   B.slots[0]=[0,0,0,0,0];assert.equal(canPlace(0,1),false);
   B.end=1000;assert.equal(canPlace(1,1),false);
   const affinityMatrix=units.slice(0,6).map((_,a)=>units.slice(0,6).map((_,e)=>affinity(a,e)));
-  const teams=raidFactors ? [['mixed',[15,7,29,11,28],30],['water',[7,25,6,5,31],50],
+  const teams=raidFactors||valgasTuning ? [['mixed',[15,7,29,11,28],30],['water',[7,25,6,5,31],50],
     ['dark',[19,28,18,17,34],50]] : raidSweep ? [['mixed',[15,7,29,11,28],30]] : [
     ['starter',[0,4,8,12,null],1],['mixed',[15,7,29,11,28],30],
     ['water',[7,25,6,5,31],50],['dark',[19,28,18,17,34],50],
@@ -79,7 +79,9 @@ const data = vm.runInContext(`
   const variations=['baseline','final-element','final-hp','final-hit-burst','final-tempo-phase',
     'vanguard','no-seal-veil','three-moves','healing-priority'];
   const raidDefinitions=raidFactors ? [raidQuests.length,raidLimit].map(n=>raidWaves(n)) : undefined;
-  const scenarios=raidFactors ? [raidQuests.length,raidLimit].flatMap(n=>variations.map(v=>['raid',n,v])) : raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
+  const tuning=['baseline','hp-85','hp-70','tempo','hp-85-tempo','hp-70-tempo'];
+  const scenarios=valgasTuning ? [[ 'raid',raidQuests.length-1,'baseline'],
+    ...tuning.map(v=>['raid',raidQuests.length,v])] : raidFactors ? [raidQuests.length,raidLimit].flatMap(n=>variations.map(v=>['raid',n,v])) : raidFocus ? [['raid',raidQuests.length],['raid',raidLimit]] : raidSweep ? Array.from({length:raidLimit},(_,i)=>['raid',i+1]) : [['normal',1],['normal',20],['normal',normalLimit],
     ['event',1],['event',eventLimit],['gather',1],['gather',3],
     ...Array.from({length:raidQuests.length},(_,i)=>['raid',i+1]),
     ['raid',raidQuests.length+1],['raid',raidLimit]];
@@ -88,10 +90,11 @@ const data = vm.runInContext(`
     if(raidSweep) state=0x130a4201;
     const row={team,party,level,mode,stage,trials,wins:0,defeats:0,turnCaps:0,
       turns:0,damageTaken:0,healing:0,attackMarkers:0,healMarkers:0,skills:0};
-    if(raidFactors) row.variation=variation;
-    if(raidSweep||raidFactors) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
+    if(raidFactors||valgasTuning) row.variation=variation;
+    if(valgasTuning) Object.assign(row,{winTurns:0,defeatTurns:0});
+    if(raidSweep||raidFactors||valgasTuning) Object.assign(row,{finalHp:0,enemyHits:0,enemyBursts:0});
     for(let j=0;j<trials;j++){
-      if(raidSweep||raidFactors) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
+      if(raidSweep||raidFactors||valgasTuning) state=(0x130a4201+Math.imul(j+(raidFocus?100:0),0x9e3779b1))>>>0;
       init(party,level);start(stage,mode);
       assert(B && B.mode===mode && B.n===stage);
       if(raidFactors && variation!=='baseline'){
@@ -106,6 +109,12 @@ const data = vm.runInContext(`
         // Keep initial hand identical to baseline, except where the first wave mechanics legitimately differ.
         state=(0x130a4201+Math.imul(j,0x9e3779b1))>>>0;
         loadWave();
+      }
+      if(valgasTuning && variation!=='baseline'){
+        const final={...B.waves.at(-1)};
+        if(variation.startsWith('hp-')) final.hp=Math.round(final.hp*(variation.startsWith('hp-85')?.85:.70));
+        if(variation.endsWith('tempo')) Object.assign(final,{interval:3,cycle:3});
+        B.waves=[...B.waves.slice(0,-1),final];
       }
       let turns=0;
       result=null;pendingWave=false;
@@ -155,14 +164,14 @@ const data = vm.runInContext(`
         assert.equal(effect.attacks.map(a=>a.element+':'+a.strong+':'+a.field).join('|'),expected.join('|'));
         row.attackMarkers+=expected.length;
         row.damageTaken+=effect.hit??0;
-        if(raidSweep||raidFactors){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
+        if(raidSweep||raidFactors||valgasTuning){row.enemyHits+=Number(effect.hit>0);row.enemyBursts+=Number(Boolean(effect.burst));}
         row.healing+=effect.heal??0;
         if(pendingWave){pendingWave=false;B.wave++;loadWave();}
       }
       row.turns+=turns;
-      if(raidSweep||raidFactors)row.finalHp+=Math.max(0,B.hp);
-      if(result==='win')row.wins++;
-      else if(result==='defeat')row.defeats++;
+      if(raidSweep||raidFactors||valgasTuning)row.finalHp+=Math.max(0,B.hp);
+      if(result==='win'){row.wins++;if(valgasTuning)row.winTurns+=turns;}
+      else if(result==='defeat'){row.defeats++;if(valgasTuning)row.defeatTurns+=turns;}
       else row.turnCaps++;
     }
     rows.push(row);

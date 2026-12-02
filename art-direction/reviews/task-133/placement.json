@@ -1,0 +1,7 @@
+{
+  "yuri": {"centerX": 0.53, "groundY": 0.985, "scale": 1.03, "offsetX": 0, "offsetY": 0},
+  "ol": {"centerX": 0.48, "groundY": 0.985, "scale": 1.00, "offsetX": 0, "offsetY": 0},
+  "luna": {"centerX": 0.54, "groundY": 0.983, "scale": 1.03, "offsetX": 0, "offsetY": 0},
+  "aster": {"centerX": 0.52, "groundY": 0.95, "scale": 1.04, "offsetX": 0, "offsetY": 0},
+  "sorel": {"centerX": 0.48, "groundY": 0.985, "scale": 1.04, "offsetX": 0, "offsetY": 0}
+}

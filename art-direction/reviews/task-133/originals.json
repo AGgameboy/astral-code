@@ -1,0 +1,149 @@
+[
+  {
+    "name": "12_astral-theocracy_yuri-original.png",
+    "sha256": "c91bc3867e185db35a427726f58bb1833f80ea5b6ad48b72ca9bcfce2568ae74",
+    "bytes": 2826805,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      254
+    ],
+    "clear": 582151,
+    "edges": [
+      7,
+      2,
+      8,
+      25
+    ]
+  },
+  {
+    "name": "13_astral-theocracy_ol-original.png",
+    "sha256": "4122ec00dbcffedb7dd8628db6280ad0ebb75c78408b632d3f13d1653b28da5b",
+    "bytes": 3073264,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      254
+    ],
+    "clear": 240627,
+    "edges": [
+      7,
+      5,
+      12,
+      1
+    ]
+  },
+  {
+    "name": "14_astral-theocracy_luna-original.png",
+    "sha256": "2f8017e17d2817b675028126f1ee8ce420e13cce600dcb0d57a91012a0075fca",
+    "bytes": 2710917,
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      254
+    ],
+    "clear": 492232,
+    "edges": [
+      2,
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "name": "15_astral-theocracy_aster-original.png",
+    "sha256": "a7357e47f16c9397e976b6fecb933bb94f5e25950ea6a7610ad2620676e4b09b",
+    "bytes": 2055714,
+    "size": [
+      1041,
+      1511
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "clear": 678926,
+    "edges": [
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "name": "27_astral-theocracy_sorel-original.png",
+    "sha256": "b22cef480006d191453234ec324cb1bcf94df105610c094d51b88a210acbc702",
+    "bytes": 1995349,
+    "size": [
+      1037,
+      1516
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "clear": 729772,
+    "edges": [
+      4,
+      3,
+      1,
+      0
+    ]
+  },
+  {
+    "name": "48_astral-theocracy_sierra-original.png",
+    "sha256": "4da5d40c447192c45634b9c310b90711708ee962e25c6996017c0d8504f72411",
+    "bytes": 1784659,
+    "size": [
+      1423,
+      1105
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "clear": 848044,
+    "edges": [
+      202,
+      252,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "51_astral-theocracy_saffi-original.png",
+    "sha256": "b812188bb936c3c7defe0f06e2a6594a866dbba2fc3f2895a45b03ac544aff68",
+    "bytes": 2481945,
+    "size": [
+      1180,
+      1333
+    ],
+    "mode": "RGBA",
+    "alpha": [
+      0,
+      255
+    ],
+    "clear": 560575,
+    "edges": [
+      120,
+      186,
+      41,
+      127
+    ]
+  }
+]
