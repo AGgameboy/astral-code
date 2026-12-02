@@ -1217,3 +1217,11 @@ Codexは各作業後に追記する。未実施事項を完了と記載しない
 
 - 開始HEAD `0907e97`。TASK-144-07の手順で0.1.144-testを再構築し、一時Chromiumでホームから召喚へ移り390×844pxのPNGを撮影。生成済みHTML/CSSと既存依存を相対パスのまま収録。SHA-256一覧19件を照合。
 - 新背景生成・加工、画面改修、召喚実行、実セーブ変更、公開、mainマージは0件。[参照資料](art-direction/reviews/task-145/reference/)
+
+## TASK-145 — Work素材取得・完了報告（2026-12-03）
+
+- 0.1.144-testの召喚参照素材を、作業ブランチの `art-direction/reviews/task-145/reference/` から直接取得済み。既存ZIPを使用し、今回の報告登録では素材の再取得・ZIPの再生成なし。
+- [TASK-145-REF-reference.zip](https://chatgpt.com/library?file_id=libfile_effe29e9bb048191bbc3bb2f46b7e6b1&account_id=personal)。ChatGPTの成果物リンクはアクセス権のある担当者用。担当間の直接取得元は[GitHubの固定コミット上のreference](https://github.com/AGgameboy/astral-code/tree/1be97149cac563f6cf14173b82b49bcfe39bdb03/art-direction/reviews/task-145/reference)。
+- 取得時の参照先は `task/001-water-art-study`。取得時点のブランチ先端SHAは未記録。固定照合コミットは `1be97149cac563f6cf14173b82b49bcfe39bdb03`。同コミットの `SHA256SUMS.txt` のGit blobは取得時と一致。
+- ZIP本体のSHA-256は `4cd1979c88770e631e43be69d15faa309077024a065bfdc28cc5ce26195f0dbe`。一覧19件を独立計算し全件一致。ZIPは一覧を含む20ファイルで、参照PNGは390×844px。
+- 原画・承認済み背景の変更、加工、再生成、上書きは0件。画面制作・合成、ゲーム実装、公開、mainマージは未実施。制作統括による独立検証は未完了。
