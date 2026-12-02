@@ -1,0 +1,11 @@
+{
+  "roy-revised": {"centerX": 0.42, "groundY": 0.975, "scale": 1.05, "offsetX": 0, "offsetY": 0},
+  "gald": {"centerX": 0.48, "groundY": 0.977, "scale": 1.03, "offsetX": 0, "offsetY": 0},
+  "ignis-evolved": {"centerX": 0.49, "groundY": 0.982, "scale": 1.02, "offsetX": 0, "offsetY": 0},
+  "raaka": {"centerX": 0.53, "groundY": 0.985, "scale": 1.08, "offsetX": 0, "offsetY": 0},
+  "trig": {"centerX": 0.55, "groundY": 0.985, "scale": 0.92, "offsetX": 0, "offsetY": 0},
+  "noah": {"centerX": 0.51, "groundY": 0.978, "scale": 1.08, "offsetX": 0, "offsetY": 0},
+  "ceres": {"centerX": 0.54, "groundY": 0.985, "scale": 1.01, "offsetX": 0, "offsetY": 0},
+  "nerio": {"centerX": 0.50, "groundY": 0.977, "scale": 1.06, "offsetX": 0, "offsetY": 0},
+  "renka": {"centerX": 0.44, "groundY": 0.985, "scale": 1.02, "offsetX": 0, "offsetY": 0}
+}
