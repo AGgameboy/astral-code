@@ -1357,3 +1357,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `29e8371`。訂正を優先し、編成・強化・図鑑の一覧をTASK-150-08の5列正方形・既存表示に戻した。名前・HP追加を除き、一覧とその継承元を文字候補CSSの対象外にした。基準ZIPと収録296件は一致。
 - Chromium／Linux WebKitの320・390・768pxで、同じ合成データの一覧HTML・座標・算出済みスタイルが基準版と一致。描画比較はスクロールバーを撮影時のみ除外。図鑑のタップ、編成・強化の長押し、明朝からゴシックへの代替、編成見本の往復を確認。
 - 通常8画面の前後比較を更新。両入口の画面名は「編成」。実機・実HTTPS・統括独立操作は未検証。審査専用比較で、固定ZIP・正式反映・公開・mainマージに変更なし。TASK-139/148停止継続、統括審査・AG判断待ち。Work待機。 [成果物](art-direction/reviews/task-150-13/README.md)
+
+## TASK-150-14 — 一覧復元・文字組み最終審査引継ぎ（2026-12-03、Work）
+
+- 固定コミット `ca19a146f2b8ddf3c54c88f6dd2a5639372407a0` の `art-direction/reviews/task-150-13/` から前後比較4枚、書体比較1枚、個別撮影26枚（一覧復元比較6枚を含む）、編成見本2点、CSS/JS、測定値、検証ログ、再現資料を取得。基準版の一覧2点を含む42件すべてがGit blobと一致。
+- 固定TASK-150-08 `c5516d48fb66f485e02deeead92813ae239b4516` の基準ZIP本体SHA-256 `53457752dba4bf39d7a901bdc86f7df6977a3f2071f2750946e803143c040e3b` と収録296件の計算値が全件一致。引継ぎZIP内の個別SHA一覧43件も再計算して一致。
+- [TASK-150-14-list-typography-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_21683b10682c8191acc3a5bfb97b3a4b&account_id=personal)。Library ID `libfile_21683b10682c8191acc3a5bfb97b3a4b`、ファイルID `file_00000000ff5081fa85fa05ec991a29a3`、引継ぎZIP SHA-256 `1c5caba9e96f8e23aa848f54e67adc302a059f216638cd163dfc0a0dad4fbb27`。
+- 統括の一覧復元・文字組み独立審査待ち。実機・実HTTPS・統括独立操作は未検証。フォントファイルの取得・同梱、素材再生成、正式反映、公開、mainマージは未実施。TASK-139/148停止維持。
