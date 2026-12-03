@@ -1515,3 +1515,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - Chromium／Linux WebKitの320・390・768pxで、開催と期限の境界、現地時刻・夏時間・UTCへの切替、フォーカス復帰、時計の前倒し・巻き戻し・取得不能、旧保存移行、同時受領・別タブ競合、書込中断時の非破壊、再読込、古い開催への受領拒否、復刻時の初回報酬の非再付与を確認。既存の編成・戦闘参照・通常画面・召喚の回帰試験も両ブラウザで合格。
 - 試作ZIP SHA-256 `9ade14e7145d026b57e617b3fb8f97cd48981f9a1edd24fdc9cbdd6f884efbbb`。固定版と比較して296件中3件変更、293件一致。固定150-31は不変。差分・試作ZIP・全件SHA・撮影・ログ・再現手順を保存。 [隔離試作成果物](art-direction/reviews/task-150-35/README.md)
 - 実機Safari、実HTTPS、制作統括の独立操作は未検証。正式値採用・正式有効化・素材再生成・実セーブ・本番・配信・課金・main変更なし。TASK-150-30は保留、TASK-139/148停止維持。Work待機。制作統括が成果物を審査し、AGが後続作業を判断する。
+
+## TASK-150-36 — 復刻・受領猶予試作の独立審査引継ぎ（2026-12-04、Work）
+
+- 固定コミット `4a982138821364b7ea4bca58ddaf98cb9740d4da` の `art-direction/reviews/task-150-35/` から試作ZIP、照合一覧、全撮影4枚、差分、検証ログ、再現手順とスクリプトを取得。開催境界・12時間猶予・復刻・時刻異常・旧保存移行・同時受領・保存中断・既存機能回帰の証跡を同梱。
+- 試作ZIP SHA-256 `9ade14e7145d026b57e617b3fb8f97cd48981f9a1edd24fdc9cbdd6f884efbbb`。固定TASK-150-31（`8cc0d9846d8f7ff78c36a02f77b70468b0c46eea`）ZIP SHA-256 `dc449cbce71b108aeff2fdc3b8b509a1ee44f4fa5f436d270294f3214a30d8ca`。両ZIP本体・各296件を実バイト照合し全件一致。差分は `index.html`・`trial.js`・`sw.js` の3件、残293件一致。欠落・余分・重複・危険な展開パス・シンボリックリンクなし。
+- [TASK-150-36-event-rerun-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_ffb48a5d761c8191b9d6c2c0f53b6d20&account_id=personal)。Library ID `libfile_ffb48a5d761c8191b9d6c2c0f53b6d20`、ファイルID `file_00000000b6bc81fa9fd2b27339159c09`、引継ぎZIP SHA-256 `667f559235763bddfbd0d4f117d71dd5c3ce41372fa928179fe8a4bf307115e4`。取得元・個別SHA一覧14件を同梱し、梱包後に収録バイトを照合。
+- 制作統括の独立照合・目視・操作審査待ち。日時・報酬は仮値。信頼時刻・進捗検証は別承認。Codex待機、TASK-150-30保留。固定版・実セーブ・本番に変更なし。素材再生成・正式有効化・配信・課金・mainマージなし。TASK-139/148停止維持。
