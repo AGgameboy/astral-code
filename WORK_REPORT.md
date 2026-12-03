@@ -1299,3 +1299,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 原本ZIPのSHA-256は `a5083073b984ba60abe68adfd5beacfb1c2b5dc0a9f57f1efaf4b20ea4fdf350`。展開296件は独立計算で全件一致。欠落・余分・重複・危険な展開パス・シンボリックリンク0件。資料と画像27点はGit blobと一致。
 - [TASK-150-03-fixed-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_374ecb04bb0c819180b1b30511fa4865&account_id=personal)。Library ID `libfile_374ecb04bb0c819180b1b30511fa4865`、ファイルID `file_000000003b88820bbc8c87407850f065`。引き継ぎZIPのSHA-256は `5f57c03a578896c0c9d5e8fa3496dd502f60e95f3a98a7f8d55779e5ee12a2dd`。原本ZIPを変更せず、取得元と照合結果を同梱。
 - Work第一工程完了。制作統括がZIPを直接取得して独立照合し、審査用コピーの再現方式を設計する。Codexは別TASK待ち。ゲーム実装・公開・mainマージなし。
+
+## TASK-150-04 — 固定試遊版ベースの共通UI審査専用ビルド
+
+- 開始HEAD `d67ee158`。指定固定コミット `2f1968ff` のTASK-146 ZIPを直接取得し、本体と展開296件を独立照合。別コピーのHTML/CSSのみ変更し、残る294件は同一。通常画面に2段の共通ヘッダーと下部5項目を組み込み、戦闘・勝敗の専用UIを維持。
+- Chromium／Linux WebKit各320・390・768pxで共通部品座標、44px、長い名前・10桁残高、召喚操作、保存と再読込、天井100回目、重複10Pt・交換150Pt、勝敗導線を確認。Chromiumの別localhostでWorker・保存・キャッシュの隔離とオフライン再読込を確認。
+- 審査ZIP・SHA-256一覧、実操作での撮影34枚、固定版21状態の比較、変更差分・再現手順を保存。PT5組と出撃直前編成は設計見本。Safari実機・発熱・実HTTPS・統括独立審査は未実施。TASK-139/148公開停止を維持。 [審査用成果物](art-direction/reviews/task-150-04/README.md)
