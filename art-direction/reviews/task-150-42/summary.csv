@@ -1,0 +1,16 @@
+scenario,arm,trials,wins,losses,caps,final_reached,final_start_hp_median,final_first_action_initial_median,final_first_hit_turn_median,normal_hits,burst_hits,final_normal_hits,final_burst_hits,final_barrier_damage_prevented,final_barrier_breaks,final_healing_median,turns_median,nominal_seconds_median,runner_ms_median,start_hp_median,heal_median,damage_taken_median,gold_per_stamina,ore_per_stamina,dust_per_stamina,wins_gained_vs_fifth_member,wins_lost_vs_fifth_member,wins_gained_vs_adaptive_placement,wins_lost_vs_adaptive_placement,wins_gained_vs_ready_skills,wins_lost_vs_ready_skills
+orba6,starter_combo,30,0,30,0,30,1250.0,3.0,3.0,53,1,29,1,1004,0,0.0,11.0,55.0,115.0,1250.0,605.0,1865.0,0.0,0.0,0.0,0,0,0,0,0,0
+orba6,evolved50_combo,30,30,0,0,30,2487.0,3.0,3.0,94,31,65,31,21445,31,1205.0,22.0,132.0,182.5,2832.0,1406.0,2538.0,97.5,0.875,0.375,30,0,30,0,30,0
+orba6,evolved70_combo,30,30,0,0,30,2433.0,3.0,4.0,70,30,38,30,38155,30,880.0,18.0,108.0,155.5,3038.0,880.0,2349.0,97.5,0.875,0.375,30,0,30,0,30,0
+orba3,starter_combo,30,30,0,0,30,1250.0,3.0,,0,0,0,0,0,0,0.0,2.0,10.0,27.5,1250.0,0.0,0.0,60.0,0.5,0.25,,,,,,
+orba3,evolved50_combo,30,30,0,0,30,2832.0,3.0,,0,0,0,0,0,0,0.0,2.0,12.0,22.0,2832.0,0.0,0.0,60.0,0.5,0.25,,,,,,
+orba3,evolved70_combo,30,30,0,0,30,3038.0,3.0,,0,0,0,0,0,0,0.0,2.0,12.0,25.5,3038.0,0.0,0.0,60.0,0.5,0.25,,,,,,
+zephyra6,starter_combo,30,0,30,0,30,1040.0,2.0,2.0,66,0,30,0,0,0,210.0,10.0,50.0,116.5,1250.0,680.0,1940.0,0.0,0.0,0.0,,,,,,
+zephyra6,evolved50_combo,30,6,24,0,30,2487.0,2.0,2.5,135,32,99,32,0,0,773.5,18.0,108.0,90.0,2832.0,911.0,5083.0,19.5,0.0,0.075,,,,,,
+zephyra6,evolved70_combo,30,26,4,0,30,2395.5,2.0,3.0,96,31,54,31,0,0,880.0,16.0,96.0,77.5,3038.0,1060.0,3571.5,84.5,0.0,0.325,,,,,,
+gather3,starter_combo,30,30,0,0,30,1250.0,2.0,2.0,37,0,35,0,0,0,312.5,7.0,35.0,114.5,1250.0,312.5,570.0,110.0,1.0,0.6,26,0,19,0,14,0
+gather3,evolved50_combo,30,30,0,0,30,2832.0,2.0,2.0,52,0,49,0,0,0,0.0,7.0,42.0,77.5,2832.0,0.0,1140.0,110.0,1.0,0.6,26,0,19,0,14,0
+gather3,evolved70_combo,30,30,0,0,30,3038.0,2.0,2,41,0,41,0,0,0,0.0,6.0,36.0,74.0,3038.0,0.0,570.0,110.0,1.0,0.6,26,0,19,0,14,0
+gather2,starter_combo,30,30,0,0,30,1250.0,3.0,,0,0,0,0,0,0,0.0,2.0,10.0,52.5,1250.0,0.0,0.0,60.0,0.6,0.4,,,,,,
+gather2,evolved50_combo,30,30,0,0,30,2832.0,3.0,,0,0,0,0,0,0,0.0,2.0,12.0,44.0,2832.0,0.0,0.0,60.0,0.6,0.4,,,,,,
+gather2,evolved70_combo,30,30,0,0,30,3038.0,3.0,,0,0,0,0,0,0,0.0,2.0,12.0,40.0,3038.0,0.0,0.0,60.0,0.6,0.4,,,,,,

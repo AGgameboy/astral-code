@@ -1,0 +1,19 @@
+Fixed TASK-150-39: SHA-256 778e9b2c21cb1218e65406df2c51ea3996eec02cddd0c1cae0f0e666ec5ecf21 and 296 individual hashes matched before and after.
+All Chromium processes exited 0. Growth used the existing evolve and upgrade transactions. No forced battle outcomes.
+orba6 starter_combo wins 0 losses 30 caps 0 trials 30
+orba6 evolved50_combo wins 30 losses 0 caps 0 trials 30
+orba6 evolved70_combo wins 30 losses 0 caps 0 trials 30
+orba3 starter_combo wins 30 losses 0 caps 0 trials 30
+orba3 evolved50_combo wins 30 losses 0 caps 0 trials 30
+orba3 evolved70_combo wins 30 losses 0 caps 0 trials 30
+zephyra6 starter_combo wins 0 losses 30 caps 0 trials 30
+zephyra6 evolved50_combo wins 6 losses 24 caps 0 trials 30
+zephyra6 evolved70_combo wins 26 losses 4 caps 0 trials 30
+gather3 starter_combo wins 30 losses 0 caps 0 trials 30
+gather3 evolved50_combo wins 30 losses 0 caps 0 trials 30
+gather3 evolved70_combo wins 30 losses 0 caps 0 trials 30
+gather2 starter_combo wins 30 losses 0 caps 0 trials 30
+gather2 evolved50_combo wins 30 losses 0 caps 0 trials 30
+gather2 evolved70_combo wins 30 losses 0 caps 0 trials 30
+Validated 5 scenarios, 3 arms, 30 distinct paired starts per arm, 450 total.
+Paired same-stage TASK-150-41 single-factor comparisons by identical start seed.

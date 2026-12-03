@@ -1,0 +1,600 @@
+{
+  "growth": [
+    {
+      "level": 1,
+      "party_hp": 1000,
+      "units": [
+        {
+          "id": 0,
+          "name": "火工兵ロイ",
+          "element": 0,
+          "species": "人間",
+          "ability": "会心",
+          "skill": "炉火撃発",
+          "skillKind": "strike",
+          "leader": [
+            "炉火の号令",
+            "element",
+            12,
+            0
+          ],
+          "level": 1,
+          "cap": 50,
+          "hp": 250,
+          "attack": 85
+        },
+        {
+          "id": 4,
+          "name": "水兵ノア",
+          "element": 1,
+          "species": "人間",
+          "ability": "回復増幅",
+          "skill": "潮流の祈り",
+          "skillKind": "heal",
+          "leader": [
+            "水兵の補給",
+            "heal",
+            10
+          ],
+          "level": 1,
+          "cap": 50,
+          "hp": 250,
+          "attack": 85
+        },
+        {
+          "id": 8,
+          "name": "斥候フィン",
+          "element": 2,
+          "species": "人間",
+          "ability": "回避",
+          "skill": "疾風連矢",
+          "skillKind": "barrage",
+          "leader": [
+            "斥候の連絡網",
+            "mixed",
+            10,
+            4
+          ],
+          "level": 1,
+          "cap": 50,
+          "hp": 250,
+          "attack": 85
+        },
+        {
+          "id": 12,
+          "name": "修道士ユリ",
+          "element": 3,
+          "species": "人間",
+          "ability": "自動回復",
+          "skill": "癒しの聖歌",
+          "skillKind": "heal",
+          "leader": [
+            "癒し手の巡礼",
+            "heal",
+            13
+          ],
+          "level": 1,
+          "cap": 50,
+          "hp": 250,
+          "attack": 85
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "party_hp": 1000,
+      "units": [
+        {
+          "id": 0,
+          "name": "火工兵ロイ",
+          "element": 0,
+          "species": "人間",
+          "ability": "会心",
+          "skill": "炉火撃発",
+          "skillKind": "strike",
+          "leader": [
+            "炉火の号令",
+            "element",
+            12,
+            0
+          ],
+          "level": 25,
+          "cap": 50,
+          "hp": 250,
+          "attack": 373
+        },
+        {
+          "id": 4,
+          "name": "水兵ノア",
+          "element": 1,
+          "species": "人間",
+          "ability": "回復増幅",
+          "skill": "潮流の祈り",
+          "skillKind": "heal",
+          "leader": [
+            "水兵の補給",
+            "heal",
+            10
+          ],
+          "level": 25,
+          "cap": 50,
+          "hp": 250,
+          "attack": 373
+        },
+        {
+          "id": 8,
+          "name": "斥候フィン",
+          "element": 2,
+          "species": "人間",
+          "ability": "回避",
+          "skill": "疾風連矢",
+          "skillKind": "barrage",
+          "leader": [
+            "斥候の連絡網",
+            "mixed",
+            10,
+            4
+          ],
+          "level": 25,
+          "cap": 50,
+          "hp": 250,
+          "attack": 373
+        },
+        {
+          "id": 12,
+          "name": "修道士ユリ",
+          "element": 3,
+          "species": "人間",
+          "ability": "自動回復",
+          "skill": "癒しの聖歌",
+          "skillKind": "heal",
+          "leader": [
+            "癒し手の巡礼",
+            "heal",
+            13
+          ],
+          "level": 25,
+          "cap": 50,
+          "hp": 250,
+          "attack": 373
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "party_hp": 1000,
+      "units": [
+        {
+          "id": 0,
+          "name": "火工兵ロイ",
+          "element": 0,
+          "species": "人間",
+          "ability": "会心",
+          "skill": "炉火撃発",
+          "skillKind": "strike",
+          "leader": [
+            "炉火の号令",
+            "element",
+            12,
+            0
+          ],
+          "level": 50,
+          "cap": 50,
+          "hp": 250,
+          "attack": 673
+        },
+        {
+          "id": 4,
+          "name": "水兵ノア",
+          "element": 1,
+          "species": "人間",
+          "ability": "回復増幅",
+          "skill": "潮流の祈り",
+          "skillKind": "heal",
+          "leader": [
+            "水兵の補給",
+            "heal",
+            10
+          ],
+          "level": 50,
+          "cap": 50,
+          "hp": 250,
+          "attack": 673
+        },
+        {
+          "id": 8,
+          "name": "斥候フィン",
+          "element": 2,
+          "species": "人間",
+          "ability": "回避",
+          "skill": "疾風連矢",
+          "skillKind": "barrage",
+          "leader": [
+            "斥候の連絡網",
+            "mixed",
+            10,
+            4
+          ],
+          "level": 50,
+          "cap": 50,
+          "hp": 250,
+          "attack": 673
+        },
+        {
+          "id": 12,
+          "name": "修道士ユリ",
+          "element": 3,
+          "species": "人間",
+          "ability": "自動回復",
+          "skill": "癒しの聖歌",
+          "skillKind": "heal",
+          "leader": [
+            "癒し手の巡礼",
+            "heal",
+            13
+          ],
+          "level": 50,
+          "cap": 50,
+          "hp": 250,
+          "attack": 673
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "id": 15,
+      "name": "聖騎士アステル",
+      "element": 3,
+      "species": "人間",
+      "ability": "根性",
+      "skill": "聖域展開",
+      "skillKind": "barrier",
+      "leader": [
+        "聖騎士の庇護",
+        "hp",
+        15,
+        3
+      ],
+      "level": 50,
+      "cap": 50,
+      "hp": 522,
+      "attack": 788
+    },
+    {
+      "id": 3,
+      "name": "炎剣姫イグニス",
+      "element": 0,
+      "species": "人間",
+      "ability": "連撃",
+      "skill": "紅蓮斬",
+      "skillKind": "blaze",
+      "leader": [
+        "炎冠の進軍",
+        "element",
+        18,
+        0
+      ],
+      "level": 50,
+      "cap": 50,
+      "hp": 522,
+      "attack": 788
+    },
+    {
+      "id": 7,
+      "name": "蒼海のセレス",
+      "element": 1,
+      "species": null,
+      "ability": "召喚",
+      "skill": "蒼海の凪",
+      "skillKind": "tide",
+      "leader": [
+        "蒼海の潮目",
+        "element",
+        15,
+        1
+      ],
+      "level": 50,
+      "cap": 50,
+      "hp": 522,
+      "attack": 788
+    },
+    {
+      "id": 11,
+      "name": "疾風弓姫シルフィ",
+      "element": 2,
+      "species": "人間",
+      "ability": "時間拡張",
+      "skill": "千羽の疾風",
+      "skillKind": "barrage",
+      "leader": [
+        "千羽の戦列",
+        "element",
+        18,
+        2
+      ],
+      "level": 50,
+      "cap": 50,
+      "hp": 522,
+      "attack": 788
+    },
+    {
+      "id": 19,
+      "name": "冥月魔女ノクティス",
+      "element": 4,
+      "species": null,
+      "ability": "呪縛",
+      "skill": "月蝕の呪い",
+      "skillKind": "curse",
+      "leader": [
+        "冥月の行進",
+        "element",
+        18,
+        4
+      ],
+      "level": 50,
+      "cap": 50,
+      "hp": 522,
+      "attack": 788
+    }
+  ],
+  "evolved50": [
+    {
+      "id": 15,
+      "name": "聖騎士アステル",
+      "element": 3,
+      "species": "人間",
+      "ability": "根性",
+      "skill": "聖域展開",
+      "skillKind": "barrier",
+      "leader": [
+        "聖騎士の庇護",
+        "hp",
+        15,
+        3
+      ],
+      "level": 50,
+      "cap": 70,
+      "hp": 550,
+      "attack": 799
+    },
+    {
+      "id": 3,
+      "name": "炎剣姫イグニス",
+      "element": 0,
+      "species": "人間",
+      "ability": "連撃",
+      "skill": "紅蓮斬",
+      "skillKind": "blaze",
+      "leader": [
+        "炎冠の進軍",
+        "element",
+        18,
+        0
+      ],
+      "level": 50,
+      "cap": 70,
+      "hp": 550,
+      "attack": 799
+    },
+    {
+      "id": 7,
+      "name": "蒼海のセレス",
+      "element": 1,
+      "species": null,
+      "ability": "召喚",
+      "skill": "蒼海の凪",
+      "skillKind": "tide",
+      "leader": [
+        "蒼海の潮目",
+        "element",
+        15,
+        1
+      ],
+      "level": 50,
+      "cap": 70,
+      "hp": 550,
+      "attack": 799
+    },
+    {
+      "id": 11,
+      "name": "疾風弓姫シルフィ",
+      "element": 2,
+      "species": "人間",
+      "ability": "時間拡張",
+      "skill": "千羽の疾風",
+      "skillKind": "barrage",
+      "leader": [
+        "千羽の戦列",
+        "element",
+        18,
+        2
+      ],
+      "level": 50,
+      "cap": 70,
+      "hp": 550,
+      "attack": 799
+    },
+    {
+      "id": 19,
+      "name": "冥月魔女ノクティス",
+      "element": 4,
+      "species": null,
+      "ability": "呪縛",
+      "skill": "月蝕の呪い",
+      "skillKind": "curse",
+      "leader": [
+        "冥月の行進",
+        "element",
+        18,
+        4
+      ],
+      "level": 50,
+      "cap": 70,
+      "hp": 550,
+      "attack": 799
+    }
+  ],
+  "evolved70": [
+    {
+      "id": 15,
+      "name": "聖騎士アステル",
+      "element": 3,
+      "species": "人間",
+      "ability": "根性",
+      "skill": "聖域展開",
+      "skillKind": "barrier",
+      "leader": [
+        "聖騎士の庇護",
+        "hp",
+        15,
+        3
+      ],
+      "level": 70,
+      "cap": 70,
+      "hp": 590,
+      "attack": 1039
+    },
+    {
+      "id": 3,
+      "name": "炎剣姫イグニス",
+      "element": 0,
+      "species": "人間",
+      "ability": "連撃",
+      "skill": "紅蓮斬",
+      "skillKind": "blaze",
+      "leader": [
+        "炎冠の進軍",
+        "element",
+        18,
+        0
+      ],
+      "level": 70,
+      "cap": 70,
+      "hp": 590,
+      "attack": 1039
+    },
+    {
+      "id": 7,
+      "name": "蒼海のセレス",
+      "element": 1,
+      "species": null,
+      "ability": "召喚",
+      "skill": "蒼海の凪",
+      "skillKind": "tide",
+      "leader": [
+        "蒼海の潮目",
+        "element",
+        15,
+        1
+      ],
+      "level": 70,
+      "cap": 70,
+      "hp": 590,
+      "attack": 1039
+    },
+    {
+      "id": 11,
+      "name": "疾風弓姫シルフィ",
+      "element": 2,
+      "species": "人間",
+      "ability": "時間拡張",
+      "skill": "千羽の疾風",
+      "skillKind": "barrage",
+      "leader": [
+        "千羽の戦列",
+        "element",
+        18,
+        2
+      ],
+      "level": 70,
+      "cap": 70,
+      "hp": 590,
+      "attack": 1039
+    },
+    {
+      "id": 19,
+      "name": "冥月魔女ノクティス",
+      "element": 4,
+      "species": null,
+      "ability": "呪縛",
+      "skill": "月蝕の呪い",
+      "skillKind": "curse",
+      "leader": [
+        "冥月の行進",
+        "element",
+        18,
+        4
+      ],
+      "level": 70,
+      "cap": 70,
+      "hp": 590,
+      "attack": 1039
+    }
+  ],
+  "hp50": 2832,
+  "hp70": 3038,
+  "balances_before": {
+    "gold": 40000,
+    "materials": {
+      "0": 80,
+      "1": 80,
+      "2": 80,
+      "3": 80,
+      "4": 80,
+      "dust": 300
+    },
+    "stock": {
+      "p58": 10,
+      "e3": 1,
+      "s1": 3,
+      "e0": 1,
+      "e1": 1,
+      "s0": 2,
+      "e2": 1,
+      "e4": 1
+    }
+  },
+  "balances50": {
+    "gold": 40000,
+    "materials": {
+      "0": 80,
+      "1": 80,
+      "2": 80,
+      "3": 80,
+      "4": 80,
+      "dust": 300
+    },
+    "stock": {
+      "p58": 0,
+      "e3": 0,
+      "s1": 0,
+      "e0": 0,
+      "e1": 0,
+      "s0": 0,
+      "e2": 0,
+      "e4": 0
+    }
+  },
+  "balances70": {
+    "gold": 0,
+    "materials": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "dust": 0
+    },
+    "stock": {
+      "p58": 0,
+      "e3": 0,
+      "s1": 0,
+      "e0": 0,
+      "e1": 0,
+      "s0": 0,
+      "e2": 0,
+      "e4": 0
+    }
+  }
+}
