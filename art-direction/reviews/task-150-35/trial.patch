@@ -1,0 +1,297 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -452,7 +452,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-31"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-35"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -786,6 +786,7 @@
+   const title = {normal:'章を選択',raid:'降臨ボスを選択',event:'イベントを選択'}[questMode];
+   return `<h2>${title}</h2><button onclick="questMenu('categories')">カテゴリへ戻る</button>
+     ${questMode==='event'?'<button onclick="questMenu(\'detail\',\'gather\')">素材採取へ</button>':''}
++    ${questMode==='event'?'<section data-limited-event="event-7" aria-label="期間限定ミッション（試作）"></section>':''}
+     <div class="quest-list scrolling choice-list">${groups.map(({title,end},i)=>{
+       const first=(groups[i-1]?.end??0)+1;
+       const unlocked=canStart(questMode==='raid'?i*raidQuests.length+1:first,questMode);
+@@ -2249,6 +2250,7 @@
+   }
+   if (questLayer !== 'detail') {
+     main.innerHTML = questMenuContent();
++    refreshLimitedMission();
+     restoreQuestScroll();
+     return;
+   }
+@@ -2269,6 +2271,8 @@
+     ${evolutionTargets()}<p>${!unlocked ? 'ノーマル STAGE 5 到達で解放' : `解放済み ${unlocked} / ${limit}`}</p>
+     <h3>${mode==='normal' ? normalChapters[chapter].title : mode==='raid'
+       ? [raidQuests[0],...trialRaidBosses][selectedRaidBoss].title : eventGroups[eventGroup].title}</h3>
++    ${mode==='event' && eventGroup===eventGroupIndex(limitedMission.stage)
++      ? `<section data-limited-event="${limitedMission.eventId}" aria-label="期間限定ミッション（試作）"></section>` : ''}
+     ${mode === 'event' ? `
+       <details class="evolution-stock"><summary>試験交換 · ${S.eventPoints ?? 0} Pt</summary>
+       <p class="small">6 Ptで選択中の属性印と同じ属性の強化鉱3個に交換。</p>
+@@ -2288,6 +2292,7 @@
+         <small>${q.title}${waveCount > 1 ? ` · 全${waveCount}戦` : ''}${!canStart(n,mode) ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element,false)}<small>進化片 ${units[piece].n} · ${rate*100}%／${guarantee}勝目までに確定</small>
+         ${reward ? `<small>${reward.gem ? '初回 星石'+reward.gem : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}${reward.points ? '／'+reward.points+' Pt' : ''}</small>` : ''}</span></button>`;
+     }).join('')}</div>`}`;
++  refreshLimitedMission();
+   const list = main.querySelector('.quest-list');
+   if (questMenuScroll.has(questScrollKey())) restoreQuestScroll();
+   else if (groups) list.querySelector('[data-frontier]')?.scrollIntoView({block:'nearest'});
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-31-local';
++const eagerCache = 'astral-137-task-150-35-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-31',
++  'trial.js?v=task-150-35',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',
+--- a/trial-137/trial.js
++++ b/trial-137/trial.js
+@@ -8,14 +8,48 @@
+ const tenMinutes = 600000;
+ const trialCapacity = rank=>25+Math.floor((rank-1)/4);
+ const trialPeriod = time=>Math.floor((time+5*3600000)/86400000); // JST 04:00
+-// Fixed UTC dates and a synthetic reward for the isolated TASK-150-31 trial.
++// Fixed UTC dates and a synthetic reward for the isolated TASK-150-35 trial.
++const limitedClaimGrace = 12 * 3600000;
++const limitedClockTolerance = 5000;
++let limitedClockAnchor;
++let limitedClockPaused = false;
+ const limitedMission = {
+-  id:'event-7-win', stage:7, gems:17,
++  eventId:'event-7', id:'event-7-win', stage:7, gems:17,
+   campaigns:[
+     {id:'prototype-a', start:Date.UTC(2030,0,1), end:Date.UTC(2030,0,2)},
+-    {id:'prototype-b', start:Date.UTC(2030,0,3), end:Date.UTC(2030,0,4)},
++    {id:'prototype-b', rerun:true, start:Date.UTC(2030,0,3), end:Date.UTC(2030,0,4)},
+   ],
+ };
++
++function trialWallTime() {
++  try {
++    const now=Date.now();
++    return Number.isSafeInteger(now) && now>=0 && now<=8640000000000000 ? now : null;
++  } catch {
++    return null;
++  }
++}
++
++// Detect clock jumps during this document's lifetime, without treating this
++// local clock as authoritative. Reloading cannot detect every prior change.
++function limitedReadClock() {
++  if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname) || limitedClockPaused) return null;
++  const wall=trialWallTime();
++  let elapsed;
++  try { elapsed=performance.now(); } catch { return null; }
++  if (wall===null || !Number.isFinite(elapsed) || elapsed<0) return null;
++  limitedClockAnchor ??= {wall,elapsed};
++  if (wall<(S.trial137?.clock ?? 0) || elapsed<limitedClockAnchor.elapsed ||
++      Math.abs((wall-limitedClockAnchor.wall)-(elapsed-limitedClockAnchor.elapsed))>limitedClockTolerance) {
++    limitedClockPaused=true;
++    return null;
++  }
++  return wall;
++}
++
++function limitedClaimDeadline(campaign) {
++  return campaign.end+limitedClaimGrace;
++}
+ 
+ function limitedCampaign(now) {
+   return limitedMission.campaigns.find(({start,end})=>start<=now && now<end);
+@@ -31,7 +65,7 @@
+     (status==='earned' || status==='claimed'));
+ }
+ 
+-function trialNew(now = Date.now()) {
++function trialNew(now = trialWallTime() ?? 0) {
+   return {rank:1,xp:0,energy:25,refill:now,clock:now,period:trialPeriod(now),
+     dailyWins:0,wins:0,received:{},target:null,fixed:false,pending:null,limitedMissions:{}};
+ }
+@@ -51,7 +85,7 @@
+           (t.pending.mode!=='event' || t.pending.stage!==limitedMission.stage ||
+             !limitedMission.campaigns.some(campaign=>campaign.id===t.pending.limitedCampaign)))))) throw new TypeError('Invalid TASK-137 trial save');
+ }
+-function trialNow(now = Date.now()) {
++function trialNow(now = trialWallTime() ?? S.trial137?.clock ?? 0) {
+   const old=S.trial137 ?? trialNew(now);
+   const clock=Math.max(old.clock,now);
+   const period=trialPeriod(clock);
+@@ -66,11 +100,11 @@
+       !['stage','result'].includes(screen)) return;
+   return withSaveLock(async()=>{
+     if (!canDeployParty()) return alert('リーダーを編成してから出撃してください。');
++    const campaign=limitedCampaign(limitedReadClock());
+     const t=trialNow();
+     if (t.pending) return alert('未決着の出撃があります。ミッション画面で終了を確認してください。');
+     if (t.energy<trialPrice[mode]) return alert('スタミナが不足しています。');
+     const pending={id:crypto.randomUUID(),mode,stage:n};
+-    const campaign=limitedCampaign(t.clock);
+     if (campaign && mode==='event' && n===limitedMission.stage) pending.limitedCampaign=campaign.id;
+     const expected=screen;
+     if (await commitSave({...S,trial137:{...t,energy:t.energy-trialPrice[mode],pending}}) &&
+@@ -81,12 +115,12 @@
+   },'出撃');
+ }
+ function trialSettle(next,battle,win) {
++  const campaign=limitedCampaign(limitedReadClock());
+   const t=trialNow();
+   if (!t.pending || t.pending.id!==battle.trialId) throw new Error('Invalid attempt receipt');
+   const attempt=t.pending;
+   t.pending=null;
+   if (win) {
+-    const campaign=limitedCampaign(t.clock);
+     if (campaign && attempt.limitedCampaign===campaign.id &&
+         battle.mode==='event' && battle.n===limitedMission.stage) {
+       const key=limitedMissionKey(campaign);
+@@ -159,12 +193,13 @@
+ function claimLimitedMission(campaignId) {
+   if (screen!=='trial-missions') return;
+   return withSaveLock(async()=>{
+-    const t=trialNow();
+-    const campaign=limitedCampaign(t.clock);
+-    if (!campaign || campaign.id!==campaignId) {
+-      render();
++    const now=limitedReadClock();
++    const campaign=limitedMission.campaigns.find(({id})=>id===campaignId);
++    if (now===null || !campaign || now<campaign.start || now>=limitedClaimDeadline(campaign)) {
++      refreshLimitedMission();
+       return;
+     }
++    const t=trialNow(now);
+     const key=limitedMissionKey(campaign);
+     if (t.limitedMissions[key]!=='earned') return;
+     const trial137={...t,limitedMissions:{...t.limitedMissions,[key]:'claimed'}};
+@@ -172,19 +207,93 @@
+   },'期間課題受領');
+ }
+ 
+-function renderLimitedMission(t) {
+-  const campaign=limitedCampaign(t.clock);
+-  if (!campaign) return '<p>期間限定ミッション（試作）は開催期間外です。</p>';
+-  const status=t.limitedMissions[limitedMissionKey(campaign)];
+-  const reward=status==='earned'
+-    ? `<button onclick="claimLimitedMission('${campaign.id}')">期間課題の星石を受領</button>`
+-    : `<p>${status==='claimed'?'期間課題は受領済みです。':'対象イベントに勝利してください。'}</p>`;
+-  return `<section aria-label="期間限定ミッション（試作）">
+-    <h3>期間限定ミッション（試作）</h3>
++function localCampaignTime(timestamp) {
++  const date=new Date(timestamp);
++  try {
++    if (!Intl.DateTimeFormat().resolvedOptions().timeZone) throw new Error('No local time zone');
++    const label=new Intl.DateTimeFormat('ja-JP',{
++      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',
++    }).format(date);
++    const offset=-date.getTimezoneOffset();
++    if (!Number.isFinite(offset)) throw new Error('No local offset');
++    const hours=String(Math.floor(Math.abs(offset)/60)).padStart(2,'0');
++    const minutes=String(Math.abs(offset)%60).padStart(2,'0');
++    return `${label}（UTC${offset<0?'-':'+'}${hours}:${minutes}）`;
++  } catch {
++    return date.toISOString().slice(0,16).replace('T',' ')+' UTC';
++  }
++}
++
++function campaignLabel(campaign, now) {
++  if (now<campaign.start) return campaign.rerun?'復刻予定':'開催予定';
++  if (now<campaign.end) return campaign.rerun?'復刻開催中':'開催中';
++  return '開催終了';
++}
++
++function renderLimitedMission(now) {
++  const ledger=S.trial137?.limitedMissions ?? {};
++  if (now===null) {
++    return '<h3>期間限定ミッション（試作）</h3><p>時刻を確認できないため、期間課題を保留しています。</p>';
++  }
++  return `<h3>期間限定ミッション（試作）</h3>
+     <p>イベント STAGE ${limitedMission.stage} に1勝 · 星石 ${limitedMission.gems}</p>
+-    <p>終了 ${new Date(campaign.end).toISOString().slice(0,16).replace('T',' ')} UTC</p>
+-    ${reward}</section>`;
+-}
++    ${limitedMission.campaigns.map(campaign=>{
++      const status=ledger[limitedMissionKey(campaign)];
++      const deadline=limitedClaimDeadline(campaign);
++      let detail='';
++      if (status==='claimed') detail='<p>期間課題は受領済みです。</p>';
++      else if (status==='earned' && now>=campaign.start) detail=now<deadline
++        ? `<button onclick="claimLimitedMission('${campaign.id}')">期間課題の星石を受領</button>`
++        : '<p>受領期限切れ</p>';
++      else if (limitedCampaign(now)===campaign) detail='<p>対象イベントに勝利してください。</p>';
++      return `<div data-campaign="${campaign.id}">
++        <h4>${campaignLabel(campaign,now)}</h4>
++        <p>${now<campaign.start?'開始 '+localCampaignTime(campaign.start):'終了 '+localCampaignTime(campaign.end)}</p>
++        ${now<deadline?`<p>受領期限 ${localCampaignTime(deadline)}</p>`:''}
++        ${detail}</div>`;
++    }).join('')}`;
++}
++
++function renderLimitedEventNotice(now) {
++  if (now===null) return '<p>時刻を確認できないため、期間課題を保留しています。</p>';
++  const upcoming=limitedMission.campaigns.find(campaign=>now<campaign.start);
++  const open=limitedMission.campaigns.find(campaign=>campaign.start<=now && now<limitedClaimDeadline(campaign));
++  const campaign=open ?? upcoming;
++  if (!campaign) return '';
++  const time=now<campaign.start?'開始 '+localCampaignTime(campaign.start)
++    : now<campaign.end?'終了 '+localCampaignTime(campaign.end)
++    : '受領期限 '+localCampaignTime(limitedClaimDeadline(campaign));
++  return `<p>STAGE ${limitedMission.stage} · ${campaignLabel(campaign,now)} · ${time}</p>
++    <button onclick="openLimitedMissions()">期間限定ミッション</button>`;
++}
++
++function openLimitedMissions() {
++  go('trial-missions');
++  const heading=document.querySelector('#limited-mission h3');
++  heading?.setAttribute('tabindex','-1');
++  heading?.focus();
++  heading?.scrollIntoView({block:'nearest'});
++}
++
++function refreshLimitedMission() {
++  const sections=document.querySelectorAll('[data-limited-event], #limited-mission');
++  if (!sections.length) return;
++  const now=limitedReadClock();
++  for (const section of sections) {
++    const html=section.id==='limited-mission'?renderLimitedMission(now):renderLimitedEventNotice(now);
++    if (section.dataset.rendered===html) continue;
++    const focused=section.contains(document.activeElement);
++    section.innerHTML=html;
++    section.dataset.rendered=html;
++    if (focused) section.querySelector('button, h3')?.focus();
++  }
++}
++
++window.addEventListener('focus',refreshLimitedMission);
++document.addEventListener('visibilitychange',()=>{
++  if (!document.hidden) refreshLimitedMission();
++});
++setInterval(refreshLimitedMission,1000);
+ 
+ function trialRenderMissions() {
+   const t=trialNow();
+@@ -199,8 +308,9 @@
+     <p>${t.fixed?'支援対象は固定済み':'初回受領または割引利用で1体に固定'}</p>
+     ${choiceButton('ore','達成・日次の属性',E[missionOre])}
+     ${options.map(item=>`<p><button onclick="trialClaim('${item.id}',missionOre)">${item.label}を受領</button></p>`).join('')||'<p>受領できる報酬はありません</p>'}
+-    ${renderLimitedMission(t)}
++    <section id="limited-mission" aria-label="期間限定ミッション（試作）"></section>
+     </div>`;
++  refreshLimitedMission();
+ }
+ 
+ function trialQuestStatus() {
