@@ -1,0 +1,23 @@
+chromium 390 migration, five saved parties, route, battle roster and concurrent conflict PASS
+chromium 320 migration, five saved parties, route, battle roster and concurrent conflict PASS
+chromium 768 migration, five saved parties, route, battle roster and concurrent conflict PASS
+chromium malformed legacy and structured saves preserved byte-for-byte PASS
+webkit 390 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit 320 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit 768 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit malformed legacy and structured saves preserved byte-for-byte PASS
+chromium legacy IndexedDB migrated through the normal next save PASS
+webkit legacy IndexedDB migrated through the normal next save PASS
+chromium 390 PASS ([8, 8, 374, 92], [8, 781, 374, 55])
+chromium 320 PASS ([8, 8, 304, 92], [8, 781, 304, 55])
+chromium 768 PASS ([52, 8, 664, 92], [52, 781, 664, 55])
+webkit 390 PASS ([8, 8, 374, 91], [8, 781, 374, 55])
+webkit 320 PASS ([8, 8, 304, 91], [8, 781, 304, 55])
+webkit 768 PASS ([52, 8, 664, 91], [52, 781, 664, 55])
+chromium 390 PASS
+chromium 320 PASS
+chromium 768 PASS
+webkit 390 PASS
+webkit 320 PASS
+webkit 768 PASS
+PASS: same-origin fixture captures navigation; separate origin has its own worker/storage and offline reload; existing fixture unchanged

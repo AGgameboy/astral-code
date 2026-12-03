@@ -1377,3 +1377,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 隔離試遊ZIP SHA-256 `eabacb9853ec1dfc48f2ebd8481f6507fb0a6fb26f40931a27888c61b3d12e5a`。TASK-150-08固定基準と隔離版のZIP本体・各296件を実バイトで照合し、両版の差分は `trial-137/index.html` と `trial-137/ui.css` のみ。残294件一致。欠落・余分・重複・危険な展開パス・symlinkなし。
 - [TASK-150-17-isolated-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_edda8a2c8968819187e09a4609b0e07a&account_id=personal)。Library ID `libfile_edda8a2c8968819187e09a4609b0e07a`、ファイルID `file_000000002a5481faa3df64bc65ae023a`、引継ぎZIP SHA-256 `99950c9c47a283c54000b27e0a9e3890e7e6173528aef44782b09fe712415d24`。取得元・個別SHA一覧66件を同梱し梱包後の全バイトを照合。
 - フォント同梱、素材再生成、正式反映、公開、mainマージなし。統括の独立照合・目視・操作、実機、実HTTPSは未実施。Codex待機。PT1〜5は別TASK。TASK-139/148停止維持。
+
+## TASK-150-18 — 5編成共有・保存と出撃導線の隔離実装
+
+- 開始HEAD `4bfc691`。固定TASK-150-16のZIP・収録296件を照合し、隔離コピーにPT1〜5各5枠を実装。ホームとクエストで編成画面・保存を共有し、選択済みクエストへ戻って出撃。変更はHTML・trial.js・CSSの3件、残293件は基準版と一致。
+- Chromium／Linux WebKitの320・390・768pxで編成、切替、順序、別PTの同一ユニット、同PTの重複拒否、保存と再読込、空PTの出撃拒否、戦闘参照、別タブ競合と不正セーブの非破壊を確認。旧localStorageと旧IndexedDBからPT1への移行、召喚・戦闘回帰、別localhostの隔離も合格。
+- 隔離ZIP・SHA一覧・差分・撮影・ログ・再現手順を保存。実機・実HTTPS・統括独立操作は未検証。正式反映・公開・mainマージなし。TASK-139/148公開停止維持。Work待機。 [隔離試遊版](art-direction/reviews/task-150-18/README.md)

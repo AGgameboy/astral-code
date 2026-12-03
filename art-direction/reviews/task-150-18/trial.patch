@@ -1,0 +1,274 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -522,6 +522,30 @@
+ function isSaveCountMap(value) {
+   return isSaveObject(value) && Object.values(value).every(isSaveCount);
+ }
++const partyCount = 5;
++const partySize = 5;
++const emptyParty = () => Array(partySize).fill(null);
++function isValidParty(party, owned) {
++  if (!Array.isArray(party) || party.length !== partySize) return false;
++  const ids = party.filter(id => id !== null);
++  return ids.every(id => isSaveUnit(id) && owned[id] > 0) && new Set(ids).size === ids.length;
++}
++// Keep party as the active roster consumed by the existing game code.
++function normalizeParties(state) {
++  const legacy = Array.from({length:partySize}, (_, index) => state.party[index] ?? null);
++  if (!isValidParty(legacy, state.owned)) throw new TypeError('Invalid legacy party');
++  if (!Object.hasOwn(state,'parties') && !Object.hasOwn(state,'selectedParty')) {
++    return {parties:[legacy, ...Array.from({length:partyCount-1},emptyParty)], selectedParty:0, party:legacy};
++  }
++  const {parties,selectedParty} = state;
++  if (!Number.isInteger(selectedParty) || selectedParty < 0 || selectedParty >= partyCount ||
++      !Array.isArray(parties) || parties.length !== partyCount ||
++      !parties.every(party => isValidParty(party,state.owned)) ||
++      !parties[selectedParty].every((id,index) => id === legacy[index])) {
++    throw new TypeError('Invalid saved parties');
++  }
++  return {parties,selectedParty,party:parties[selectedParty]};
++}
+ function normalizeSave(state) {
+   if (state?.trial137 !== undefined) trialValid(state.trial137);
+   const optionalCounters = ['eventCleared','eventPoints','raidCleared','summonPoints'];
+@@ -530,7 +554,7 @@
+   if (!isSaveObject(state) ||
+       !['gem','gold','stage','pity'].every(key => isSaveCount(state[key])) ||
+       state.stage < 1 || state.stage > normalLimit || state.pity >= 100 ||
+-      !Array.isArray(state.party) || state.party.length > 5 ||
++      !Array.isArray(state.party) || state.party.length > partySize ||
+       !state.party.every(id => id === null || isSaveUnit(id)) ||
+       !isSaveCountMap(state.owned) || !isSaveCountMap(state.levels) ||
+       !Object.values(state.levels).every(level => level >= 1 && level <= 70) ||
+@@ -545,8 +569,7 @@
+           typeof item.first === 'boolean' && typeof item.opened === 'boolean')))) {
+     throw new TypeError('Invalid save data');
+   }
+-  return {...state, materials:state.materials ?? {},
+-    party:Array.from({length:5}, (_, index) => state.party[index] ?? null)};
++  return {...state, materials:state.materials ?? {}, ...normalizeParties(state)};
+ }
+ function syncSave() {
+   const key = activeSaveKey(), epoch = ++loadEpoch;
+@@ -599,6 +622,7 @@
+   return evolutionIds.has(unit.id) ? (isBaseForm(unit) ? '進化前' : '進化後') : '';
+ }
+ let screen='home',partySlot=null,B=null,timer=null,drag=null,selected=null;
++let pendingQuest = null;
+ const $=id=>document.getElementById(id),main=$('main');
+ function save() {
+   const draft = S;
+@@ -962,7 +986,7 @@
+   clearDrag();
+   battleEffects.stop();
+ }
+-function go(target) {
++function go(target, quest = null) {
+   homePortraitObserver?.disconnect();
+   rememberQuestScroll();
+   cancelBattleWork();
+@@ -972,6 +996,7 @@
+   gameAudio.pause(false);
+   gameAudio.setTrack(screenTracks[target] || 'home');
+   screen = target;
++  pendingQuest = quest;
+   partySlot = null;
+   render();
+ }
+@@ -1156,7 +1181,13 @@
+   });
+   const leader = units[S.party[0]];
+   const skill = leader && (leader.leader ?? leaderSkills[leader.id]);
+-  main.innerHTML = `<h2>編成</h2><div class="formation">${partyLabels.map((label,index) => {
++  main.innerHTML = `<h2>編成</h2>
++    <div class="party-presets" role="group" aria-label="保存済み編成">
++      ${S.parties.map((party,index) => `<button aria-pressed="${index===S.selectedParty}"
++        aria-label="PT${index+1}${party[0]===null ? '（未編成）' : ''}" onclick="selectParty(${index})">PT${index+1}</button>`).join('')}
++    </div>
++    ${pendingQuest ? `<button class="quest-party-return" onclick="go('stage',pendingQuest)">クエスト確認へ戻る</button>` : ''}
++    <div class="formation">${partyLabels.map((label,index) => {
+     const unit = units[S.party[index]];
+     return `<div class="formation-slot"><button class="unit-tile rarity-card ${unit ? `rarity-${unit.r}` : ''}"
+       ${unit ? `data-unit-info="${unit.id}" style="--tile-edge:${C[unit.e]}"` : ''}
+@@ -1177,6 +1208,22 @@
+     <p id="party-notice" role="status" hidden></p>
+     <div class="cards scrolling character-list">${partyCandidates()}</div>`;
+ }
++function canDeployParty() {
++  return S.party[0] != null;
++}
++function selectParty(index) {
++  if (screen !== 'party' || !Number.isInteger(index) || index < 0 || index >= partyCount || index === S.selectedParty) return;
++  return withSaveLock(async () => {
++    if (!await commitSave({...S,selectedParty:index,party:S.parties[index]}) || screen !== 'party') return;
++    partySlot = null;
++    renderParty();
++    main.querySelector('.party-presets [aria-pressed="true"]')?.focus();
++  },'編成');
++}
++function saveEditedParty(party) {
++  const parties = S.parties.map((saved,index) => index === S.selectedParty ? party : saved);
++  return commitSave({...S,parties,party});
++}
+ function canMovePartySlot(slot, step) {
+   const other = slot + step;
+   return (step === -1 || step === 1) && other >= 0 && other < partyLabels.length &&
+@@ -1184,23 +1231,24 @@
+ }
+ function movePartySlot(step) {
+   const slot = partySlot;
+-  if (slot === null) return;
++  if (screen !== 'party' || slot === null) return;
+   return withSaveLock(async () => {
+     if (slot !== partySlot || !canMovePartySlot(slot,step)) return;
+     const party = [...S.party], other = slot + step;
+     [party[slot],party[other]] = [party[other],party[slot]];
+-    if (!await commitSave({...S,party})) return;
++    if (!await saveEditedParty(party) || screen !== 'party') return;
+     partySlot = other;
+     renderParty();
+   },'編成');
+ }
+ function selectPartySlot(index) {
++  if (screen !== 'party' || !Number.isInteger(index) || index < 0 || index >= partySize) return;
+   partySlot = index;
+   renderParty();
+ }
+ function equip(id) {
+   const slot = partySlot;
+-  if (!S.owned[id] || S.party.includes(id)) return;
++  if (screen !== 'party' || !S.owned[id] || S.party.includes(id)) return;
+   if (slot === null) {
+     const notice = $('party-notice');
+     notice.hidden = false;
+@@ -1211,19 +1259,19 @@
+     if (slot !== partySlot || S.party.includes(id)) return;
+     const party = [...S.party];
+     party[slot] = id;
+-    if (!await commitSave({...S,party})) return;
++    if (!await saveEditedParty(party) || screen !== 'party') return;
+     partySlot = null;
+     renderParty();
+   },'編成');
+ }
+ function unequip() {
+   const slot = partySlot;
+-  if (!slot) return;
++  if (screen !== 'party' || !slot) return;
+   return withSaveLock(async () => {
+     if (slot !== partySlot) return;
+     const party = [...S.party];
+     party[slot] = null;
+-    if (!await commitSave({...S,party})) return;
++    if (!await saveEditedParty(party) || screen !== 'party') return;
+     partySlot = null;
+     renderParty();
+   },'編成');
+@@ -1612,7 +1660,7 @@
+ async function commitSave(next) {
+   const key = activeSaveKey(), epoch = loadEpoch;
+   if (saveBlocked || !await saveReady || epoch !== loadEpoch) return false;
+-  normalizeSave(next);
++  next = normalizeSave(next);
+   const payload = JSON.stringify(next);
+   const record = await saveStore.write(key,saveRevision,payload);
+   if (!record) {
+@@ -2195,6 +2243,10 @@
+   </div>`;
+ }
+ function renderQuests() {
++  if (pendingQuest) {
++    renderQuestConfirmation();
++    return;
++  }
+   if (questLayer !== 'detail') {
+     main.innerHTML = questMenuContent();
+     restoreQuestScroll();
+@@ -2241,7 +2293,35 @@
+   else if (groups) list.querySelector('[data-frontier]')?.scrollIntoView({block:'nearest'});
+   else if (mode === 'raid' && raidFrontier(selectedRaidBoss)-first >= 4) list.scrollTop = list.children[raidFrontier(selectedRaidBoss)-first].offsetTop;
+ }
+-function start(n, mode = questMode) {rememberQuestScroll();return trialStart(n,mode);}
++function renderQuestConfirmation() {
++  const {n,mode} = pendingQuest;
++  const quest = questFor(n,mode);
++  const title = mode === 'gather' ? quest.label : quest.title;
++  const stageLabel = {normal:`STAGE ${n}`,event:`EVENT ${n}`,raid:quest.rank,gather:'素材採取'}[mode];
++  const canDeploy = canDeployParty();
++  main.innerHTML = `<h2>クエスト</h2>${trialQuestStatus()}
++    <section class="quest-section quest-confirmation" aria-label="選択したクエスト">
++      <small>${stageLabel}</small><h3>${title}</h3>
++      <p>PT${S.selectedParty+1} · ${activeParty().map(id => units[id].n).join('／') || '未編成'}</p>
++      ${canDeploy ? '' : '<p role="status">リーダーを編成すると出撃できます。</p>'}
++    </section>
++    <div class="quest-confirm-actions">
++      <button onclick="go('party',pendingQuest)">編成</button>
++      <button class="primary-action" onclick="confirmQuest()" ${canDeploy ? '' : 'disabled'}>出撃</button>
++      <button onclick="go('stage')">クエスト一覧へ戻る</button>
++    </div>`;
++}
++function confirmQuest() {
++  if (screen !== 'stage' || !pendingQuest) return;
++  return trialStart(pendingQuest.n,pendingQuest.mode);
++}
++function start(n, mode = questMode) {
++  rememberQuestScroll();
++  if (screen !== 'stage') return trialStart(n,mode);
++  if (saveBusy || !Object.hasOwn(trialPrice,mode) || !questFor(n,mode) || !canStart(n,mode)) return;
++  pendingQuest = {n,mode};
++  renderQuests();
++}
+ function trialEnterBattle(n, mode) {
+   const quest = questFor(n, mode);
+   if (!quest || !canStart(n, mode)) return;
+@@ -2254,6 +2334,7 @@
+   gameAudio.setTrack(mode === 'raid' ? 'boss' : mode === 'event' ? 'event' : (n > legacyNormalLimit ? quest.boss : n % 5 === 0) ? 'boss' : 'battle');
+   gameAudio.effect('battleStart');
+   screen = 'battle';
++  pendingQuest = null;
+   main.className = 'battle-screen';
+   const leader = leaderFor(S.party);
+   const max = partyMaxHp(S.party,leader);
+--- a/trial-137/trial.js
++++ b/trial-137/trial.js
+@@ -38,6 +38,7 @@
+   if (!Object.hasOwn(trialPrice,mode) || !questFor(n,mode) || !canStart(n,mode) ||
+       !['stage','result'].includes(screen)) return;
+   return withSaveLock(async()=>{
++    if (!canDeployParty()) return alert('リーダーを編成してから出撃してください。');
+     const t=trialNow();
+     if (t.pending) return alert('未決着の出撃があります。ミッション画面で終了を確認してください。');
+     if (t.energy<trialPrice[mode]) return alert('スタミナが不足しています。');
+--- a/trial-137/ui.css
++++ b/trial-137/ui.css
+@@ -1748,3 +1748,30 @@
+   font-family: var(--study-heading);
+   color: var(--study-text);
+ }
++
++/* TASK-150-18: saved formation choices and stage confirmation. */
++.party-presets,
++.quest-confirm-actions {
++  display: grid;
++  gap: 6px;
++  flex: none;
++}
++.party-presets { grid-template-columns: repeat(5, minmax(0, 1fr)); }
++.party-presets button { min-width: 0; padding-inline: 4px; }
++.quest-confirm-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++.quest-confirm-actions > :last-child { grid-column: 1 / -1; }
++.quest-confirmation {
++  display: grid;
++  gap: 4px;
++  padding: 10px;
++  overflow-wrap: anywhere;
++  border: 1px solid var(--review-gold);
++  border-radius: 6px;
++  background: var(--review-panel);
++}
++.quest-confirmation :is(h3,p) { margin: 0; }
++@media (max-height: 650px) {
++  #main.party-screen:has(> .party-presets),
++  #main.stage-screen:has(> .quest-confirmation) { overflow-y: auto; }
++  #main.party-screen:has(> .party-presets) .character-list { min-height: 68px; }
++}
