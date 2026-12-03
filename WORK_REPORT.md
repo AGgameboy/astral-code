@@ -1318,3 +1318,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `25caaf9`。TASK-150-04審査ZIPと296件を再照合。審査用CSSのみ変更し、通常画面の操作・一覧・詳細・タイトル・ダイアログを紺・古金へ統一。ホーム・召喚入口・戦闘・勝敗の撮影は比較用の展開画素が一致。
 - Chromium／Linux WebKitの320・390・768pxで共通座標、44px、見切れ、既存導線、召喚・保存を検証。別localhostでWorkerと保存の隔離を確認。既存34状態と追加5状態を撮影し、撤退確認の文言と両分岐を実行。
 - 審査ZIP・SHA一覧・差分・比較・再現手順を保存。PT1〜5と出撃前編成は別の視覚見本。ブラウザ標準の確認枠自体は未撮影、Safari実機・実HTTPS・発熱・統括独立操作は未検証。TASK-139/148の停止を維持し、統括の独立審査とAGの意匠判断を待つ。Work待機。 [審査用成果物](art-direction/reviews/task-150-06/README.md)
+
+## TASK-150-07 — 修正版共通UIの最終審査素材取得（2026-12-03、Work）
+
+- 固定コミット `552b9262851331d9b7b3592249f2e87e5fbe3bd7` の `art-direction/reviews/task-150-06/` から審査ZIP、照合一覧、差分、検証ログ、README、再現スクリプト一式、39撮影・5比較・編成設計見本2枚とHTML/CSSを取得。
+- 審査ZIP本体SHA-256 `ec820bff0831ab78ec29295b1daed2d67b37a5c852e015ba93dcf658d7d640b2` と収録296件すべてが一覧に一致。固定TASK-150-04の一覧と比較し、差分は `trial-137/ui.css` のみ、295件一致。欠落・余分・重複・危険な展開パス・symlinkなし。
+- [TASK-150-07-final-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_0a6f05e9d8348191a6bf8b10f9ac0397&account_id=personal)。Library ID `libfile_0a6f05e9d8348191a6bf8b10f9ac0397`、ファイルID `file_00000000978c81fa95235bd483806ede`、引継ぎZIP SHA-256 `8d79c082eed87e80ce62091d862aad370fa4053f0bf89f57c1ff0befb0c656de`。取得元と個別SHA一覧を同梱し、梱包後に再照合。
+- 制作統括による独立審査待ち。PT保存は設計のみ。実機・実HTTPS・破損セーブ等は未検証。取得と照合のみ実施。TASK-139/148公開停止を維持。
