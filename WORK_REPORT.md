@@ -1383,3 +1383,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `4bfc691`。固定TASK-150-16のZIP・収録296件を照合し、隔離コピーにPT1〜5各5枠を実装。ホームとクエストで編成画面・保存を共有し、選択済みクエストへ戻って出撃。変更はHTML・trial.js・CSSの3件、残293件は基準版と一致。
 - Chromium／Linux WebKitの320・390・768pxで編成、切替、順序、別PTの同一ユニット、同PTの重複拒否、保存と再読込、空PTの出撃拒否、戦闘参照、別タブ競合と不正セーブの非破壊を確認。旧localStorageと旧IndexedDBからPT1への移行、召喚・戦闘回帰、別localhostの隔離も合格。
 - 隔離ZIP・SHA一覧・差分・撮影・ログ・再現手順を保存。実機・実HTTPS・統括独立操作は未検証。正式反映・公開・mainマージなし。TASK-139/148公開停止維持。Work待機。 [隔離試遊版](art-direction/reviews/task-150-18/README.md)
+
+## TASK-150-19 — 5編成実装版の独立審査引継ぎ（2026-12-03、Work）
+
+- 固定コミット `4d88031b47030935af4e793510649227c1f8ddf1` の `art-direction/reviews/task-150-18/` から隔離試遊ZIP、照合一覧、差分、全撮影5枚、検証ログ、再現資料を取得。旧保存移行、破損時非破壊、別タブ競合、PT共有、戦闘参照、空PT拒否の証跡は検証ログと編成試験スクリプトに収録。
+- 隔離試遊ZIP SHA-256 `00765baecb455d323444c9c9f8ff4d5802bd0c021f3bc99b717f3a44d9351001`。TASK-150-16固定基準と隔離版のZIP本体・各296件を実バイトで照合。差分は `index.html`・`trial.js`・`ui.css` の3件で、残293件は一致。欠落・余分・重複・危険な展開パス・symlinkなし。
+- [TASK-150-19-party-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_1b0a3c0331e0819196ee484d0be04929&account_id=personal)。Library ID `libfile_1b0a3c0331e0819196ee484d0be04929`、ファイルID `file_0000000097588211b5da863fbeb1cf6d`、引継ぎZIP SHA-256 `f5d0163c037fbf32395ae2f429648fc86d4088a5fe93f50105627a92ec61d201`。取得元・個別SHA一覧19件を同梱し梱包後に全バイトを照合。
+- 統括による独立照合・目視・操作、実機、実HTTPSは未実施。Codex待機。素材再生成・正式反映・公開・mainマージなし。TASK-139/148停止維持。
