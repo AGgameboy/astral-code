@@ -1,0 +1,60 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -452,7 +452,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-35"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-39"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -1974,7 +1974,10 @@
+   };
+ }
+ function trialRaidReward(n,quest,state = S) {
+-  return {gem:state.trialRaidFirstClears?.[n] ? 0 : 150,
++  const received=state.trialRaidFirstClears?.[n]===true;
++  // A legacy clear proves progress, but not whether the first reward was received.
++  const firstHeld=!received && (state.trialRaidProgress?.[quest.id] ?? 0)>quest.tier;
++  return {gem:received || firstHeld ? 0 : 150,firstHeld,
+     gold:280+quest.tier*100,ore:2+quest.tier,dust:1+Math.floor(quest.tier/2),element:quest.element};
+ }
+ const raidApproaches = [[0], [2, 0], [0, 2], [2, 0, 4], [0, 2, 4, 5], [2, 0, 5, 4]];
+@@ -2290,7 +2293,7 @@
+       return `<button class="quest" ${groups && n === unlocked ? 'data-frontier' : ''} ${!canStart(n,mode) ? 'disabled' : ''} onclick="start(${n},'${mode}')">
+         ${questArt(q)}<span><b>${label}</b>
+         <small>${q.title}${waveCount > 1 ? ` · 全${waveCount}戦` : ''}${!canStart(n,mode) ? '　未解放' : `　敵HP ${q.hp}`}</small>${enemyAffinityLabel(q.element,false)}<small>進化片 ${units[piece].n} · ${rate*100}%／${guarantee}勝目までに確定</small>
+-        ${reward ? `<small>${reward.gem ? '初回 星石'+reward.gem : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}${reward.points ? '／'+reward.points+' Pt' : ''}</small>` : ''}</span></button>`;
++        ${reward ? `<small>${reward.gem ? '初回 星石'+reward.gem : reward.firstHeld ? '初回星石 保留（旧記録）' : '初回星石 受領済み'} · 毎回 G${reward.gold}／${E[reward.element]}鉱${reward.ore}／星塵${reward.dust}${reward.points ? '／'+reward.points+' Pt' : ''}</small>` : ''}</span></button>`;
+     }).join('')}</div>`}`;
+   refreshLimitedMission();
+   const list = main.querySelector('.quest-list');
+@@ -3171,7 +3174,7 @@
+       : '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>')
+       : win && !battle.savedDrops ? '<p>報酬を保存できませんでした。保存状態を確認してから再挑戦してください。</p>'
+       : win ? (rewards ? `<h3>獲得報酬</h3><div class="result-rewards">
+-      ${rewards.ore ? `<div><span>初回星石</span><strong>${rewards.gem ? '◆ '+rewards.gem : '受領済み'}</strong></div>` :
++      ${rewards.ore ? `<div><span>初回星石</span><strong>${rewards.gem ? '◆ '+rewards.gem : rewards.firstHeld ? '保留（旧記録）' : '受領済み'}</strong></div>` :
+       `<div><span>星石</span><strong>◆ ${rewards.gem}</strong></div>`}
+       <div><span>ゴールド</span><strong>G ${rewards.gold}</strong></div>
+       ${rewards.ore ? `<div><span>毎回の強化素材</span><strong>${E[rewards.element]}鉱+${rewards.ore}／星塵+${rewards.dust}${rewards.points ? `／${rewards.points} Pt` : ''}</strong></div>` : ''}
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-35-local';
++const eagerCache = 'astral-137-task-150-39-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-35',
++  'trial.js?v=task-150-39',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',
