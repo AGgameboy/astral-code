@@ -1305,3 +1305,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `d67ee158`。指定固定コミット `2f1968ff` のTASK-146 ZIPを直接取得し、本体と展開296件を独立照合。別コピーのHTML/CSSのみ変更し、残る294件は同一。通常画面に2段の共通ヘッダーと下部5項目を組み込み、戦闘・勝敗の専用UIを維持。
 - Chromium／Linux WebKit各320・390・768pxで共通部品座標、44px、長い名前・10桁残高、召喚操作、保存と再読込、天井100回目、重複10Pt・交換150Pt、勝敗導線を確認。Chromiumの別localhostでWorker・保存・キャッシュの隔離とオフライン再読込を確認。
 - 審査ZIP・SHA-256一覧、実操作での撮影34枚、固定版21状態の比較、変更差分・再現手順を保存。PT5組と出撃直前編成は設計見本。Safari実機・発熱・実HTTPS・統括独立審査は未実施。TASK-139/148公開停止を維持。 [審査用成果物](art-direction/reviews/task-150-04/README.md)
+
+## TASK-150-05 — 共通UI審査成果物の取得・照合（2026-12-03、Work）
+
+- 固定コミット `b8c9bfca1ac9e0c72c9a9b889562484e784d9797` の `art-direction/reviews/task-150-04/` から審査ZIP、照合一覧、差分、手順・設計、撮影34枚、比較3枚、追加状態比較1枚を取得。審査ZIP本体SHA-256は `2c52af5e2d938d8d28065c0d34d514b7cd892038d93045f57bffd70299c4603a`。
+- 審査版とTASK-146原本のZIP本体・各296件を独立計算して一致。原本との差分はindex.htmlとui.cssの2件、残294件は同一。欠落、余分、重複、危険パス、symlinkなし。
+- [TASK-150-05-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_7a9a52d734208191882500aac5132f52&account_id=personal)。Library ID `libfile_7a9a52d734208191882500aac5132f52`、ファイルID `file_00000000dec0820bad413158091c8b44`、引継ぎZIP SHA-256 `031c7b9c55fa3dd253fc4ff2fbbfb28611e4e5af985deef5af6d799f36b25c60`。
+- 制作統括の独立審査待ち。未撮影状態はREADMEに記載。PT5組は設計のみ。素材加工・再生成・実装・公開・mainマージなし。TASK-139/148停止維持。
