@@ -1292,3 +1292,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 固定版の既存HTML/CSS、共通枠・アイコン、承認済みホーム・召喚背景と表示素材を収録。承認済み見本、承認記録、最終修正後の召喚撮影も同梱。写真・素材を変更せず、出力ZIPの同梱SHA-256一覧55件を展開後に再計算して全件一致。
 - [TASK-150-common-ui-reference-assets.zip](https://chatgpt.com/library?file_id=libfile_fda6e2b46dac8191b3ea327733475535&account_id=personal)。本体SHA-256 `46bbd3ab24628e9c9c6362c757b97a64465b62b5a6c507d8e2d5ac34b1ea9e6a`。
 - Workは素材取得のみ実施。共通マスター制作・横断検証は制作統括工程。画像再生成・ゲーム変更・公開・mainマージなし。TASK-148配信停止を維持。
+
+## TASK-150-03 — 固定試遊版の取得・照合（2026-12-03、Work）
+
+- 固定コミット `2f1968ff04b57730f6f613ecd77d54ad2e2dc521` の `art-direction/reviews/task-146/` から原本ZIP、照合一覧2点、README、スクリプト3点、撮影21枚を直接取得。
+- 原本ZIPのSHA-256は `a5083073b984ba60abe68adfd5beacfb1c2b5dc0a9f57f1efaf4b20ea4fdf350`。展開296件は独立計算で全件一致。欠落・余分・重複・危険な展開パス・シンボリックリンク0件。資料と画像27点はGit blobと一致。
+- [TASK-150-03-fixed-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_374ecb04bb0c819180b1b30511fa4865&account_id=personal)。Library ID `libfile_374ecb04bb0c819180b1b30511fa4865`、ファイルID `file_000000003b88820bbc8c87407850f065`。引き継ぎZIPのSHA-256は `5f57c03a578896c0c9d5e8fa3496dd502f60e95f3a98a7f8d55779e5ee12a2dd`。原本ZIPを変更せず、取得元と照合結果を同梱。
+- Work第一工程完了。制作統括がZIPを直接取得して独立照合し、審査用コピーの再現方式を設計する。Codexは別TASK待ち。ゲーム実装・公開・mainマージなし。
