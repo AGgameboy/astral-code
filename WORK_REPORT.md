@@ -1459,3 +1459,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - Chromium/Linux WebKitで旧形式の台帳補完、UTC期間境界、対象面限定、受領後再読込、同時二重通知、別タブ競合、書込後のトランザクション中断、別開催での再受領、既存初回報酬の再付与拒否を確認。両ブラウザの320/390/768pxで編成・戦闘参照・通常画面・召喚の既存回帰スイートも合格。
 - 試作ZIP SHA-256 `dc449cbce71b108aeff2fdc3b8b509a1ee44f4fa5f436d270294f3214a30d8ca`。296件のうち差分3件、293件一致。固定ZIPは不変。試作ZIP・照合一覧・差分・撮影2枚・ログ・再現手順を保存。 [試作成果物](art-direction/reviews/task-150-31/README.md)
 - 実機Safari・実HTTPS・制作統括の独立操作は未検証。試験日時と報酬は仮値で正式採用は別承認。素材生成0件、実セーブ・本番・正式反映・配信・課金・mainマージなし。TASK-139/148停止維持。Workは引継ぎ指示まで待機。
+
+## TASK-150-32 — 期間課題試作の独立審査引継ぎ（2026-12-04、Work）
+
+- 固定コミット `8cc0d9846d8f7ff78c36a02f77b70468b0c46eea` の `art-direction/reviews/task-150-31/` から試作ZIP、照合一覧、撮影2枚、差分、検証ログ、README、再現スクリプトを取得。旧保存移行・期間境界・二重通知・別タブ競合・保存の一括確定と中断の証跡はログと `check-missions.py` に収録。
+- 試作ZIP SHA-256 `dc449cbce71b108aeff2fdc3b8b509a1ee44f4fa5f436d270294f3214a30d8ca`。固定TASK-150-18（`4d88031b47030935af4e793510649227c1f8ddf1`）ZIP SHA-256 `00765baecb455d323444c9c9f8ff4d5802bd0c021f3bc99b717f3a44d9351001`。両ZIP本体・各296件を実バイト照合し全件一致。差分は `index.html`・`trial.js`・`sw.js` の3件、残293件一致。欠落・余分・重複・危険な展開パス・シンボリックリンクなし。
+- [TASK-150-32-limited-mission-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_b15d9ba4470c8191b73a87d02ac31701&account_id=personal)。Library ID `libfile_b15d9ba4470c8191b73a87d02ac31701`、ファイルID `file_00000000290482118717e45327979d2a`、引継ぎZIP SHA-256 `5f7ad89027d7d62faca9d988d2e0b326219d9bc779725f79823cb4d697705f9b`。取得元・個別SHA一覧12件を同梱し、梱包後に全件を元のバイト列と照合。
+- 制作統括の独立照合・目視・操作審査待ち。日時・報酬は仮値。Codex待機。TASK-150-30は保留、トークン未発行。素材再生成・実セーブ・本番・正式反映・配信・課金・mainマージなし。TASK-139/148停止維持。
