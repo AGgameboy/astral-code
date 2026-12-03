@@ -1364,3 +1364,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 固定TASK-150-08 `c5516d48fb66f485e02deeead92813ae239b4516` の基準ZIP本体SHA-256 `53457752dba4bf39d7a901bdc86f7df6977a3f2071f2750946e803143c040e3b` と収録296件の計算値が全件一致。引継ぎZIP内の個別SHA一覧43件も再計算して一致。
 - [TASK-150-14-list-typography-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_21683b10682c8191acc3a5bfb97b3a4b&account_id=personal)。Library ID `libfile_21683b10682c8191acc3a5bfb97b3a4b`、ファイルID `file_00000000ff5081fa85fa05ec991a29a3`、引継ぎZIP SHA-256 `1c5caba9e96f8e23aa848f54e67adc302a059f216638cd163dfc0a0dad4fbb27`。
 - 統括の一覧復元・文字組み独立審査待ち。実機・実HTTPS・統括独立操作は未検証。フォントファイルの取得・同梱、素材再生成、正式反映、公開、mainマージは未実施。TASK-139/148停止維持。
+
+## TASK-150-16 — 承認済み共通UIの隔離試遊版
+
+- 開始HEAD `03f7388`。固定TASK-150-08のZIP本体・296件を照合し、承認済み文字規格を隔離版CSSに組み込み、名称を「編成」に統一。変更はHTML/CSSの2件。残る294件は一致。
+- Chromium／Linux WebKit各320・390・768pxで一覧の5列正方形・DOM・座標・表示スタイル、詳細導線、通常画面・44px・長名と大数値・代替書体を確認。通常画面間で承認書体による上下寸法差は最大1px。召喚、試遊保存、別localhostでの分離・オフライン再読込は合格。
+- 隔離ZIP・SHA一覧・差分・撮影・再現手順を保存。フォント同梱、正式反映・公開・mainマージは未実施。実機・実HTTPS・統括独立操作は未検証。PT1〜5保存と出撃導線は別TASK。TASK-139/148公開停止を維持。Work待機。 [隔離試遊版](art-direction/reviews/task-150-16/README.md)

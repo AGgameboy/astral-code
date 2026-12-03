@@ -1,0 +1,55 @@
+chromium 390 02-party baseline DOM, style, geometry and raster check PASS
+chromium 390 party existing detail gesture PASS
+chromium 390 03-growth baseline DOM, style, geometry and raster check PASS
+chromium 390 growth existing detail gesture PASS
+chromium 390 04-catalog baseline DOM, style, geometry and raster check PASS
+chromium 390 catalog existing detail gesture PASS
+chromium 390 normal screens, forced font fallback and controls PASS
+chromium 320 02-party baseline DOM, style, geometry and raster check PASS
+chromium 320 party existing detail gesture PASS
+chromium 320 03-growth baseline DOM, style, geometry and raster check PASS
+chromium 320 growth existing detail gesture PASS
+chromium 320 04-catalog baseline DOM, style, geometry and raster check PASS
+chromium 320 catalog existing detail gesture PASS
+chromium 320 normal screens, forced font fallback and controls PASS
+chromium 768 02-party baseline DOM, style, geometry and raster check PASS
+chromium 768 party existing detail gesture PASS
+chromium 768 03-growth baseline DOM, style, geometry and raster check PASS
+chromium 768 growth existing detail gesture PASS
+chromium 768 04-catalog baseline DOM, style, geometry and raster check PASS
+chromium 768 catalog existing detail gesture PASS
+chromium 768 normal screens, forced font fallback and controls PASS
+webkit 390 02-party baseline DOM, style, geometry and raster check PASS
+webkit 390 party existing detail gesture PASS
+webkit 390 03-growth baseline DOM, style, geometry and raster check PASS
+webkit 390 growth existing detail gesture PASS
+webkit 390 04-catalog baseline DOM, style, geometry and raster check PASS
+webkit 390 catalog existing detail gesture PASS
+webkit 390 normal screens, forced font fallback and controls PASS
+webkit 320 02-party baseline DOM, style, geometry and raster check PASS
+webkit 320 party existing detail gesture PASS
+webkit 320 03-growth baseline DOM, style, geometry and raster check PASS
+webkit 320 growth existing detail gesture PASS
+webkit 320 04-catalog baseline DOM, style, geometry and raster check PASS
+webkit 320 catalog existing detail gesture PASS
+webkit 320 normal screens, forced font fallback and controls PASS
+webkit 768 02-party baseline DOM, style, geometry and raster check PASS
+webkit 768 party existing detail gesture PASS
+webkit 768 03-growth baseline DOM, style, geometry and raster check PASS
+webkit 768 growth existing detail gesture PASS
+webkit 768 04-catalog baseline DOM, style, geometry and raster check PASS
+webkit 768 catalog existing detail gesture PASS
+webkit 768 normal screens, forced font fallback and controls PASS
+chromium 390 PASS ([8, 8, 374, 92], [8, 781, 374, 55])
+chromium 320 PASS ([8, 8, 304, 92], [8, 781, 304, 55])
+chromium 768 PASS ([52, 8, 664, 92], [52, 781, 664, 55])
+webkit 390 PASS ([8, 8, 374, 91], [8, 781, 374, 55])
+webkit 320 PASS ([8, 8, 304, 91], [8, 781, 304, 55])
+webkit 768 PASS ([52, 8, 664, 91], [52, 781, 664, 55])
+chromium 390 PASS
+chromium 320 PASS
+chromium 768 PASS
+webkit 390 PASS
+webkit 320 PASS
+webkit 768 PASS
+PASS: same-origin fixture captures navigation; separate origin has its own worker/storage and offline reload; existing fixture unchanged

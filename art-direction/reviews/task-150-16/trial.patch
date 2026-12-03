@@ -1,0 +1,68 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -403,7 +403,7 @@
+   border: 1px solid #d3b77b;
+   border-radius: 6px;
+ }
+-</style></head><body><div id="app"><header id="head"></header><main id="main"></main><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
++</style></head><body><div id="app" data-approved-typography><header id="head"></header><main id="main"></main><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
+   <h2 id="choice-title"></h2><div id="choice-list" class="choice-list"></div>
+   <button onclick="$('choice-dialog').close()">戻る</button>
+ </dialog><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+@@ -1156,7 +1156,7 @@
+   });
+   const leader = units[S.party[0]];
+   const skill = leader && (leader.leader ?? leaderSkills[leader.id]);
+-  main.innerHTML = `<h2>出撃編成</h2><div class="formation">${partyLabels.map((label,index) => {
++  main.innerHTML = `<h2>編成</h2><div class="formation">${partyLabels.map((label,index) => {
+     const unit = units[S.party[index]];
+     return `<div class="formation-slot"><button class="unit-tile rarity-card ${unit ? `rarity-${unit.r}` : ''}"
+       ${unit ? `data-unit-info="${unit.id}" style="--tile-edge:${C[unit.e]}"` : ''}
+--- a/trial-137/ui.css
++++ b/trial-137/ui.css
+@@ -1706,3 +1706,45 @@
+   border-color: #e3c483;
+   background: linear-gradient(155deg, #405977, #1d2d45);
+ }
++
++/* TASK-150-16: approved typography for the isolated build. */
++#app[data-approved-typography] {
++  --study-sans: "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
++  --study-heading: "Noto Serif CJK JP", var(--study-sans);
++  --study-text: #f0e9dc;
++  --study-title-size: clamp(20px, 5.45vw, 26px);
++}
++#app[data-approved-typography]:not(:has(> :is(.party-screen,.growth-screen,.units-screen) .character-list)) > .review-header,
++#app[data-approved-typography]:not(:has(> :is(.party-screen,.growth-screen,.units-screen) .character-list)) > .review-header ~ :is(main, nav),
++#app[data-approved-typography] > .review-header ~ dialog {
++  font-family: var(--study-sans);
++  line-height: 1.45;
++}
++#app[data-approved-typography] > .review-header ~ :is(main:not(:is(.party-screen,.growth-screen,.units-screen):has(.character-list)), dialog) :is(h2, h3) {
++  font-family: var(--study-heading);
++  font-weight: 700;
++  line-height: 1.26;
++  letter-spacing: .035em;
++  color: var(--study-text);
++}
++#app[data-approved-typography] > .review-header ~ main:not(:is(.party-screen,.growth-screen,.units-screen):has(.character-list)) :is(h2, .line > h2) {
++  font-size: var(--study-title-size);
++}
++#app[data-approved-typography]:not(:has(> :is(.party-screen,.growth-screen,.units-screen) .character-list)) > .review-header :is(strong, label, .review-header-top > span) {
++  font-variant-numeric: tabular-nums;
++  letter-spacing: 0;
++}
++#app[data-approved-typography] > .review-header ~ main:not(:is(.party-screen,.growth-screen,.units-screen):has(.character-list)) :is(p,.small,.unit-label) {
++  line-height: 1.48;
++}
++#app[data-approved-typography] > .review-header ~ main:not(:is(.party-screen,.growth-screen,.units-screen):has(.character-list)) .small:not(.raid-warning) { font-size: 12px; }
++#app[data-approved-typography] > .review-header ~ :is(main:not(:is(.party-screen,.growth-screen,.units-screen):has(.character-list)), dialog) button,
++#app[data-approved-typography]:not(:has(> :is(.party-screen,.growth-screen,.units-screen) .character-list)) > .review-header ~ nav button {
++  font-family: var(--study-sans);
++  letter-spacing: 0;
++}
++/* On the three list screens only the independent title receives the proposal. */
++#app[data-approved-typography] > .review-header ~ :is(.party-screen,.growth-screen,.units-screen):has(.character-list) > h2 {
++  font-family: var(--study-heading);
++  color: var(--study-text);
++}
