@@ -1,0 +1,18 @@
+Verified fixed TASK-150-39 ZIP SHA-256 778e9b2c21cb1218e65406df2c51ea3996eec02cddd0c1cae0f0e666ec5ecf21 and all 296 manifests before and after.
+Both Chromium runs exited 0; no forced battle outcomes.
+raid baseline wins 0 losses 30 caps 0 trials 30
+raid level25 wins 0 losses 30 caps 0 trials 30
+raid wind_swap wins 0 losses 30 caps 0 trials 30
+raid fifth_member wins 0 losses 30 caps 0 trials 30
+raid adaptive_placement wins 0 losses 30 caps 0 trials 30
+raid ready_skills wins 0 losses 30 caps 0 trials 30
+raid lower_difficulty wins 30 losses 0 caps 0 trials 30
+gather baseline wins 0 losses 30 caps 0 trials 30
+gather level25 wins 0 losses 30 caps 0 trials 30
+gather wind_swap wins 0 losses 30 caps 0 trials 30
+gather fifth_member wins 4 losses 26 caps 0 trials 30
+gather adaptive_placement wins 11 losses 19 caps 0 trials 30
+gather ready_skills wins 16 losses 14 caps 0 trials 30
+gather lower_difficulty wins 30 losses 0 caps 0 trials 30
+Matched original baseline outcomes, turns, nominal time, stamina and rewards in all 6 trial rows.
+Validated 14 conditions, 30 paired seeds each, 420 total trials.

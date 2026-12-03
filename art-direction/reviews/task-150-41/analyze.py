@@ -1,0 +1,190 @@
+"""Run paired, seeded trials against the unmodified TASK-150-39 browser engine."""
+import argparse
+import csv
+import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+BASE = dict(level=50, party=[0, 4, 8, 12], tactic=False, skills=False)
+ARMS = {
+    'baseline': {},
+    'level25': {'level': 25},
+    'wind_swap': {'party': [0, 4, 8, 9]},
+    'fifth_member': {'party': [0, 4, 8, 12, 16]},
+    'adaptive_placement': {'tactic': True},
+    'ready_skills': {'skills': True},
+    'lower_difficulty': {},
+}
+SEEDS = [7, 19, 37] + [1009 + 131 * i for i in range(27)]
+STAGES = {'raid': (12, 9), 'gather': (3, 2)}
+SYNTHETIC = """localStorage.setItem('astral137-astralSave',JSON.stringify({
+  gem:3210,gold:1500,owned:{0:1,4:1,8:1,12:1},party:[0,4,8,12],
+  levels:{},stage:40,pity:0,trialRaidProgress:{1:6}
+}));"""
+PLAY = """async({seed,mode,stage,level,party,tactic,skills})=>{
+  go('stage');
+  const owned=Object.fromEntries(party.map(id=>[id,1]));
+  const levels=Object.fromEntries(party.map(id=>[id,level]));
+  const selected=[...party,...Array(5-party.length).fill(null)];
+  const parties=[selected,...Array.from({length:4},()=>Array(5).fill(null))];
+  if (!await commitSave({gem:3210,gold:1500,owned,levels,party:selected,parties,selectedParty:0,
+    stage:40,pity:0,trialRaidProgress:{1:6},trial137:trialNew()})) throw Error('Synthetic setup failed');
+  let rng=seed;
+  const random=Math.random;
+  const render=renderBattle, settle=finish, defend=againstBarrier;
+  Math.random=()=>{rng=(Math.imul(1664525,rng)+1013904223)>>>0;return rng/2**32;};
+  const report={damage:0,heal:0,damage_taken:0,barrier_damage_prevented:0,
+    no_attack_turns:0,skills_used:0,enemy_hits:0,burst_hits:0,last_hit:0,last_hit_kind:''};
+  const seen=new WeakSet();
+  const note=effect=>{
+    if (!effect || seen.has(effect)) return;
+    seen.add(effect);
+    report.damage+=effect.damage??0;
+    report.heal+=effect.heal??0;
+    report.damage_taken+=effect.hit??0;
+    if (effect.hit>0) {
+      report.enemy_hits++;
+      report.burst_hits+=Number(Boolean(effect.burst));
+      report.last_hit=effect.hit;
+      report.last_hit_kind=effect.burst?'burst':'normal';
+    }
+    if (effect.attacks && effect.attacks.length===0 && !effect.damage) report.no_attack_turns++;
+  };
+  renderBattle=(effect)=>{note(effect);return render(effect);};
+  finish=(win,effect,resolved)=>{note(effect);return settle(win,effect,resolved);};
+  againstBarrier=(damage,elements)=>{
+    const applied=defend(damage,elements);
+    report.barrier_damage_prevented+=damage-applied;
+    return applied;
+  };
+  try {
+    questMode=mode;
+    gatherElement=1;
+    const wall=performance.now();
+    await trialStart(stage,mode);
+    if (!B || B.n!==stage) throw Error('Entry failed');
+    const cost=25-S.trial137.energy;
+    const battle=B;
+    const stats=JSON.stringify(party.map(id=>{
+      const unit=units[id];
+      const species=speciesByUnit.get(id);
+      return {id,element:unit.e,power:power(unit),
+        hp:Math.floor(unitHealth(unit)*(100+leaderRate(B.leader,'hp',unit))/100),
+        leader_attack:leaderRate(B.leader,'attack',unit),
+        synergy:speciesBonus(speciesCounts(party).get(species)),
+        affinity:B.waves.map(q=>affinity(unit.e,q.element))};
+    }));
+    const waves=JSON.stringify(B.waves.map(q=>({element:q.element,hp:q.hp,hit:q.hit,interval:q.interval,
+      burst:q.burst??null,veil:Boolean(q.veil),seal:Boolean(q.seal),rush:Boolean(q.rush)})));
+    let turns=0, seconds=0;
+    while (B && turns<60) {
+      if (B.intermission) {nextRaidWave();continue;}
+      if (B.finished) break;
+      if (skills) {
+        for (const id of party) {
+          if (B.finished || B.intermission) break;
+          if (!skillRemaining(units[id])) {
+            active(id);
+            report.skills_used++;
+          }
+        }
+        if (B.finished || B.intermission) continue;
+      }
+      const slot=B.slots.findIndex((_,i)=>canPlace(i,5));
+      if (slot<0) throw Error('No legal slot');
+      if (tactic) {
+        for (let remaining=5; remaining>0;) {
+          const choices=B.hand.map((element,index)=>{
+            const count=B.slots[slot].filter(e=>e===element).length;
+            const indices=B.hand.flatMap((e,i)=>e===element?[i]:[]);
+            const needed=count%2===0?2:1;
+            const usable=party.filter(id=>units[id].e===element);
+            const value=element===6?(B.hp<B.max*.70?260:10):
+              usable.reduce((sum,id)=>sum+power(units[id])*affinity(element,B.quest.element),0);
+            return {index, indices:indices.slice(0,needed), score:needed<=remaining&&indices.length>=needed?value:0};
+          }).sort((a,b)=>b.score-a.score||a.index-b.index);
+          const best=choices[0];
+          const chosen=best.score>0?best.indices:[0];
+          if (!place(chosen,slot)) throw Error('Adaptive placement failed');
+          remaining-=chosen.length;
+        }
+      } else if (!place([0,1,2,3,4],slot)) throw Error('Fixed placement failed');
+      seconds+=turnSeconds();
+      turns++;
+      await resolve();
+    }
+    const until=performance.now()+2000;
+    while (B?.finished && !B.intermission && performance.now()<until) {
+      await new Promise(done=>setTimeout(done,4));
+    }
+    if (B?.finished && !B.intermission) throw Error('Result did not settle');
+    const label=document.getElementById('result-title')?.textContent;
+    const outcome=label==='勝利'?'win':label==='敗北'?'loss':'cap';
+    return {outcome,turns,nominal_seconds:seconds,runner_ms:Math.round(performance.now()-wall),
+      cost, gold:S.gold-1500,ore:materialCount(1),dust:materialCount('dust'),gem:S.gem-3210,
+      start_hp:battle.max,end_hp:battle.hp,wave_reached:battle.wave+1,enemy_hp_remaining:Math.max(0,battle.enemy),
+      ...report,party_effective:stats,enemy_waves:waves};
+  } finally {
+    Math.random=random;
+    renderBattle=render;
+    finish=settle;
+    againstBarrier=defend;
+  }
+}"""
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('site',type=Path)
+    parser.add_argument('mode',choices=STAGES)
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--seeds',type=int,default=30,choices=range(1,31))
+    args=parser.parse_args()
+    handler=partial(Quiet,directory=str(args.site.resolve()))
+    with ThreadingHTTPServer(('127.0.0.1',0),handler) as server,sync_playwright() as p:
+        Thread(target=server.serve_forever,daemon=True).start()
+        browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+        with browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce') as context:
+            context.add_init_script(SYNTHETIC)
+            page=context.new_page()
+            page.goto(f'http://127.0.0.1:{server.server_port}/trial-137/')
+            assert page.evaluate('async()=>await saveReady')
+            with args.output.open('w',newline='') as file:
+                writer=None
+                for arm, changes in ARMS.items():
+                    stage=STAGES[args.mode][int(arm=='lower_difficulty')]
+                    outcomes=[]
+                    for seed in SEEDS[:args.seeds]:
+                        data=page.evaluate(PLAY,dict(BASE,**changes,seed=seed,mode=args.mode,stage=stage))
+                        assert data['cost']==(8 if args.mode=='raid' else 5)
+                        if data['outcome']!='win':
+                            assert all(data[k]==0 for k in ('gold','ore','dust','gem'))
+                        record=dict(mode=args.mode,stage=stage,arm=arm,seed=seed,**data)
+                        if writer is None:
+                            writer=csv.DictWriter(file,fieldnames=list(record),lineterminator='\n')
+                            writer.writeheader()
+                        writer.writerow(record)
+                        file.flush()
+                        outcomes.append(data['outcome'])
+                    print(args.mode,arm,'wins',outcomes.count('win'),'losses',outcomes.count('loss'),
+                          'caps',outcomes.count('cap'),'trials',len(outcomes),flush=True)
+        browser.close()
+
+
+if __name__=='__main__':
+    main()
