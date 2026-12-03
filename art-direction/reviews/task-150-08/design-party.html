@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出撃編成の設計見本</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#10101e;color:#eee;font:15px system-ui;user-select:none;-webkit-user-select:none}#app{height:100dvh;max-width:680px;margin:auto;display:flex;flex-direction:column;padding: max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#353054,#141424 70%)}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-size:12px;letter-spacing:1px}main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:8px 0}button{color:#eee;background:#292741;border:1px solid #777095;border-radius:5px;padding:10px;touch-action:manipulation;font:inherit}button:disabled{opacity:.35}nav button{flex:1;padding:10px 2px;font-size:12px}h1,h2,p{margin:4px 0}h1{font-size:26px;letter-spacing:4px}h2{font-size:18px}.hero{flex:1;min-height:0;object-fit:contain;width:100%}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0}.unit{min-height:0;overflow:hidden;text-align:left;padding:5px;display:flex;flex-direction:column}.unit img{width:100%;flex:1;min-height:0;object-fit:contain}.small{font-size:12px;color:#c4bedb}.slots,.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.slot{height:clamp(54px,12vh,100px);border:1px solid #81769d;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:2px;background:#211d35}.panel{height:clamp(44px,9vh,76px);display:grid;place-items:center;border-radius:5px;border:1px solid #ffffff66;font-weight:bold;font-size:22px;touch-action:none}.dot{width:25px;height:25px;display:grid;place-items:center;border-radius:4px;font-size:13px}.bar{height:9px;background:#39344c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#70d4ac}.enemy{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(#49385b,transparent 70%);font-size:clamp(42px,13vh,100px)}.party{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.party button{padding:4px;font-size:10px;overflow:hidden}.party img{width:100%;height:clamp(30px,8vh,72px);object-fit:cover}.log{font-size:12px;min-height:30px;color:#e7c98e}.ghost{position:fixed;pointer-events:none;z-index:99;width:52px;height:52px;display:grid;place-items:center;border:2px solid white;border-radius:8px;font-size:24px;transform:translate(-50%,-50%)}.center{text-align:center} .detail{flex:1;min-height:0;object-fit:contain;width:100%}
+</style>
+<link rel="stylesheet" href="ui.css?v=0.1.145-test">
+<style>.home-progress .player-picker,
+.trial-missions-screen select {
+  appearance: none;
+  color: #f4ecda;
+  background: #242136;
+  border: 1px solid #77708b;
+  border-radius: 5px;
+  padding: 6px 9px;
+}
+.trial-missions-screen select:disabled {
+  color: #ded1e3;
+  opacity: .85;
+}
+.trial-missions-screen label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin-block: 8px;
+}
+.trial-missions-screen button,
+.trial-missions-screen select,
+.home-identity button {
+  min-height: 44px;
+  max-width: 100%;
+}
+.trial-quest-status {
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+</style>
+<style>#app:has(> .home-screen) > header {
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 4px 8px;
+  padding-block: 7px;
+}
+.home-progress { grid-row: 2; grid-column: 1; display: flex; align-items: center; gap: 8px; }
+.home-settings { grid-row: 2; grid-column: 2; }
+.home-metrics {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #b69a65;
+  border-radius: 6px;
+  background: #192a42;
+  color: #d8dfe8;
+  font-size: 13px;
+}
+.home-metrics strong { color: #ead5a5; }
+.home-metrics label, .home-metrics progress { display: block; width: 100%; }
+.home-metrics progress { height: 6px; margin-top: 3px; accent-color: #73bcd4; }
+.home-assets { display: flex; gap: 3px 8px; flex-wrap: wrap; font-weight: 700; }
+.home-scene { grid-template-rows: minmax(138px,1fr) auto auto; }
+
+.stage-screen .quest-list { grid-auto-rows: max-content; }
+.stage-screen .quest {
+  min-height: 72px;
+  padding-block: 8px;
+  background-color: #192a42;
+}
+.stage-screen .quest > span:last-child { min-width: 0; }
+.stage-screen .quest:not(:has(> img:not([hidden]))) { padding-inline: 10px; }
+.stage-screen .quest b { font-size: 17px; font-weight: 650; }
+.stage-screen .quest small { font-size: 13px; }
+.stage-screen :is(button,select) { min-height: 44px; }
+
+:is(.party-screen,.growth-screen,.units-screen) .character-list {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  align-content: start;
+  gap: 6px;
+}
+:is(.party-screen,.growth-screen,.units-screen) .character-list > p { grid-column: 1 / -1; }
+:is(.party-screen,.growth-screen,.units-screen) .unit-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 44px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--tile-edge,#526178);
+  border-radius: 5px;
+  background: #192a42;
+}
+:is(.party-screen,.growth-screen,.units-screen) .unit-tile img.portrait {
+  width: 100%;
+  height: 100%;
+  object-position: center 34%;
+}
+.tile-stats {
+  position: absolute;
+  inset: auto 0 0;
+  background: #0c1324eb;
+  color: #ead5a5;
+  padding: 2px 0;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+.formation-slot { min-width: 0; text-align: center; }
+.formation-slot small { display: block; font-size: 11px; }
+.formation-slot:first-child .unit-tile { border: 2px solid #ead5a5; }
+.unit-filters select, .party-actions button { min-height: 44px; }
+@media (max-width: 340px) {
+  :is(.party-screen,.growth-screen,.units-screen) .character-list, .formation { gap: 4px; }
+}
+
+.final-result {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  grid-template-rows: 46px 34px 65px clamp(40px,9dvh,78px) minmax(0,1fr);
+  align-content: stretch;
+  align-items: center;
+  padding: 12px;
+  background: radial-gradient(ellipse at 50% 32%,#192a42,#0c1324 75%);
+}
+.final-result .result-crest { width: 42px; box-shadow: none; }
+.final-result .result-stage { margin: 0; overflow-wrap: anywhere; }
+.final-result .result-roster img { aspect-ratio: 1; height: 100%; width: auto; object-fit: cover; }
+.final-result .result-roster { height: 100%; }
+.result-reward-area {
+  align-self: stretch;
+  width: min(100%, 390px);
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid #526178;
+  border-radius: 5px;
+}
+.result-reward-area .result-rewards { width: 100%; flex-wrap: wrap; }
+.result-reward-area .result-rewards > div { min-width: 76px; }
+.final-actions { display: grid; grid-template-rows: repeat(2,48px); }
+.final-actions button:last-child { grid-row: 2; }
+
+:is(.party-screen,.growth-screen,.units-screen) .unit-filters select {
+  color: #d8dfe8;
+  background: #192a42;
+  border: 1px solid #b69a65;
+  border-radius: 5px;
+}
+.final-result .result-roster img { width: min(17vw,65px); height: auto; align-self: center; object-position: center 34%; }
+</style>
+<style>#app:has(> .home-screen) > header {
+  grid-template-columns: minmax(0,1fr) 44px;
+  padding: 8px 12px 6px;
+  background: #0c1324;
+  gap: 7px;
+}
+.home-player-name {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 3px double #b69a65;
+  background: linear-gradient(145deg,#304761,#111c2d);
+  color: #f3dfac;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+#app .home-settings { grid-row: 1; min-width: 44px; min-height: 44px; }
+.home-metrics {
+  grid-row: 2;
+  border: 3px double #b69a65;
+  border-radius: 0;
+  background: linear-gradient(145deg,#304761,#111c2d);
+}
+.home-metrics strong, .home-assets { font-size: clamp(14px,4.6vw,20px); }
+.home-assets { overflow-wrap: anywhere; }
+.home-metrics progress { margin-block: 4px; }
+.home-scene { grid-template-rows: minmax(130px,1fr) auto auto auto; }
+.home-identity { padding-block: 4px; }
+.home-stage .home-arrow { min-width: 44px; min-height: 44px; }
+.home-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1fr;
+  gap: 7px;
+  padding: 5px 10px 9px;
+}
+.home-actions .temple-button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-height: 80px;
+  padding: 4px 1px;
+  color: #f3dfac;
+  background: radial-gradient(ellipse at 50% 15%,#73bcd440,transparent 65%),linear-gradient(#304761,#111c2d);
+  border: 3px double #b69a65;
+  border-radius: 10px 2px;
+  font: 700 clamp(13px,4vw,17px)/1.25 var(--title-font);
+}
+.home-actions .temple-button:nth-child(2) { border-radius: 16px 16px 4px 4px; }
+.home-actions svg { width: 26px; height: 26px; }
+.home-actions small { font: 600 12px/1.2 system-ui; }
+.home-menu svg { width: 23px; height: 23px; }
+.home-menu button strong { font-size: 12px; }
+#profile-editor { padding: 8px; border: 1px solid #b69a65; }
+#profile-editor input, #profile-editor button, #test-player-picker { min-height: 44px; max-width: 100%; }
+#profile-name-status:empty { display: none; }
+
+:is(.stage-screen,.party-screen,.growth-screen,.units-screen,.shop-screen,.gacha-screen) > h2 {
+  font: 700 clamp(22px,6vw,26px)/1.23 var(--title-font);
+  color: #f3dfac;
+  border: 3px double #b69a65;
+  background: linear-gradient(105deg,#344d68,#162339 66%,#192a42);
+}
+:is(.stage-screen,.party-screen,.growth-screen,.units-screen,.shop-screen,.gacha-screen) {
+  background: radial-gradient(ellipse at 50% 34%,#233951,#0c1324 75%);
+}
+.party-synergy-details summary { min-height: 44px; align-content: center; color: #f3dfac; }
+.gacha-screen .summon-banner {
+  border: 3px double #b69a65;
+  background:
+    repeating-radial-gradient(circle at 50% 48%,transparent 0 32px,#b69a6540 33px 34px),
+    radial-gradient(ellipse,#405475,#0c1324 75%);
+}
+.gacha-screen .summon-art { max-height: 42dvh; object-fit: contain; }
+.gacha-screen button, .shop-screen button, .back-home { min-height: 44px; }
+.summon-progress progress { display: block; width: 100%; margin-top: 5px; accent-color: #73bcd4; }
+.summon-actions button {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(#304761,#111c2d);
+  border: 3px double #b69a65;
+}
+.shop-altar, .shop-future {
+  padding: 12px;
+  border: 3px double #b69a65;
+  border-radius: 15px 3px;
+  background: radial-gradient(ellipse at 90% 10%,#42627e,#192a42 60%,#111c2d);
+}
+.shop-emblem { float: right; color: #f3dfac; }
+.shop-emblem svg { width: 32px; height: 32px; }
+.final-result { grid-template-rows: 46px 34px 65px clamp(40px,9dvh,78px) minmax(0,min(180px,30dvh)); align-content: safe center; }
+</style>
+<style>.home-actions .temple-button,
+.summon-actions button,
+:is(.home-player-name,.home-metrics,.home-settings,.choice-list button,.choice-trigger,.shop-altar,.shop-future,.result-reward-area),
+:is(.stage-screen,.gacha-screen,.shop-screen,.exchange-screen,.party-screen,.growth-screen,.units-screen,.trial-missions-screen) > h2 {
+  border: 11px solid transparent;
+  border-image: url(frame.svg) 22 fill stretch;
+  background-color: #101b2d;
+  background-clip: padding-box;
+  color: #f3e6c9;
+}
+.home-actions button, .home-settings, .choice-list button, .choice-trigger { padding: 3px 5px; }
+#app .home-settings { padding: 0; clip-path: none; }
+.home-settings svg { width: 22px; height: 22px; }
+.home-actions svg { width: 32px; height: 32px; }
+.home-menu svg { width: 27px; height: 27px; }
+.home-metrics { padding: 0; }
+:is(.stage-screen,.gacha-screen,.shop-screen,.exchange-screen,.party-screen,.growth-screen,.units-screen,.trial-missions-screen) > h2 {
+  padding: 2px 5px;
+  font: 700 clamp(22px,6vw,26px)/1.25 "Hiragino Mincho ProN","Yu Mincho",serif;
+}
+.choice-list { display: grid; grid-auto-rows: max-content; gap: 6px; }
+.choice-list button, .choice-trigger, .stage-screen button, .exchange-screen button { min-height: 44px; }
+.choice-list button { text-align: start; }
+.choice-list button[aria-pressed="true"] { outline: 2px solid #83c5db; outline-offset: -3px; }
+.choice-list button small { display: block; font-size: 13px; }
+.choice-list svg { vertical-align: middle; width: 26px; height: 26px; }
+#choice-dialog { width: min(90%,430px); max-height: 85dvh; background: #101b2d; color: #f3e6c9; border: 3px double #b99b62; }
+#choice-list { max-height: 58dvh; overflow: auto; margin: 8px 0; }
+#choice-dialog > button { min-height: 44px; }
+.stage-screen .quest-tabs { display: flex; flex-wrap: wrap; }
+.stage-screen .quest-tabs button { flex: 1; }
+.stage-screen .quest-list .quest { min-height: 72px; }
+.final-result { grid-template-rows: 46px 34px 65px clamp(40px,9dvh,78px) 112px; }
+.result-reward-area { padding: 0; }
+.unit-tile .tile-stats { font-size: 12px; }
+@media(max-width:340px) { .unit-tile .tile-stats { font-size: 11px; } }
+</style>
+<style>
+.placed-home-character {
+  inset: var(--portrait-y,8px) auto auto var(--portrait-x,19%);
+  margin: 0;
+  width: var(--portrait-w,62%);
+  height: var(--portrait-h,90%);
+  object-position: center bottom;
+}
+.home-stage:has(.placed-home-character) .home-dais { bottom: 14px; }
+</style>
+<style>#app:has(> .home-screen) {
+  background-image: linear-gradient(180deg,#090f25d9,#090f254d 20%,#10182d35 45%,#10182d44 70%,#090f25eb 94%),url(task144-background.png);
+  background-position: center,center 70%;
+  background-size: cover;
+}
+#app:has(> .home-screen) > header, #app > .home-screen, .home-scene { background: transparent; }
+.home-stage::before, .home-stage::after, .home-orrery, .home-dais { display: none; }
+.home-character { filter: drop-shadow(0 4px 4px #080e1eaa); }
+:is(.home-actions,.home-menu,.home-settings) svg { filter: brightness(1.3) contrast(1.08) drop-shadow(0 1px 2px #000); }
+.home-stage .home-arrow { top: 45%; }
+.home-menu { background: #0c1324f5; }
+@media(max-width:340px) {
+  .home-actions .temple-button { min-height: 68px; }
+  .home-actions svg { width: 30px; height: 30px; }
+}
+</style>
+<style>#app:has(>.gacha-screen) {
+  background: #0b1324;
+}
+#app:has(>.gacha-screen)>header {
+  min-height: 62px;
+  padding: 8px 4px;
+  background: #0b1324;
+  border: 0;
+}
+#app:has(>.gacha-screen)>header :is(button,.wallet span) {
+  background: #0b1324;
+  border: 1px solid #c9ab72;
+}
+#app > .gacha-screen {
+  background: #0b1324;
+  gap: 8px;
+}
+.gacha-screen .summon-altar {
+  flex: 1 0 300px;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  padding: 10px 9px 0;
+  margin-inline: -8px;
+  background: url(summon-background-original.png) center 57% / cover no-repeat;
+}
+.gacha-screen .summon-altar h2,
+.gacha-screen .summon-banner > div {
+  margin: 0;
+  padding: 8px;
+  color: #fff2d7;
+  text-align: center;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+  background: #0b1529;
+}
+.gacha-screen .summon-altar h2 {
+  font: 700 24px/1.5 var(--title-font);
+}
+.gacha-screen .summon-altar .summon-banner {
+  min-height: 0;
+  height: auto;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding-top: clamp(8px,3.3dvh,28px);
+}
+.gacha-screen .summon-altar .summon-art {
+  width: auto;
+  max-width: 92%;
+  height: min(43dvh, 430px);
+  max-height: none;
+  object-fit: contain;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+}
+.gacha-screen .summon-banner > div { min-width: min(240px,90%); }
+.gacha-screen .summon-banner .element-chip .sigil { display: none; }
+.gacha-screen .summon-banner .element-label { margin-top: 0; }
+.gacha-screen .summon-rates p { font-size: 12px; line-height: 1.4; }
+.gacha-screen .summon-rates button { flex: none; }
+.gacha-screen .summon-actions button {
+  min-height: clamp(44px,8dvh,66px);
+  background: #152940;
+  color: #fff2d7;
+  border: 1px solid #d3b77b;
+}
+@media (max-height: 650px) {
+  .gacha-screen .summon-altar .summon-art { height: 33dvh; }
+}
+</style>
+<style>#app:has(>.gacha-screen) {
+  padding-top: env(safe-area-inset-top,0px);
+}
+#app:has(>.gacha-screen)>header {
+  min-height: 54px;
+  padding-block: 5px;
+}
+.gacha-screen .summon-altar {
+  margin-inline: -16px;
+  padding-inline: 17px;
+  background-position: center 20%;
+}
+.gacha-screen .summon-banner .element-label,
+.gacha-screen .summon-banner .element-chip[data-element="4"],
+.gacha-screen .summon-banner .rarity {
+  color: #efd49c;
+}
+.gacha-screen .summon-banner .element-chip[data-element="4"] { font-weight: 500; }
+.gacha-screen .summon-banner .rarity {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.gacha-screen .summon-rates button {
+  color: #fff2d7;
+  background: #0b1529;
+  border: 1px solid #d3b77b;
+  border-radius: 6px;
+}
+</style>
+<link rel="stylesheet" href="party-preview.css">
+</head><body><div id="app"><header id="head" class="review-header"><div class="review-header-top">
+      <strong id="home-player-name" class="home-player-name" title="プレイヤー1">プレイヤー1</strong><span aria-label="星石 3000">◆ 3000</span>
+    <span aria-label="ゴールド 1500">G 1500</span>
+      <button class="home-settings" aria-label="設定"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#settings"></use></svg></button>
+      </div><div class="home-metrics">
+        <div><label><strong>RANK 1</strong> EXP 0 / 100
+          <progress value="0" max="100"></progress>
+        </label></div>
+        <div><label>スタミナ 17 / 25<progress value="17" max="25"></progress></label></div>
+      </div></header><main id="main" class="party-screen"><h2>出撃編成</h2><p class="design-label">設計見本 · 操作・保存なし</p><div class="design-presets" aria-label="PT選択の配置"><span aria-current=true>PT1</span><span>PT2</span><span>PT3</span><span>PT4</span><span>PT5</span></div><div class="formation"><div class="formation-slot"><button class="unit-tile rarity-card rarity-3" data-unit-info="0" style="--tile-edge:#a83c48" aria-label="リーダー 火工兵ロイ" aria-pressed="false">
+      <img class="portrait" src="art/units/0.webp" alt="" draggable="false"><span class="tile-stats">★3 · Lv1</span></button><small>リーダー</small></div><div class="formation-slot"><button class="unit-tile rarity-card rarity-3" data-unit-info="4" style="--tile-edge:#2864a5" aria-label="キャラ1 水兵ノア" aria-pressed="false">
+      <img class="portrait" src="art/units/4.webp" alt="" draggable="false"><span class="tile-stats">★3 · Lv1</span></button><small>キャラ1</small></div><div class="formation-slot"><button class="unit-tile rarity-card rarity-3" data-unit-info="8" style="--tile-edge:#297d65" aria-label="キャラ2 斥候フィン" aria-pressed="false">
+      <img class="portrait" src="art/units/8.webp" alt="" draggable="false"><span class="tile-stats">★3 · Lv1</span></button><small>キャラ2</small></div><div class="formation-slot"><button class="unit-tile rarity-card rarity-3" data-unit-info="12" style="--tile-edge:#9a7930" aria-label="キャラ3 修道士ユリ" aria-pressed="false">
+      <img class="portrait" src="art/units/12.webp" alt="" draggable="false"><span class="tile-stats">★3 · Lv1</span></button><small>キャラ3</small></div><div class="formation-slot"><button class="unit-tile rarity-card " aria-label="キャラ4 空き" aria-pressed="false">
+      <span>＋</span></button><small>キャラ4</small></div></div><p class="small party-synergy">種族シナジー（試験） 人間 4体：通常攻撃 +15%</p><details class="party-synergy-details"><summary>種族シナジーの詳細</summary>
+      <p>同種族2体 +5%・3体 +10%・4体 +15%・5体 +20%（通常攻撃のみ）</p></details><p class="small party-leader">編成HP <b>1000</b> · リーダースキル「炉火の号令」 炎属性の通常・強攻撃 +12% · 発動中</p><div class="unit-filters"><b>ユニット一覧</b>
+      <label>順序 <select aria-label="編成の順序"><option value="id" selected="">図鑑順</option><option value="rank">レア度</option><option value="level">レベル</option><option value="name">名前</option><option value="element">属性</option><option value="species">種族</option></select></label></div><p id="party-notice" role="status" hidden=""></p><div class="cards scrolling character-list"><button class="unit unit-tile rarity-card rarity-4" data-unit-info="5" aria-label="潮医師リネ 水属性 ★4 Lv1" style="--tile-edge:#2864a5"><img class="portrait" src="art/units/5.webp" alt="" draggable="false"><span class="tile-stats">★4 · Lv1</span></button><button class="unit unit-tile rarity-card rarity-5" data-unit-info="6" aria-label="氷槍士カイ 水属性 ★5 Lv1" style="--tile-edge:#2864a5"><img class="portrait" src="art/units/6.webp" alt="" draggable="false"><span class="tile-stats">★5 · Lv1</span></button><button class="unit unit-tile rarity-card rarity-4" data-unit-info="9" aria-label="風術師エル 風属性 ★4 Lv1" style="--tile-edge:#297d65"><img class="portrait" src="art/units/9.webp" alt="" draggable="false"><span class="tile-stats">★4 · Lv1</span></button><button class="unit unit-tile rarity-card rarity-4" data-unit-info="13" aria-label="盾兵オル 光属性 ★4 Lv1" style="--tile-edge:#9a7930"><img class="portrait" src="art/units/13.webp" alt="" draggable="false"><span class="tile-stats">★4 · Lv1</span></button><button class="unit unit-tile rarity-card rarity-4" data-unit-info="17" aria-label="呪術師ネラ 闇属性 ★4 Lv1" style="--tile-edge:#70429c"><img class="portrait" src="art/units/17.webp" alt="" draggable="false"><span class="tile-stats">★4 · Lv1</span></button><button class="unit unit-tile rarity-card rarity-4" data-unit-info="21" aria-label="機巧師メイ 無属性 ★4 Lv1" style="--tile-edge:#666b80"><img class="portrait" src="art/units/21.webp" alt="" draggable="false"><span class="tile-stats">★4 · Lv1</span></button></div><div class="design-actions"><a href="design-quest.html">出撃前編成へ戻る</a></div></main><nav id="review-navigation" class="home-menu" aria-label="メインメニュー"><button data-review-destination="home"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#home"></use></svg><strong>ホーム</strong></button><button data-review-destination="growth"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#growth"></use></svg><strong>強化</strong></button><button data-review-destination="gacha"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#summon"></use></svg><strong>召喚</strong></button><button data-review-destination="units"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#catalog"></use></svg><strong>図鑑</strong></button><button data-review-destination="shop"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="icons.svg#shop"></use></svg><strong>ショップ</strong></button></nav></div></body></html>

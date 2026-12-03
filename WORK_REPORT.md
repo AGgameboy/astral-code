@@ -1325,3 +1325,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 審査ZIP本体SHA-256 `ec820bff0831ab78ec29295b1daed2d67b37a5c852e015ba93dcf658d7d640b2` と収録296件すべてが一覧に一致。固定TASK-150-04の一覧と比較し、差分は `trial-137/ui.css` のみ、295件一致。欠落・余分・重複・危険な展開パス・symlinkなし。
 - [TASK-150-07-final-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_0a6f05e9d8348191a6bf8b10f9ac0397&account_id=personal)。Library ID `libfile_0a6f05e9d8348191a6bf8b10f9ac0397`、ファイルID `file_00000000978c81fa95235bd483806ede`、引継ぎZIP SHA-256 `8d79c082eed87e80ce62091d862aad370fa4053f0bf89f57c1ff0befb0c656de`。取得元と個別SHA一覧を同梱し、梱包後に再照合。
 - 制作統括による独立審査待ち。PT保存は設計のみ。実機・実HTTPS・破損セーブ等は未検証。取得と照合のみ実施。TASK-139/148公開停止を維持。
+
+## TASK-150-08 — 最終意匠審査の残存差異修正
+
+- 開始HEAD `6a9c396`。ストーリー・降臨難易度・採取・撤退後のカードを有効／無効両状態で測定。紫は状態色ではなく共通の旧背景で、無効の減光0.57を維持して紺・古金へ変更。前版審査ZIPの296件と比較しCSS1件のみ変更。
+- 編成と出撃前編成の別HTML見本を、実際の共通ヘッダー・ナビ、編成HP・LS・種族・一覧・ソート・戻る導線を含めて更新。320／390／768pxで寸法とリンクを検証。設計見本のみで保存は未実装。
+- Chromium／Linux WebKit各3幅の既存回帰と別localhost隔離を確認。ホーム・召喚入口・戦闘・勝利・敗北の撮影画素は前版一致。実機・実HTTPS・破損セーブ・統括独立操作は未検証。TASK-139/148公開停止を継続。 [成果物・比較](art-direction/reviews/task-150-08/README.md)

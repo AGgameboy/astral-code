@@ -1,0 +1,17 @@
+--- a/trial-137/ui.css
++++ b/trial-137/ui.css
+@@ -1695,3 +1695,14 @@
+ #app:has(> #head.review-header):not(:has(> .home-screen, > .gacha-screen)) {
+   background: radial-gradient(ellipse at 60% 0%, #1d304b, #0c1525 74%);
+ }
++
++/* TASK-150-08: quest cards share a neutral frame; availability remains semantic. */
++#head.review-header ~ .stage-screen .quest {
++  border-color: var(--review-gold);
++  background: var(--review-panel);
++  box-shadow: inset 0 1px #b99b6240;
++}
++#head.review-header ~ .stage-screen .quest:not(:disabled):active {
++  border-color: #e3c483;
++  background: linear-gradient(155deg, #405977, #1d2d45);
++}
