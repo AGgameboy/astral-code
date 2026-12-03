@@ -1,0 +1,8 @@
+chromium 390 normal screens, forced font fallback, controls and unit rows PASS
+chromium 320 normal screens, forced font fallback, controls and unit rows PASS
+chromium 768 normal screens, forced font fallback, controls and unit rows PASS
+chromium design names and return links PASS
+webkit 390 normal screens, forced font fallback, controls and unit rows PASS
+webkit 320 normal screens, forced font fallback, controls and unit rows PASS
+webkit 768 normal screens, forced font fallback, controls and unit rows PASS
+webkit design names and return links PASS

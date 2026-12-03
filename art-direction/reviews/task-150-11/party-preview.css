@@ -1,0 +1,24 @@
+.design-label { margin: 0; color: #cabf9e; font-size: 12px; }
+.design-presets, .design-actions {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.design-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.design-actions a, .design-actions span, .design-presets span {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  text-align: center;
+  padding: 4px;
+  color: #ffedc8;
+  border: 1px solid #b99b62;
+  border-radius: 5px;
+  background: var(--review-panel);
+}
+.design-presets [aria-current], .design-actions a { box-shadow: inset 0 0 0 1px #e3c483; }
+.design-quest { display: grid; gap: 2px; padding: 6px 9px; border: 1px solid #b99b62; border-radius: 6px; background: var(--review-navy); }
+.design-quest p { margin: 0; font-size: 12px; }
+#main.party-screen { gap: 5px; overflow-y: auto; overscroll-behavior-y: contain; }
+#main.party-screen .character-list { min-height: 72px; }

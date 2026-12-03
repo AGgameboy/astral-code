@@ -1,0 +1,84 @@
+/* TASK-150-11: review-only typography. No backgrounds, border graphics, or asset overrides. */
+#app[data-type-study] {
+  --study-sans: "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --study-heading: "Noto Serif CJK JP", var(--study-sans);
+  --study-text: #f0e9dc;
+  --study-label: #e1c68f;
+  --study-muted: #d0c7bd;
+  --study-title-size: clamp(20px, 5.45vw, 26px);
+}
+#app[data-type-study="fallback"] {
+  --study-heading: "Astral Missing Test Face", var(--study-sans);
+}
+#app[data-type-study] > .review-header,
+#app[data-type-study] > .review-header ~ :is(main, nav, dialog) {
+  font-family: var(--study-sans);
+  line-height: 1.45;
+}
+#app[data-type-study] > .review-header ~ :is(main, dialog) :is(h2, h3) {
+  font-family: var(--study-heading);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: .035em;
+  color: var(--study-text);
+}
+#app[data-type-study] > .review-header ~ main :is(h2, .line > h2) {
+  font-size: var(--study-title-size);
+}
+#app[data-type-study] > .review-header :is(strong, label, .review-header-top > span) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+#app[data-type-study] > .review-header ~ main :is(p,.small,.unit-label) {
+  line-height: 1.48;
+}
+#app[data-type-study] > .review-header ~ main .small:not(.raid-warning) { font-size: 12px; }
+#app[data-type-study] > .review-header ~ :is(main, nav, dialog) button {
+  font-family: var(--study-sans);
+  letter-spacing: 0;
+}
+#app[data-type-study] .character-list:has(.study-unit) {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+@media (min-width: 600px) {
+  #app[data-type-study] .character-list:has(.study-unit) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}
+#app[data-type-study] .character-list button.study-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  aspect-ratio: auto;
+  min-height: 44px;
+}
+#app[data-type-study] .character-list button.study-unit img.portrait {
+  height: auto;
+  aspect-ratio: 1;
+}
+#app[data-type-study] .study-unit .tile-stats {
+  position: static;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 5px;
+  text-align: start;
+  white-space: normal;
+  color: var(--study-text);
+  line-height: 1.3;
+}
+.study-unit .study-name {
+  display: block;
+  min-height: 2.6em;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.study-unit .study-data {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 5px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.study-unit .study-attribute { color: var(--study-label); }
+.study-unit .study-hp { color: var(--study-muted); }

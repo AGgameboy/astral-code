@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": ".study-name",
+    "font": "Noto Sans CJK JP"
+  }
+]
