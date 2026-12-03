@@ -1370,3 +1370,10 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 開始HEAD `03f7388`。固定TASK-150-08のZIP本体・296件を照合し、承認済み文字規格を隔離版CSSに組み込み、名称を「編成」に統一。変更はHTML/CSSの2件。残る294件は一致。
 - Chromium／Linux WebKit各320・390・768pxで一覧の5列正方形・DOM・座標・表示スタイル、詳細導線、通常画面・44px・長名と大数値・代替書体を確認。通常画面間で承認書体による上下寸法差は最大1px。召喚、試遊保存、別localhostでの分離・オフライン再読込は合格。
 - 隔離ZIP・SHA一覧・差分・撮影・再現手順を保存。フォント同梱、正式反映・公開・mainマージは未実施。実機・実HTTPS・統括独立操作は未検証。PT1〜5保存と出撃導線は別TASK。TASK-139/148公開停止を維持。Work待機。 [隔離試遊版](art-direction/reviews/task-150-16/README.md)
+
+## TASK-150-17 — 共通UI実装版の独立審査引継ぎ（2026-12-03、Work）
+
+- 固定コミット `ffe132ebeb701d505a7da370418bf071d79845b8` の `art-direction/reviews/task-150-16/` から隔離試遊ZIP、照合一覧、差分、全撮影51枚、検証ログ、測定値、再現資料を取得。
+- 隔離試遊ZIP SHA-256 `eabacb9853ec1dfc48f2ebd8481f6507fb0a6fb26f40931a27888c61b3d12e5a`。TASK-150-08固定基準と隔離版のZIP本体・各296件を実バイトで照合し、両版の差分は `trial-137/index.html` と `trial-137/ui.css` のみ。残294件一致。欠落・余分・重複・危険な展開パス・symlinkなし。
+- [TASK-150-17-isolated-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_edda8a2c8968819187e09a4609b0e07a&account_id=personal)。Library ID `libfile_edda8a2c8968819187e09a4609b0e07a`、ファイルID `file_000000002a5481faa3df64bc65ae023a`、引継ぎZIP SHA-256 `99950c9c47a283c54000b27e0a9e3890e7e6173528aef44782b09fe712415d24`。取得元・個別SHA一覧66件を同梱し梱包後の全バイトを照合。
+- フォント同梱、素材再生成、正式反映、公開、mainマージなし。統括の独立照合・目視・操作、実機、実HTTPSは未実施。Codex待機。PT1〜5は別TASK。TASK-139/148停止維持。
