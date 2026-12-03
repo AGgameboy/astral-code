@@ -1,0 +1,254 @@
+[
+  {
+    "screen": "02-party",
+    "width": 390,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "c6e45427afe05302f8253ee113487c3324b298bcf19ab51b64e80d609dda35dc"
+  },
+  {
+    "screen": "02-party",
+    "width": 390,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "c6e45427afe05302f8253ee113487c3324b298bcf19ab51b64e80d609dda35dc"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "screen": "03-growth",
+    "width": 390,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 1,
+    "changedPixels": 18,
+    "baselinePixelsSHA256": "7877a4380d3edd1f3a06b97063b312a7cb3456bc82ef50820c47b91f5da3b37f"
+  },
+  {
+    "screen": "03-growth",
+    "width": 390,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 1,
+    "changedPixels": 18,
+    "baselinePixelsSHA256": "7877a4380d3edd1f3a06b97063b312a7cb3456bc82ef50820c47b91f5da3b37f"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 390,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "deea3e601075f89f93dc0e4825e6e83b7192d9985635d00f7f7e491ab1e26fda"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 390,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "deea3e601075f89f93dc0e4825e6e83b7192d9985635d00f7f7e491ab1e26fda"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "screen": "02-party",
+    "width": 320,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "a4186817ef4cbab27aaca490bdea8223aebd8ceb6e8090b759b0694bab56f5a5"
+  },
+  {
+    "screen": "02-party",
+    "width": 320,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "a4186817ef4cbab27aaca490bdea8223aebd8ceb6e8090b759b0694bab56f5a5"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "screen": "03-growth",
+    "width": 320,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "d6fc999fe61cf9802527ad84513ccf1dcbfd6505b62b996ed50876ccbbf24a9a"
+  },
+  {
+    "screen": "03-growth",
+    "width": 320,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "d6fc999fe61cf9802527ad84513ccf1dcbfd6505b62b996ed50876ccbbf24a9a"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 320,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "386a49ca135ac820f29829d68edad2393a1abd4ed5170ee4273e02725b852bfb"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 320,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "386a49ca135ac820f29829d68edad2393a1abd4ed5170ee4273e02725b852bfb"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "screen": "02-party",
+    "width": 768,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "ec12bde6c856cbcfabd587d76703181768e63eeb25667ad6791826a084c6a27b"
+  },
+  {
+    "screen": "02-party",
+    "width": 768,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 7,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "ec12bde6c856cbcfabd587d76703181768e63eeb25667ad6791826a084c6a27b"
+  },
+  {
+    "mode": "preferred",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "02-party",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  },
+  {
+    "screen": "03-growth",
+    "width": 768,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 1,
+    "changedPixels": 17,
+    "baselinePixelsSHA256": "cb2c7bda9102b56a5acfecf35b43d7d6a23d163af3c09df1a311b7765dd292e7"
+  },
+  {
+    "screen": "03-growth",
+    "width": 768,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 11,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "cb2c7bda9102b56a5acfecf35b43d7d6a23d163af3c09df1a311b7765dd292e7"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 768,
+    "mode": "preferred",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "a0814653bac30ff0bb962fd8de6792aebca1e65eb91e0595dd0a0d4845473bc5"
+  },
+  {
+    "screen": "04-catalog",
+    "width": 768,
+    "mode": "fallback",
+    "columns": 5,
+    "cards": 60,
+    "maxPixelChannelDelta": 0,
+    "changedPixels": 0,
+    "baselinePixelsSHA256": "a0814653bac30ff0bb962fd8de6792aebca1e65eb91e0595dd0a0d4845473bc5"
+  },
+  {
+    "mode": "preferred",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Serif CJK JP"
+  },
+  {
+    "mode": "fallback",
+    "screen": "04-catalog",
+    "selector": "main h2",
+    "font": "Noto Sans CJK JP"
+  }
+]

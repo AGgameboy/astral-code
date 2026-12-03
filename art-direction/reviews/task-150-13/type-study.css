@@ -1,0 +1,44 @@
+/* TASK-150-13: review-only typography. No backgrounds, border graphics, or asset overrides. */
+#app[data-type-study] {
+  --study-sans: "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --study-heading: "Noto Serif CJK JP", var(--study-sans);
+  --study-text: #f0e9dc;
+  --study-title-size: clamp(20px, 5.45vw, 26px);
+}
+#app[data-type-study="fallback"] {
+  --study-heading: "Astral Missing Test Face", var(--study-sans);
+}
+#app[data-type-study]:not(:has(> .list-baseline)) > .review-header,
+#app[data-type-study]:not(:has(> .list-baseline)) > .review-header ~ :is(main, nav),
+#app[data-type-study] > .review-header ~ dialog {
+  font-family: var(--study-sans);
+  line-height: 1.45;
+}
+#app[data-type-study] > .review-header ~ :is(main:not(.list-baseline), dialog) :is(h2, h3) {
+  font-family: var(--study-heading);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: .035em;
+  color: var(--study-text);
+}
+#app[data-type-study] > .review-header ~ main:not(.list-baseline) :is(h2, .line > h2) {
+  font-size: var(--study-title-size);
+}
+#app[data-type-study]:not(:has(> .list-baseline)) > .review-header :is(strong, label, .review-header-top > span) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+#app[data-type-study] > .review-header ~ main:not(.list-baseline) :is(p,.small,.unit-label) {
+  line-height: 1.48;
+}
+#app[data-type-study] > .review-header ~ main:not(.list-baseline) .small:not(.raid-warning) { font-size: 12px; }
+#app[data-type-study] > .review-header ~ :is(main:not(.list-baseline), dialog) button,
+#app[data-type-study]:not(:has(> .list-baseline)) > .review-header ~ nav button {
+  font-family: var(--study-sans);
+  letter-spacing: 0;
+}
+/* On the three list screens only the independent title receives the proposal. */
+#app[data-type-study] > .review-header ~ .list-baseline > h2 {
+  font-family: var(--study-heading);
+  color: var(--study-text);
+}
