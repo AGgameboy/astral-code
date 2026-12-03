@@ -1,0 +1,14 @@
+chromium 390 PASS ([8, 8, 374, 91], [8, 780, 374, 56])
+chromium 320 PASS ([8, 8, 304, 91], [8, 780, 304, 56])
+chromium 768 PASS ([52, 8, 664, 91], [52, 780, 664, 56])
+webkit 390 PASS ([8, 8, 374, 90], [8, 781, 374, 55])
+webkit 320 PASS ([8, 8, 304, 90], [8, 781, 304, 55])
+webkit 768 PASS ([52, 8, 664, 90], [52, 781, 664, 55])
+chromium 390 PASS
+chromium 320 PASS
+chromium 768 PASS
+webkit 390 PASS
+webkit 320 PASS
+webkit 768 PASS
+PASS: shortage, battle menu, raid intermission, native confirmation cancel and accept
+PASS: same-origin fixture captures navigation; separate origin has its own worker/storage and offline reload; existing fixture unchanged

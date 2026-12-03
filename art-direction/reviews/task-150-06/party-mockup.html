@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>編成・出撃前編成の設計見本</title>
+<link rel="stylesheet" href="party-mockup.css">
+<main>
+<p class="status">設計見本 · 操作・保存なし</p>
+<section id="party">
+  <h1>出撃編成</h1>
+  <ol class="presets" aria-label="PT選択の表示例">
+    <li aria-current="true">PT1</li><li>PT2</li><li>PT3</li><li>PT4</li><li>PT5</li>
+  </ol>
+  <div class="panel"><h2>PT1</h2><ol class="roster"></ol></div>
+  <p class="annotation">PTを切り替えると、その編成のリーダーとメンバーを表示。</p>
+</section>
+<section id="quest" hidden>
+  <h1>出撃前編成</h1>
+  <div class="panel"><h2>ストーリー · STAGE 1</h2><p>使用する編成</p><strong>PT1</strong><ol class="roster"></ol></div>
+  <div class="actions" aria-label="操作配置の見本"><span>編成を変更</span><span>出撃する</span></div>
+  <p class="annotation">編成を変更すると共通のPT選択へ。戻ると選択済みのクエストとPTを表示。</p>
+</section>
+</main>
+<template id="roster">
+  <li><img src="trial-137/art/units/0.webp" alt=""><span>リーダー</span></li>
+  <li><img src="trial-137/art/units/4.webp" alt=""><span>キャラ1</span></li>
+  <li><img src="trial-137/art/units/8.webp" alt=""><span>キャラ2</span></li>
+  <li><img src="trial-137/art/units/12.webp" alt=""><span>キャラ3</span></li>
+  <li><span class="empty">—</span><span>空き</span></li>
+</template>
+<script>
+const showingQuest = new URLSearchParams(location.search).get('view') === 'quest';
+document.querySelector('#party').hidden = showingQuest;
+document.querySelector('#quest').hidden = !showingQuest;
+for (const roster of document.querySelectorAll('.roster')) {
+  roster.append(document.querySelector('#roster').content.cloneNode(true));
+}
+</script>
+</html>

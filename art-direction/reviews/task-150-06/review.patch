@@ -1,0 +1,86 @@
+--- a/trial-137/ui.css
++++ b/trial-137/ui.css
+@@ -1615,3 +1615,83 @@
+ #head.review-header ~ .gacha-screen .summon-actions { flex: none; }
+ #head.review-header .home-metrics strong { font-size: 12px; }
+ #head.review-header .home-metrics progress { margin: 3px 0 0; }
++
++/* TASK-150-06: reuse the home palette on the normal-screen components. */
++#app:has(> #head.review-header) {
++  --review-navy: #101b2d;
++  --review-raised: #213650;
++  --review-gold: #b99b62;
++  --review-bright: #ffedc8;
++  --review-panel: linear-gradient(155deg, var(--review-raised), var(--review-navy));
++}
++
++#head.review-header ~ main:not(.home-screen,.gacha-screen) > h2,
++#head.review-header ~ main.summon-result-screen > .line > h2 {
++  padding: 6px 9px;
++  border: 1px solid var(--review-gold);
++  border-radius: 6px;
++  background: var(--review-panel);
++  color: var(--review-bright);
++  font: 700 22px/1.25 var(--title-font);
++}
++
++#head.review-header ~ main:not(.gacha-screen) button:not(.rarity-card,.unit-tile,.home-arrow,.temple-button,.quest),
++#head.review-header ~ dialog button:not(.rarity-card,.unit-tile),
++#head.review-header ~ main select,
++#head.review-header ~ main input[type="number"],
++#head.review-header ~ dialog input:not([type="checkbox"],[type="range"]) {
++  border-color: var(--review-gold);
++  background: var(--review-panel);
++  color: var(--review-bright);
++}
++
++#head.review-header ~ main:not(.gacha-screen) button:not(.rarity-card,.unit-tile,.home-arrow,.temple-button,.quest):is([aria-pressed="true"],:active):not(:disabled),
++#head.review-header ~ dialog button:is([aria-pressed="true"],:active):not(:disabled) {
++  border-color: #e3c483;
++  background: linear-gradient(155deg, #405977, #1d2d45);
++  box-shadow: inset 0 0 0 1px #e3c483;
++}
++
++#head.review-header ~ main button.primary-action:not(:disabled),
++#head.review-header ~ main :is(#upgrade-confirm,#evolve-confirm):not(:disabled) {
++  background: linear-gradient(155deg, #334d6d, #17263e);
++  border-color: #dfbe7c;
++}
++
++#head.review-header ~ main :is(.character-list,.unit-detail,.summon-chambers,.summon-pool) {
++  padding: 6px;
++  border: 1px solid #b99b6280;
++  border-radius: 7px;
++  background-color: #0d1727;
++}
++
++#head.review-header ~ main :is(.unit-detail-profile,.unit-effects,.unit-label),
++#head.review-header ~ dialog :is(fieldset,#profile-editor,.unit-effects) {
++  background-color: var(--review-navy);
++}
++
++#head.review-header ~ main :is(.unit-detail-profile,.unit-effects),
++#head.review-header ~ dialog :is(fieldset,#profile-editor) {
++  padding: 8px;
++  border: 1px solid #b99b6280;
++  border-radius: 6px;
++}
++
++#head.review-header ~ main :is(.character-list .unit .portrait,.unit-detail-profile .portrait) {
++  background-color: #0b1525;
++}
++
++#head.review-header ~ main :is(.summon-seal,.summon-opened.rarity-card) {
++  background: var(--review-panel);
++}
++#head.review-header ~ main .summon-seal span {
++  border-color: var(--review-gold);
++  box-shadow: 0 0 14px #dfbe7c66;
++}
++#head.review-header ~ dialog::backdrop { background: #080f1dd9; }
++#head.review-header ~ dialog :is(h2,h3,legend),
++#head.review-header ~ main .unit-effects dt span { color: var(--review-bright); }
++
++#app:has(> #head.review-header):not(:has(> .home-screen, > .gacha-screen)) {
++  background: radial-gradient(ellipse at 60% 0%, #1d304b, #0c1525 74%);
++}

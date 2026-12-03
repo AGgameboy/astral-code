@@ -1,0 +1,25 @@
+:root { color-scheme: dark; font: 15px system-ui; color: #ffedc8; background: #0c1525; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 680px; margin: auto; padding: 12px; }
+.status { color: #c7cbd3; font-size: 13px; }
+h1, .panel {
+  border: 1px solid #b99b62;
+  border-radius: 6px;
+  background: linear-gradient(155deg,#213650,#101b2d);
+  padding: 10px;
+}
+h1 { margin: 10px 0; font: 700 23px Georgia,"Yu Mincho",serif; }
+h2 { margin: 0 0 8px; font-size: 16px; }
+.panel p { margin: 0; }
+ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; }
+.presets { margin-bottom: 10px; }
+.presets li,.actions span {
+  display: grid; place-items: center; min-height: 44px; border: 1px solid #b99b62; border-radius: 5px; background: #182942;
+}
+.presets [aria-current],.actions span:last-child { background: #2c4662; border-color: #e5c382; }
+.roster { margin-top: 8px; }
+.roster li { display: grid; gap: 3px; text-align: center; font-size: 12px; }
+.roster img,.empty { display: grid; width: 100%; aspect-ratio: 1; object-fit: contain; border: 1px solid #b99b62; border-radius: 5px; background: #14233a; place-items: center; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.annotation { color: #d3ccd0; font-size: 13px; line-height: 1.6; }

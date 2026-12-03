@@ -1312,3 +1312,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 審査版とTASK-146原本のZIP本体・各296件を独立計算して一致。原本との差分はindex.htmlとui.cssの2件、残294件は同一。欠落、余分、重複、危険パス、symlinkなし。
 - [TASK-150-05-review-handoff.zip](https://chatgpt.com/library?file_id=libfile_7a9a52d734208191882500aac5132f52&account_id=personal)。Library ID `libfile_7a9a52d734208191882500aac5132f52`、ファイルID `file_00000000dec0820bad413158091c8b44`、引継ぎZIP SHA-256 `031c7b9c55fa3dd253fc4ff2fbbfb28611e4e5af985deef5af6d799f36b25c60`。
 - 制作統括の独立審査待ち。未撮影状態はREADMEに記載。PT5組は設計のみ。素材加工・再生成・実装・公開・mainマージなし。TASK-139/148停止維持。
+
+## TASK-150-06 — 共通UI独立審査の指摘修正
+
+- 開始HEAD `25caaf9`。TASK-150-04審査ZIPと296件を再照合。審査用CSSのみ変更し、通常画面の操作・一覧・詳細・タイトル・ダイアログを紺・古金へ統一。ホーム・召喚入口・戦闘・勝敗の撮影は比較用の展開画素が一致。
+- Chromium／Linux WebKitの320・390・768pxで共通座標、44px、見切れ、既存導線、召喚・保存を検証。別localhostでWorkerと保存の隔離を確認。既存34状態と追加5状態を撮影し、撤退確認の文言と両分岐を実行。
+- 審査ZIP・SHA一覧・差分・比較・再現手順を保存。PT1〜5と出撃前編成は別の視覚見本。ブラウザ標準の確認枠自体は未撮影、Safari実機・実HTTPS・発熱・統括独立操作は未検証。TASK-139/148の停止を維持し、統括の独立審査とAGの意匠判断を待つ。Work待機。 [審査用成果物](art-direction/reviews/task-150-06/README.md)
