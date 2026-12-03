@@ -226,3 +226,6 @@ TASK-150-02の静止画加工・仮データ再現方式を終了し、完成承
 
 ## TASK-150-09 — 最終修正版の審査引継ぎ（2026-12-03）
 担当: Work。TASK-150-08 READMEを直接参照し取得コミットを固定。審査ZIP、ZIP_SHA256.txt、SHA256SUMS.txt、review.patch、quest-comparison.jpg、quest-colors.json、verification.txt、design-party.jpg、design-quest.jpg、見本HTML2点、party-preview.css、README、再現スクリプト一式、保存済み撮影を取得。ZIP本体と296件を独立照合しTASK-150-06との差分がui.cssのみで295件一致を確認。欠落・重複・危険パス・symlinkを検査。取得元・個別SHA一覧付き引継ぎZIPをLibraryに保存しID・ファイルID・SHA・照合結果をWORK_REPORT.mdに追記、push後再取得照合。不一致は停止報告。統括は取得後に独立照合とクエスト4状態・編成見本2枚の目視審査、前版からの差分確認を行い、合格ならAG一括意匠審査へ。不合格なら具体的修正指示。PT保存未実装、実機・実HTTPS・破損セーブ・統括独立操作未検証。Codex待機。AG手動転送要求、素材加工・再生成、正式ゲーム変更、公開、mainマージ禁止。TASK-139/148停止維持。
+
+## TASK-150-10 — 共通UI一括意匠承認待ち（2026-12-03）
+担当: 制作統括・AG。TASK-150-09引継ぎZIPを直接取得し本体SHA 27b209f1cf61a1c567136b71e7deb608680414bae5276d773c8d517d067adf69、同梱28件、審査ZIP本体と296件を独立照合一致。前版一覧との差分はui.cssのみ。quest-comparison.jpgの4状態とdesign-party.jpg/design-quest.jpgを目視し、残存紫色修正、共通ヘッダー・ナビ、PT5配置・編成情報・一覧・ソート・出撃前導線の意匠合格。前版39状態の審査と今回差分を合わせAGの一括意匠承認を求める。見本の操作・保存・出撃は未実装。統括独立操作・実機・実HTTPS・破損セーブ未検証。AG承認前の正式反映禁止。Codex・Work待機。承認後に別TASKで実装計画を登録する。公開・mainマージ禁止、TASK-139/148停止維持。
