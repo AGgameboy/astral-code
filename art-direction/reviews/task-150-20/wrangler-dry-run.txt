@@ -1,0 +1,10 @@
+▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+
+
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+✨ Read 305 files from the assets directory /workspace/scratch/task-150-20/site
+Total Upload: 0.32 KiB / gzip: 0.23 KiB
+No bindings found.
+--dry-run: exiting now.

@@ -1,0 +1,14 @@
+chromium 156.0.8078.79
+Backup payload SHA-256 22f0f024ed60a4985c6572ba7c4424b3a0d93af4fe7e05ec0f091404b11b0686
+PASS old read-only visit and return preserve the entire save
+PASS old summon write preserves PT data (this operation only)
+PASS old party edit creates divergence; newer blocks and preserves both stores
+PASS intact pre-rollback snapshot restores all parties in a fresh context
+PASS reproduced mixed old HTML and cached new trial.js on the same origin
+webkit 26.5
+Backup payload SHA-256 22f0f024ed60a4985c6572ba7c4424b3a0d93af4fe7e05ec0f091404b11b0686
+PASS old read-only visit and return preserve the entire save
+PASS old summon write preserves PT data (this operation only)
+PASS old party edit creates divergence; newer blocks and preserves both stores
+PASS intact pre-rollback snapshot restores all parties in a fresh context
+PASS reproduced mixed old HTML and cached new trial.js on the same origin

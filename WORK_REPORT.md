@@ -1390,3 +1390,9 @@ AG背景再承認記録 commit 08c5b64。原画と提示縮小画像のRGB全画
 - 隔離試遊ZIP SHA-256 `00765baecb455d323444c9c9f8ff4d5802bd0c021f3bc99b717f3a44d9351001`。TASK-150-16固定基準と隔離版のZIP本体・各296件を実バイトで照合。差分は `index.html`・`trial.js`・`ui.css` の3件で、残293件は一致。欠落・余分・重複・危険な展開パス・symlinkなし。
 - [TASK-150-19-party-trial-handoff.zip](https://chatgpt.com/library?file_id=libfile_1b0a3c0331e0819196ee484d0be04929&account_id=personal)。Library ID `libfile_1b0a3c0331e0819196ee484d0be04929`、ファイルID `file_0000000097588211b5da863fbeb1cf6d`、引継ぎZIP SHA-256 `f5d0163c037fbf32395ae2f429648fc86d4088a5fe93f50105627a92ec61d201`。取得元・個別SHA一覧19件を同梱し梱包後に全バイトを照合。
 - 統括による独立照合・目視・操作、実機、実HTTPSは未実施。Codex待機。素材再生成・正式反映・公開・mainマージなし。TASK-139/148停止維持。
+
+## TASK-150-20 — 保存互換性と実機試験準備
+
+- 開始HEAD `c298d7c`。固定150-16・150-18のZIP本体と各296件を照合。使い捨ての合成保存で、Chromium／Linux WebKitの旧版閲覧と単発召喚後の復帰を確認。旧版で編成を変更すると保存項目が不一致になり、150-18は読込・書込を停止して両保存領域を保全。事前スナップショットを新規コンテキストに復元できた。
+- 同一URLの差替えで旧HTMLとキャッシュ済み新JSの混在を再現。版ごとの別オリジンと復元手順案、iPhone／iPad各20分の試験項目を記録。固定150-18はTASK-148の容量条件内でWrangler 4.170.0のローカルdry-run合格。
+- 固定ZIPや実セーブは変更せず、外部配信・アカウント変更・正式反映なし。実機・実HTTPS・制作統括の独立操作は未検証。TASK-139/148公開停止維持。Work待機。 [結果・手順](art-direction/reviews/task-150-20/README.md)
