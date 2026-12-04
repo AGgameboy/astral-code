@@ -1,0 +1,4 @@
+wpe 26.5
+52 broken 390 normal 1 decode-error
+52 deadline 390 normal 1 decode-timeout
+52 blank 390 normal 1 pixel-failure

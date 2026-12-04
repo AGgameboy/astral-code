@@ -1,0 +1,120 @@
+chromium 156.0.8078.79
+47 cold 320 normal 1 pass
+47 cold 320 normal 2 pass
+47 cold 320 normal 3 pass
+47 cold 320 orba 1 pass
+47 cold 320 orba 2 pass
+47 cold 320 orba 3 pass
+47 cold 320 zephyra 1 pass
+47 cold 320 zephyra 2 pass
+47 cold 320 zephyra 3 pass
+47 cold 390 normal 1 pass
+47 cold 390 normal 2 pass
+47 cold 390 normal 3 pass
+47 cold 390 orba 1 pass
+47 cold 390 orba 2 pass
+47 cold 390 orba 3 pass
+47 cold 390 zephyra 1 pass
+47 cold 390 zephyra 2 pass
+47 cold 390 zephyra 3 pass
+47 cold 768 normal 1 pass
+47 cold 768 normal 2 pass
+47 cold 768 normal 3 pass
+47 cold 768 orba 1 pass
+47 cold 768 orba 2 pass
+47 cold 768 orba 3 pass
+47 cold 768 zephyra 1 pass
+47 cold 768 zephyra 2 pass
+47 cold 768 zephyra 3 pass
+47 controlled 320 normal 1 pass
+47 controlled 320 normal 2 pass
+47 controlled 320 normal 3 pass
+47 controlled 320 orba 1 pass
+47 controlled 320 orba 2 pass
+47 controlled 320 orba 3 pass
+47 controlled 320 zephyra 1 pass
+47 controlled 320 zephyra 2 pass
+47 controlled 320 zephyra 3 pass
+47 controlled 390 normal 1 pass
+47 controlled 390 normal 2 pass
+47 controlled 390 normal 3 pass
+47 controlled 390 orba 1 pass
+47 controlled 390 orba 2 pass
+47 controlled 390 orba 3 pass
+47 controlled 390 zephyra 1 pass
+47 controlled 390 zephyra 2 pass
+47 controlled 390 zephyra 3 pass
+47 controlled 768 normal 1 pass
+47 controlled 768 normal 2 pass
+47 controlled 768 normal 3 pass
+47 controlled 768 orba 1 pass
+47 controlled 768 orba 2 pass
+47 controlled 768 orba 3 pass
+47 controlled 768 zephyra 1 pass
+47 controlled 768 zephyra 2 pass
+47 controlled 768 zephyra 3 pass
+47 delayed 320 normal 1 pass
+47 delayed 320 normal 2 pass
+47 delayed 320 normal 3 pass
+47 delayed 320 orba 1 pass
+47 delayed 320 orba 2 pass
+47 delayed 320 orba 3 pass
+47 delayed 320 zephyra 1 pass
+47 delayed 320 zephyra 2 pass
+47 delayed 320 zephyra 3 pass
+47 delayed 390 normal 1 pass
+47 delayed 390 normal 2 pass
+47 delayed 390 normal 3 pass
+47 delayed 390 orba 1 pass
+47 delayed 390 orba 2 pass
+47 delayed 390 orba 3 pass
+47 delayed 390 zephyra 1 pass
+47 delayed 390 zephyra 2 pass
+47 delayed 390 zephyra 3 pass
+47 delayed 768 normal 1 pass
+47 delayed 768 normal 2 pass
+47 delayed 768 normal 3 pass
+47 delayed 768 orba 1 pass
+47 delayed 768 orba 2 pass
+47 delayed 768 orba 3 pass
+47 delayed 768 zephyra 1 pass
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 40050)
+47 delayed 768 zephyra 2 pass
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 735, in send_head
+    f = open(path, 'rb')
+        ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/astral47/site/favicon.ico'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/workspace/astral55/evidence/capture.py", line 71, in __init__
+    super().__init__(*args,**kwargs)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/workspace/astral55/evidence/capture.py", line 82, in do_GET
+    super().do_GET()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 680, in do_GET
+    f = self.send_head()
+        ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 737, in send_head
+    self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 495, in send_error
+    self.wfile.write(body)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+47 delayed 768 zephyra 3 pass
