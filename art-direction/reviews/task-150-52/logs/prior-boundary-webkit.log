@@ -1,0 +1,5 @@
+webkit 60 units / 210 form-level rows, legacy ownership and existing attack PASS
+webkit expanded HP healing cap, fixed heal, drain and 35% mitigation PASS
+webkit 390 warnings, terminal precedence (skill/ordinary/poison), wave, replay, conflict, aborted save, exclusions PASS
+webkit 320 warnings, terminal precedence (skill/ordinary/poison), wave, replay, conflict, aborted save, exclusions PASS
+webkit 768 warnings, terminal precedence (skill/ordinary/poison), wave, replay, conflict, aborted save, exclusions PASS

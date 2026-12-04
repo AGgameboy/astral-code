@@ -1,0 +1,17 @@
+boss,variant,policy,cohort,barrier_trials,barrier_exposed_no_break_win,barrier_prevented,avoids,avoids_with_slot_cost
+orba6,control,old,old30,145,31,131122,0,0
+orba6,control,old,registered100,489,107,417305,0,0
+orba6,control,counter,old30,145,31,130498,0,0
+orba6,control,counter,registered100,489,106,417568,0,0
+orba6,orba,old,old30,145,15,154279,0,0
+orba6,orba,old,registered100,489,69,493208,0,0
+orba6,orba,counter,old30,145,15,154273,0,0
+orba6,orba,counter,registered100,489,68,491381,0,0
+zephyra6,control,old,old30,0,0,0,0,0
+zephyra6,control,old,registered100,0,0,0,0,0
+zephyra6,control,counter,old30,0,0,0,0,0
+zephyra6,control,counter,registered100,0,0,0,0,0
+zephyra6,zephyra,old,old30,0,0,0,0,0
+zephyra6,zephyra,old,registered100,0,0,0,0,0
+zephyra6,zephyra,counter,old30,0,0,0,103,34
+zephyra6,zephyra,counter,registered100,0,0,0,339,93

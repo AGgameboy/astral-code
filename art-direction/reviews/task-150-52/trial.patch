@@ -1,0 +1,233 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -452,7 +452,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-47"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-52"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -619,6 +619,16 @@
+   ? trialSettings.get('growthTrial') : null;
+ const trialHpGrowth=growthTrialMode==='hp' || growthTrialMode==='both';
+ const trialTurnLimit=growthTrialMode==='limit' || growthTrialMode==='both';
++const raidTrialMode = growthTrialMode === 'both' ? trialSettings.get('raidTrial') : null;
++function raidTrialKind(n, mode) {
++  if (mode !== 'raid') return '';
++  if (n === 12 && ['orba','both'].includes(raidTrialMode)) return 'orba';
++  if (n === 18 && ['zephyra','both'].includes(raidTrialMode)) return 'zephyra';
++  return '';
++}
++function finalRaidTrial(kind) {
++  return B.raidTrial === kind && B.wave === B.waves.length-1;
++}
+ const trialTurnBudget=30;
+ const trialTurnWarnings={20:'残り10ターン',25:'残り5ターン',29:'次が最終ターン'};
+ function unitHealth(unit) {
+@@ -2334,6 +2344,8 @@
+     <section class="quest-section quest-confirmation" aria-label="選択したクエスト">
+       <small>${stageLabel}</small><h3>${title}</h3>
+       <p>PT${S.selectedParty+1} · ${activeParty().map(id => units[id].n).join('／') || '未編成'}</p>
++      ${raidTrialKind(n,mode)==='orba'?'<p>最終波の属性障壁 · 風と別属性で同じターンに攻撃、または異なる非風属性で2ターン連続攻撃。</p>':''}
++      ${raidTrialKind(n,mode)==='zephyra'?'<p>最終波の強撃 · 危険枠を空け、別の2枠以上へ配置。失敗時は強撃を受け、次の1ターンは危険枠を封印。</p>':''}
+       ${hasTrialTurnLimit(n,mode)?'<p>試作ルール · 出撃全体で30ターン以内に最終波を撃破。未達の場合は終焉攻撃で敗北します。</p>':''}
+       ${canDeploy ? '' : '<p role="status">リーダーを編成すると出撃できます。</p>'}
+     </section>
+@@ -2378,7 +2390,7 @@
+   }
+   $('trial-turn-notice').textContent='';
+   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false,
+-    consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode)};
++    consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode),raidTrial:raidTrialKind(n,mode)};
+   if (mode !== 'gather') {
+     B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
+   }
+@@ -2396,6 +2408,7 @@
+   if (guide !== undefined) hand[0] = units[guide].e;
+   Object.assign(B, {
+     forecastCueCount:0,
++    orbaWindTurn:null, orbaPrevious:null, orbaBreak:null, zephyraWarning:null, zephyraSeal:null,
+     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+     end:0, log:'',
+     guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
+@@ -2444,7 +2457,10 @@
+     B.awakened = true;
+     B.enemyTurns = Math.max(2, B.enemyTurns);
+     if (id && tactic === 'seal') B.sealAt = B.turn+2;
+-    if (id && tactic === 'veil') B.barrierAt = B.turn+1;
++    if (id && tactic === 'veil') {
++      B.barrierAt = B.turn+1;
++      resetOrbaChain();
++    }
+     if (id && tactic === 'rush') B.enemyTurns = 2;
+   }
+   if (!allowsThirdPhase() || B.thirdPhase || B.enemy * 5 > B.emax) return;
+@@ -2456,6 +2472,7 @@
+   } else if (tactic === 'veil') {
+     B.barrierBroken = false;
+     B.barrierAt = B.turn+2;
++    resetOrbaChain();
+   } else {
+     B.enemyTurns = Math.min(B.enemyTurns,2);
+   }
+@@ -2464,12 +2481,41 @@
+   return B.sealAt ? Math.floor(B.sealAt / 4) % 5 : -1;
+ }
+ function sealedField() {
+-  return B.turn === B.sealAt ? sealField() : -1;
++  if (B.turn === B.sealAt) return sealField();
++  return B.zephyraSeal?.turn === B.turn ? B.zephyraSeal.slot : -1;
+ }
+ function barrierActive() {
+   return B.barrierAt && !B.barrierBroken && B.turn >= B.barrierAt && B.turn < B.barrierAt + 2;
+ }
+-function againstBarrier(damage, elements) {
++function resetOrbaChain() {
++  B.orbaWindTurn = null;
++  B.orbaPrevious = null;
++  B.orbaBreak = null;
++}
++function orbaBarrierDamage(damage, elements, ordinary) {
++  if (!barrierActive()) return damage;
++  const wind = damage > 0 && elements.includes(2);
++  if (!ordinary) {
++    if (wind) B.orbaWindTurn = B.turn;
++    return Math.floor(damage * .75);
++  }
++  const others = damage > 0 ? [...new Set(elements.filter(element => element !== 2))] : [];
++  const previous = B.orbaPrevious;
++  if ((wind || B.orbaWindTurn === B.turn) && others.length) {
++    B.orbaBreak = 'wind';
++  } else if (previous?.turn === B.turn-1 &&
++      others.some(element => previous.elements.some(prior => prior !== element))) {
++    B.orbaBreak = 'sequence';
++  }
++  B.orbaPrevious = {turn:B.turn, elements:others};
++  if (B.orbaBreak) {
++    B.barrierBroken = true;
++    return damage;
++  }
++  return Math.floor(damage * .75);
++}
++function againstBarrier(damage, elements, ordinary = false) {
++  if (finalRaidTrial('orba')) return orbaBarrierDamage(damage,elements,ordinary);
+   if (!barrierActive() || damage <= 0) return damage;
+   if (elements.some(element => affinity(element,B.quest.element) > 1)) {
+     B.barrierBroken = true;
+@@ -2477,13 +2523,36 @@
+   }
+   return Math.floor(damage * .75);
+ }
++function announceZephyraBurst() {
++  if (!finalRaidTrial('zephyra') || B.enemy <= 0 || B.zephyraWarning || !raidBurstReady()) return;
++  B.zephyraWarning = {slot:(Math.floor(B.raidAttacks/B.quest.cycle)+2)%B.slots.length};
++}
++function zephyraBurstDamage(effect, warning) {
++  if (!finalRaidTrial('zephyra') || !warning) return B.quest.burst;
++  B.zephyraWarning = null;
++  const {slot} = warning;
++  const dispersed = !B.slots[slot].length &&
++    B.slots.filter((panels,index) => panels.length && index !== sealedField()).length >= 2;
++  const seal = !dispersed && B.sealAt <= B.turn;
++  if (seal) B.zephyraSeal = {slot,turn:B.turn+1};
++  effect.zephyra = {slot,dispersed,seal};
++  return dispersed ? B.quest.hit : B.quest.burst;
++}
+ function raidMechanics() {
+   const cues = [];
++  if (B.zephyraWarning) cues.push(`強撃の危険枠 ${B.zephyraWarning.slot+1} · 空けて別の2枠へ配置／失敗時は次ターンに封印`);
++  if (B.zephyraSeal?.turn === B.turn) cues.push(`枠${B.zephyraSeal.slot+1}封印中（このターン）`);
+   if (B.sealAt) {
+     cues.push(B.turn === B.sealAt ? `枠${sealField()+1}封印中（このターン）` :
+       `枠${sealField()+1}封印まで ${B.sealAt-B.turn}`);
+   }
+   const weakness = B.quest.veil || B.quest.id ? E[matchups.findIndex(row => row[B.quest.element] > 1)] : '水';
++  if (finalRaidTrial('orba') && B.barrierAt && !B.barrierBroken && B.turn < B.barrierAt+2) {
++    const previous = B.orbaPrevious?.elements.map(e => E[e]).join('・');
++    const timing = barrierActive() ? `残り${B.barrierAt+2-B.turn}` : `開始まで${B.barrierAt-B.turn}`;
++    cues.push(`属性障壁（${timing}）· 風＋別属性、または異なる非風属性で連続攻撃${previous ? `／前回 ${previous}` : ''}${B.orbaWindTurn===B.turn?'／風成立':''}`);
++    return cues.join(' · ');
++  }
+   if (barrierActive()) cues.push(`属性障壁（${weakness}で解除・残り${B.barrierAt+2-B.turn}）`);
+   else if (B.barrierAt > B.turn) cues.push(`属性障壁まで ${B.barrierAt-B.turn}（${weakness}で解除）`);
+   return cues.join(' · ');
+@@ -2629,8 +2698,9 @@
+       const sealed = sealedField() === i;
+       const actions = fieldActions(slot, activeParty());
+       const ready = !sealed && (actions.attacks.length || actions.heals);
++      const danger = B.zephyraWarning?.slot === i;
+       return `<div class="battle-field">
+-        <button class="slot ${sealed ? 'slot-sealed' : ''} ${ready ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${sealed ? '封印中' : slot.length + '枚'}" aria-disabled="${sealed}"
++        <button ${danger?'data-raid-danger="true" style="outline:2px solid #f6c270"':''} class="slot ${sealed ? 'slot-sealed' : ''} ${ready ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${danger?'強撃の危険枠、':''}${sealed ? '封印中' : slot.length + '枚'}" aria-disabled="${sealed}"
+           onclick="placeSelected(${i})">${sealed ? '<span aria-hidden="true">×</span>' : slot.map(placedPanel).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>
+       </div>`;
+     }).join('')}</div>
+@@ -3010,7 +3080,10 @@
+     consumeTrialTurn();
+     finish(true,effect);
+   }
+-  else renderBattle(effect);
++  else {
++    announceZephyraBurst();
++    renderBattle(effect);
++  }
+ }
+ function resolve() {
+   if (!B || B.paused || B.finished) return;
+@@ -3018,6 +3091,7 @@
+   clearInterval(timer);
+   clearDrag();
+   const enemyBefore = B.enemy;
++  const burstWarning = B.zephyraWarning;
+   const barrierWasActive = barrierActive();
+   const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
+   const attacks = forecasts.flatMap(({attacks},field) => attacks.map(attack => ({...attack, field})));
+@@ -3055,7 +3129,7 @@
+     if (!--B.poison) B.poisonDamage = 0;
+   }
+   damage = againstBarrier(Math.floor(damage*(1+Math.max(0,attacks.length-1)*.1)*(1+B.attackUp)),
+-    attacks.map(({unit}) => unit.e)) + bonus;
++    attacks.map(({unit}) => unit.e),true) + bonus;
+   B.attackUp = 0;
+   B.enemy -= damage;
+   awakenRaid();
+@@ -3073,7 +3147,7 @@
+     B.enemyTurns = B.quest.interval;
+     if (!bind && !(partyHas('回避') && Math.random() < .15)) {
+       burst = raidBurstReady();
+-      hit = burst ? B.quest.burst : B.quest.hit;
++      hit = burst ? zephyraBurstDamage(effect,burstWarning) : B.quest.hit;
+       if (B.awakened) B.raidAttacks++;
+       if (B.guard) { hit *= 1-B.guard; B.guard = 0; }
+       if (B.weaken) { hit *= 1-B.weaken; B.weaken = 0; }
+@@ -3093,7 +3167,9 @@
+   if (B.hp <= 0) return finish(false,effect);
+   B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
+   if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
++  if (B.zephyraSeal?.turn === B.turn) B.zephyraSeal = null;
+   B.turn++;
++  announceZephyraBurst();
+   B.forecastCueCount = 0;
+   B.end = 0;
+   B.slots = Array.from({length:5},()=>[]);
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-47-local';
++const eagerCache = 'astral-137-task-150-52-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-47',
++  'trial.js?v=task-150-52',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',

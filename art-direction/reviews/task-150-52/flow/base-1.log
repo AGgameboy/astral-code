@@ -1,0 +1,28 @@
+engine 26.5
+390 1 <Locator frame=<Frame name= url='http://127.0.0.1:32929/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+390 TIMEOUT 6.535292314000344 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="設定", exact=True)
+    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+390 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name="設定", exact=True)\n    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')
+320 1 <Locator frame=<Frame name= url='http://127.0.0.1:44961/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+320 TIMEOUT 6.524563382999986 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="設定", exact=True)
+    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+320 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name="設定", exact=True)\n    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')
+768 1 <Locator frame=<Frame name= url='http://127.0.0.1:46733/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+768 TIMEOUT 6.516995528999814 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="設定", exact=True)
+    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+768 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name="設定", exact=True)\n    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')

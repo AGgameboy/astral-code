@@ -1,0 +1,187 @@
+engine 26.5
+390 1 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+390 2 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="名前を保存"s]'>
+390 3 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#developer-settings summary'>
+390 4 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="解除"s]'>
+390 5 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='[data-test-player="1"]'>
+390 6 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="通常セーブに戻る"s]'>
+390 7 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+390 8 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+390 9 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+390 10 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+390 11 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+390 12 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+390 13 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="章へ戻る"s]'>
+390 14 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+390 15 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="進化種族印"i]'>
+390 16 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=-1'>
+390 17 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 18 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="降臨"i] >> nth=0'>
+390 19 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+390 20 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 21 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="イベント"i] >> nth=0'>
+390 22 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+390 23 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 24 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="素材採取"s]'>
+390 25 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.gather-elements button >> nth=1'>
+390 26 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 27 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 28 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="編成"s]'>
+390 29 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 30 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化"s]'>
+390 31 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+390 32 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化一覧へ戻る"s]'>
+390 33 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='button[onclick="detail(3)"]'>
+390 34 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#evolve-confirm'>
+390 35 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 36 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="図鑑"s]'>
+390 37 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="属性 · すべて"i]'>
+390 38 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=2'>
+390 39 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+390 40 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 41 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚"s]'>
+390 42 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 43 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップ"s]'>
+390 44 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚Pt交換"s]'>
+390 45 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップへ戻る"s]'>
+390 46 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 47 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ミッション 初回支援"i]'>
+390 48 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="支援対象"i]'>
+390 49 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=0'>
+390 50 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="達成・日次の属性"i]'>
+390 51 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=1'>
+390 52 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+390 53 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+390 54 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+390 55 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+390 56 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+390 57 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+390 58 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+390 59 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+390 60 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+390 61 <Locator frame=<Frame name= url='http://127.0.0.1:37725/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+webkit 390 PASS ([8, 8, 374, 91], [8, 781, 374, 55])
+320 1 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+320 2 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="名前を保存"s]'>
+320 3 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#developer-settings summary'>
+320 4 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="解除"s]'>
+320 5 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='[data-test-player="1"]'>
+320 6 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="通常セーブに戻る"s]'>
+320 7 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+320 8 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+320 9 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+320 10 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+320 11 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+320 12 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+320 13 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="章へ戻る"s]'>
+320 14 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+320 15 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="進化種族印"i]'>
+320 16 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=-1'>
+320 17 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+320 18 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="降臨"i] >> nth=0'>
+320 19 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+320 20 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+320 21 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="イベント"i] >> nth=0'>
+320 22 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+320 23 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+320 24 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="素材採取"s]'>
+320 25 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.gather-elements button >> nth=1'>
+320 26 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+320 27 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 28 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="編成"s]'>
+320 29 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 30 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化"s]'>
+320 31 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+320 32 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化一覧へ戻る"s]'>
+320 33 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='button[onclick="detail(3)"]'>
+320 34 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#evolve-confirm'>
+320 35 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 36 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="図鑑"s]'>
+320 37 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="属性 · すべて"i]'>
+320 38 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=2'>
+320 39 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+320 40 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 41 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚"s]'>
+320 42 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 43 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップ"s]'>
+320 44 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚Pt交換"s]'>
+320 45 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップへ戻る"s]'>
+320 46 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 47 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ミッション 初回支援"i]'>
+320 48 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="支援対象"i]'>
+320 49 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=0'>
+320 50 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="達成・日次の属性"i]'>
+320 51 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=1'>
+320 52 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+320 53 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+320 54 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+320 55 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+320 56 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+320 57 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+320 58 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+320 59 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+320 60 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+320 61 <Locator frame=<Frame name= url='http://127.0.0.1:36359/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+webkit 320 PASS ([8, 8, 304, 91], [8, 781, 304, 55])
+768 1 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+768 2 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="名前を保存"s]'>
+768 3 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#developer-settings summary'>
+768 4 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="解除"s]'>
+768 5 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='[data-test-player="1"]'>
+768 6 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="通常セーブに戻る"s]'>
+768 7 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+768 8 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+768 9 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="設定"s]'>
+768 10 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#close-settings'>
+768 11 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+768 12 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+768 13 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="章へ戻る"s]'>
+768 14 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+768 15 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="進化種族印"i]'>
+768 16 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=-1'>
+768 17 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+768 18 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="降臨"i] >> nth=0'>
+768 19 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+768 20 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+768 21 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="イベント"i] >> nth=0'>
+768 22 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+768 23 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+768 24 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="素材採取"s]'>
+768 25 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.gather-elements button >> nth=1'>
+768 26 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+768 27 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 28 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="編成"s]'>
+768 29 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 30 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化"s]'>
+768 31 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+768 32 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="強化一覧へ戻る"s]'>
+768 33 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='button[onclick="detail(3)"]'>
+768 34 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#evolve-confirm'>
+768 35 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 36 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="図鑑"s]'>
+768 37 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="属性 · すべて"i]'>
+768 38 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=2'>
+768 39 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.unit-tile >> nth=0'>
+768 40 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 41 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚"s]'>
+768 42 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 43 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップ"s]'>
+768 44 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="召喚Pt交換"s]'>
+768 45 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ショップへ戻る"s]'>
+768 46 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 47 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ミッション 初回支援"i]'>
+768 48 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="支援対象"i]'>
+768 49 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=0'>
+768 50 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="達成・日次の属性"i]'>
+768 51 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='#choice-list button >> nth=1'>
+768 52 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ホーム"s]'>
+768 53 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト"s]'>
+768 54 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="ストーリー"s]'>
+768 55 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.choice-list button >> nth=0'>
+768 56 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+768 57 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+768 58 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+768 59 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='.quest >> nth=0'>
+768 60 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="出撃"s]'>
+768 61 <Locator frame=<Frame name= url='http://127.0.0.1:36813/trial-137/?growthTrial=both&raidTrial=both'> selector='internal:role=button[name="クエスト一覧へ"s]'>
+webkit 768 PASS ([52, 8, 664, 91], [52, 781, 664, 55])

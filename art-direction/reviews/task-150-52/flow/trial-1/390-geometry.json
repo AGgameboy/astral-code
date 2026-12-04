@@ -1,0 +1,742 @@
+{
+  "frames": 0,
+  "wallSamples": [
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        328,
+        15,
+        44,
+        44
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "use",
+        "",
+        {}
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "home-settings"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "review-header-top"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HEADER",
+            "head",
+            "review-header"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "grid",
+      "pointerEvents": "auto",
+      "animations": []
+    }
+  ],
+  "documentVisibility": "visible",
+  "fonts": "loaded",
+  "active": [
+    "BODY",
+    "",
+    ""
+  ],
+  "html": "<button class=\"home-settings\" aria-label=\"設定\" onclick=\"showGameSettings(false)\"><svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><use href=\"icons.svg#settings\"></use></svg></button>"
+}
