@@ -1,0 +1,5 @@
+webkit 390 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit 320 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit 768 migration, five saved parties, route, battle roster and concurrent conflict PASS
+webkit legacy IndexedDB migrated through the normal next save PASS
+webkit malformed legacy and structured saves preserved byte-for-byte PASS

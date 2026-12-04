@@ -1,0 +1,156 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -403,7 +403,7 @@
+   border: 1px solid #d3b77b;
+   border-radius: 6px;
+ }
+-</style></head><body><div id="app" data-approved-typography><header id="head"></header><main id="main"></main><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
++</style></head><body><div id="app" data-approved-typography><header id="head"></header><main id="main"></main><div id="trial-turn-notice" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
+   <h2 id="choice-title"></h2><div id="choice-list" class="choice-list"></div>
+   <button onclick="$('choice-dialog').close()">戻る</button>
+ </dialog><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+@@ -452,7 +452,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-39"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-47"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -614,9 +614,32 @@
+ function levelCap(unit) {
+   return evolutionIds.has(unit.id) && !isBaseForm(unit) ? 70 : 50;
+ }
++// The comparison modes are available only in the isolated loopback build.
++const growthTrialMode=['127.0.0.1','localhost','[::1]'].includes(location.hostname)
++  ? trialSettings.get('growthTrial') : null;
++const trialHpGrowth=growthTrialMode==='hp' || growthTrialMode==='both';
++const trialTurnLimit=growthTrialMode==='limit' || growthTrialMode==='both';
++const trialTurnBudget=30;
++const trialTurnWarnings={20:'残り10ターン',25:'残り5ターン',29:'次が最終ターン'};
+ function unitHealth(unit) {
+-  if (isBaseForm(unit)) return Math.floor(unit.hp * .95);
+-  return unit.hp + (levelCap(unit) === 70 ? Math.max(0,(S.levels[unit.id] || 1)-50)*2 : 0);
++  const hp=isBaseForm(unit)?Math.floor(unit.hp*95/100):unit.hp;
++  const level=S.levels[unit.id] || 1;
++  const growth=trialHpGrowth?Math.floor(hp*(Math.min(level,50)-1)/240):0;
++  const ascended=levelCap(unit)===70?Math.max(0,level-50)*2:0;
++  return hp+growth+ascended;
++}
++function hasTrialTurnLimit(n,mode) {
++  return trialTurnLimit && mode==='raid' && (n===12 || n===18);
++}
++function consumeTrialTurn() {
++  B.consumedTurns++;
++  const warning=B.turnLimited && trialTurnWarnings[B.consumedTurns];
++  if (warning) $('trial-turn-notice').textContent=warning;
++}
++function trialTurnStatus() {
++  if (!B.turnLimited) return '';
++  const remaining=trialTurnBudget-B.consumedTurns;
++  return `<small class="raid-warning" data-trial-turn-budget>終焉まで 残り ${remaining} ターン${remaining===1?' · 最終ターン':''}</small>`;
+ }
+ function formLabel(unit) {
+   return evolutionIds.has(unit.id) ? (isBaseForm(unit) ? '進化前' : '進化後') : '';
+@@ -2311,6 +2334,7 @@
+     <section class="quest-section quest-confirmation" aria-label="選択したクエスト">
+       <small>${stageLabel}</small><h3>${title}</h3>
+       <p>PT${S.selectedParty+1} · ${activeParty().map(id => units[id].n).join('／') || '未編成'}</p>
++      ${hasTrialTurnLimit(n,mode)?'<p>試作ルール · 出撃全体で30ターン以内に最終波を撃破。未達の場合は終焉攻撃で敗北します。</p>':''}
+       ${canDeploy ? '' : '<p role="status">リーダーを編成すると出撃できます。</p>'}
+     </section>
+     <div class="quest-confirm-actions">
+@@ -2352,7 +2376,9 @@
+   if (mode==='raid' && n===6 && trialSettings.get('valgas')==='candidate') {
+     waves[waves.length-1]={...waves.at(-1),hp:49910,interval:3,cycle:3};
+   }
+-  B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false};
++  $('trial-turn-notice').textContent='';
++  B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false,
++    consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode)};
+   if (mode !== 'gather') {
+     B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
+   }
+@@ -2399,6 +2425,7 @@
+   main.innerHTML = `<section class="result-card scrolling" aria-labelledby="wave-title">
+     <h2 id="wave-title">戦闘 ${B.wave + 1} / ${B.waves.length} 突破</h2>
+     <p>味方HP ${B.hp} / ${B.max} · TURN ${B.turn}</p>
++    ${trialTurnStatus()}
+     <p>次戦　${next.title}</p>${enemyAffinityLabel(next.element)}
+     <p class="small">味方HPと固有技の待ち時間を引き継ぎます。</p>
+   </section>
+@@ -2584,6 +2611,7 @@
+     <div class="arena-enemy"><div class="line"><b>${enemy}</b><span class="enemy-next">攻撃まで ${B.enemyTurns}</span></div>
+       ${B.quest.rank ? `<small class="raid-warning">${B.thirdPhase ? (B.quest.id ? '最終形態' : '第三形態・炎獄臨界') : B.awakened ? '第二段階' : '第一段階'}${raidBurstReady() ? ` · ${B.quest.id ? '強撃' : '炎獄ブレス'}まで ${B.enemyTurns}（回復・防御で対処）` : ''}</small>` : ''}
+       ${raidMechanics() ? `<small class="raid-mechanics">${raidMechanics()}</small>` : ''}
++      ${trialTurnStatus()}
+       ${enemyAffinityLabel(B.quest.element)}
+     </div>
+     <div class="forecast-layer" role="group" aria-label="攻撃と回復の予告">
+@@ -2978,11 +3006,15 @@
+   gameAudio.effect(`skill${u.e}`);
+   playBattleSounds(effect);
+   B.log = u.skill + (barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : '');
+-  if (B.enemy <= 0) finish(true,effect);
++  if (B.enemy <= 0) {
++    consumeTrialTurn();
++    finish(true,effect);
++  }
+   else renderBattle(effect);
+ }
+ function resolve() {
+   if (!B || B.paused || B.finished) return;
++  consumeTrialTurn();
+   clearInterval(timer);
+   clearDrag();
+   const enemyBefore = B.enemy;
+@@ -3033,6 +3065,7 @@
+     hpBefore:hpBeforeHeal,enemyBefore,
+     attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
+   if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
++  if (B.turnLimited && B.consumedTurns>=trialTurnBudget) return finish(false,effect,true);
+   if (delay) B.enemyTurns++;
+   let hit = 0;
+   let burst = false;
+@@ -3086,7 +3119,12 @@
+   const isEvent = battle.mode === 'event';
+   const isRaid = battle.mode === 'raid';
+   const trialRaid = isRaid && battle.waves.at(-1).id;
+-  if (win && battle.wave + 1 < battle.waves.length) {
++  const moreWaves=battle.wave+1<battle.waves.length;
++  if (battle.turnLimited && battle.consumedTurns>=trialTurnBudget && (!win || moreWaves)) {
++    battle.turnExpired=true;
++    win=false;
++  }
++  if (win && moreWaves) {
+     if (turnResolved) battle.turn++;
+     battle.intermission = true;
+     battleEffects.play(main,effect);
+@@ -3167,6 +3205,7 @@
+     <div class="result-crest" aria-hidden="true">${elementIcon(win ? 3 : 4)}</div>
+     <p class="result-stage">${battle.mode === 'raid' ? `${battle.waves.at(-1).rank} · 戦闘 ${battle.wave + 1}/${battle.waves.length}` : `${prefix} ${battle.n}`}　${battle.quest.title}</p>
+     <h2 id="result-title">${win ? '勝利' : '敗北'}</h2>
++    ${battle.turnExpired?'<p role="status">終焉攻撃 · 30ターン以内に最終波を撃破できませんでした。</p>':''}
+     <div class="result-roster" aria-label="出撃ユニット">${activeParty().map(id => art(units[id])).join('')}</div>
+     <div class="result-reward-area" tabindex="0" aria-label="戦闘結果と報酬">
+     ${win && battle.gather ? (battle.gatherRewardSaved
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-39-local';
++const eagerCache = 'astral-137-task-150-47-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-39',
++  'trial.js?v=task-150-47',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',

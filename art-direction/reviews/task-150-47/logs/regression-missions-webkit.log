@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/astral-task-150-31/art-direction/reviews/task-150-31/check-missions.py", line 181, in <module>
+    main()
+  File "/workspace/astral-task-150-31/art-direction/reviews/task-150-31/check-missions.py", line 176, in main
+    run(browser,f'http://127.0.0.1:{server.server_port}/trial-137/',args.out)
+  File "/workspace/astral-task-150-31/art-direction/reviews/task-150-31/check-missions.py", line 83, in run
+    assert page.get_by_text('期間限定ミッション（試作）は開催期間外です。').is_visible()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

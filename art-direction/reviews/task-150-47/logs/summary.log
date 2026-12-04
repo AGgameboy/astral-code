@@ -1,0 +1,28 @@
+orba6 starter control 0 0
+orba6 starter both 0 0
+orba6 guard control 18 0 27.5 30 0.6859
+orba6 guard both 19 2 27 29 0.737
+orba6 evolved50 control 30 0 24.0 27 0.5766
+orba6 evolved50 both 30 0 24.0 27 0.6483
+orba6 evolved70 control 30 0 20.0 23 0.5387
+orba6 evolved70 both 30 0 20.0 23 0.6123
+zephyra6 starter control 0 0
+zephyra6 starter both 1 0 21 21 1.0
+zephyra6 guard control 3 0 24 24 0.431
+zephyra6 guard both 6 0 24.0 24 0.5691
+zephyra6 evolved50 control 6 0 21.5 24 0.0004
+zephyra6 evolved50 both 13 0 23 24 0.0766
+zephyra6 evolved70 control 26 0 17.0 20 0.2475
+zephyra6 evolved70 both 29 0 17 20 0.3447
+outside starter control 30 0 3.0 3 1.0
+outside starter both 30 0 3.0 3 1.0
+gather2 starter control 30 0 3.0 4 1.0
+gather2 starter both 30 0 3.0 4 1.0
+gather3 starter control 30 0 8.0 9 0.726
+gather3 starter both 30 0 8.0 9 0.7724
+gather3 guard control 30 0 8.0 10 0.902
+gather3 guard both 30 0 8.0 10 0.9186
+normal1 starter control 30 0 3.0 3 0.8944
+normal1 starter both 30 0 3.0 3 0.8944
+normal30 guard control 30 0 5.5 7 1.0
+normal30 guard both 30 0 5.5 7 1.0
