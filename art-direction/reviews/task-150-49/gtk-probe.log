@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 16702, in launch
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_browser_type.py", line 97, in launch
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /workspace/astral49/evidence/webkit-gtk.sh --inspector-pipe --no-startup-window
+<launched> pid=59620
+[pid=59620][err] /home/agent/.cache/ms-playwright/webkit-2336/minibrowser-gtk/bin/MiniBrowser: error while loading shared libraries: liblzo2.so.2: cannot open shared object file: No such file or directory
+Call log:
+  - <launching> /workspace/astral49/evidence/webkit-gtk.sh --inspector-pipe --no-startup-window
+  - <launched> pid=59620
+  - [pid=59620][err] /home/agent/.cache/ms-playwright/webkit-2336/minibrowser-gtk/bin/MiniBrowser: error while loading shared libraries: liblzo2.so.2: cannot open shared object file: No such file or directory
+  - [pid=59620] <gracefully close start>
+  - [pid=59620] <kill>
+  - [pid=59620] <will force kill>
+  - [pid=59620] <process did exit: exitCode=127, signal=null>
+  - [pid=59620] starting temporary directories cleanup
+  - [pid=59620] finished temporary directories cleanup
+  - [pid=59620] <gracefully close end>

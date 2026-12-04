@@ -1,0 +1,742 @@
+{
+  "frames": 1,
+  "wallSamples": [
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    },
+    {
+      "box": [
+        88.1875,
+        223.5,
+        67.203125,
+        67.203125
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "hit": [
+        "BUTTON",
+        "",
+        "unit unit-tile rarity-card rarity-6"
+      ],
+      "ancestors": [
+        [
+          [
+            "BUTTON",
+            "",
+            "unit unit-tile rarity-card rarity-6"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "",
+            "cards scrolling character-list"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "MAIN",
+            "main",
+            "growth-screen"
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "DIV",
+            "app",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "BODY",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ],
+        [
+          [
+            "HTML",
+            "",
+            ""
+          ],
+          "none",
+          "0s"
+        ]
+      ],
+      "visibility": "visible",
+      "display": "block",
+      "pointerEvents": "auto",
+      "animations": []
+    }
+  ],
+  "documentVisibility": "visible",
+  "fonts": "loaded",
+  "active": [
+    "BODY",
+    "",
+    ""
+  ],
+  "html": "<button class=\"unit unit-tile rarity-card rarity-6\" data-unit-info=\"3\" aria-label=\"炎剣姫イグニス 炎属性 ★6 Lv50\" style=\"--tile-edge:#a83c48\" onclick=\"detail(3)\"><img class=\"portrait\" src=\"art/evolution/3-card.webp\" alt=\"\" draggable=\"false\"><span class=\"tile-stats\">★6 · Lv50</span></button>"
+}

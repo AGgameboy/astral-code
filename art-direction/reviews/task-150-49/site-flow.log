@@ -1,0 +1,60 @@
+engine 26.5
+390 1 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="設定"s]'>
+390 2 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="名前を保存"s]'>
+390 3 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='#developer-settings summary'>
+390 4 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="解除"s]'>
+390 5 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='[data-test-player="1"]'>
+390 6 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="通常セーブに戻る"s]'>
+390 7 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='#close-settings'>
+390 8 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="クエスト"s]'>
+390 9 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="設定"s]'>
+390 10 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='#close-settings'>
+390 11 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="ストーリー"s]'>
+390 12 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.choice-list button >> nth=0'>
+390 13 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="章へ戻る"s]'>
+390 14 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.choice-list button >> nth=0'>
+390 15 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="進化種族印"i]'>
+390 16 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='#choice-list button >> nth=-1'>
+390 17 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 18 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="降臨"i] >> nth=0'>
+390 19 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.choice-list button >> nth=0'>
+390 20 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 21 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="イベント"i] >> nth=0'>
+390 22 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.choice-list button >> nth=0'>
+390 23 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 24 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="素材採取"s]'>
+390 25 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.gather-elements button >> nth=1'>
+390 26 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="カテゴリへ戻る"s]'>
+390 27 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="ホーム"s]'>
+390 28 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="編成"s]'>
+390 29 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="ホーム"s]'>
+390 30 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="強化"s]'>
+390 31 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='.unit-tile >> nth=0'>
+390 32 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='internal:role=button[name="強化一覧へ戻る"s]'>
+390 33 <Locator frame=<Frame name= url='http://127.0.0.1:35877/trial-137/'> selector='button[onclick="detail(3)"]'>
+390 TIMEOUT 6.56255447500007 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for locator("button[onclick=\"detail(3)\"]")
+    - locator resolved to <button data-unit-info="3" onclick="detail(3)" aria-label="炎剣姫イグニス 炎属性 ★6 Lv50" class="unit unit-tile rarity-card rarity-6">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+390 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for locator("button[onclick=\\"detail(3)\\"]")\n    - locator resolved to <button data-unit-info="3" onclick="detail(3)" aria-label="炎剣姫イグニス 炎属性 ★6 Lv50" class="unit unit-tile rarity-card rarity-6">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')
+320 1 <Locator frame=<Frame name= url='http://127.0.0.1:36243/trial-137/'> selector='internal:role=button[name="設定"s]'>
+320 TIMEOUT 6.573531860000003 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="設定", exact=True)
+    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+320 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name="設定", exact=True)\n    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')
+768 1 <Locator frame=<Frame name= url='http://127.0.0.1:43505/trial-137/'> selector='internal:role=button[name="設定"s]'>
+768 TIMEOUT 6.512650945999667 Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="設定", exact=True)
+    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+768 FAIL TimeoutError('Locator.click: Timeout 6500ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name="設定", exact=True)\n    - locator resolved to <button aria-label="設定" class="home-settings" onclick="showGameSettings(false)">…</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n')
