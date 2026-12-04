@@ -1,0 +1,7 @@
+engine Counter({'chromium': 36, 'wpe': 36, 'gtk': 36})
+cache_mode Counter({'cold': 81, 'controlled': 27})
+chromium initial weak Counter() delayed weak 0 decode 528 528 click Counter({'advanced': 36})
+wpe initial weak Counter({('cold', '47'): 8, ('cold', '39'): 7, ('cold', '52'): 1}) delayed weak 0 decode 527 528 click Counter({'advanced': 36})
+gtk initial weak Counter({('cold', '52'): 5, ('cold', '47'): 4, ('cold', '39'): 2}) delayed weak 0 decode 528 528 click Counter({'advanced': 36})
+Image response and network errors: 0
+Canvas present: 0
