@@ -1,0 +1,13 @@
+field,value,n,timeout
+version,39,81,18
+version,47,81,22
+version,52,81,14
+width,320,81,30
+width,390,81,13
+width,768,81,11
+scene,normal,81,22
+scene,orba,81,16
+scene,zephyra,81,16
+condition,cold,81,42
+condition,controlled,81,12
+condition,delayed,81,0

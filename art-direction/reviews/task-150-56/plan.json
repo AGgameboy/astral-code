@@ -1,0 +1,1 @@
+{"version":"52","viewport":[320,844],"scene":"normal_1","warmup_ms":1500,"click_timeout_ms":6500,"conditions":["cold","delayed"],"before_click":["none","shot","reference"],"engines":["wpe","gtk","chromium"],"repeats":3,"order":"one browser at a time; rotate capture mode each repetition; fresh context and localhost origin per attempt; no injected CPU load","expected_cases":54}

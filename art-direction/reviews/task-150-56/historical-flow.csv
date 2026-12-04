@@ -1,0 +1,15 @@
+task,case,file,raf_after_failure,distinct_rectangles
+49,base-flow,320-geometry.json,0,1
+49,base-flow,390-geometry.json,1,1
+49,site-flow,320-geometry.json,0,1
+49,site-flow,390-geometry.json,1,1
+49,site-flow,768-geometry.json,1,1
+52,base-1,320-geometry.json,0,1
+52,base-1,390-geometry.json,0,1
+52,base-1,768-geometry.json,0,1
+52,base-2,320-geometry.json,0,1
+52,base-2,390-geometry.json,0,1
+52,base-2,768-geometry.json,0,1
+52,trial-1,320-geometry.json,0,1
+52,trial-1,390-geometry.json,0,1
+52,trial-1,768-geometry.json,0,1
