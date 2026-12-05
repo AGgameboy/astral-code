@@ -484,3 +484,7 @@ AG明示承認「風舞のセナの現行画像を承認する。原画を保全
 
 ## AG画像承認 — 夜盗レン（2026-12-06）
 AG明示承認：第7候補（初版に第6候補の左手のみ合成）。ID16、★3、闇、冥月領域。ren_composite.png、2187296 bytes、SHA-256 e14addc332795d46d38da7ce41224b7471cc3a8761d668496cf4155eb84f28d3。初版 SHA-256 23956ff9657f8cbc68d96f513084dbaf9baa2fa47ed40987b1a832c4f10e0dcf。初版上書き禁止、再生成禁止。合成輪郭の微細な色残りは既知。画像バイナリ転送・実装未実施。Codex/Work待機、150-88変更なし。
+
+
+## AG画像承認 — 呪術師ネラ（2026-12-06）
+AG明示承認：第2候補、ID17、★4、闇、冥月領域。生成ID 1cd7e789-b5d9-4c5a-aea1-7f79b83fec1b、a_high_detail_anime_style_illustration_on_a_transp.png、1024×1536 RGBA、2318009 bytes、SHA-256 fda38194502c6587e141a0bdf59caf7b533a45d0bb500ba4ccdc8a5e2cdebe3f。実測alpha 0–254、完全透過・輪郭品質未検証。実写・3Dモデル直接参照未実施。承認原画再生成・上書き禁止。バイナリ転送・正式命名・実装未実施。人体構造・ポーズ参照基準を以後引き継ぐ。Codex/Work待機、TASK-150-88変更なし。
