@@ -1,0 +1,14 @@
+# Start branch snapshot ad2a6ea13a1007c73009fb5933828611c456ce73
+3a26f9178d80c35b8e6d9814374f0686b0585e9ced776dfd562034f3157f783f  art-direction/reviews/task-150-43/CANDIDATES.md
+f6fce619cdff3606e35e0214aa8c704fdb7f9b52a4f34b22e081b5d82c99b58e  art-direction/reviews/task-150-43/README.md
+f2c75b7c095040492b0d1be75f9ade119bc973094c5bcf79ec1afc4107abcce9  art-direction/reviews/task-150-43/role-coverage.csv
+57424e9a415eead47fb11b6172a04b78e859c88abd6f3b2be71c66980f6416ac  art-direction/reviews/task-150-43/roster.csv
+7e4f182fcf686d0db956c6603dfa361f38812865da01bc37623f95461f52e173  art-direction/reviews/task-150-44/README.md
+ac2e3ec0c18f5d3dd545a69307fbf5a9b7e3334f2d2c702c3f270769544446fb  art-direction/reviews/task-150-44/units.csv
+dbc8c31e146b87cc1ad512fe547709a53f88e5e45db1d3c7b3a815c803af5e26  art-direction/reviews/task-150-59/README.md
+8b28cdfc30270ceba581fb85744279b21de2a50d67a7cbb7e1bb254fef662d24  art-direction/reviews/task-150-59/summary.csv
+3ee3cf8ac1e382a41d489c1b62e00f5a6ce4e170f9c6c648dc29a940307ed484  art-direction/reviews/task-150-61/README.md
+
+# World settings snapshot d6a0c431ea4e2517cc4267f22fde3184becc6e41 (art-direction/worldbuilding/)
+3996557733cf06c594a5e29550cb148be122b81ee3ad8a3a8b0a157783e0eb10  WORLD_BIBLE_V1.md
+a22e2c009c84af50d0fb5258b8e56d4dcb075672d41e1bba282f48af634d6540  FACTION_DESIGN_V1.md
