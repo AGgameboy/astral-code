@@ -1,0 +1,142 @@
+{
+  "experiment": {
+    "orba6": "orba-100-0-120",
+    "zephyra6": "zephyra-120-1-100",
+    "normal1": "orba-100-0-120",
+    "normal30": "orba-100-0-120",
+    "medium": "orba-100-0-120",
+    "gather2": "orba-100-0-120",
+    "gather3": "orba-100-0-120",
+    "outside": "orba-100-0-120",
+    "orbaLower": "orba-100-0-120",
+    "zephyraLower": "zephyra-120-1-100"
+  },
+  "raid_trial": {
+    "orba6": "orba-next",
+    "zephyra6": "zephyra-next",
+    "normal1": "orba-next",
+    "normal30": "orba-next",
+    "medium": "orba-next",
+    "gather2": "orba-next",
+    "gather3": "orba-next",
+    "outside": "orba-next",
+    "orbaLower": "orba-next",
+    "zephyraLower": "zephyra-next"
+  },
+  "parties": {
+    "orba6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        23,
+        3,
+        15,
+        7,
+        19
+      ]
+    },
+    "zephyra6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        19,
+        15,
+        3,
+        11,
+        23
+      ]
+    }
+  },
+  "policies": {
+    "orba6-a": "wind + secondary",
+    "orba6-b": "non-wind sequence with conditional convert",
+    "zephyra6-a": "safe slot reserve of smallest effective cost",
+    "zephyra6-b": "receive with announced barrier/weakening"
+  },
+  "replacement_arms": {
+    "orba6": {
+      "a": [
+        "orba6-a",
+        "orba6-a-drop15",
+        "orba6-a-drop3",
+        "orba6-a-drop7",
+        "orba6-a-drop19"
+      ],
+      "blind-a": [
+        "orba6-a"
+      ],
+      "b": [
+        "orba6-b",
+        "orba6-b-drop3",
+        "orba6-b-drop15",
+        "orba6-b-drop7",
+        "orba6-b-drop19"
+      ],
+      "blind-b": [
+        "orba6-b"
+      ]
+    },
+    "zephyra6": {
+      "a": [
+        "zephyra6-a",
+        "zephyra6-a-drop15",
+        "zephyra6-a-drop3",
+        "zephyra6-a-drop11",
+        "zephyra6-a-drop19"
+      ],
+      "blind-a": [
+        "zephyra6-a"
+      ],
+      "b": [
+        "zephyra6-b",
+        "zephyra6-b-drop19",
+        "zephyra6-b-drop15",
+        "zephyra6-b-drop3",
+        "zephyra6-b-drop11"
+      ],
+      "blind-b": [
+        "zephyra6-b"
+      ]
+    }
+  },
+  "regression_arms": {
+    "normal1": [
+      "initial"
+    ],
+    "normal30": [
+      "guard"
+    ],
+    "medium": [
+      "guard"
+    ],
+    "gather2": [
+      "guard"
+    ],
+    "gather3": [
+      "guard"
+    ],
+    "outside": [
+      "guard"
+    ],
+    "orbaLower": [
+      "guard"
+    ],
+    "zephyraLower": [
+      "guard"
+    ]
+  },
+  "novice": "six for boundary and regression, off for main evaluation",
+  "index_sha256": "5ea732deba712e56135a1116561126488d2677bf3ad673651138d70e9390116b",
+  "runner_sha256": "22dad557717bb22ed35fb859eb8ca9af263b7809c3d5ae96d2dce2a7cca85eb4",
+  "rule": "all parties: 25-35% and full 95% Wilson interval within 20-40%; 30 turns maximum"
+}

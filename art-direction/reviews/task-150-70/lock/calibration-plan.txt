@@ -1,0 +1,4 @@
+Stage 1 Orba 100/115/125 at standard HP. Stage 1 Zephyra 100/110/120 crossed with spacing 0/1 at standard HP.
+Run HP-only 110/120 for a boss only if no first-stage arm meets both A and B bands.
+Select one arm per boss: jointly passing arms first, then smallest worst absolute distance from 30pp across A/B, then smallest sum of distances. Tie: mechanic arm first, then arm name.
+Freeze choice, both cohorts' rosters/policies, replacement groups and regression arms before using evaluation seed groups.
