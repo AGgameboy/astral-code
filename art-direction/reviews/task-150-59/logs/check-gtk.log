@@ -1,0 +1,32 @@
+gtk-390-orba images PASS {'enemy': {'different': 39740, 'pixels': 48578, 'fraction': 0.8181}, 'hand': {'different': 9032, 'pixels': 9116, 'fraction': 0.9908}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+gtk 390 normal click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+gtk-390-zephyra images PASS {'enemy': {'different': 38283, 'pixels': 42586, 'fraction': 0.899}, 'hand': {'different': 8798, 'pixels': 9116, 'fraction': 0.9651}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk 390 mechanics and persisted first reward PASS
+gtk-320-orba images PASS {'enemy': {'different': 32824, 'pixels': 40248, 'fraction': 0.8155}, 'hand': {'different': 5583, 'pixels': 5780, 'fraction': 0.9659}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk 320 trusted normal click passed
+gtk-320-zephyra images PASS {'enemy': {'different': 33313, 'pixels': 36980, 'fraction': 0.9008}, 'hand': {'different': 5766, 'pixels': 5780, 'fraction': 0.9976}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk 320 mechanics and persisted first reward PASS
+gtk-768-orba images PASS {'enemy': {'different': 50131, 'pixels': 60916, 'fraction': 0.823}, 'hand': {'different': 28572, 'pixels': 29722, 'fraction': 0.9613}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk 768 normal click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+gtk-768-zephyra images PASS {'enemy': {'different': 48005, 'pixels': 53544, 'fraction': 0.8966}, 'hand': {'different': 28647, 'pixels': 29722, 'fraction': 0.9638}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+gtk 768 mechanics and persisted first reward PASS

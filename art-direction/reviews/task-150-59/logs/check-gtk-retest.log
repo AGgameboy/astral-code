@@ -1,0 +1,12 @@
+gtk-390-orba images PASS {'enemy': {'different': 39740, 'pixels': 48578, 'fraction': 0.8181}, 'hand': {'different': 8618, 'pixels': 9116, 'fraction': 0.9454}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+gtk 390 trusted normal click passed
+gtk-390-zephyra images PASS {'enemy': {'different': 38283, 'pixels': 42586, 'fraction': 0.899}, 'hand': {'different': 9031, 'pixels': 9116, 'fraction': 0.9907}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk 390 mechanics and persisted first reward PASS
+gtk-320-orba images PASS {'enemy': {'different': 32824, 'pixels': 40248, 'fraction': 0.8155}, 'hand': {'different': 5539, 'pixels': 5780, 'fraction': 0.9583}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk 320 trusted normal click passed
+gtk-320-zephyra images PASS {'enemy': {'different': 33313, 'pixels': 36980, 'fraction': 0.9008}, 'hand': {'different': 5566, 'pixels': 5780, 'fraction': 0.963}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk 320 mechanics and persisted first reward PASS
+gtk-768-orba images PASS {'enemy': {'different': 50131, 'pixels': 60916, 'fraction': 0.823}, 'hand': {'different': 29633, 'pixels': 29722, 'fraction': 0.997}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk 768 trusted normal click passed
+gtk-768-zephyra images PASS {'enemy': {'different': 48005, 'pixels': 53544, 'fraction': 0.8966}, 'hand': {'different': 29160, 'pixels': 29722, 'fraction': 0.9811}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+gtk 768 mechanics and persisted first reward PASS
