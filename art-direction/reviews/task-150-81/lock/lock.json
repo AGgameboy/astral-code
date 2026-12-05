@@ -1,0 +1,1653 @@
+{
+  "policies": {
+    "orba": [
+      "wind",
+      "nonwind",
+      "blind"
+    ],
+    "zephyra": [
+      "blind",
+      "avoid",
+      "stance",
+      "receive"
+    ]
+  },
+  "primary": {
+    "orba": {
+      "a": "wind",
+      "b": "nonwind"
+    },
+    "zephyra": {
+      "a": "stance",
+      "b": "receive"
+    }
+  },
+  "parties": {
+    "orba6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        23,
+        3,
+        15,
+        7,
+        19
+      ]
+    },
+    "zephyra6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        19,
+        15,
+        3,
+        11,
+        23
+      ],
+      "c": [
+        15,
+        7,
+        11,
+        19,
+        23
+      ],
+      "d": [
+        15,
+        7,
+        11,
+        19,
+        23
+      ]
+    }
+  },
+  "approved": {
+    "orba": {
+      "hit": [
+        1386,
+        1512,
+        1638
+      ],
+      "burst": [
+        2145,
+        2340,
+        2535
+      ],
+      "hp": [
+        35879,
+        37587,
+        39296
+      ]
+    },
+    "zephyra": {
+      "hit": [
+        1323,
+        1386
+      ],
+      "burst": [
+        2048,
+        2145
+      ],
+      "hp": [
+        32361,
+        33902
+      ]
+    }
+  },
+  "controls": {
+    "orba": [
+      "base",
+      "booking",
+      "coincidence",
+      "hp70"
+    ],
+    "zephyra": [
+      "base",
+      "fixed74"
+    ]
+  },
+  "regression": {
+    "normal1": "initial",
+    "normal30": "guard",
+    "medium": "guard",
+    "gather2": "guard",
+    "gather3": "guard",
+    "outside": "guard",
+    "orbaLower": "guard",
+    "zephyraLower": "guard"
+  },
+  "tune": {
+    "orba-a-wind-base": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-a-wind-booking": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "orba-book",
+      ""
+    ],
+    "orba-a-wind-coincidence": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "orba-pressure",
+      "",
+      ""
+    ],
+    "orba-a-wind-hp70": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "orba-100-0-120",
+      "",
+      "",
+      ""
+    ],
+    "orba-a-wind-orba-hit-1386": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-wind-orba-hit-1512": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1512"
+    ],
+    "orba-a-wind-orba-hit-1638": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1638"
+    ],
+    "orba-a-wind-orba-burst-2145": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2145"
+    ],
+    "orba-a-wind-orba-burst-2340": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2340"
+    ],
+    "orba-a-wind-orba-burst-2535": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2535"
+    ],
+    "orba-a-wind-orba-hp-35879": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-35879"
+    ],
+    "orba-a-wind-orba-hp-37587": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-37587"
+    ],
+    "orba-a-wind-orba-hp-39296": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-39296"
+    ],
+    "orba-b-nonwind-base": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-b-nonwind-booking": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "orba-book",
+      ""
+    ],
+    "orba-b-nonwind-coincidence": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "orba-pressure",
+      "",
+      ""
+    ],
+    "orba-b-nonwind-hp70": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "orba-100-0-120",
+      "",
+      "",
+      ""
+    ],
+    "orba-b-nonwind-orba-hit-1386": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-nonwind-orba-hit-1512": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1512"
+    ],
+    "orba-b-nonwind-orba-hit-1638": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1638"
+    ],
+    "orba-b-nonwind-orba-burst-2145": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2145"
+    ],
+    "orba-b-nonwind-orba-burst-2340": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2340"
+    ],
+    "orba-b-nonwind-orba-burst-2535": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-burst-2535"
+    ],
+    "orba-b-nonwind-orba-hp-35879": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-35879"
+    ],
+    "orba-b-nonwind-orba-hp-37587": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-37587"
+    ],
+    "orba-b-nonwind-orba-hp-39296": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hp-39296"
+    ],
+    "zephyra-a-stance-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-a-blind-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-a-stance-fixed74": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "",
+      ""
+    ],
+    "zephyra-a-blind-fixed74": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "",
+      ""
+    ],
+    "zephyra-a-stance-zephyra-hit-1323": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1323"
+    ],
+    "zephyra-a-blind-zephyra-hit-1323": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1323"
+    ],
+    "zephyra-a-stance-zephyra-hit-1386": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-blind-zephyra-hit-1386": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-stance-zephyra-burst-2048": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2048"
+    ],
+    "zephyra-a-blind-zephyra-burst-2048": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2048"
+    ],
+    "zephyra-a-stance-zephyra-burst-2145": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2145"
+    ],
+    "zephyra-a-blind-zephyra-burst-2145": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2145"
+    ],
+    "zephyra-a-stance-zephyra-hp-32361": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-32361"
+    ],
+    "zephyra-a-blind-zephyra-hp-32361": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-32361"
+    ],
+    "zephyra-a-stance-zephyra-hp-33902": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-33902"
+    ],
+    "zephyra-a-blind-zephyra-hp-33902": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-33902"
+    ],
+    "zephyra-b-receive-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-blind-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-receive-fixed74": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "",
+      ""
+    ],
+    "zephyra-b-blind-fixed74": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "",
+      ""
+    ],
+    "zephyra-b-receive-zephyra-hit-1323": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1323"
+    ],
+    "zephyra-b-blind-zephyra-hit-1323": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1323"
+    ],
+    "zephyra-b-receive-zephyra-hit-1386": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-blind-zephyra-hit-1386": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-receive-zephyra-burst-2048": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2048"
+    ],
+    "zephyra-b-blind-zephyra-burst-2048": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2048"
+    ],
+    "zephyra-b-receive-zephyra-burst-2145": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2145"
+    ],
+    "zephyra-b-blind-zephyra-burst-2145": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-burst-2145"
+    ],
+    "zephyra-b-receive-zephyra-hp-32361": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-32361"
+    ],
+    "zephyra-b-blind-zephyra-hp-32361": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-32361"
+    ],
+    "zephyra-b-receive-zephyra-hp-33902": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-33902"
+    ],
+    "zephyra-b-blind-zephyra-hp-33902": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hp-33902"
+    ]
+  },
+  "replay": {
+    "orba-a": [
+      "orba6",
+      "orba6-a",
+      "a",
+      "orba-next",
+      "",
+      "",
+      "orba-book",
+      ""
+    ],
+    "orba-b": [
+      "orba6",
+      "orba6-b",
+      "b",
+      "orba-next",
+      "",
+      "",
+      "orba-book",
+      ""
+    ],
+    "zephyra-a": [
+      "zephyra6",
+      "zephyra6-a",
+      "a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b": [
+      "zephyra6",
+      "zephyra6-b",
+      "b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ]
+  },
+  "evaluate": {
+    "orba-a-wind-candidate": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-wind-base": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-a-nonwind-candidate": [
+      "orba6",
+      "orba6-a",
+      "stat-nonwind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-nonwind-base": [
+      "orba6",
+      "orba6-a",
+      "stat-nonwind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-a-blind-candidate": [
+      "orba6",
+      "orba6-a",
+      "stat-blind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-blind-base": [
+      "orba6",
+      "orba6-a",
+      "stat-blind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-b-wind-candidate": [
+      "orba6",
+      "orba6-b",
+      "stat-wind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-wind-base": [
+      "orba6",
+      "orba6-b",
+      "stat-wind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-b-nonwind-candidate": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-nonwind-base": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "orba-b-blind-candidate": [
+      "orba6",
+      "orba6-b",
+      "stat-blind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-blind-base": [
+      "orba6",
+      "orba6-b",
+      "stat-blind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "zephyra-a-blind-candidate": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-blind-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-a-avoid-candidate": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-avoid-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-avoid-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-avoid-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-a-stance-candidate": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-stance-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-a-receive-candidate": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-receive-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-receive-base": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-receive-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-blind-candidate": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-blind-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-avoid-candidate": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-avoid-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-avoid-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-avoid-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-stance-candidate": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-stance-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-stance-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-stance-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-b-receive-candidate": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-receive-base": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      ""
+    ],
+    "zephyra-c-flame-free": [
+      "zephyra6",
+      "zephyra6-c",
+      "c",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-d-flame-free": [
+      "zephyra6",
+      "zephyra6-d",
+      "d",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ]
+  },
+  "replace": {
+    "orba-a-wind": [
+      "orba6",
+      "orba6-a",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-nonwind": [
+      "orba6",
+      "orba6-a",
+      "stat-nonwind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-blind": [
+      "orba6",
+      "orba6-a",
+      "stat-blind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-drop15": [
+      "orba6",
+      "orba6-a-drop15",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-drop3": [
+      "orba6",
+      "orba6-a-drop3",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-drop7": [
+      "orba6",
+      "orba6-a-drop7",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-drop11": [
+      "orba6",
+      "orba6-a-drop11",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-a-drop19": [
+      "orba6",
+      "orba6-a-drop19",
+      "stat-wind-a",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-wind": [
+      "orba6",
+      "orba6-b",
+      "stat-wind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-nonwind": [
+      "orba6",
+      "orba6-b",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-blind": [
+      "orba6",
+      "orba6-b",
+      "stat-blind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-drop23": [
+      "orba6",
+      "orba6-b-drop23",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-drop3": [
+      "orba6",
+      "orba6-b-drop3",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-drop15": [
+      "orba6",
+      "orba6-b-drop15",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-drop7": [
+      "orba6",
+      "orba6-b-drop7",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orba-b-drop19": [
+      "orba6",
+      "orba6-b-drop19",
+      "stat-nonwind-b",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "zephyra-a-blind": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-blind-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-avoid": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-avoid-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-stance": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-receive": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-receive-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-drop15": [
+      "zephyra6",
+      "zephyra6-a-drop15",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-drop3": [
+      "zephyra6",
+      "zephyra6-a-drop3",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-drop7": [
+      "zephyra6",
+      "zephyra6-a-drop7",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-drop11": [
+      "zephyra6",
+      "zephyra6-a-drop11",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-drop19": [
+      "zephyra6",
+      "zephyra6-a-drop19",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-asoff": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-asoff-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-color": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-color-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-a-affinity": [
+      "zephyra6",
+      "zephyra6-a",
+      "stat-stance-a",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-blind": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-blind-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-avoid": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-avoid-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-stance": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-stance-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-receive": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-drop19": [
+      "zephyra6",
+      "zephyra6-b-drop19",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-drop15": [
+      "zephyra6",
+      "zephyra6-b-drop15",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-drop3": [
+      "zephyra6",
+      "zephyra6-b-drop3",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-drop11": [
+      "zephyra6",
+      "zephyra6-b-drop11",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-drop23": [
+      "zephyra6",
+      "zephyra6-b-drop23",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-asoff": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-asoff-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-color": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-color-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-b-affinity": [
+      "zephyra6",
+      "zephyra6-b",
+      "stat-receive-b",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-c-flame-free": [
+      "zephyra6",
+      "zephyra6-c",
+      "c",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyra-d-flame-free": [
+      "zephyra6",
+      "zephyra6-d",
+      "d",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ]
+  },
+  "regress": {
+    "normal1-candidate": [
+      "normal1",
+      "initial",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "normal1-fixed": [
+      "normal1",
+      "initial",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "normal30-candidate": [
+      "normal30",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "normal30-fixed": [
+      "normal30",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "medium-candidate": [
+      "medium",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "medium-fixed": [
+      "medium",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "gather2-candidate": [
+      "gather2",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "gather2-fixed": [
+      "gather2",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "gather3-candidate": [
+      "gather3",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "gather3-fixed": [
+      "gather3",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "outside-candidate": [
+      "outside",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "outside-fixed": [
+      "outside",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orbaLower-candidate": [
+      "orbaLower",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "orbaLower-fixed": [
+      "orbaLower",
+      "guard",
+      "counter",
+      "orba-next",
+      "",
+      "",
+      "",
+      "orba-hit-1386"
+    ],
+    "zephyraLower-candidate": [
+      "zephyraLower",
+      "guard",
+      "counter",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ],
+    "zephyraLower-fixed": [
+      "zephyraLower",
+      "guard",
+      "counter",
+      "zephyra-next",
+      "zephyra-120-1-100",
+      "zephyra-fire",
+      "zephyra-power",
+      "zephyra-hit-1386"
+    ]
+  },
+  "selection": {
+    "orba": "orba-hit-1386",
+    "zephyra": "zephyra-hit-1386"
+  },
+  "sha256": {
+    "site/trial-137/index.html": "10d7c783aa9b16f9d8e67728d38f51f40b0ca9e0c8012f27bc35fee0f2ed91b3",
+    "site/trial-137/sw.js": "b443542c32a07d5f03bb099e8d82aa6f9c5df72e421ceff7d719474aa93f0b57",
+    "runner81.py": "0cddcf0acbeab45ad90b80e7761bc8556b7720e0a64797d56d487e8868d933a9",
+    "build81.py": "ef5b4e2d0e88d35ac867edfb7979d721ce9300c199ed67a5dc58b321eac339d8",
+    "plan81.py": "32209f49f804fe00819db8fc1895614209bc4b1e5524699cc1e61545b979c039",
+    "aggregate81.py": "0b3e843134b863b829279e68325051a6240da56a62ccc57790080c899619512b",
+    "fixed78/trial-137/index.html": "36ac5f2621f36125df466d4773b92523157e69478d63538b52cd00841d72e4ec",
+    "calibration.csv": "b221d42eb783e16cbcce7159e8541158cec6cb79743c6a2560e731decdfb32bd"
+  },
+  "selection_rule": "Exclude deadline-heavy arms when possible. Prefer all sampled policies <=30%, then normal hit, lowest maximum wins, then smaller amount."
+}
