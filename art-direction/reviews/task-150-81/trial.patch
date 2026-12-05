@@ -1,0 +1,126 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -666,6 +666,22 @@
+   return arm.startsWith('orba-') ? B.n===12 && nextRaidDesign('orba')
+     : B.n===18 && nextRaidDesign('zephyra');
+ }
++const raid81Trial = (() => {
++  if (growthTrialMode !== 'both') return null;
++  const candidates = {
++    orba: {hit:[1386,1512,1638],burst:[2145,2340,2535],hp:[35879,37587,39296]},
++    zephyra: {hit:[1323,1386],burst:[2048,2145],hp:[32361,33902]}
++  };
++  const match = /^(orba|zephyra)-(hit|burst|hp)-(\d+)$/.exec(trialSettings.get('raid81') ?? '');
++  if (!match) return null;
++  const [,kind,stat,amount] = match;
++  if (!candidates[kind][stat].includes(Number(amount))) return null;
++  return {kind,stat,amount:Number(amount)};
++})();
++const raid81Audit = growthTrialMode === 'both' && trialSettings.get('raid81Audit') === '1';
++function raid81Observing() {
++  return raid81Audit && (finalRaidTrial('orba') || finalRaidTrial('zephyra'));
++}
+ const raid78Arm=growthTrialMode==='both' && trialSettings.get('raid78');
+ function raid78(kind,arms) {
+   return arms.includes(raid78Arm) && finalRaidTrial(kind) && nextRaidDesign(kind);
+@@ -1478,6 +1494,7 @@
+   'blaze','sanctuary','barrage','sanctuary','curse','amplify',
+ ];
+ function healSkill(effect, amount) {
++  if (raid81Observing()) effect.raid81Heal = {requested:amount,capacity:B.max-B.hp};
+   effect.heal = Math.min(amount, B.max - B.hp);
+   B.hp += effect.heal;
+ }
+@@ -2531,6 +2548,19 @@
+   if (mode==='raid' && n===(raid70Settings?.kind==='orba'?12:18) &&
+       raid70Settings && nextRaidRule(raid70Settings.kind)) {
+     waves[waves.length-1]={...waves.at(-1),hp:Math.round(waves.at(-1).hp*raid70Settings.hp/100)};
++  }
++  if (raid81Trial && mode === 'raid') {
++    // All five-wave trials share lower encounters. Only the absolute final-wave stat is replaced.
++    const {kind,stat,amount} = raid81Trial;
++    const approvedBaseline = kind === 'orba'
++      ? !raid78Arm && !raid74Arm && !raid70Settings
++      : raid78Arm === 'zephyra-power' && (raid74Arm === 'zephyra-fire' ||
++        (!raid74Arm && trialSettings.get('raid81Affinity') === 'control')) &&
++        raid70Settings?.kind === 'zephyra' && raid70Settings.hp === 100 &&
++        raid70Settings.hit === 120 && raid70Settings.shorten === true;
++    if (approvedBaseline && n === (kind === 'orba' ? 12 : 18) && nextRaidRule(kind)) {
++      waves[waves.length-1] = {...waves.at(-1),[stat]:amount};
++    }
+   }
+   $('trial-turn-notice').textContent='';
+   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false,
+@@ -3414,7 +3444,8 @@
+   B.enemy -= damage;
+   awakenRaid();
+   const hpBeforeHeal = B.hp;
+-  B.hp = Math.min(B.max, B.hp + heal + (partyHas('自動回復') ? 50 : 0));
++  const requestedHeal = heal + (partyHas('自動回復') ? 50 : 0);
++  B.hp = Math.min(B.max, B.hp + requestedHeal);
+   const effect = {damage,bonus,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e,
+     hpBefore:hpBeforeHeal,enemyBefore,
+     reserve:reserved ? {slot:reserveSlot,enemyHpAfter:Math.max(0,B.enemy),
+@@ -3423,6 +3454,7 @@
+       lostHeal:Math.min(Math.max(0,B.max-B.hp),Math.floor(reserveHeal*180*
+         (partyHas('回復増幅')?1.25:1)*(100+leaderHeal)/100))} : undefined,
+     attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
++  if (raid81Observing()) effect.raid81Heal = {requested:requestedHeal,capacity:B.max-hpBeforeHeal};
+   return {effect, attacks, actors, delay, bind, erosion};
+ }
+ function resolveZephyra78(forecasts,warning,enemyBefore) {
+@@ -3498,11 +3530,18 @@
+   if (orba74Due()) effect.orba74='unrealized';
+   let hit = 0;
+   let burst = false;
++  const hitAudit = raid81Observing() ? {
++    turn:B.turn, hp:B.hp, enemyHp:B.enemy, maxHp:B.max, warning:burstWarning?.slot ?? null,
++    timer:B.enemyTurns, attempted:false, outcome:'waiting'
++  } : null;
++  if (hitAudit) effect.raid81Hit = hitAudit;
+   if (--B.enemyTurns <= 0) {
+     B.enemyTurns = B.quest.interval;
+     const booked=orba78Active() && B.orba78Booked;
+     if (booked) orba78EndBooking();
+-    if (!bind && !(evade ?? (partyHas('回避') && Math.random() < .15))) {
++    if (hitAudit) hitAudit.attempted = true;
++    const dodged = !bind && (evade ?? (partyHas('回避') && Math.random() < .15));
++    if (!bind && !dodged) {
+       const prepared=raidBurstReady();
+       // A newly awakened, unannounced Zephyra resolves a normal hit and keeps
+       // the pending burst for a later, fully announced placement.
+@@ -3525,16 +3564,22 @@
+       if (raid70('zephyra') && B.awakened && raid70Settings.shorten) {
+         B.enemyTurns=Math.max(1,B.quest.interval-1);
+       }
++      if (hitAudit) Object.assign(hitAudit, {
++        outcome:'hit', burst, raw:hit, guard:B.guard, weaken:B.weaken, erosion:Boolean(erosion),
++        ward:!B.ward && partyHas('障壁'), protection:partyHas('守護') && B.hp <= B.max*.35
++      });
+       if (B.guard) { hit *= 1-B.guard; B.guard = 0; }
+       if (B.weaken) { hit *= 1-B.weaken; B.weaken = 0; }
+       if (erosion) hit *= .8;
+       if (!B.ward && partyHas('障壁')) { hit *= .6; B.ward = 1; }
+       if (partyHas('守護') && B.hp <= B.max*.35) hit *= .75;
+       hit = Math.floor(hit);
+-    } else if (booked) {
+-      effect.raid78Booking='cancelled';
++    } else {
++      if (hitAudit) hitAudit.outcome = bind ? 'bound' : 'evaded';
++      if (booked) effect.raid78Booking='cancelled';
+     }
+   }
++  if (hitAudit) hitAudit.applied = hit;
+   B.hp -= hit;
+   if (B.hp <= 0 && !B.revived && partyHas('根性')) { B.revived = true; B.hp = 1; gameAudio.effect('guard'); }
+   if (delay || bind) gameAudio.effect('guard');
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-78-local';
++const eagerCache = 'astral-137-task-150-81-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
