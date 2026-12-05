@@ -1,0 +1,28 @@
+chromium-320-orba images PASS {'enemy': {'different': 39038, 'pixels': 45064, 'fraction': 0.8663}, 'hand': {'different': 5417, 'pixels': 5780, 'fraction': 0.9372}, 'ally': {'different': 4846, 'pixels': 8208, 'fraction': 0.5904}}
+chromium-320-orba image readiness PASS
+chromium-320-orba trusted click PASS
+chromium-320-zephyra images PASS {'enemy': {'different': 43119, 'pixels': 45064, 'fraction': 0.9568}, 'hand': {'different': 5464, 'pixels': 5780, 'fraction': 0.9453}, 'ally': {'different': 4846, 'pixels': 8208, 'fraction': 0.5904}}
+chromium-320-zephyra image readiness PASS
+chromium-320-zephyra trusted click PASS
+chromium 390 orba ordinary boundary PASS
+chromium 390 orba orba-burst boundary PASS
+chromium 390 orba guard boundary PASS
+chromium 390 orba terminal boundary PASS
+chromium-390-orba images PASS {'enemy': {'different': 45345, 'pixels': 52216, 'fraction': 0.8684}, 'hand': {'different': 9059, 'pixels': 9116, 'fraction': 0.9937}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium-390-orba image readiness PASS
+chromium-390-orba trusted click PASS
+chromium 390 zephyra ordinary boundary PASS
+chromium 390 zephyra guard boundary PASS
+chromium 390 zephyra terminal boundary PASS
+chromium 390 zephyra delay boundary PASS
+chromium 390 zephyra receive boundary PASS
+chromium 390 zephyra stance boundary PASS
+chromium-390-zephyra images PASS {'enemy': {'different': 50005, 'pixels': 52216, 'fraction': 0.9577}, 'hand': {'different': 9061, 'pixels': 9116, 'fraction': 0.994}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium-390-zephyra image readiness PASS
+chromium-390-zephyra trusted click PASS
+chromium-768-orba images PASS {'enemy': {'different': 58569, 'pixels': 67900, 'fraction': 0.8626}, 'hand': {'different': 28464, 'pixels': 29722, 'fraction': 0.9577}, 'ally': {'different': 4838, 'pixels': 8208, 'fraction': 0.5894}}
+chromium-768-orba image readiness PASS
+chromium-768-orba trusted click PASS
+chromium-768-zephyra images PASS {'enemy': {'different': 66084, 'pixels': 67900, 'fraction': 0.9733}, 'hand': {'different': 29161, 'pixels': 29722, 'fraction': 0.9811}, 'ally': {'different': 4838, 'pixels': 8208, 'fraction': 0.5894}}
+chromium-768-zephyra image readiness PASS
+chromium-768-zephyra trusted click PASS

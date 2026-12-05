@@ -1,0 +1,28 @@
+wpe-320-orba images PASS {'enemy': {'different': 38899, 'pixels': 45064, 'fraction': 0.8632}, 'hand': {'different': 5591, 'pixels': 5780, 'fraction': 0.9673}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe-320-orba image readiness PASS
+wpe-320-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+wpe-320-zephyra images PASS {'enemy': {'different': 43142, 'pixels': 45064, 'fraction': 0.9573}, 'hand': {'different': 5741, 'pixels': 5780, 'fraction': 0.9933}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe-320-zephyra image readiness PASS
+wpe-320-zephyra trusted click PASS
+wpe-390-orba images PASS {'enemy': {'different': 45169, 'pixels': 52216, 'fraction': 0.865}, 'hand': {'different': 8780, 'pixels': 9116, 'fraction': 0.9631}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe-390-orba image readiness PASS
+wpe-390-orba trusted click PASS
+wpe-390-zephyra images PASS {'enemy': {'different': 50039, 'pixels': 52216, 'fraction': 0.9583}, 'hand': {'different': 8938, 'pixels': 9116, 'fraction': 0.9805}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe-390-zephyra image readiness PASS
+wpe-390-zephyra trusted click PASS
+wpe-768-orba images PASS {'enemy': {'different': 58339, 'pixels': 67900, 'fraction': 0.8592}, 'hand': {'different': 28336, 'pixels': 29722, 'fraction': 0.9534}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe-768-orba image readiness PASS
+wpe-768-orba trusted click PASS
+wpe-768-zephyra images PASS {'enemy': {'different': 66075, 'pixels': 67900, 'fraction': 0.9731}, 'hand': {'different': 28401, 'pixels': 29722, 'fraction': 0.9556}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe-768-zephyra image readiness PASS
+wpe-768-zephyra trusted click PASS

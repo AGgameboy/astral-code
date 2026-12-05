@@ -1,0 +1,11 @@
+eval-orba-a-blind 400 completed
+eval-orba-b-nonwind 400 completed
+eval-zephyra-a-receive 400 completed
+eval-zephyra-b-receive 400 completed
+diagnostic-orba-b-baseline 100 completed
+diagnostic-zephyra-a-no-as 100 completed
+diagnostic-zephyra-b-no-as 100 completed
+regression-gather2-fixed 12 completed
+regression-medium-fixed 12 completed
+regression-normal30-fixed 12 completed
+regression-outside-fixed 12 completed

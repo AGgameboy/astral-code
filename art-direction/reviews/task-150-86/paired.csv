@@ -1,0 +1,15 @@
+case,n,new_wins,new_losses,deadline_new_losses,deadline_heavy
+diagnostic-orba-a-candidate_vs_baseline,100,0,64,0,False
+diagnostic-orba-b-candidate_vs_baseline,100,0,99,0,False
+diagnostic-zephyra-a-candidate_vs_baseline,100,0,36,0,False
+diagnostic-zephyra-a-no-as_vs_candidate,100,1,28,0,False
+diagnostic-zephyra-a-replacement_vs_candidate,100,1,30,0,False
+eval-zephyra-a-blind_vs_avoid,400,22,0,0,False
+eval-zephyra-a-blind_vs_stance,400,117,3,0,False
+eval-zephyra-a-blind_vs_receive,400,136,8,0,False
+diagnostic-zephyra-b-candidate_vs_baseline,100,0,18,0,False
+diagnostic-zephyra-b-no-as_vs_candidate,100,0,7,0,False
+diagnostic-zephyra-b-replacement_vs_candidate,100,4,7,0,False
+eval-zephyra-b-blind_vs_avoid,400,25,0,0,False
+eval-zephyra-b-blind_vs_stance,400,49,0,0,False
+eval-zephyra-b-blind_vs_receive,400,46,1,0,False

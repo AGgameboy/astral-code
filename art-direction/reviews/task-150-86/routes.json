@@ -1,0 +1,1259 @@
+{
+  "eval-orba-a-wind": [
+    {
+      "seed": "400007936",
+      "hp": 254,
+      "heal": 1780,
+      "hit": {
+        "turn": 16,
+        "hp": 2981,
+        "enemyHp": 17690,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    },
+    {
+      "seed": "400015863",
+      "hp": 441,
+      "heal": 1060,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 36220,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    {
+      "seed": "400087206",
+      "hp": 441,
+      "heal": 1300,
+      "hit": {
+        "turn": 16,
+        "hp": 3328,
+        "enemyHp": 20234,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    }
+  ],
+  "eval-orba-a-nonwind": [
+    {
+      "seed": "400007936",
+      "hp": 254,
+      "heal": 1780,
+      "hit": {
+        "turn": 16,
+        "hp": 2981,
+        "enemyHp": 17690,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    },
+    {
+      "seed": "400015863",
+      "hp": 441,
+      "heal": 1060,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 36220,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    {
+      "seed": "400087206",
+      "hp": 441,
+      "heal": 1300,
+      "hit": {
+        "turn": 16,
+        "hp": 3328,
+        "enemyHp": 20234,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    }
+  ],
+  "eval-orba-a-blind": [
+    {
+      "seed": "400007936",
+      "hp": 254,
+      "heal": 1780,
+      "hit": {
+        "turn": 16,
+        "hp": 2981,
+        "enemyHp": 17690,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    },
+    {
+      "seed": "400015863",
+      "hp": 441,
+      "heal": 1060,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 36220,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    {
+      "seed": "400087206",
+      "hp": 441,
+      "heal": 1300,
+      "hit": {
+        "turn": 16,
+        "hp": 3328,
+        "enemyHp": 20234,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    }
+  ],
+  "diagnostic-orba-a-candidate": [
+    {
+      "seed": "404039644",
+      "hp": 441,
+      "heal": 1060,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 40165,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    {
+      "seed": "404047571",
+      "hp": 1,
+      "heal": 1600,
+      "hit": {
+        "turn": 11,
+        "hp": 3450,
+        "enemyHp": 41392,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 2425
+      }
+    },
+    {
+      "seed": "404055498",
+      "hp": 441,
+      "heal": 880,
+      "hit": {
+        "turn": 11,
+        "hp": 3400,
+        "enemyHp": 39065,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 1039
+      }
+    }
+  ],
+  "diagnostic-orba-b-baseline": [
+    {
+      "seed": "412015863",
+      "hp": 1438,
+      "heal": 700,
+      "hit": {
+        "turn": 18,
+        "hp": 1289,
+        "enemyHp": 6318,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 1386,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 291
+      }
+    },
+    {
+      "seed": "412039644",
+      "hp": 232,
+      "heal": 1320,
+      "hit": {
+        "turn": 19,
+        "hp": 1289,
+        "enemyHp": 8393,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 1386,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 291
+      }
+    },
+    {
+      "seed": "412095133",
+      "hp": 66,
+      "heal": 2205,
+      "hit": {
+        "turn": 22,
+        "hp": 1123,
+        "enemyHp": 7358,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 1386,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 291
+      }
+    }
+  ],
+  "eval-zephyra-a-blind": [
+    {
+      "seed": "416007936",
+      "hp": 1,
+      "heal": 440,
+      "hit": {
+        "turn": 15,
+        "hp": 952,
+        "enemyHp": 2785,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416095133",
+      "hp": 878,
+      "heal": 980,
+      "hit": {
+        "turn": 15,
+        "hp": 1492,
+        "enemyHp": 2853,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416103060",
+      "hp": 1058,
+      "heal": 980,
+      "hit": {
+        "turn": 15,
+        "hp": 1672,
+        "enemyHp": 2934,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "eval-zephyra-a-avoid": [
+    {
+      "seed": "416007936",
+      "hp": 1,
+      "heal": 440,
+      "hit": {
+        "turn": 15,
+        "hp": 952,
+        "enemyHp": 2785,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416095133",
+      "hp": 878,
+      "heal": 980,
+      "hit": {
+        "turn": 15,
+        "hp": 1492,
+        "enemyHp": 2853,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416103060",
+      "hp": 1058,
+      "heal": 980,
+      "hit": {
+        "turn": 15,
+        "hp": 1672,
+        "enemyHp": 2934,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "eval-zephyra-a-stance": [
+    {
+      "seed": "416118914",
+      "hp": 1368,
+      "heal": 520,
+      "hit": {
+        "turn": 12,
+        "hp": 1568,
+        "enemyHp": 11191,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2194,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 460
+      }
+    },
+    {
+      "seed": "416237819",
+      "hp": 261,
+      "heal": 880,
+      "hit": {
+        "turn": 13,
+        "hp": 1372,
+        "enemyHp": 8911,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2194,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 460
+      }
+    },
+    {
+      "seed": "416261600",
+      "hp": 1,
+      "heal": 620,
+      "hit": {
+        "turn": 14,
+        "hp": 1132,
+        "enemyHp": 7386,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2194,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 460
+      }
+    }
+  ],
+  "eval-zephyra-a-receive": [
+    {
+      "seed": "416118914",
+      "hp": 1574,
+      "heal": 880,
+      "hit": {
+        "turn": 12,
+        "hp": 1928,
+        "enemyHp": 11191,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416546972",
+      "hp": 1,
+      "heal": 620,
+      "hit": {
+        "turn": 14,
+        "hp": 1852,
+        "enemyHp": 9835,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "416768928",
+      "hp": 181,
+      "heal": 620,
+      "hit": {
+        "turn": 13,
+        "hp": 1157,
+        "enemyHp": 9710,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "diagnostic-zephyra-a-candidate": [
+    {
+      "seed": "420055498",
+      "hp": 181,
+      "heal": 1265,
+      "hit": {
+        "turn": 15,
+        "hp": 1577,
+        "enemyHp": 4534,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "420150622",
+      "hp": 1,
+      "heal": 620,
+      "hit": {
+        "turn": 15,
+        "hp": 1132,
+        "enemyHp": 4224,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "420237819",
+      "hp": 1,
+      "heal": 620,
+      "hit": {
+        "turn": 16,
+        "hp": 1132,
+        "enemyHp": 3835,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "diagnostic-zephyra-a-baseline": [
+    {
+      "seed": "420000009",
+      "hp": 1,
+      "heal": 800,
+      "hit": {
+        "turn": 15,
+        "hp": 2318,
+        "enemyHp": 5505,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    },
+    {
+      "seed": "420023790",
+      "hp": 1,
+      "heal": 440,
+      "hit": {
+        "turn": 16,
+        "hp": 1354,
+        "enemyHp": 3914,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    },
+    {
+      "seed": "420150622",
+      "hp": 261,
+      "heal": 620,
+      "hit": {
+        "turn": 15,
+        "hp": 2138,
+        "enemyHp": 4224,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    }
+  ],
+  "diagnostic-zephyra-a-no-as": [
+    {
+      "seed": "420546972",
+      "hp": 1,
+      "heal": 620,
+      "hit": {
+        "turn": 16,
+        "hp": 1552,
+        "enemyHp": 6140,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "420554899",
+      "hp": 1,
+      "heal": 880,
+      "hit": {
+        "turn": 15,
+        "hp": 1372,
+        "enemyHp": 4786,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "420586607",
+      "hp": 338,
+      "heal": 440,
+      "hit": {
+        "turn": 16,
+        "hp": 952,
+        "enemyHp": 7269,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "diagnostic-zephyra-a-replacement": [
+    {
+      "seed": "420586607",
+      "hp": 261,
+      "heal": 520,
+      "hit": {
+        "turn": 16,
+        "hp": 772,
+        "enemyHp": 6767,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "eval-zephyra-b-blind": [
+    {
+      "seed": "424063425",
+      "hp": 1,
+      "heal": 540,
+      "hit": {
+        "turn": 14,
+        "hp": 867,
+        "enemyHp": 10646,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "424182330",
+      "hp": 1,
+      "heal": 360,
+      "hit": {
+        "turn": 14,
+        "hp": 687,
+        "enemyHp": 8676,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "424190257",
+      "hp": 1,
+      "heal": 900,
+      "hit": {
+        "turn": 13,
+        "hp": 867,
+        "enemyHp": 8127,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "eval-zephyra-b-avoid": [
+    {
+      "seed": "424182330",
+      "hp": 1,
+      "heal": 360,
+      "hit": {
+        "turn": 14,
+        "hp": 687,
+        "enemyHp": 8676,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "424229892",
+      "hp": 1,
+      "heal": 540,
+      "hit": {
+        "turn": 16,
+        "hp": 762,
+        "enemyHp": 3119,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "424610388",
+      "hp": 1,
+      "heal": 360,
+      "hit": {
+        "turn": 14,
+        "hp": 687,
+        "enemyHp": 7273,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "eval-zephyra-b-receive": [
+    {
+      "seed": "424856125",
+      "hp": 1,
+      "heal": 180,
+      "hit": {
+        "turn": 13,
+        "hp": 792,
+        "enemyHp": 8613,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "diagnostic-zephyra-b-candidate": [
+    {
+      "seed": "428055498",
+      "hp": 1751,
+      "heal": 0,
+      "hit": {
+        "turn": 14,
+        "hp": 2365,
+        "enemyHp": 3232,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "428103060",
+      "hp": 73,
+      "heal": 540,
+      "hit": {
+        "turn": 14,
+        "hp": 687,
+        "enemyHp": 7637,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    {
+      "seed": "428134768",
+      "hp": 1,
+      "heal": 540,
+      "hit": {
+        "turn": 14,
+        "hp": 1367,
+        "enemyHp": 9838,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    }
+  ],
+  "diagnostic-zephyra-b-baseline": [
+    {
+      "seed": "428000009",
+      "hp": 1,
+      "heal": 540,
+      "hit": {
+        "turn": 13,
+        "hp": 1513,
+        "enemyHp": 8395,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    },
+    {
+      "seed": "428039644",
+      "hp": 1,
+      "heal": 1080,
+      "hit": {
+        "turn": 14,
+        "hp": 2233,
+        "enemyHp": 9977,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    },
+    {
+      "seed": "428079279",
+      "hp": 1,
+      "heal": 360,
+      "hit": {
+        "turn": 14,
+        "hp": 1193,
+        "enemyHp": 8061,
+        "maxHp": 3510,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2340,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 491
+      }
+    }
+  ],
+  "diagnostic-zephyra-b-replacement": [
+    {
+      "seed": "428031717",
+      "hp": 336,
+      "heal": 1240,
+      "hit": {
+        "turn": 14,
+        "hp": 1732,
+        "enemyHp": 18891,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 2218,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 465
+      }
+    },
+    {
+      "seed": "428388432",
+      "hp": 441,
+      "heal": 1240,
+      "hit": {
+        "turn": 14,
+        "hp": 1567,
+        "enemyHp": 20009,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 2218,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 465
+      }
+    },
+    {
+      "seed": "428475629",
+      "hp": 1347,
+      "heal": 520,
+      "hit": {
+        "turn": 17,
+        "hp": 1552,
+        "enemyHp": 16512,
+        "maxHp": 3510,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 2218,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 465
+      }
+    }
+  ]
+}

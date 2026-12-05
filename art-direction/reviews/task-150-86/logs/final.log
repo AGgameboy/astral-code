@@ -1,0 +1,4 @@
+{'boss': 'orba', 'side': 'a', 'case': 'eval-orba-a-nonwind', 'wins': 108, 'pct': 27.0, 'ceiling': True, 'deadline_heavy': False}
+{'boss': 'orba', 'side': 'b', 'case': 'eval-orba-b-wind', 'wins': 0, 'pct': 0.0, 'ceiling': True, 'deadline_heavy': False}
+{'boss': 'zephyra', 'side': 'a', 'case': 'eval-zephyra-a-blind', 'wins': 159, 'pct': 39.75, 'ceiling': False, 'deadline_heavy': False}
+{'boss': 'zephyra', 'side': 'b', 'case': 'eval-zephyra-b-blind', 'wins': 49, 'pct': 12.25, 'ceiling': True, 'deadline_heavy': False}

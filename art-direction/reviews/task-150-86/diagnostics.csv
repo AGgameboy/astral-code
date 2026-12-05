@@ -1,0 +1,15 @@
+case,n,wins,pct,wilson_low,wilson_high,ordinary_death,burst_death,deadlines,deadline_heavy,deadline_enemy_hp,win_end_hp,max_turns,final_no_evade_wins,final_effective_heal,raw_at_least_full,effective_full_hp_death,normal_hits,normal_raw_median,normal_effective_median,normal_effective_max,burst_hits,burst_raw_median,burst_effective_median,burst_effective_max
+diagnostic-orba-a-candidate,100,36,36.0,27.27,45.76,60,4,0,False,,261.0,29,36,122176,0,0,253,3465,1039,3465,100,3413.0,716.0,3413
+diagnostic-orba-a-baseline,100,100,100.0,96.3,100,0,0,0,False,,2320.0,24,100,93910,0,0,150,1386.0,291.0,1386,100,1950.0,585.0,1950
+diagnostic-orba-b-candidate,100,0,0.0,0,3.7,34,66,0,False,,,27,0,97576,0,0,229,3465,727,3465,80,3413.0,716.0,3413
+diagnostic-orba-b-baseline,100,99,99.0,94.55,99.82,0,0,1,True,235,1618,30,99,139943,0,0,261,1386,291,1386,101,1950,409,1950
+diagnostic-zephyra-a-candidate,100,30,30.0,21.89,39.58,23,47,0,False,,190.0,21,30,70598,0,0,252,2218.0,2218.0,2218,134,2926.0,614.0,2926
+diagnostic-zephyra-a-baseline,100,66,66.0,56.28,74.54,23,11,0,False,,441.0,23,66,79235,0,0,275,1386,1386,1386,146,2340.0,491.0,2340
+diagnostic-zephyra-a-no-as,100,3,3.0,1.03,8.45,30,67,0,False,,1,25,3,81290,0,0,292,2218.0,2218.0,2218,137,2926,2926,2926
+diagnostic-zephyra-a-replacement,100,1,1.0,0.18,5.45,47,52,0,False,,261,23,1,89171,0,0,313,2218,2218,2218,115,2926,2926,2926
+diagnostic-zephyra-b-candidate,100,7,7.0,3.43,13.75,54,39,0,False,,1,19,7,26629,0,0,241,2218,2218,2218,114,2926.0,2926.0,2926
+diagnostic-zephyra-b-baseline,100,25,25.0,17.55,34.3,40,35,0,False,,1,19,25,29800,0,0,269,1386,1386,1386,147,2340,2340,2340
+diagnostic-zephyra-b-no-as,100,0,0.0,0,3.7,59,41,0,False,,,21,0,28448,0,0,285,2218,2218,2218,75,2926,614,2926
+diagnostic-zephyra-b-replacement,100,4,4.0,1.57,9.84,47,49,0,False,,388.5,24,4,90715,0,0,317,2218,2218,2218,127,2926,2926,2926
+diagnostic-zephyra-c,100,0,0.0,0,3.7,45,55,0,False,,,23,0,78352,0,0,301,2218,2218,2218,111,2194,2194,2926
+diagnostic-zephyra-d,100,0,0.0,0,3.7,60,40,0,False,,,21,0,58117,0,0,260,2218.0,2218.0,2218,44,2926.0,614.0,2926

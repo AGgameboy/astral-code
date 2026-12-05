@@ -1,0 +1,5 @@
+boss,side,case,wins,pct,ceiling,deadline_heavy
+orba,a,eval-orba-a-nonwind,108,27.0,True,False
+orba,b,eval-orba-b-wind,0,0.0,True,False
+zephyra,a,eval-zephyra-a-blind,159,39.75,False,False
+zephyra,b,eval-zephyra-b-blind,49,12.25,True,False

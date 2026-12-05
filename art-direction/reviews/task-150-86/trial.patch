@@ -1,0 +1,37 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -2562,6 +2562,24 @@
+       waves[waves.length-1] = {...waves.at(-1),[stat]:amount};
+     }
+   }
++  if (growthTrialMode === 'both' && mode === 'raid' && !raid81Trial) {
++    const match=/^(orba|zephyra)-(\d+)-(\d+)-(\d+)$/.exec(trialSettings.get('raid85') ?? '');
++    if (match) {
++      const [,kind,...ratios]=match;
++      const rates=ratios.map(Number);
++      const baseline = kind === 'orba'
++        ? n===12 && !raid70Settings && !raid74Arm && !raid78Arm
++        : n===18 && raid70Settings?.kind==='zephyra' && raid70Settings.hit===120 &&
++          raid70Settings.shorten && raid70Settings.hp===100 &&
++          raid74Arm==='zephyra-fire' && raid78Arm==='zephyra-power';
++      if (baseline && nextRaidRule(kind) && rates.every((rate,i)=>rate>=100 && rate<=(i===2?200:300) && rate%5===0)) {
++        const final=waves.at(-1);
++        const [hit,burst,hp]=rates;
++        waves[waves.length-1]={...final,hit:Math.round(1386*hit/100),
++          burst:Math.round(final.burst*burst/100),hp:Math.round(final.hp*hp/100)};
++      }
++    }
++  }
+   $('trial-turn-notice').textContent='';
+   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false,
+     consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode),raidTrial:raidTrialKind(n,mode)};
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-81-local';
++const eagerCache = 'astral-137-task-150-85-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;

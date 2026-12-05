@@ -1,0 +1,11 @@
+eval-orba-a-wind 400 completed
+eval-zephyra-a-avoid 400 completed
+eval-zephyra-b-avoid 400 completed
+diagnostic-orba-a-baseline 100 completed
+diagnostic-zephyra-a-baseline 100 completed
+diagnostic-zephyra-b-baseline 100 completed
+diagnostic-zephyra-c 100 completed
+regression-gather3-fixed 12 completed
+regression-normal1-fixed 12 completed
+regression-orbaLower-fixed 12 completed
+regression-zephyraLower-fixed 12 completed

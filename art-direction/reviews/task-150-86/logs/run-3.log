@@ -1,0 +1,11 @@
+eval-orba-b-blind 400 completed
+eval-zephyra-a-blind 400 completed
+eval-zephyra-b-blind 400 completed
+diagnostic-orba-a-candidate 100 completed
+diagnostic-zephyra-a-candidate 100 completed
+diagnostic-zephyra-b-candidate 100 completed
+diagnostic-zephyra-d 100 completed
+regression-gather3-site 12 completed
+regression-normal1-site 12 completed
+regression-orbaLower-site 12 completed
+regression-zephyraLower-site 12 completed
