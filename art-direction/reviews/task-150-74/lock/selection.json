@@ -1,0 +1,180 @@
+{
+  "parties": {
+    "orba6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        23,
+        3,
+        15,
+        7,
+        19
+      ]
+    },
+    "zephyra6": {
+      "a": [
+        15,
+        3,
+        7,
+        11,
+        19
+      ],
+      "b": [
+        19,
+        15,
+        3,
+        11,
+        23
+      ],
+      "c": [
+        15,
+        7,
+        11,
+        19,
+        23
+      ],
+      "d": [
+        15,
+        7,
+        11,
+        19,
+        23
+      ]
+    }
+  },
+  "raid_trial": {
+    "orba6": "orba-next",
+    "zephyra6": "zephyra-next",
+    "normal1": "orba-next",
+    "normal30": "orba-next",
+    "medium": "orba-next",
+    "gather2": "orba-next",
+    "gather3": "orba-next",
+    "outside": "orba-next",
+    "orbaLower": "orba-next",
+    "zephyraLower": "zephyra-next"
+  },
+  "arm74": {
+    "orba6": "orba-pressure",
+    "zephyra6": "zephyra-fire",
+    "normal1": "orba-pressure",
+    "normal30": "orba-pressure",
+    "medium": "orba-pressure",
+    "gather2": "orba-pressure",
+    "gather3": "orba-pressure",
+    "outside": "orba-pressure",
+    "orbaLower": "orba-pressure",
+    "zephyraLower": "zephyra-fire"
+  },
+  "experiment": {
+    "orba6": "",
+    "zephyra6": "zephyra-120-1-100",
+    "normal1": "",
+    "normal30": "",
+    "medium": "",
+    "gather2": "",
+    "gather3": "",
+    "outside": "",
+    "orbaLower": "",
+    "zephyraLower": "zephyra-120-1-100"
+  },
+  "policies": {
+    "a": "Orba wind / Zephyra reserve",
+    "b": "Orba non-wind / Zephyra receive",
+    "c": "flame-free, natural hand and reserve",
+    "d": "flame-free, visible unpaired hand preparation and receive",
+    "avoid": "protect field, no reserve",
+    "blind": "ignore warning"
+  },
+  "replacement_arms": {
+    "orba6": {
+      "a": [
+        "orba6-a",
+        "orba6-a-drop15",
+        "orba6-a-drop3",
+        "orba6-a-drop7",
+        "orba6-a-drop19"
+      ],
+      "blind-a": [
+        "orba6-a"
+      ],
+      "b": [
+        "orba6-b",
+        "orba6-b-drop3",
+        "orba6-b-drop15",
+        "orba6-b-drop7",
+        "orba6-b-drop19"
+      ],
+      "blind-b": [
+        "orba6-b"
+      ]
+    },
+    "zephyra6": {
+      "a": [
+        "zephyra6-a",
+        "zephyra6-a-drop15",
+        "zephyra6-a-drop3",
+        "zephyra6-a-drop11",
+        "zephyra6-a-drop19"
+      ],
+      "blind-a": [
+        "zephyra6-a"
+      ],
+      "avoid-a": [
+        "zephyra6-a"
+      ],
+      "b": [
+        "zephyra6-b",
+        "zephyra6-b-drop19",
+        "zephyra6-b-drop15",
+        "zephyra6-b-drop3",
+        "zephyra6-b-drop11"
+      ],
+      "blind-b": [
+        "zephyra6-b"
+      ],
+      "avoid-b": [
+        "zephyra6-b"
+      ],
+      "receive-a": [
+        "zephyra6-a"
+      ],
+      "stance-b": [
+        "zephyra6-b"
+      ]
+    }
+  },
+  "regression_arms": {
+    "normal1": [
+      "initial"
+    ],
+    "normal30": [
+      "guard"
+    ],
+    "medium": [
+      "guard"
+    ],
+    "gather2": [
+      "guard"
+    ],
+    "gather3": [
+      "guard"
+    ],
+    "outside": [
+      "guard"
+    ],
+    "orbaLower": [
+      "guard"
+    ],
+    "zephyraLower": [
+      "guard"
+    ]
+  },
+  "index_sha256": "bfba76cfb83fa4353791672dfcba44036e835aaa92c3078b43374e670e394178",
+  "runner_sha256": "e9a166880e85a708c9d15b2069a8dbfdc143e2ea1ee5dc239b0a613072650aad"
+}
