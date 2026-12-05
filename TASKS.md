@@ -488,3 +488,7 @@ AG明示承認：第7候補（初版に第6候補の左手のみ合成）。ID16
 
 ## AG画像承認 — 呪術師ネラ（2026-12-06）
 AG明示承認：第2候補、ID17、★4、闇、冥月領域。生成ID 1cd7e789-b5d9-4c5a-aea1-7f79b83fec1b、a_high_detail_anime_style_illustration_on_a_transp.png、1024×1536 RGBA、2318009 bytes、SHA-256 fda38194502c6587e141a0bdf59caf7b533a45d0bb500ba4ccdc8a5e2cdebe3f。実測alpha 0–254、完全透過・輪郭品質未検証。実写・3Dモデル直接参照未実施。承認原画再生成・上書き禁止。バイナリ転送・正式命名・実装未実施。人体構造・ポーズ参照基準を以後引き継ぐ。Codex/Work待機、TASK-150-88変更なし。
+
+
+## AG画像承認 — 影刃士ヴァン（2026-12-06）
+AG明示承認：第2候補、ID18、★5、闇、人間、冥月領域。生成ID 81ab3472-2329-40e0-b056-26d6ffaf4259。a_polished_anime_style_full_body_character_illustr.png、1024×1536 RGBA、2296847 bytes、SHA-256 1ddc3e0ebd049fbfb02e864f3073e6ab96689e752fd1f8d0ada3f0ff462293f1（実測）。alpha 0–254。左手5本の修正、微細な透過境界色残り、修正対象外の画素差分（前回検査報告：上部700px約93.75%）をAG了承の上で正式承認。外部人体モデル直接参照未実施。第2候補を承認原画として保全、再生成・上書き禁止。正式命名・画像バイナリ転送・実装未実施。人体構造基準は今後も維持。Codex/Work待機、TASK-150-88変更なし。
