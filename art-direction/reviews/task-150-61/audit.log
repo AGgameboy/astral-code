@@ -1,0 +1,7 @@
+workspace paths 142 listed 27 additional 115
+workspace distinct bytes 40 distinct decoded bytes 40
+workspace matched to repo 137 local-only 5
+historical git CSVs 76 with seeds 35
+excluded workspace CSVs 156
+historical distinct seeds 130 repo distinct seeds 130 registered new 100 intersection 0
+Replay from preserved source bytes: 142 paths, 130 historical seeds, 100 new, 0 intersections

@@ -1,0 +1,157 @@
+path,reason
+/workspace/astral-task-150-41/art-direction/reviews/task-150-41/summary.csv,no seed column
+/workspace/astral-task-150-42/art-direction/reviews/task-150-42/summary.csv,no seed column
+/workspace/astral-task-150-44/art-direction/reviews/task-150-44/enemy-thresholds.csv,no seed column
+/workspace/astral-task-150-44/art-direction/reviews/task-150-44/parties.csv,no seed column
+/workspace/astral-task-150-44/art-direction/reviews/task-150-44/units.csv,no seed column
+/workspace/astral-task-150-45/art-direction/reviews/task-150-45/candidate-screen.csv,no seed column
+/workspace/astral-task-150-45/art-direction/reviews/task-150-45/turn-distribution.csv,no seed column
+/workspace/astral41-build/summary.csv,no seed column
+/workspace/astral42-build/summary.csv,no seed column
+/workspace/astral43/assets.csv,no seed column
+/workspace/astral43/repo/art-direction/reviews/task-150-43/role-coverage.csv,no seed column
+/workspace/astral43/repo/art-direction/reviews/task-150-43/roster.csv,no seed column
+/workspace/astral44/roster.csv,no seed column
+/workspace/astral44/summary42.csv,no seed column
+/workspace/astral45/reviews/task-150-43/roster.csv,no seed column
+/workspace/astral45/task-150-43-roster.csv,no seed column
+/workspace/astral47/remote/art-direction/reviews/task-150-47/summary.csv,no seed column
+/workspace/astral47/repo/art-direction/reviews/task-150-47/summary.csv,no seed column
+/workspace/astral47/summary.csv,no seed column
+/workspace/astral50/design/recount.csv,no seed column
+/workspace/astral50/remote/art-direction/reviews/task-150-50/recount.csv,no seed column
+/workspace/astral50/repo/art-direction/reviews/task-150-50/recount.csv,no seed column
+/workspace/astral50/verified/43/roster.csv,no seed column
+/workspace/astral50/verified/45/candidate-screen.csv,no seed column
+/workspace/astral50/verified/recount.csv,no seed column
+/workspace/astral52/opportunity.csv,no seed column
+/workspace/astral52/remote/art-direction/reviews/task-150-52/opportunity.csv,no seed column
+/workspace/astral52/remote/art-direction/reviews/task-150-52/summary.csv,no seed column
+/workspace/astral52/repo/art-direction/reviews/task-150-52/opportunity.csv,no seed column
+/workspace/astral52/repo/art-direction/reviews/task-150-52/summary.csv,no seed column
+/workspace/astral52/summary.csv,no seed column
+/workspace/astral54/evidence/summary.csv,no seed column
+/workspace/astral54/remote/art-direction/reviews/task-150-54/summary.csv,no seed column
+/workspace/astral54/repo/art-direction/reviews/task-150-54/summary.csv,no seed column
+/workspace/astral55/remote/art-direction/reviews/task-150-55/cases.csv,no seed column
+/workspace/astral55/remote/art-direction/reviews/task-150-55/timing.csv,no seed column
+/workspace/astral55/repo/art-direction/reviews/task-150-55/cases.csv,no seed column
+/workspace/astral55/repo/art-direction/reviews/task-150-55/timing.csv,no seed column
+/workspace/astral55/verified-summary/cases.csv,no seed column
+/workspace/astral55/verified-summary/timing.csv,no seed column
+/workspace/astral56/evidence/historical-55-counts.csv,no seed column
+/workspace/astral56/evidence/historical-55.csv,no seed column
+/workspace/astral56/evidence/historical-flow.csv,no seed column
+/workspace/astral56/remote/art-direction/reviews/task-150-56/cases.csv,no seed column
+/workspace/astral56/remote/art-direction/reviews/task-150-56/historical-55-counts.csv,no seed column
+/workspace/astral56/remote/art-direction/reviews/task-150-56/historical-55.csv,no seed column
+/workspace/astral56/remote/art-direction/reviews/task-150-56/historical-flow.csv,no seed column
+/workspace/astral56/repo/art-direction/reviews/task-150-56/cases.csv,no seed column
+/workspace/astral56/repo/art-direction/reviews/task-150-56/historical-55-counts.csv,no seed column
+/workspace/astral56/repo/art-direction/reviews/task-150-56/historical-55.csv,no seed column
+/workspace/astral56/repo/art-direction/reviews/task-150-56/historical-flow.csv,no seed column
+/workspace/astral57/analysis/opportunity.csv,no seed column
+/workspace/astral57/analysis/summary.csv,no seed column
+/workspace/astral57/remote/art-direction/reviews/task-150-57/opportunity.csv,no seed column
+/workspace/astral57/remote/art-direction/reviews/task-150-57/summary.csv,no seed column
+/workspace/astral57/repo/art-direction/reviews/task-150-57/opportunity.csv,no seed column
+/workspace/astral57/repo/art-direction/reviews/task-150-57/summary.csv,no seed column
+/workspace/astral57/upstream/opportunity.csv,no seed column
+/workspace/astral57/upstream/summary.csv,no seed column
+/workspace/astral59/data/gather2-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/gather2-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/gather3-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/gather3-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/normal1-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/normal1-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/normal30-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/normal30-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-orba-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/orba6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/outside-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/outside-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/smoke-zephyra.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/data/zephyra6-zephyra-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/gather2-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/gather2-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/gather3-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/gather3-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/normal1-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/normal1-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/normal30-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/normal30-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-orba-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/orba6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/outside-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/outside-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/data/zephyra6-zephyra-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/seeds.csv,150-59 registration or same-trial output
+/workspace/astral59/remote/art-direction/reviews/task-150-59/summary.csv,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/gather2-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/gather2-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/gather3-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/gather3-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/normal1-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/normal1-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/normal30-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/normal30-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-orba-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/orba6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/outside-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/outside-redesign-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-control-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-control-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-control-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-redesign-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-alternate.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-counter.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-next-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/data/zephyra6-zephyra-old.csv.gz,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/seeds.csv,150-59 registration or same-trial output
+/workspace/astral59/repo/art-direction/reviews/task-150-59/summary.csv,150-59 registration or same-trial output
+/workspace/astral59/seeds.csv,150-59 registration or same-trial output
+/workspace/astral59/summary.csv,150-59 registration or same-trial output
