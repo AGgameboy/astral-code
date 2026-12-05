@@ -1,0 +1,11 @@
+gtk-390-lesson images PASS {'enemy': {'different': 50559, 'pixels': 54142, 'fraction': 0.9338}, 'hand': {'different': 8724, 'pixels': 9116, 'fraction': 0.957}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk 390 trusted button PASS
+Traceback (most recent call last):
+  File "/workspace/astral65/novice_checks.py", line 154, in <module>
+    main()
+  File "/workspace/astral65/novice_checks.py", line 150, in main
+    exercise(browser,a.engine,f'http://127.0.0.1:{server.server_port}/trial-137/?growthTrial=both&noviceTrial=six',width,a.out)
+  File "/workspace/astral65/novice_checks.py", line 127, in exercise
+    assert '保存できませんでした' in other.locator('.result-card [role=status]').inner_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

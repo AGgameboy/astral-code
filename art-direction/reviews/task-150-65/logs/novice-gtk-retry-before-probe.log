@@ -1,0 +1,13 @@
+gtk-390-lesson images PASS {'enemy': {'different': 50559, 'pixels': 54142, 'fraction': 0.9338}, 'hand': {'different': 8805, 'pixels': 9116, 'fraction': 0.9659}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk 390 trusted button PASS
+Traceback (most recent call last):
+  File "/workspace/astral65/novice_checks.py", line 158, in <module>
+    Thread(target=server.serve_forever,daemon=True).start()
+^^^^^^
+  File "/workspace/astral65/novice_checks.py", line 154, in main
+    p.add_argument('--engine',choices=['chromium','gtk','wpe'],default='chromium')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/astral65/novice_checks.py", line 131, in exercise
+    other=ctx.new_page()
+           ^^^^^^^^^^^^^^
+AssertionError: 樹医セリュナを獲得

@@ -1,0 +1,4 @@
+chromium-390-lesson images PASS {'enemy': {'different': 50592, 'pixels': 54142, 'fraction': 0.9344}, 'hand': {'different': 8834, 'pixels': 9116, 'fraction': 0.9691}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium 390 trusted button PASS
+chromium 390 shared two-page stale revision PASS
+chromium 390 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS

@@ -1,0 +1,6 @@
+# GitHub source snapshot 0d36f7ce4be374f81a7fc166b4e67ad58030fc54 / art-direction/reviews/task-150-63/
+283b57d8465c9848110e22b696575dc800747753dcb8481ae5f3c301f23ccaaf  README.md
+e85df9f55e469417654f4fa8bc10d1aabec57e47ff30cf99a2c42bd24ebd2447  candidates.csv
+718e875ef34f4fad3e87e58757539c97ee3584048a71fb9acfeac2d01557d2b8  first-six.md
+664cf59c37cb0726e3e838d7cddd9ae2914287636fa5b74e32a22f7c16722b0f  comparisons.csv
+dff976b33fdfb9d36ea11825fc02be48bdeabe106ba1cde9fde351b819277924  verification-plan.md

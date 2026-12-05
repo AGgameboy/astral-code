@@ -1,0 +1,578 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -403,7 +403,13 @@
+   border: 1px solid #d3b77b;
+   border-radius: 6px;
+ }
+-</style></head><body><div id="app" data-approved-typography><header id="head"></header><main id="main"></main><div id="trial-turn-notice" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
++</style><style>
++.novice-portrait { display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
++  min-width:2.5rem; min-height:2rem; background:#1e2a36; color:#f7edda; border:1px solid #bdb08c; text-align:center; }
++.novice-portrait small { font-size:0.58rem; line-height:1.05; }
++.ally-face .novice-portrait { width:100%; height:100%; }
++</style>
++</head><body><div id="app" data-approved-typography><header id="head"></header><main id="main"></main><div id="trial-turn-notice" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div><nav id="review-navigation" class="home-menu" aria-label="メインメニュー" hidden></nav><dialog id="choice-dialog" aria-labelledby="choice-title">
+   <h2 id="choice-title"></h2><div id="choice-list" class="choice-list"></div>
+   <button onclick="$('choice-dialog').close()">戻る</button>
+ </dialog><dialog id="battle-menu" aria-labelledby="battle-menu-title">
+@@ -452,7 +458,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-47"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-65"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -481,6 +487,22 @@
+ const speciesByUnit = new Map(Object.entries(trialSpecies)
+   .flatMap(([species, ids]) => ids.map(id => [id, species])));
+ for (const unit of rosterExpansion) speciesByUnit.set(unit.id,unit.species);
++const noviceEnabled = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
++  new URLSearchParams(location.search).get('noviceTrial') === 'six';
++const noviceUnits = [
++  [60,0,'火門の備え','hp',8,0,'炉門楯士マルカ','人間',265,72,'炉門の支え','noviceGuard','工廠の避難訓練','癒パネルか盾で次の打撃に備えよう。'],
++  [61,1,'潮盤の標','element',8,1,'潮盤航士イレタ','機械',245,72,'浅潮標識','noviceWater','港の標識訓練','同じ属性を2枚置き、癒パネルを回復に残そう。'],
++  [62,2,'巡回医の処置','heal',8,undefined,'樹医セリュナ','精霊',245,70,'枝葉の手当て','noviceHeal','樹上集落への薬材配送','癒パネルを同じ枠に2枚置くと回復できる。'],
++  [63,3,'星玻璃の照準','element',8,3,'星玻璃射手エミダ','獣',245,81,'測光の一矢','noviceStrike','観測器護送','有利な属性で攻撃しよう。指定属性の所持は不要。'],
++  [64,4,'夜市の路標','hp',8,4,'月路の札師ヌエラ','魔',255,71,'夜路の札','noviceDark','夜市の避難路整備','別の配置枠を選んで攻撃を成立させよう。'],
++  [65,5,'隔壁班の規格','speciesHp',7,'機械','隔壁機カドム','機械',275,68,'隔壁固定','noviceBarrier','遺構入口の隔壁講習','配置に迷ったらパス。次の攻撃を確認しよう。'],
++].map(([id,e,ls,effect,rate,target,n,species,hp,atk,skill,kind,lesson,hint])=>
++  ({id,e,n,species,hp,atk,skill,kind,lesson,hint,leader:[ls,effect,rate,target],r:3,a:'なし',novice:true}));
++if (noviceEnabled) for (const unit of noviceUnits) {
++  if (units.length !== unit.id) throw new Error('Trial unit ID collision');
++  units.push(unit);
++  speciesByUnit.set(unit.id,unit.species);
++}
+ const speciesTiers = [0, 0, 5, 10, 15, 20];
+ function speciesCounts(party) {
+   const counts = new Map();
+@@ -550,7 +572,7 @@
+   if (state?.trial137 !== undefined) trialValid(state.trial137);
+   const optionalCounters = ['eventCleared','eventPoints','raidCleared','summonPoints'];
+   const optionalMaps = ['materials','evolutionStock','evolutionMisses','trialRaidProgress'];
+-  const flags = ['normalFirstClears','eventFirstClears','trialRaidFirstClears'];
++  const flags = ['normalFirstClears','eventFirstClears','trialRaidFirstClears','noviceClears'];
+   if (!isSaveObject(state) ||
+       !['gem','gold','stage','pity'].every(key => isSaveCount(state[key])) ||
+       state.stage < 1 || state.stage > normalLimit || state.pity >= 100 ||
+@@ -619,6 +641,22 @@
+   ? trialSettings.get('growthTrial') : null;
+ const trialHpGrowth=growthTrialMode==='hp' || growthTrialMode==='both';
+ const trialTurnLimit=growthTrialMode==='limit' || growthTrialMode==='both';
++const raidTrialMode = growthTrialMode === 'both' ? trialSettings.get('raidTrial') : null;
++function raidTrialKind(n, mode) {
++  if (mode !== 'raid') return '';
++  if (n === 12 && ['orba','both','orba-next','redesign'].includes(raidTrialMode)) return 'orba';
++  if (n === 18 && ['zephyra','both','zephyra-next','redesign'].includes(raidTrialMode)) return 'zephyra';
++  return '';
++}
++function finalRaidTrial(kind) {
++  return B.raidTrial === kind && B.wave === B.waves.length-1;
++}
++function nextRaidDesign(kind) {
++  return finalRaidTrial(kind) && ['redesign',kind+'-next'].includes(raidTrialMode);
++}
++function nextRaidRule(kind) {
++  return ['redesign',kind+'-next'].includes(raidTrialMode);
++}
+ const trialTurnBudget=30;
+ const trialTurnWarnings={20:'残り10ターン',25:'残り5ターン',29:'次が最終ターン'};
+ function unitHealth(unit) {
+@@ -800,8 +838,17 @@
+   }
+   renderQuests();
+ }
++function noviceList() {
++  main.innerHTML = `<h2>常設入門課題（六体試作）</h2>
++    <button onclick="questMenu('categories')">カテゴリへ戻る</button>
++    <p>各課題の初勝利で1体。消費0。初期配布編成で挑戦できます。</p>
++    <div class="quest-list scrolling">${noviceUnits.map((u,i)=>`<button class="quest" onclick="start(${i+1},'novice')">
++      ${art(u)}<span><b>${u.lesson}</b><small>${u.hint}</small>
++      <small>${S.noviceClears?.[u.id]?'初回受領済み':u.n+' · 初回確定'}</small></span></button>`).join('')}</div>`;
++}
+ function questMenuContent() {
+   if (questLayer==='categories') return `<h2>クエスト</h2><div class="quest-list scrolling choice-list">
++    ${noviceEnabled?`<button onclick="questMenu('detail','novice')">常設入門課題（六体試作）</button>`:''}
+     ${[['normal','ストーリー'],['raid','降臨'],['event','イベント'],['gather','素材採取']].map(([mode,label])=>
+       `<button type="button" onclick="questMenu('${mode==='gather'?'detail':'groups'}','${mode}')">${navEmblem('stage')} ${label}
+         ${mode==='raid'||mode==='event' ? '<small>通常 STAGE 5で解放</small>':''}</button>`).join('')}</div>`;
+@@ -984,6 +1031,8 @@
+ }
+ const featuredPortraits = {3:'ignis', 7:'ceres', 11:'sylphy', 15:'aster', 19:'noctis', 23:'zero', 28:'vera', 29:'rex', 30:'agna', 31:'milea', 32:'valan', 33:'lumina', 34:'neve', 35:'orbis'};
+ function art(unit, featured = false, className = 'portrait') {
++  if (unit.novice) return `<span class="${className} novice-portrait" data-novice-placeholder="${unit.id}" role="img"
++    aria-label="${unit.n}（試作仮表示）"><b>N${String(unit.id-59).padStart(2,'0')}</b><small>試作仮表示</small></span>`;
+   const featuredName = unit.kind ? `unit-${unit.id}` : featuredPortraits[unit.id];
+   const src = isBaseForm(unit) ? `art/evolution/${unit.id}-${featured ? 'full' : 'card'}.webp`
+     : featured && featuredName ? `art/featured/${featuredName}.webp` : `art/units/${unit.id}.webp`;
+@@ -1069,7 +1118,7 @@
+     }
+   },'召喚Pt交換');
+ }
+-const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !evolutionMaterials.has(unit.id))]));
++const summonPools = new Map(summonRates.map(({rank}) => [rank, units.filter(unit => unit.r === rank && !unit.novice && !evolutionMaterials.has(unit.id))]));
+ function drawRank(chance) {
+   let cumulative = 0;
+   for (const {rank,rate} of summonRates) {
+@@ -1174,6 +1223,7 @@
+     return (effect === 'element' && unit.e === target ||
+       effect === 'species' && speciesByUnit.get(unit.id) === target || effect === 'mixed') ? rate : 0;
+   }
++  if (kind === 'hp' && effect === 'speciesHp') return speciesByUnit.get(unit.id) === target ? rate : 0;
+   return effect === kind && (kind === 'heal' || target === undefined || unit.e === target) ? rate : 0;
+ }
+ function partyMaxHp(party, skill = leaderFor(party)) {
+@@ -1186,6 +1236,7 @@
+ function leaderDescription(skill) {
+   const [,kind,rate,target] = skill;
+   if (kind === 'heal') return `回復パネルの回復量 +${rate}%`;
++  if (kind === 'speciesHp') return `${target}（暫定種族）の最大HP +${rate}%`;
+   if (kind === 'hp') return `${target === undefined ? '全員' : E[target] + '属性'}の最大HP +${rate}%`;
+   const condition = kind === 'mixed' ? `編成が${target}属性以上なら全員` :
+     kind === 'species' ? `${target}（暫定種族）` : `${E[target]}属性`;
+@@ -1301,6 +1352,7 @@
+   },'編成');
+ }
+ const abilityDescriptions = {
++  'なし':'試作では追加アビリティなし。',
+   '会心':'通常攻撃時に25%の確率でダメージ2倍。',
+   '火傷':'攻撃したターンの確定時、攻撃力の30%を追加ダメージ。',
+   '瀕死覚醒':'味方HPが30%以下なら通常攻撃のダメージ50%増加。',
+@@ -1326,7 +1378,20 @@
+   '高速詠唱':'固有技が2ターン目から使用可能。',
+   '時間支配':'パネル操作時間を0.5秒延長。時間拡張と併用可能。',
+ };
++function noviceConvertIndex(element) {
++  return element === 4
++    ? B.hand.findLastIndex(card => card !== element && card !== 6)
++    : B.hand.findIndex(card => card !== element && card !== 6);
++}
+ const skillKinds = {
++  noviceGuard:{recast:5,text:'次の被弾を55%軽減。',apply:()=>{B.guard=Math.max(.55,B.guard);}},
++  noviceWater:{recast:5,text:'残り手札の左から水・癒以外の1枚を水に変える。',canUse:u=>noviceConvertIndex(u.e)>=0,
++    apply:u=>{B.hand[noviceConvertIndex(u.e)]=u.e;}},
++  noviceHeal:{recast:6,text:'味方HPを最大260回復。',apply:(_u,fx)=>healSkill(fx,260)},
++  noviceStrike:{recast:4,text:'攻撃力の2.4倍のダメージ。',apply:(u,fx)=>{fx.damage=power(u)*2.4;}},
++  noviceDark:{recast:5,text:'残り手札の右から闇・癒以外の1枚を闇に変える。',canUse:u=>noviceConvertIndex(u.e)>=0,
++    apply:u=>{B.hand[noviceConvertIndex(u.e)]=u.e;}},
++  noviceBarrier:{recast:4,text:'次の被弾を45%軽減。',apply:()=>{B.guard=Math.max(.45,B.guard);}},
+   strike: {recast:3, text:'攻撃力の3倍のダメージ。', apply:(u,fx)=>{fx.damage=power(u)*3;}},
+   blaze: {recast:5, text:'攻撃力の2倍のダメージを与え、続く2回のターン確定時に攻撃力の45%を追加ダメージ。', apply:(u,fx)=>{fx.damage=power(u)*2; setPoison(power(u)*.45);}},
+   heal: {recast:5, text:'味方HPを最大350回復。', apply:(_u,fx)=>healSkill(fx,350)},
+@@ -2090,6 +2155,10 @@
+ }
+ let questMode = 'normal';
+ function questFor(n, mode) {
++  if (mode === 'novice') {
++    const unit = noviceEnabled && Number.isInteger(n) && noviceUnits[n-1];
++    return unit ? {...questFor(1,'normal'),title:unit.lesson,noviceUnit:unit} : null;
++  }
+   if (!Number.isInteger(n) || n < 1) return null;
+   if (mode === 'raid') return raidBossFor(n);
+   if (mode === 'gather') return gatherTiers[n-1];
+@@ -2119,6 +2188,7 @@
+   return boss*raidQuests.length + Math.min(raidQuests.length,(cleared || 0)+1);
+ }
+ function canStart(n, mode) {
++  if (mode === 'novice') return Boolean(questFor(n,mode));
+   if (mode === 'gather') return Boolean(gatherTiers[n-1] && S.stage >= gatherTiers[n-1].unlock);
+   if (mode === 'raid') return S.stage >= 5 && n >= 1 && n <= raidLimit && n <= raidFrontier(Math.floor((n-1)/raidQuests.length));
+   if (mode === 'event') return S.stage >= 5 && n <= eventFrontier();
+@@ -2281,6 +2351,7 @@
+     return;
+   }
+   const mode = questMode;
++  if (mode === 'novice' && noviceEnabled) return noviceList();
+   const limit = mode === 'raid' ? raidLimit : mode === 'event' ? eventLimit : normalLimit;
+   const unlocked = Array.from({length:limit}, (_, i) => i + 1).filter(n => canStart(n, mode)).length;
+   const frontierChapter = normalChapterIndex(Math.min(S.stage,normalLimit));
+@@ -2328,12 +2399,14 @@
+   const {n,mode} = pendingQuest;
+   const quest = questFor(n,mode);
+   const title = mode === 'gather' ? quest.label : quest.title;
+-  const stageLabel = {normal:`STAGE ${n}`,event:`EVENT ${n}`,raid:quest.rank,gather:'素材採取'}[mode];
++  const stageLabel = {normal:`STAGE ${n}`,event:`EVENT ${n}`,raid:quest.rank,gather:'素材採取',novice:'常設入門課題・試作'}[mode];
+   const canDeploy = canDeployParty();
+-  main.innerHTML = `<h2>クエスト</h2>${trialQuestStatus()}
++  main.innerHTML = `<h2>クエスト</h2>${mode==='novice'?'<p>スタミナ消費0</p>':trialQuestStatus()}
+     <section class="quest-section quest-confirmation" aria-label="選択したクエスト">
+       <small>${stageLabel}</small><h3>${title}</h3>
+       <p>PT${S.selectedParty+1} · ${activeParty().map(id => units[id].n).join('／') || '未編成'}</p>
++      ${raidTrialKind(n,mode)==='orba'?'<p>最終波の属性障壁 · 風と別属性で同じターンに攻撃、または異なる非風属性で2ターン連続攻撃。'+(nextRaidRule('orba')?'自然失効すると、1ターンの間隔を置いて一度だけ再展開。':'')+'</p>':''}
++      ${raidTrialKind(n,mode)==='zephyra'?(nextRaidRule('zephyra')?'<p>最終波の強撃 · 危険枠を空け、有効な別の1枠を防風構えに指定。その枠の攻撃・回復を放棄して強撃を軽減。構えなしで強撃を受けると、次の1ターンは危険枠を封印。</p>':'<p>最終波の強撃 · 危険枠を空け、別の2枠以上へ配置。失敗時は強撃を受け、次の1ターンは危険枠を封印。</p>'):''}
+       ${hasTrialTurnLimit(n,mode)?'<p>試作ルール · 出撃全体で30ターン以内に最終波を撃破。未達の場合は終焉攻撃で敗北します。</p>':''}
+       ${canDeploy ? '' : '<p role="status">リーダーを編成すると出撃できます。</p>'}
+     </section>
+@@ -2345,10 +2418,24 @@
+ }
+ function confirmQuest() {
+   if (screen !== 'stage' || !pendingQuest) return;
++  if (pendingQuest.mode === 'novice') return beginNovice(pendingQuest.n);
+   return trialStart(pendingQuest.n,pendingQuest.mode);
++}
++function beginNovice(n) {
++  if (!['stage','result'].includes(screen) || !canStart(n,'novice') || !canDeployParty()) return;
++  return withSaveLock(async()=>{
++    if (trialNow().pending) return alert('未決着の出撃があります。ミッション画面を確認してください。');
++    trialEnterBattle(n,'novice');
++  },'入門出撃');
+ }
+ function start(n, mode = questMode) {
+   rememberQuestScroll();
++  if (mode === 'novice') {
++    if (screen === 'result') return beginNovice(n);
++    if (screen !== 'stage' || saveBusy || !canStart(n,mode)) return;
++    pendingQuest = {n,mode};
++    return renderQuests();
++  }
+   if (screen !== 'stage') return trialStart(n,mode);
+   if (saveBusy || !Object.hasOwn(trialPrice,mode) || !questFor(n,mode) || !canStart(n,mode)) return;
+   pendingQuest = {n,mode};
+@@ -2378,8 +2465,8 @@
+   }
+   $('trial-turn-notice').textContent='';
+   B = {n, mode, waves, wave:0, leader, max, hp:max, turn:1, skillUsedAt:{}, ward:0, revived:false,
+-    consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode)};
+-  if (mode !== 'gather') {
++    consumedTurns:0,turnLimited:hasTrialTurnLimit(n,mode),raidTrial:raidTrialKind(n,mode)};
++  if (mode !== 'gather' && mode !== 'novice') {
+     B.evolutionDrop = {...evolutionTarget, key:crypto.randomUUID()};
+   }
+   if (mode === 'gather') {
+@@ -2396,6 +2483,8 @@
+   if (guide !== undefined) hand[0] = units[guide].e;
+   Object.assign(B, {
+     forecastCueCount:0,
++    orbaWindTurn:null, orbaPrevious:null, orbaBreak:null, zephyraWarning:null, zephyraSeal:null,
++    orbaFirstAt:null, orbaFirstDecided:false, orbaGapAt:null, orbaExpiryAt:null, zephyraStance:null,
+     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+     end:0, log:'',
+     guard:0, delay:0, enemyTurns:quest.rush ? 1 : quest.interval, poison:0, poisonDamage:0,
+@@ -2444,7 +2533,9 @@
+     B.awakened = true;
+     B.enemyTurns = Math.max(2, B.enemyTurns);
+     if (id && tactic === 'seal') B.sealAt = B.turn+2;
+-    if (id && tactic === 'veil') B.barrierAt = B.turn+1;
++    if (id && tactic === 'veil') {
++      schedulePhaseBarrier(B.turn+1);
++    }
+     if (id && tactic === 'rush') B.enemyTurns = 2;
+   }
+   if (!allowsThirdPhase() || B.thirdPhase || B.enemy * 5 > B.emax) return;
+@@ -2455,7 +2546,7 @@
+     B.sealAt = B.turn+2;
+   } else if (tactic === 'veil') {
+     B.barrierBroken = false;
+-    B.barrierAt = B.turn+2;
++    schedulePhaseBarrier(B.turn+2);
+   } else {
+     B.enemyTurns = Math.min(B.enemyTurns,2);
+   }
+@@ -2464,12 +2555,70 @@
+   return B.sealAt ? Math.floor(B.sealAt / 4) % 5 : -1;
+ }
+ function sealedField() {
+-  return B.turn === B.sealAt ? sealField() : -1;
++  if (B.turn === B.sealAt) return sealField();
++  return B.zephyraSeal?.turn === B.turn ? B.zephyraSeal.slot : -1;
+ }
+ function barrierActive() {
+   return B.barrierAt && !B.barrierBroken && B.turn >= B.barrierAt && B.turn < B.barrierAt + 2;
+ }
+-function againstBarrier(damage, elements) {
++function resetOrbaChain() {
++  B.orbaWindTurn = null;
++  B.orbaPrevious = null;
++  B.orbaBreak = null;
++}
++function schedulePhaseBarrier(turn) {
++  if (nextRaidDesign('orba')) {
++    if (B.orbaFirstAt !== null && B.turn >= B.orbaFirstAt) B.orbaFirstDecided = true;
++    B.orbaGapAt = null;
++    B.orbaFirstAt = B.orbaFirstDecided ? null : turn;
++  }
++  B.barrierAt = turn;
++  resetOrbaChain();
++}
++function advanceOrbaBarrier() {
++  if (!nextRaidDesign('orba') || B.barrierBroken || B.barrierAt+1 !== B.turn) return;
++  B.orbaExpiryAt = B.turn+1;
++  if (B.barrierAt === B.orbaFirstAt && !B.orbaFirstDecided) {
++    B.orbaFirstDecided = true;
++    B.orbaGapAt = B.turn+1;
++    B.orbaFirstAt = null;
++  }
++}
++function reopenOrbaBarrier() {
++  if (!nextRaidDesign('orba') || B.orbaGapAt !== B.turn) return;
++  B.orbaGapAt = null;
++  B.barrierAt = B.turn+1;
++  B.barrierBroken = false;
++  resetOrbaChain();
++}
++function orbaBarrierDamage(damage, elements, ordinary) {
++  if (!barrierActive()) return damage;
++  const wind = damage > 0 && elements.includes(2);
++  if (!ordinary) {
++    if (wind) B.orbaWindTurn = B.turn;
++    return Math.floor(damage * .75);
++  }
++  const others = damage > 0 ? [...new Set(elements.filter(element => element !== 2))] : [];
++  const previous = B.orbaPrevious;
++  if ((wind || B.orbaWindTurn === B.turn) && others.length) {
++    B.orbaBreak = 'wind';
++  } else if (previous?.turn === B.turn-1 &&
++      others.some(element => previous.elements.some(prior => prior !== element))) {
++    B.orbaBreak = 'sequence';
++  }
++  B.orbaPrevious = {turn:B.turn, elements:others};
++  if (B.orbaBreak) {
++    B.barrierBroken = true;
++    if (nextRaidDesign('orba')) {
++      B.orbaFirstDecided = true;
++      B.orbaGapAt = null;
++    }
++    return damage;
++  }
++  return Math.floor(damage * .75);
++}
++function againstBarrier(damage, elements, ordinary = false) {
++  if (finalRaidTrial('orba')) return orbaBarrierDamage(damage,elements,ordinary);
+   if (!barrierActive() || damage <= 0) return damage;
+   if (elements.some(element => affinity(element,B.quest.element) > 1)) {
+     B.barrierBroken = true;
+@@ -2477,13 +2626,70 @@
+   }
+   return Math.floor(damage * .75);
+ }
++function announceZephyraBurst() {
++  if (!finalRaidTrial('zephyra') || B.enemy <= 0 || B.zephyraWarning || !raidBurstReady()) return;
++  B.zephyraWarning = {slot:(Math.floor(B.raidAttacks/B.quest.cycle)+2)%B.slots.length};
++}
++function zephyraReserve(warning, forecasts) {
++  const slot = B.zephyraStance;
++  if (!nextRaidDesign('zephyra') || !warning || slot===null ||
++      slot===warning.slot || slot===sealedField() || B.slots[warning.slot].length) return null;
++  const actions = forecasts[slot];
++  return actions && (actions.attacks.length || actions.heals) ? actions : null;
++}
++function zephyraStanceHint() {
++  const hint=$('zephyra-stance-hint');
++  if (!hint) return;
++  const forecasts=B.slots.map(cards=>fieldActions(cards,activeParty()));
++  const reserved=zephyraReserve(B.zephyraWarning,forecasts);
++  hint.textContent=reserved
++    ? `放棄：攻撃 ${reserved.attacks.length}件・回復 ${reserved.heals}組`
++    : B.zephyraStance===null ? '安全枠1つを任意指定' : '無効：危険枠を空け、有効な安全枠を選択';
++}
++function setZephyraStance(value) {
++  if (!nextRaidDesign('zephyra') || !B.zephyraWarning || B.paused || B.finished ||
++      (B.end && performance.now() >= B.end)) return;
++  const slot=Number(value);
++  B.zephyraStance = value!=='' && Number.isInteger(slot) && slot>=0 &&
++    slot<B.slots.length && slot!==B.zephyraWarning.slot && slot!==sealedField() ? slot : null;
++  zephyraStanceHint();
++}
++function zephyraStanceControl() {
++  if (!nextRaidDesign('zephyra') || !B.zephyraWarning) return '';
++  return `<div class="line"><label for="zephyra-stance">防風構え</label>
++    <select id="zephyra-stance" onchange="setZephyraStance(this.value)">
++      <option value="">構えなし</option>
++      ${B.slots.map((_,i)=>i===B.zephyraWarning.slot || i===sealedField()?'':
++        `<option value="${i}" ${i===B.zephyraStance?'selected':''}>枠 ${i+1}</option>`).join('')}
++    </select><small id="zephyra-stance-hint" aria-live="polite"></small></div>`;
++}
++function zephyraBurstDamage(effect, warning) {
++  if (!finalRaidTrial('zephyra') || !warning) return B.quest.burst;
++  B.zephyraWarning = null;
++  const {slot} = warning;
++  const dispersed = nextRaidDesign('zephyra') ? Boolean(effect.reserve) : !B.slots[slot].length &&
++    B.slots.filter((panels,index) => panels.length && index !== sealedField()).length >= 2;
++  const seal = !dispersed && B.sealAt <= B.turn;
++  if (seal) B.zephyraSeal = {slot,turn:B.turn+1};
++  effect.zephyra = {slot,dispersed,seal};
++  return dispersed ? B.quest.hit : B.quest.burst;
++}
+ function raidMechanics() {
+   const cues = [];
++  if (B.zephyraWarning) cues.push(`強撃の危険枠 ${B.zephyraWarning.slot+1} · ${nextRaidDesign('zephyra')?'空けて安全枠で構え／放棄はこの解決のみ':'空けて別の2枠へ配置'}／受けると次ターンに封印`);
++  if (nextRaidDesign('orba') && B.orbaGapAt===B.turn) cues.push('障壁なし（今回） · 次のターンに再展開');
++  if (B.zephyraSeal?.turn === B.turn) cues.push(`枠${B.zephyraSeal.slot+1}封印中（このターン）`);
+   if (B.sealAt) {
+     cues.push(B.turn === B.sealAt ? `枠${sealField()+1}封印中（このターン）` :
+       `枠${sealField()+1}封印まで ${B.sealAt-B.turn}`);
+   }
+   const weakness = B.quest.veil || B.quest.id ? E[matchups.findIndex(row => row[B.quest.element] > 1)] : '水';
++  if (finalRaidTrial('orba') && B.barrierAt && !B.barrierBroken && B.turn < B.barrierAt+2) {
++    const previous = B.orbaPrevious?.elements.map(e => E[e]).join('・');
++    const timing = barrierActive() ? `残り${B.barrierAt+2-B.turn}` : `開始まで${B.barrierAt-B.turn}`;
++    cues.push(`属性障壁（${timing}）· 風＋別属性、または異なる非風属性で連続攻撃${previous ? `／前回 ${previous}` : ''}${B.orbaWindTurn===B.turn?'／風成立':''}`);
++    return cues.join(' · ');
++  }
+   if (barrierActive()) cues.push(`属性障壁（${weakness}で解除・残り${B.barrierAt+2-B.turn}）`);
+   else if (B.barrierAt > B.turn) cues.push(`属性障壁まで ${B.barrierAt-B.turn}（${weakness}で解除）`);
+   return cues.join(' · ');
+@@ -2629,12 +2835,14 @@
+       const sealed = sealedField() === i;
+       const actions = fieldActions(slot, activeParty());
+       const ready = !sealed && (actions.attacks.length || actions.heals);
++      const danger = B.zephyraWarning?.slot === i;
+       return `<div class="battle-field">
+-        <button class="slot ${sealed ? 'slot-sealed' : ''} ${ready ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${sealed ? '封印中' : slot.length + '枚'}" aria-disabled="${sealed}"
++        <button ${danger?'data-raid-danger="true" style="outline:2px solid #f6c270"':''} class="slot ${sealed ? 'slot-sealed' : ''} ${ready ? 'attack-ready' : ''}" data-slot="${i}" aria-label="配置枠 ${i+1}、${danger?'強撃の危険枠、':''}${sealed ? '封印中' : slot.length + '枚'}" aria-disabled="${sealed}"
+           onclick="placeSelected(${i})">${sealed ? '<span aria-hidden="true">×</span>' : slot.map(placedPanel).join('') || '<span class="slot-mark" aria-hidden="true">◇</span>'}</button>
+       </div>`;
+     }).join('')}</div>
+     <div class="hand">${B.hand.map((e,i) => `<button class="panel ${selected === i ? 'panel-selected' : ''}" data-hand="${i}" data-element="${e}" aria-label="${E[e]}" aria-pressed="${selected === i}" style="--panel-color:${C[e]}" onclick="selectHand(event,${i})">${elementIcon(e)}</button>`).join('')}</div>
++    ${zephyraStanceControl()}
+     <div class="battle-status" role="status">${B.log}</div>
+   </section>
+   <section class="battle-team" aria-label="味方">
+@@ -2755,6 +2963,7 @@
+   indices.forEach(index => { B.hand[index] = rand(); });
+   selected = null;
+   updateBattlePlacement(indices, slot, starting);
++  zephyraStanceHint();
+   playNewForecast(previousActions,fieldActions(B.slots[slot],activeParty()));
+   const field = main.querySelector(`[data-slot="${slot}"]`);
+   field?.classList.add('slot-placed');
+@@ -2991,6 +3200,11 @@
+   if (!B || B.paused || B.finished || drag || B.end || !S.party.includes(id)) return;
+   const u = units[id];
+   if (skillRemaining(u)) return;
++  if (skillFor(u).canUse && !skillFor(u).canUse(u)) {
++    B.log='変換できる手札がありません。再使用は消費しません。';
++    renderBattle();
++    return;
++  }
+   const effect = {actors:[id], element:u.e, skill:u.skill, hpBefore:B.hp, enemyBefore:B.enemy};
+   const barrierWasActive = barrierActive();
+   B.skillUsedAt[id] = B.turn;
+@@ -3010,7 +3224,10 @@
+     consumeTrialTurn();
+     finish(true,effect);
+   }
+-  else renderBattle(effect);
++  else {
++    announceZephyraBurst();
++    renderBattle(effect);
++  }
+ }
+ function resolve() {
+   if (!B || B.paused || B.finished) return;
+@@ -3018,8 +3235,14 @@
+   clearInterval(timer);
+   clearDrag();
+   const enemyBefore = B.enemy;
++  const burstWarning = B.zephyraWarning;
+   const barrierWasActive = barrierActive();
+   const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
++  const reserved=zephyraReserve(burstWarning,forecasts);
++  const reserveSlot=B.zephyraStance;
++  const reserveHeal=reserved?.heals ?? 0;
++  if (reserved) forecasts[reserveSlot]={attacks:[],heals:0};
++  B.zephyraStance=null;
+   const attacks = forecasts.flatMap(({attacks},field) => attacks.map(attack => ({...attack, field})));
+   const actors = new Set(attacks.map(({unit}) => unit.id));
+   let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
+@@ -3055,7 +3278,7 @@
+     if (!--B.poison) B.poisonDamage = 0;
+   }
+   damage = againstBarrier(Math.floor(damage*(1+Math.max(0,attacks.length-1)*.1)*(1+B.attackUp)),
+-    attacks.map(({unit}) => unit.e)) + bonus;
++    attacks.map(({unit}) => unit.e),true) + bonus;
+   B.attackUp = 0;
+   B.enemy -= damage;
+   awakenRaid();
+@@ -3063,6 +3286,11 @@
+   B.hp = Math.min(B.max, B.hp + heal + (partyHas('自動回復') ? 50 : 0));
+   const effect = {damage,bonus,heal:B.hp-hpBeforeHeal,actors:[...actors],element:attacks[0]?.unit.e,
+     hpBefore:hpBeforeHeal,enemyBefore,
++    reserve:reserved ? {slot:reserveSlot,enemyHpAfter:Math.max(0,B.enemy),
++      attacks:reserved.attacks.map(({unit,strong})=>[unit.id,strong]),healPairs:reserveHeal,
++      healCapacity:Math.max(0,B.max-B.hp),
++      lostHeal:Math.min(Math.max(0,B.max-B.hp),Math.floor(reserveHeal*180*
++        (partyHas('回復増幅')?1.25:1)*(100+leaderHeal)/100))} : undefined,
+     attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
+   if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
+   if (B.turnLimited && B.consumedTurns>=trialTurnBudget) return finish(false,effect,true);
+@@ -3073,7 +3301,7 @@
+     B.enemyTurns = B.quest.interval;
+     if (!bind && !(partyHas('回避') && Math.random() < .15)) {
+       burst = raidBurstReady();
+-      hit = burst ? B.quest.burst : B.quest.hit;
++      hit = burst ? zephyraBurstDamage(effect,burstWarning) : B.quest.hit;
+       if (B.awakened) B.raidAttacks++;
+       if (B.guard) { hit *= 1-B.guard; B.guard = 0; }
+       if (B.weaken) { hit *= 1-B.weaken; B.weaken = 0; }
+@@ -3092,8 +3320,12 @@
+   playBattleSounds(effect);
+   if (B.hp <= 0) return finish(false,effect);
+   B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
++  reopenOrbaBarrier();
++  advanceOrbaBarrier();
+   if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
++  if (B.zephyraSeal?.turn === B.turn) B.zephyraSeal = null;
+   B.turn++;
++  announceZephyraBurst();
+   B.forecastCueCount = 0;
+   B.end = 0;
+   B.slots = Array.from({length:5},()=>[]);
+@@ -3102,6 +3334,7 @@
+   if (converter !== undefined) B.hand[0] = units[converter].e;
+   selected = null;
+   renderBattle(effect);
++  zephyraStanceHint();
+ }
+ function playBattleSounds(effect) {
+   if (effect.damage) gameAudio.effect('attack');
+@@ -3133,6 +3366,29 @@
+     battle.waveTimer = setTimeout(() => {
+       if (B === battle && screen === 'battle' && battle.intermission) nextRaidWave();
+     }, reduced ? 0 : 680);
++    return;
++  }
++  if (battle.mode === 'novice') {
++    if (win) await withSaveLock(async()=>{
++      if (B !== battle) return;
++      const unit = battle.quest.noviceUnit;
++      if (S.noviceClears?.[unit.id]) { battle.noviceResult='初回報酬は受領済み'; return; }
++      const next = {...S, noviceClears:{...S.noviceClears,[unit.id]:true},
++        owned:{...S.owned,[unit.id]:Math.max(1,S.owned[unit.id] || 0)},
++        levels:{...S.levels,[unit.id]:S.levels[unit.id] || 1}};
++      if (await commitSave(next)) battle.noviceResult=unit.n+'を獲得';
++    },'入門報酬');
++    if (B !== battle) return;
++    battle.noviceResult ??= win ? '入門報酬を保存できませんでした。再読み込みして確認してください。' : '獲得報酬なし';
++    B=null;
++    screen='result';
++    main.className='result-screen';
++    renderHeader();
++    main.innerHTML=`<section class="result-card final-result">
++      <p>${battle.quest.title}</p><h2 id="result-title">${win?'勝利':'敗北'}</h2>
++      <p role="status">${battle.noviceResult}</p>
++      <button onclick="start(${battle.n},'novice')">再挑戦</button>
++      <button onclick="go('stage');questMenu('detail','novice')">常設入門課題へ</button></section>`;
+     return;
+   }
+   const expanded = battle.mode === 'normal' && battle.n > legacyNormalLimit;
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-47-local';
++const eagerCache = 'astral-137-task-150-65-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-47',
++  'trial.js?v=task-150-65',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',

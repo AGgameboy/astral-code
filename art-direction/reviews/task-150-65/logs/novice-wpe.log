@@ -1,0 +1,15 @@
+wpe-390-lesson images PASS {'enemy': {'different': 50559, 'pixels': 54142, 'fraction': 0.9338}, 'hand': {'different': 8964, 'pixels': 9116, 'fraction': 0.9833}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe 390 trusted button PASS
+wpe 390 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS
+wpe-320-lesson images PASS {'enemy': {'different': 43569, 'pixels': 46440, 'fraction': 0.9382}, 'hand': {'different': 5558, 'pixels': 5780, 'fraction': 0.9616}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe 320 trusted button TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe 320 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS
+wpe-768-lesson images PASS {'enemy': {'different': 47192, 'pixels': 71392, 'fraction': 0.661}, 'hand': {'different': 29193, 'pixels': 29722, 'fraction': 0.9822}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe 768 trusted button PASS
+wpe 768 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS

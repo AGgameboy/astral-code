@@ -1,0 +1,19 @@
+gtk-390-lesson images PASS {'enemy': {'different': 50559, 'pixels': 54142, 'fraction': 0.9338}, 'hand': {'different': 8805, 'pixels': 9116, 'fraction': 0.9659}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk 390 trusted button PASS
+gtk 390 shared two-page stale revision PASS
+gtk 390 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS
+gtk-320-lesson images PASS {'enemy': {'different': 43569, 'pixels': 46440, 'fraction': 0.9382}, 'hand': {'different': 5585, 'pixels': 5780, 'fraction': 0.9663}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk 320 trusted button PASS
+gtk 320 shared two-page stale revision PASS
+gtk 320 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS
+gtk-768-lesson images PASS {'enemy': {'different': 47192, 'pixels': 71392, 'fraction': 0.661}, 'hand': {'different': 28696, 'pixels': 29722, 'fraction': 0.9655}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+gtk 768 trusted button PASS
+Traceback (most recent call last):
+  File "/workspace/astral65/novice_checks.py", line 195, in <module>
+    main()
+  File "/workspace/astral65/novice_checks.py", line 191, in main
+    exercise(browser,a.engine,f'http://127.0.0.1:{server.server_port}/trial-137/?growthTrial=both&noviceTrial=six',width,a.out)
+  File "/workspace/astral65/novice_checks.py", line 147, in exercise
+    assert 'を獲得' in claimed, (claimed,first,second)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: ('入門報酬を保存できませんでした。再読み込みして確認してください。', {'key': 'astral137-astralSave', 'revision': 2, 'stored': 2, 'owned': 1}, {'key': 'astral137-astralSave', 'revision': 2, 'stored': 2, 'owned': 1})

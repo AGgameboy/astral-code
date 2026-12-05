@@ -1,0 +1,4 @@
+gtk-768-lesson images PASS {'enemy': {'different': 47192, 'pixels': 71392, 'fraction': 0.661}, 'hand': {'different': 28696, 'pixels': 29722, 'fraction': 0.9655}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+gtk 768 trusted button PASS
+gtk 768 shared two-page stale revision PASS
+gtk 768 first grant, replay, reload, write failure, stale-tab CAS, LS/AS, placeholders PASS
