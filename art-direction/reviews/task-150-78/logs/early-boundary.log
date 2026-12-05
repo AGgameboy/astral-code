@@ -1,0 +1,10 @@
+chromium-390-orba images PASS {'enemy': {'different': 40076, 'pixels': 48792, 'fraction': 0.8214}, 'hand': {'different': 9011, 'pixels': 9116, 'fraction': 0.9885}, 'ally': {'different': 4941, 'pixels': 8224, 'fraction': 0.6008}}
+chromium-390-orba trusted normal click PASS
+chromium-390-zephyra images PASS {'enemy': {'different': 36513, 'pixels': 41088, 'fraction': 0.8887}, 'hand': {'different': 9033, 'pixels': 9116, 'fraction': 0.9909}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium 390 attack PASS
+chromium 390 heal PASS
+chromium 390 overheal PASS
+chromium 390 delay PASS
+chromium 390 evade PASS
+chromium 390 kill PASS
+chromium 390 terminal PASS

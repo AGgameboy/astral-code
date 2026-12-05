@@ -1,0 +1,54 @@
+wpe-390-orba images PASS {'enemy': {'different': 39740, 'pixels': 48578, 'fraction': 0.8181}, 'hand': {'different': 9000, 'pixels': 9116, 'fraction': 0.9873}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+wpe-390-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-390-zephyra images PASS {'enemy': {'different': 36920, 'pixels': 41088, 'fraction': 0.8986}, 'hand': {'different': 8682, 'pixels': 9116, 'fraction': 0.9524}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe 390 attack PASS
+wpe 390 heal PASS
+wpe 390 overheal PASS
+wpe 390 delay PASS
+wpe 390 evade PASS
+wpe 390 bind PASS
+wpe 390 occupied PASS
+wpe 390 kill PASS
+wpe 390 terminal PASS
+wpe-320-orba images PASS {'enemy': {'different': 32824, 'pixels': 40248, 'fraction': 0.8155}, 'hand': {'different': 5724, 'pixels': 5780, 'fraction': 0.9903}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-320-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-320-zephyra images PASS {'enemy': {'different': 30434, 'pixels': 33884, 'fraction': 0.8982}, 'hand': {'different': 5684, 'pixels': 5780, 'fraction': 0.9834}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe 320 attack PASS
+wpe 320 heal PASS
+wpe 320 overheal PASS
+wpe 320 delay PASS
+wpe 320 evade PASS
+wpe 320 bind PASS
+wpe 320 occupied PASS
+wpe 320 kill PASS
+wpe 320 terminal PASS
+wpe-768-orba images PASS {'enemy': {'different': 50131, 'pixels': 60916, 'fraction': 0.823}, 'hand': {'different': 29390, 'pixels': 29722, 'fraction': 0.9888}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-768-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-768-zephyra images PASS {'enemy': {'different': 46983, 'pixels': 52380, 'fraction': 0.897}, 'hand': {'different': 29443, 'pixels': 29722, 'fraction': 0.9906}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe 768 attack PASS
+wpe 768 heal PASS
+wpe 768 overheal PASS
+wpe 768 delay PASS
+wpe 768 evade PASS
+wpe 768 bind PASS
+wpe 768 occupied PASS
+wpe 768 kill PASS
+wpe 768 terminal PASS

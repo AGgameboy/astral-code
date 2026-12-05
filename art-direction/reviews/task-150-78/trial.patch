@@ -1,0 +1,290 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -458,7 +458,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-74"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-78"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -665,6 +665,29 @@
+   if (raid74Arm!==arm || !B || B.mode!=='raid' || B.wave!==B.waves.length-1) return false;
+   return arm.startsWith('orba-') ? B.n===12 && nextRaidDesign('orba')
+     : B.n===18 && nextRaidDesign('zephyra');
++}
++const raid78Arm=growthTrialMode==='both' && trialSettings.get('raid78');
++function raid78(kind,arms) {
++  return arms.includes(raid78Arm) && finalRaidTrial(kind) && nextRaidDesign(kind);
++}
++function orba78Active() {
++  return raid78('orba',['orba-book','orba-book-control']);
++}
++function zephyra78Cost() {
++  return raid78('zephyra',['zephyra-cost','zephyra-combined']);
++}
++function orba78EndResolve() {
++  if (!orba78Active() || !B.orba78Eligible || B.orba78Booked || B.orba78Uses>=2) return;
++  B.orba78Count++;
++  if (B.orba78Count < (B.orba78Uses===0?2:4)) return;
++  B.orba78Booked=true;
++  B.orba78Uses++;
++  B.orba78Count=0;
++}
++function orba78EndBooking() {
++  B.orba78Booked=false;
++  B.orba78Count=0;
++  B.orba78Eligible=false;
+ }
+ function orba74Active() {
+   return raid74('orba-timing') || raid74('orba-pressure');
+@@ -2530,6 +2553,7 @@
+   Object.assign(B, {
+     forecastCueCount:0,
+     orba74Count:0, orba74Notice:null,
++    orba78Count:0, orba78Uses:0, orba78Booked:false, orba78Eligible:false, zephyra78Choice:null,
+     orbaWindTurn:null, orbaPrevious:null, orbaBreak:null, zephyraWarning:null, zephyraSeal:null,
+     orbaFirstAt:null, orbaFirstDecided:false, orbaGapAt:null, orbaExpiryAt:null, zephyraStance:null,
+     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+@@ -2588,6 +2612,7 @@
+   if (!allowsThirdPhase() || B.thirdPhase || B.enemy * 5 > B.emax) return;
+   B.thirdPhase = true;
+   if (orba74Active() && B.orba74Notice===B.turn) B.orba74Notice=null;
++  if (orba78Active()) orba78EndBooking();
+   if (!id) {
+     B.sealAt = B.barrierAt = B.turn+2;
+   } else if (tactic === 'seal') {
+@@ -2692,7 +2717,30 @@
+   const actions = forecasts[slot];
+   return actions && (actions.attacks.length || actions.heals) ? actions : null;
+ }
++function zephyra78Options(warning,forecasts) {
++  if (!warning || B.slots[warning.slot].length) return [];
++  return forecasts.flatMap(({attacks,heals},slot)=>{
++    if (slot===warning.slot || slot===sealedField()) return [];
++    return [...attacks.map(a=>({key:`${slot}:a:${a.unit.id}`,slot,attack:a,label:`枠${slot+1} · ${a.unit.n}の攻撃`})),
++      ...(heals?[{key:`${slot}:h`,slot,attack:null,label:`枠${slot+1} · 癒1組`}]:[])];
++  });
++}
++function setZephyra78Choice(value) {
++  if (!zephyra78Cost() || !B.zephyraWarning || B.paused || B.finished ||
++      (B.end && performance.now()>=B.end)) return;
++  const options=zephyra78Options(B.zephyraWarning,B.slots.map(cards=>fieldActions(cards,activeParty())));
++  B.zephyra78Choice=options.some(x=>x.key===value) ? value : null;
++}
+ function zephyraStanceHint() {
++  if (zephyra78Cost()) {
++    const select=$('zephyra78-choice');
++    if (!select) return;
++    const options=zephyra78Options(B.zephyraWarning,B.slots.map(cards=>fieldActions(cards,activeParty())));
++    select.replaceChildren(new Option('構えなし',''),...options.map(x=>new Option(x.label,x.key)));
++    select.value=options.some(x=>x.key===B.zephyra78Choice) ? B.zephyra78Choice : '';
++    B.zephyra78Choice=select.value || null;
++    return;
++  }
+   const hint=$('zephyra-stance-hint');
+   if (!hint) return;
+   const forecasts=B.slots.map(cards=>fieldActions(cards,activeParty()));
+@@ -2711,6 +2759,13 @@
+ }
+ function zephyraStanceControl() {
+   if (!nextRaidDesign('zephyra') || !B.zephyraWarning) return '';
++  if (zephyra78Cost()) {
++    const options=zephyra78Options(B.zephyraWarning,B.slots.map(cards=>fieldActions(cards,activeParty())));
++    return `<div class="line"><label for="zephyra78-choice">防風構え · 成立行動1件</label>
++      <select id="zephyra78-choice" onchange="setZephyra78Choice(this.value)">
++      <option value="">構えなし</option>${options.map(x=>`<option value="${x.key}" ${x.key===B.zephyra78Choice?'selected':''}>${x.label}</option>`).join('')}</select>
++      <small>強撃が成立した場合だけ放棄。空回復は無効。</small></div>`;
++  }
+   return `<div class="line"><label for="zephyra-stance">防風構え</label>
+     <select id="zephyra-stance" onchange="setZephyraStance(this.value)">
+       <option value="">構えなし</option>
+@@ -2727,6 +2782,10 @@
+   const seal = !dispersed && B.sealAt <= B.turn;
+   if (seal) B.zephyraSeal = {slot,turn:B.turn+1};
+   effect.zephyra = {slot,dispersed,seal};
++  if (raid78('zephyra',['zephyra-danger'])) {
++    return dispersed ? B.quest.hit : raid74Burst(B.quest.burst,B.slots[slot].length?1.25:1.20);
++  }
++  if (dispersed && raid78('zephyra',['zephyra-power','zephyra-combined'])) return Math.round(B.quest.burst*.90);
+   if (raid74('zephyra-danger')) {
+     const danger=B.slots[slot].length>0;
+     effect.zephyra74Hit=dispersed ? 'stance' : danger ? 'occupied' : 'receive';
+@@ -2737,6 +2796,7 @@
+ }
+ function raidMechanics() {
+   const cues = [];
++  if (orba78Active() && B.orba78Booked) cues.push(`予告：次の敵攻撃枠が強撃 ${raid78Arm==='orba-book'?'130':'100'}% · 攻撃まで ${B.enemyTurns}`);
+   if (orba74Active() && B.orba74Notice===B.turn)
+     cues.push(`共鳴強撃 ${raid74('orba-pressure')?'130':'100'}% · 今回、予定強撃が成立する場合のみ`);
+   if (raid74('zephyra-danger') && B.zephyraWarning)
+@@ -3307,21 +3367,8 @@
+     renderBattle(effect);
+   }
+ }
+-function resolve() {
+-  if (!B || B.paused || B.finished) return;
+-  consumeTrialTurn();
+-  clearInterval(timer);
+-  clearDrag();
+-  const enemyBefore = B.enemy;
+-  const burstWarning = B.zephyraWarning;
+-  orba74Count();
+-  const barrierWasActive = barrierActive();
+-  const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
+-  const reserved=zephyraReserve(burstWarning,forecasts);
+-  const reserveSlot=B.zephyraStance;
++function resolvePlacedActions(forecasts,burstWarning,enemyBefore,reserveSlot,reserved,criticalRoll=Math.random) {
+   const reserveHeal=reserved?.heals ?? 0;
+-  if (reserved) forecasts[reserveSlot]={attacks:[],heals:0};
+-  B.zephyraStance=null;
+   const attacks = forecasts.flatMap(({attacks},field) => attacks.map(attack => ({...attack, field})));
+   const actors = new Set(attacks.map(({unit}) => unit.id));
+   let heal = forecasts.reduce((sum, field) => sum + field.heals * 180, 0);
+@@ -3334,7 +3381,7 @@
+   for (const {unit,strong,field} of attacks) {
+     const ability = unit.a, atk = power(unit);
+     let amount = atk * (strong ? 3 : 1);
+-    if (ability === '会心' && Math.random() < .25) amount *= 2;
++    if (ability === '会心' && criticalRoll(field,unit.id) < .25) amount *= 2;
+     if (ability === '連撃') amount *= 1.25;
+     if (ability === '瀕死覚醒' && B.hp <= B.max*.30) amount *= 1.5;
+     if (ability === '防御貫通' && (B.n % 5 === 0 || B.mode !== 'normal')) amount *= 1.3;
+@@ -3376,6 +3423,75 @@
+       lostHeal:Math.min(Math.max(0,B.max-B.hp),Math.floor(reserveHeal*180*
+         (partyHas('回復増幅')?1.25:1)*(100+leaderHeal)/100))} : undefined,
+     attacks:attacks.map(({unit,strong,field}) => ({element:unit.e,strong,field}))};
++  return {effect, attacks, actors, delay, bind, erosion};
++}
++function resolveZephyra78(forecasts,warning,enemyBefore) {
++  const initial=B;
++  const choice=zephyra78Options(warning,forecasts).find(x=>x.key===B.zephyra78Choice);
++  if (!choice) return resolvePlacedActions(forecasts,warning,enemyBefore,null,null);
++  const rolls=new Map();
++  function criticalRoll(field,id) {
++    const key=field+':'+id;
++    if (!rolls.has(key)) rolls.set(key,Math.random());
++    return rolls.get(key);
++  }
++  function plan(fields,reserved) {
++    B={...initial};
++    try {
++      const result=resolvePlacedActions(fields,warning,enemyBefore,choice.slot,reserved,criticalRoll);
++      return {result,state:B};
++    } finally { B=initial; }
++  }
++  function wouldStrike({result,state}) {
++    return state.enemy>0 && !(state.turnLimited && state.consumedTurns>=trialTurnBudget) &&
++      state.enemyTurns+Number(result.delay)<=1 && !result.bind;
++  }
++  function isBurst({state}) {
++    return state.awakened && state.raidAttacks%state.quest.cycle===0 && Boolean(warning);
++  }
++  const full=plan(forecasts,null);
++  let evade;
++  if (wouldStrike(full) && partyHas('回避')) evade=Math.random()<.15;
++  let selected=full;
++  if (wouldStrike(full) && isBurst(full) && !evade) {
++    const fields=forecasts.map((f,i)=>i===choice.slot
++      ? {attacks:choice.attack?f.attacks.filter(a=>a!==choice.attack):f.attacks,heals:f.heals-Number(!choice.attack)}
++      : f);
++    const removed={attacks:choice.attack?[choice.attack]:[],heals:Number(!choice.attack)};
++    const reduced=plan(fields,removed);
++    const actualCost=choice.attack || full.state.hp>reduced.state.hp;
++    if (actualCost) {
++      if (!wouldStrike(reduced) || !isBurst(reduced))
++        throw Error('TASK-150-78: circular strong-attack reservation');
++      if (!choice.attack) reduced.result.effect.reserve.lostHeal=full.state.hp-reduced.state.hp;
++      selected=reduced;
++    }
++  }
++  Object.assign(initial,selected.state);
++  selected.result.evade=evade;
++  selected.result.effect.raid78Choice=selected.result.effect.reserve ? 'committed' : 'released';
++  return selected.result;
++}
++function resolve() {
++  if (!B || B.paused || B.finished) return;
++  consumeTrialTurn();
++  clearInterval(timer);
++  clearDrag();
++  const enemyBefore = B.enemy;
++  const burstWarning = B.zephyraWarning;
++  orba74Count();
++  B.orba78Eligible=orba78Active() && B.awakened && B.enemy*5<=B.emax*3;
++  const barrierWasActive = barrierActive();
++  const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
++  const resolveSingle=zephyra78Cost();
++  const reserved=resolveSingle?null:zephyraReserve(burstWarning,forecasts);
++  const reserveSlot=B.zephyraStance;
++  if (reserved) forecasts[reserveSlot]={attacks:[],heals:0};
++  B.zephyraStance=null;
++  const {effect,attacks,actors,delay,bind,erosion,evade}=resolveSingle
++    ? resolveZephyra78(forecasts,burstWarning,enemyBefore)
++    : resolvePlacedActions(forecasts,burstWarning,enemyBefore,reserveSlot,reserved);
++  B.zephyra78Choice=null;
+   if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
+   if (B.turnLimited && B.consumedTurns>=trialTurnBudget) return finish(false,effect,true);
+   if (delay) B.enemyTurns++;
+@@ -3384,12 +3500,18 @@
+   let burst = false;
+   if (--B.enemyTurns <= 0) {
+     B.enemyTurns = B.quest.interval;
+-    if (!bind && !(partyHas('回避') && Math.random() < .15)) {
++    const booked=orba78Active() && B.orba78Booked;
++    if (booked) orba78EndBooking();
++    if (!bind && !(evade ?? (partyHas('回避') && Math.random() < .15))) {
+       const prepared=raidBurstReady();
+       // A newly awakened, unannounced Zephyra resolves a normal hit and keeps
+       // the pending burst for a later, fully announced placement.
+-      burst = prepared && (!raid70('zephyra') || Boolean(burstWarning));
++      burst = booked || prepared && (!raid70('zephyra') || Boolean(burstWarning));
+       hit = burst ? zephyraBurstDamage(effect,burstWarning) : B.quest.hit;
++      if (booked) {
++        hit=raid74Burst(B.quest.burst,raid78Arm==='orba-book'?1.30:1);
++        effect.raid78Booking='executed';
++      }
+       if (burst && raid70('orba') && barrierActive() && barrierWasActive &&
+           B.raid70BarrierSeen===B.barrierAt) {
+         hit=Math.round(hit*raid70Settings.hit/100);
+@@ -3409,6 +3531,8 @@
+       if (!B.ward && partyHas('障壁')) { hit *= .6; B.ward = 1; }
+       if (partyHas('守護') && B.hp <= B.max*.35) hit *= .75;
+       hit = Math.floor(hit);
++    } else if (booked) {
++      effect.raid78Booking='cancelled';
+     }
+   }
+   B.hp -= hit;
+@@ -3419,9 +3543,10 @@
+   effect.burst = burst;
+   playBattleSounds(effect);
+   if (B.hp <= 0) return finish(false,effect);
+-  B.log = `${attacks.length} COMBO / ${damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
++  B.log = `${attacks.length} COMBO / ${effect.damage} DMG / 回復 ${effect.heal} / 被弾 ${hit}${delay ? ' / 遅延' : ''}${bind ? ' / 呪縛' : ''}${burst ? (B.quest.id ? ' / 強撃' : ' / 炎獄ブレス') : ''}${barrierWasActive && B.barrierBroken ? ' / 属性障壁解除' : ''}`;
+   reopenOrbaBarrier();
+   advanceOrbaBarrier();
++  orba78EndResolve();
+   if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
+   if (B.zephyraSeal?.turn === B.turn) B.zephyraSeal = null;
+   B.turn++;
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-74-local';
++const eagerCache = 'astral-137-task-150-78-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-74',
++  'trial.js?v=task-150-78',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',

@@ -1,0 +1,36 @@
+chromium-390-orba images PASS {'enemy': {'different': 40076, 'pixels': 48792, 'fraction': 0.8214}, 'hand': {'different': 9011, 'pixels': 9116, 'fraction': 0.9885}, 'ally': {'different': 4941, 'pixels': 8224, 'fraction': 0.6008}}
+chromium-390-orba trusted normal click PASS
+chromium-390-zephyra images PASS {'enemy': {'different': 36513, 'pixels': 41088, 'fraction': 0.8887}, 'hand': {'different': 9048, 'pixels': 9116, 'fraction': 0.9925}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium 390 attack PASS
+chromium 390 heal PASS
+chromium 390 overheal PASS
+chromium 390 delay PASS
+chromium 390 evade PASS
+chromium 390 bind PASS
+chromium 390 occupied PASS
+chromium 390 kill PASS
+chromium 390 terminal PASS
+chromium-320-orba images PASS {'enemy': {'different': 33192, 'pixels': 40420, 'fraction': 0.8212}, 'hand': {'different': 5744, 'pixels': 5780, 'fraction': 0.9938}, 'ally': {'different': 5018, 'pixels': 8208, 'fraction': 0.6114}}
+chromium-320-orba trusted normal click PASS
+chromium-320-zephyra images PASS {'enemy': {'different': 30108, 'pixels': 33884, 'fraction': 0.8886}, 'hand': {'different': 5670, 'pixels': 5780, 'fraction': 0.981}, 'ally': {'different': 4846, 'pixels': 8208, 'fraction': 0.5904}}
+chromium 320 attack PASS
+chromium 320 heal PASS
+chromium 320 overheal PASS
+chromium 320 delay PASS
+chromium 320 evade PASS
+chromium 320 bind PASS
+chromium 320 occupied PASS
+chromium 320 kill PASS
+chromium 320 terminal PASS
+chromium-768-orba images PASS {'enemy': {'different': 50719, 'pixels': 61304, 'fraction': 0.8273}, 'hand': {'different': 29380, 'pixels': 29722, 'fraction': 0.9885}, 'ally': {'different': 5018, 'pixels': 8208, 'fraction': 0.6114}}
+chromium-768-orba trusted normal click PASS
+chromium-768-zephyra images PASS {'enemy': {'different': 50144, 'pixels': 55872, 'fraction': 0.8975}, 'hand': {'different': 27861, 'pixels': 29722, 'fraction': 0.9374}, 'ally': {'different': 4838, 'pixels': 8208, 'fraction': 0.5894}}
+chromium 768 attack PASS
+chromium 768 heal PASS
+chromium 768 overheal PASS
+chromium 768 delay PASS
+chromium 768 evade PASS
+chromium 768 bind PASS
+chromium 768 occupied PASS
+chromium 768 kill PASS
+chromium 768 terminal PASS

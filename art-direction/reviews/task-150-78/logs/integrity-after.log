@@ -1,0 +1,13 @@
+39 778e9b2c21cb1218e65406df2c51ea3996eec02cddd0c1cae0f0e666ec5ecf21 296 ZIP + manifest + served bytes match
+47 34095ce11e4b86cdd8d260be698db061f311d42997835502131a64504fed263c 296 ZIP + manifest + served bytes match
+52 24bfec35f6943ffd822e22234730ff1617706cb6ccc5aca929abfba6cdcced73 296 ZIP + manifest + served bytes match
+47 vs 52 exactly 2 changed files, 294 match
+astral-code-task-150-59-trial.zip: OK
+296 served files match
+59 ZIP and manifest 296 match
+astral-code-task-150-65-trial.zip: OK
+65 ZIP, manifest and served bytes: 296 match
+astral-code-task-150-70-trial.zip: OK
+70 ZIP, manifest and served bytes: 296 match
+astral-code-task-150-74-trial.zip: OK
+74 ZIP, manifest and served bytes: 296 match
