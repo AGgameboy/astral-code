@@ -1,0 +1,15 @@
+chromium-390-orba images PASS {'enemy': {'different': 45345, 'pixels': 52216, 'fraction': 0.8684}, 'hand': {'different': 8857, 'pixels': 9116, 'fraction': 0.9716}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium-390-orba trusted normal click PASS
+chromium-390-orba boundary PASS
+chromium-390-zephyra images PASS {'enemy': {'different': 39241, 'pixels': 43870, 'fraction': 0.8945}, 'hand': {'different': 8804, 'pixels': 9116, 'fraction': 0.9658}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+chromium-390-zephyra boundary PASS
+chromium-320-orba images PASS {'enemy': {'different': 39038, 'pixels': 45064, 'fraction': 0.8663}, 'hand': {'different': 5397, 'pixels': 5780, 'fraction': 0.9337}, 'ally': {'different': 4846, 'pixels': 8208, 'fraction': 0.5904}}
+chromium-320-orba trusted normal click PASS
+chromium-320-orba boundary PASS
+chromium-320-zephyra images PASS {'enemy': {'different': 34184, 'pixels': 38012, 'fraction': 0.8993}, 'hand': {'different': 5751, 'pixels': 5780, 'fraction': 0.995}, 'ally': {'different': 4846, 'pixels': 8208, 'fraction': 0.5904}}
+chromium-320-zephyra boundary PASS
+chromium-768-orba images PASS {'enemy': {'different': 58569, 'pixels': 67900, 'fraction': 0.8626}, 'hand': {'different': 28792, 'pixels': 29722, 'fraction': 0.9687}, 'ally': {'different': 4838, 'pixels': 8208, 'fraction': 0.5894}}
+chromium-768-orba trusted normal click PASS
+chromium-768-orba boundary PASS
+chromium-768-zephyra images PASS {'enemy': {'different': 50144, 'pixels': 55872, 'fraction': 0.8975}, 'hand': {'different': 28746, 'pixels': 29722, 'fraction': 0.9672}, 'ally': {'different': 4838, 'pixels': 8208, 'fraction': 0.5894}}
+chromium-768-zephyra boundary PASS

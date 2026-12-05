@@ -1,0 +1,13 @@
+stage,policy,matched
+orba6,counter,330
+orba6,alternate,330
+zephyra6,counter,330
+zephyra6,alternate,330
+normal1,counter,12
+normal30,counter,12
+medium,counter,12
+gather2,counter,12
+gather3,counter,12
+outside,counter,12
+orbaLower,counter,12
+zephyraLower,counter,12

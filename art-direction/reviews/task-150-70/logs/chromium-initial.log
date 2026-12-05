@@ -1,0 +1,28 @@
+chromium-390-orba images PASS {'enemy': {'different': 39650, 'pixels': 48792, 'fraction': 0.8126}, 'hand': {'different': 9011, 'pixels': 9116, 'fraction': 0.9885}, 'ally': {'different': 4941, 'pixels': 8224, 'fraction': 0.6008}}
+chromium-390-orba trusted normal click PASS
+chromium-390-orba boundary PASS
+chromium-390-zephyra images PASS {'enemy': {'different': 39241, 'pixels': 43870, 'fraction': 0.8945}, 'hand': {'different': 8820, 'pixels': 9116, 'fraction': 0.9675}, 'ally': {'different': 4883, 'pixels': 8270, 'fraction': 0.5904}}
+Traceback (most recent call last):
+  File "/workspace/astral70/check70.py", line 125, in <module>
+    main()
+  File "/workspace/astral70/check70.py", line 117, in main
+    page.evaluate(ZEPHYRA)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9385, in evaluate
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 472, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 345, in evaluate
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: Error: full warning and valid reserve
+    at assert (eval at evaluate (:311:30), <anonymous>:2:39)
+    at eval (eval at evaluate (:311:30), <anonymous>:19:5)
+    at async <anonymous>:337:30

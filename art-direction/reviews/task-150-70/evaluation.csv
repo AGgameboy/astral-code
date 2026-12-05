@@ -1,0 +1,5 @@
+boss,party,experiment,n,wins,win_pct,wilson_low,wilson_high,band,turn_med,win_turn_med,loss_turn_med,max_turns,expired,burst_hp,ordinary_hp,won_wind,won_sequence,won_avoid,won_seal
+orba6,a,orba-100-0-120,400,400,100.0,99.05,100.0,False,23.0,23.0,,28,0,0,0,279,148,0,0
+orba6,b,orba-100-0-120,400,315,78.75,74.48,82.48,False,29.0,28,30,30,85,0,0,0,311,0,0
+zephyra6,a,zephyra-120-1-100,400,247,61.75,56.9,66.38,False,19.0,19,19,24,0,51,102,0,0,247,14
+zephyra6,b,zephyra-120-1-100,400,135,33.75,29.29,38.52,True,16.0,16,15,20,0,191,74,0,0,0,126

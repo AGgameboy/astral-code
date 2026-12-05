@@ -1,0 +1,5 @@
+gtk-320-orba images PASS {'enemy': {'different': 38899, 'pixels': 45064, 'fraction': 0.8632}, 'hand': {'different': 5742, 'pixels': 5780, 'fraction': 0.9934}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk-320-orba trusted normal click PASS
+gtk-320-orba boundary PASS
+gtk-320-zephyra images PASS {'enemy': {'different': 33313, 'pixels': 36980, 'fraction': 0.9008}, 'hand': {'different': 5642, 'pixels': 5780, 'fraction': 0.9761}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk-320-zephyra boundary PASS

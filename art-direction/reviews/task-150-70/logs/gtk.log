@@ -1,0 +1,25 @@
+gtk-390-orba images PASS {'enemy': {'different': 39245, 'pixels': 48578, 'fraction': 0.8079}, 'hand': {'different': 9000, 'pixels': 9116, 'fraction': 0.9873}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+gtk-390-orba trusted normal click PASS
+gtk-390-orba boundary PASS
+gtk-390-zephyra images PASS {'enemy': {'different': 38283, 'pixels': 42586, 'fraction': 0.899}, 'hand': {'different': 8765, 'pixels': 9116, 'fraction': 0.9615}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+gtk-390-zephyra boundary PASS
+gtk-320-orba images PASS {'enemy': {'different': 32433, 'pixels': 40248, 'fraction': 0.8058}, 'hand': {'different': 5724, 'pixels': 5780, 'fraction': 0.9903}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk-320-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+gtk-320-orba boundary PASS
+gtk-320-zephyra images PASS {'enemy': {'different': 33313, 'pixels': 36980, 'fraction': 0.9008}, 'hand': {'different': 5561, 'pixels': 5780, 'fraction': 0.9621}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+gtk-320-zephyra boundary PASS
+gtk-768-orba images PASS {'enemy': {'different': 49606, 'pixels': 60916, 'fraction': 0.8143}, 'hand': {'different': 29390, 'pixels': 29722, 'fraction': 0.9888}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+gtk-768-orba trusted normal click PASS
+gtk-768-orba boundary PASS
+gtk-768-zephyra images PASS {'enemy': {'different': 48005, 'pixels': 53544, 'fraction': 0.8966}, 'hand': {'different': 29201, 'pixels': 29722, 'fraction': 0.9825}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+gtk-768-zephyra boundary PASS

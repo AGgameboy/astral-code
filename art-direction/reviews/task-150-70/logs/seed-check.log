@@ -1,0 +1,5 @@
+control 12 1416
+evaluate 4 1600
+regress 8 96
+replace 8 2400
+tune 26 5200

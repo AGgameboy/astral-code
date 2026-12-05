@@ -1,0 +1,5 @@
+Evaluation 1600, paired control replay 1320, unaffected pairs 96.
+orba6 a 400 400 100.0 99.05 100.0 False
+orba6 b 315 400 78.75 74.48 82.48 False
+zephyra6 a 247 400 61.75 56.9 66.38 False
+zephyra6 b 135 400 33.75 29.29 38.52 True

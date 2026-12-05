@@ -1,0 +1,21 @@
+wpe-390-orba images PASS {'enemy': {'different': 39245, 'pixels': 48578, 'fraction': 0.8079}, 'hand': {'different': 9000, 'pixels': 9116, 'fraction': 0.9873}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+wpe-390-orba trusted normal click PASS
+wpe-390-orba boundary PASS
+wpe-390-zephyra images PASS {'enemy': {'different': 37784, 'pixels': 41944, 'fraction': 0.9008}, 'hand': {'different': 9023, 'pixels': 9116, 'fraction': 0.9898}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe-390-zephyra boundary PASS
+wpe-320-orba images PASS {'enemy': {'different': 32433, 'pixels': 40248, 'fraction': 0.8058}, 'hand': {'different': 5724, 'pixels': 5780, 'fraction': 0.9903}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-320-orba trusted normal click PASS
+wpe-320-orba boundary PASS
+wpe-320-zephyra images PASS {'enemy': {'different': 32804, 'pixels': 36464, 'fraction': 0.8996}, 'hand': {'different': 5747, 'pixels': 5780, 'fraction': 0.9943}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe-320-zephyra boundary PASS
+wpe-768-orba images PASS {'enemy': {'different': 49606, 'pixels': 60916, 'fraction': 0.8143}, 'hand': {'different': 29390, 'pixels': 29722, 'fraction': 0.9888}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-768-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-768-orba boundary PASS
+wpe-768-zephyra images PASS {'enemy': {'different': 46983, 'pixels': 52380, 'fraction': 0.897}, 'hand': {'different': 27526, 'pixels': 29722, 'fraction': 0.9261}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe-768-zephyra boundary PASS
