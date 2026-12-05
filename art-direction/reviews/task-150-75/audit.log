@@ -1,0 +1,28 @@
+194 repo/art-direction/reviews/task-150-75/source-sha256.txt
+Git ancestry and frozen paths confirmed
+39 778e9b2c21cb1218e65406df2c51ea3996eec02cddd0c1cae0f0e666ec5ecf21 296 ZIP + manifest + served bytes match
+47 34095ce11e4b86cdd8d260be698db061f311d42997835502131a64504fed263c 296 ZIP + manifest + served bytes match
+52 24bfec35f6943ffd822e22234730ff1617706cb6ccc5aca929abfba6cdcced73 296 ZIP + manifest + served bytes match
+47 vs 52 exactly 2 changed files, 294 match
+astral-code-task-150-59-trial.zip: OK
+296 served files match
+59 ZIP and manifest 296 match
+astral-code-task-150-65-trial.zip: OK
+65 ZIP, manifest and served bytes: 296 match
+astral-code-task-150-70-trial.zip: OK
+70 ZIP, manifest and served bytes: 296 match
+74 ZIP and all 296 entries match, frozen index and runner match
+control 96
+evaluate 2400
+regress 96
+replace 2800
+replay 1600
+tune 4400
+2400 independent (1600 A/B, 800 flame-free); 1600 historical replay; 96 excluded pairs.
+orba6 a 400 100.0 99.05 100.0 False
+orba6 b 394 98.5 96.77 99.31 False
+zephyra6 a 212 53.0 48.1 57.84 False
+zephyra6 b 93 23.25 19.38 27.63 False
+zephyra6 c 13 3.25 1.91 5.48 False
+zephyra6 d 30 7.5 5.3 10.5 False
+Direct-source evaluation, paired outcomes and parity agree byte for byte
