@@ -1,0 +1,23 @@
+astral-code-task-150-74-trial.zip: OK
+astral-code-task-150-78-trial.zip: OK
+task-150-74 296 manifest entries verified
+task-150-78 296 manifest entries verified
+150-74 patch yields exact 150-78 HTML and SW
+control 96
+evaluate 2400
+regress 96
+replace 3200
+replay 1600
+tune 5200
+2400 independent (1600 A/B, 800 flame-free); 1600 historical replay; 96 excluded pairs.
+orba6 a 400 100.0 99.05 100.0 False
+orba6 b 391 97.75 95.78 98.81 False
+zephyra6 a 163 40.75 36.04 45.63 False
+zephyra6 b 102 25.5 21.48 29.99 True
+zephyra6 c 5 1.25 0.54 2.89 True
+zephyra6 d 32 8.0 5.72 11.08 True
+Locked source hashes and historical/new seed separation verified
+TASK-150-78 starting-HEAD blob match: 212 paths
+TASK-150-78 prereg: all 17 files matched commit 1d43e9b5cb8879122d1c4b5ee71dd3d7d5fb1714
+TASK-150-78 lock: all 3 files matched commit 46619c811e5dbf30c1efadf4c9bca3ede4f497a1
+Recomputed evaluation.csv, paired.csv and parity.csv byte-identical
