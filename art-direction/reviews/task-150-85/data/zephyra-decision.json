@@ -1,0 +1,375 @@
+{
+  "boss": "zephyra",
+  "candidate": {
+    "boss": "zephyra",
+    "rates": [
+      160,
+      125,
+      100
+    ],
+    "values": [
+      2218,
+      2438,
+      30820
+    ],
+    "maximum_wins": 6,
+    "observed_zero": false,
+    "max_raw": 2926,
+    "eligible_screen": false,
+    "cells": [
+      {
+        "side": "a",
+        "policy": "blind",
+        "wins": 6,
+        "losses": 14,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 11,
+        "new_losses": 3,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 221.0,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 6,
+        "healed": 15025,
+        "raw": 192828,
+        "effective": 129296,
+        "hit": 78,
+        "mitigated_lethal": 13
+      },
+      {
+        "side": "a",
+        "policy": "avoid",
+        "wins": 5,
+        "losses": 15,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 12,
+        "new_losses": 4,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 1,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 5,
+        "healed": 14845,
+        "raw": 197972,
+        "effective": 134440,
+        "hit": 80,
+        "mitigated_lethal": 13
+      },
+      {
+        "side": "a",
+        "policy": "stance",
+        "wins": 1,
+        "losses": 19,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 16,
+        "new_losses": 2,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 1,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 1,
+        "healed": 13225,
+        "raw": 190664,
+        "effective": 132893,
+        "hit": 86,
+        "mitigated_lethal": 14
+      },
+      {
+        "side": "a",
+        "policy": "receive",
+        "wins": 1,
+        "losses": 19,
+        "deadlines": 0,
+        "ordinary_death": 8,
+        "burst_death": 11,
+        "new_losses": 4,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 261,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 1,
+        "healed": 13505,
+        "raw": 150354,
+        "effective": 117986,
+        "hit": 63,
+        "mitigated_lethal": 4
+      },
+      {
+        "side": "b",
+        "policy": "blind",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 14,
+        "burst_death": 6,
+        "new_losses": 9,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 5040,
+        "raw": 170128,
+        "effective": 106689,
+        "hit": 70,
+        "mitigated_lethal": 3
+      },
+      {
+        "side": "b",
+        "policy": "avoid",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 14,
+        "burst_death": 6,
+        "new_losses": 3,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 4860,
+        "raw": 170128,
+        "effective": 117131,
+        "hit": 70,
+        "mitigated_lethal": 3
+      },
+      {
+        "side": "b",
+        "policy": "stance",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 4,
+        "burst_death": 16,
+        "new_losses": 1,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 3600,
+        "raw": 135598,
+        "effective": 105542,
+        "hit": 61,
+        "mitigated_lethal": 1
+      },
+      {
+        "side": "b",
+        "policy": "receive",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 4,
+        "burst_death": 16,
+        "new_losses": 4,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 4140,
+        "raw": 148042,
+        "effective": 108738,
+        "hit": 61,
+        "mitigated_lethal": 1
+      }
+    ]
+  },
+  "observed_zero": [
+    [
+      200,
+      200,
+      150
+    ]
+  ],
+  "total": 1920,
+  "points": [
+    [
+      100,
+      100,
+      100
+    ],
+    [
+      200,
+      200,
+      150
+    ],
+    [
+      200,
+      145,
+      125
+    ],
+    [
+      175,
+      145,
+      125
+    ],
+    [
+      150,
+      145,
+      125
+    ],
+    [
+      150,
+      125,
+      100
+    ],
+    [
+      125,
+      125,
+      100
+    ],
+    [
+      125,
+      100,
+      100
+    ],
+    [
+      140,
+      125,
+      100
+    ],
+    [
+      160,
+      125,
+      100
+    ],
+    [
+      145,
+      125,
+      100
+    ],
+    [
+      155,
+      125,
+      100
+    ]
+  ],
+  "route_review": "Capped nonzero point. Existing defense yielded survival on observed winning seeds; zero in some lineup-policy cells is not itself an exclusion.",
+  "defense_witnesses": {
+    "308039614": {
+      "side": "a",
+      "policy": "blind",
+      "turns": 20,
+      "end_hp": 1,
+      "hit": {
+        "turn": 16,
+        "hp": 1132,
+        "enemyHp": 4523,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    "308095047": {
+      "side": "a",
+      "policy": "blind",
+      "turns": 19,
+      "end_hp": 609,
+      "hit": {
+        "turn": 16,
+        "hp": 1043,
+        "enemyHp": 641,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    "308134642": {
+      "side": "a",
+      "policy": "blind",
+      "turns": 19,
+      "end_hp": 181,
+      "hit": {
+        "turn": 15,
+        "hp": 952,
+        "enemyHp": 2681,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    "308142561": {
+      "side": "a",
+      "policy": "blind",
+      "turns": 18,
+      "end_hp": 1,
+      "hit": {
+        "turn": 14,
+        "hp": 1350,
+        "enemyHp": 9766,
+        "maxHp": 3615,
+        "warning": 2,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 2926,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 614
+      }
+    },
+    "308110885": {
+      "side": "a",
+      "policy": "stance",
+      "turns": 19,
+      "end_hp": 1,
+      "hit": {
+        "turn": 15,
+        "hp": 796,
+        "enemyHp": 961,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 2218,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 465
+      }
+    }
+  }
+}

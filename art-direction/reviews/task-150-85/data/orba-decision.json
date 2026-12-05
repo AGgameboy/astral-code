@@ -1,0 +1,336 @@
+{
+  "boss": "orba",
+  "candidate": {
+    "boss": "orba",
+    "rates": [
+      250,
+      175,
+      150
+    ],
+    "values": [
+      3465,
+      3413,
+      51255
+    ],
+    "maximum_wins": 4,
+    "observed_zero": false,
+    "max_raw": 3465,
+    "eligible_screen": false,
+    "cells": [
+      {
+        "side": "a",
+        "policy": "wind",
+        "wins": 4,
+        "losses": 16,
+        "deadlines": 0,
+        "ordinary_death": 14,
+        "burst_death": 2,
+        "new_losses": 16,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 531.0,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 4,
+        "healed": 24697,
+        "raw": 248440,
+        "effective": 117560,
+        "hit": 72,
+        "mitigated_lethal": 21
+      },
+      {
+        "side": "a",
+        "policy": "nonwind",
+        "wins": 4,
+        "losses": 16,
+        "deadlines": 0,
+        "ordinary_death": 14,
+        "burst_death": 2,
+        "new_losses": 16,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 531.0,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 4,
+        "healed": 24697,
+        "raw": 248440,
+        "effective": 117560,
+        "hit": 72,
+        "mitigated_lethal": 21
+      },
+      {
+        "side": "a",
+        "policy": "blind",
+        "wins": 4,
+        "losses": 16,
+        "deadlines": 0,
+        "ordinary_death": 14,
+        "burst_death": 2,
+        "new_losses": 16,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": 531.0,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 4,
+        "healed": 24697,
+        "raw": 248440,
+        "effective": 117560,
+        "hit": 72,
+        "mitigated_lethal": 21
+      },
+      {
+        "side": "b",
+        "policy": "wind",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 17,
+        "new_losses": 20,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 21088,
+        "raw": 217307,
+        "effective": 116928,
+        "hit": 63,
+        "mitigated_lethal": 14
+      },
+      {
+        "side": "b",
+        "policy": "nonwind",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 17,
+        "new_losses": 20,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 21088,
+        "raw": 217307,
+        "effective": 116928,
+        "hit": 63,
+        "mitigated_lethal": 14
+      },
+      {
+        "side": "b",
+        "policy": "blind",
+        "wins": 0,
+        "losses": 20,
+        "deadlines": 0,
+        "ordinary_death": 3,
+        "burst_death": 17,
+        "new_losses": 20,
+        "new_deadline": 0,
+        "deadline_heavy": false,
+        "win_hp_median": null,
+        "deadline_hp_median": null,
+        "wins_no_final_evade": 0,
+        "healed": 21088,
+        "raw": 217307,
+        "effective": 116928,
+        "hit": 63,
+        "mitigated_lethal": 14
+      }
+    ]
+  },
+  "observed_zero": [
+    [
+      250,
+      250,
+      175
+    ]
+  ],
+  "total": 2040,
+  "points": [
+    [
+      100,
+      100,
+      100
+    ],
+    [
+      200,
+      200,
+      150
+    ],
+    [
+      250,
+      250,
+      175
+    ],
+    [
+      200,
+      175,
+      125
+    ],
+    [
+      225,
+      175,
+      125
+    ],
+    [
+      250,
+      175,
+      125
+    ],
+    [
+      250,
+      150,
+      100
+    ],
+    [
+      225,
+      150,
+      100
+    ],
+    [
+      200,
+      150,
+      100
+    ],
+    [
+      175,
+      125,
+      100
+    ],
+    [
+      150,
+      125,
+      100
+    ],
+    [
+      240,
+      175,
+      125
+    ],
+    [
+      245,
+      175,
+      125
+    ],
+    [
+      250,
+      165,
+      125
+    ],
+    [
+      250,
+      170,
+      125
+    ],
+    [
+      250,
+      175,
+      115
+    ],
+    [
+      250,
+      175,
+      150
+    ]
+  ],
+  "route_review": "Capped nonzero point. Existing defense yielded survival on observed winning seeds; zero in some lineup-policy cells is not itself an exclusion.",
+  "defense_witnesses": {
+    "300015857": {
+      "side": "a",
+      "policy": "wind",
+      "turns": 26,
+      "end_hp": 441,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 36061,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    "300047533": {
+      "side": "a",
+      "policy": "wind",
+      "turns": 29,
+      "end_hp": 694,
+      "hit": {
+        "turn": 11,
+        "hp": 3375,
+        "enemyHp": 41022,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": false,
+        "raw": 3465,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 727
+      }
+    },
+    "300102966": {
+      "side": "a",
+      "policy": "wind",
+      "turns": 28,
+      "end_hp": 621,
+      "hit": {
+        "turn": 17,
+        "hp": 1450,
+        "enemyHp": 26636,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    },
+    "300134642": {
+      "side": "a",
+      "policy": "wind",
+      "turns": 24,
+      "end_hp": 441,
+      "hit": {
+        "turn": 16,
+        "hp": 3196,
+        "enemyHp": 17995,
+        "maxHp": 3615,
+        "warning": null,
+        "timer": 1,
+        "attempted": true,
+        "outcome": "hit",
+        "burst": true,
+        "raw": 3413,
+        "guard": 0.7,
+        "weaken": 0.3,
+        "erosion": false,
+        "ward": false,
+        "protection": false,
+        "applied": 716
+      }
+    }
+  }
+}
