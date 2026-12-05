@@ -478,3 +478,6 @@ AG明示承認「カイとリネの最新生成画像を両方承認する。承
 - 氷槍士カイ：生成ID 4c506f96-67e0-4a8d-96c5-1c01879805f5、a_high_detail_anime_style_full_body_character_illu.png、1024×1536 RGBA、2839422 bytes、SHA-256 7c5d7ef7748d46136051707252925437ce657b0f193efaf9873b2c050405ee61。
 - 潮医師リネ：生成ID 0dd1d9f3-c68e-48ed-9d5b-d5b078098487、png_style_anime_illustration_on_a_transparent_che.png、1024×1536 RGBA、2620635 bytes、SHA-256 4948f959a398955c4f006e76862eb11957201c79909b6a85b85ad22098ccca82。
 両ファイルのalpha範囲0–254を実測。美的承認済み、輪郭品質・完全透過範囲・旧原画同一性は未認定。画像バイナリのGitHub転送・正式命名・実装は未実施。旧原画上書き禁止。Codex/Work待機、TASK-150-88変更なし。
+
+## AG画像再確認承認 — 風舞のセナ（2026-12-06）
+AG明示承認「風舞のセナの現行画像を承認する。原画を保全して。」ID26、26_verdant-alliance_sena-original.png、1219×1290 RGBA、2098664 bytes、SHA-256 a9d43200bc230f198041ad067e16b66767320d3f401b9269422c37877cf50888。既存翠天諸国manifestおよびLibrary原画（libfile_47baa74b113c8191b2e3c45ad8abe3b6）と一致。alpha 0–255。原画無加工・上書き禁止、再生成不要。規定サイズへの派生加工・実装は別工程。Codex/Work待機、150-88変更なし。
