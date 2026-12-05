@@ -1,0 +1,4 @@
+regress normal30-candidate 12 completed
+regress gather2-candidate 12 completed
+regress outside-candidate 12 completed
+regress zephyraLower-candidate 12 completed

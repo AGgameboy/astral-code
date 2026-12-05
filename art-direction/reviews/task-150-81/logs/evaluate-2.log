@@ -1,0 +1,7 @@
+evaluate orba-a-nonwind-candidate 400 completed
+evaluate orba-b-wind-candidate 400 completed
+evaluate orba-b-blind-candidate 400 completed
+evaluate zephyra-a-avoid-candidate 400 completed
+evaluate zephyra-a-receive-candidate 400 completed
+evaluate zephyra-b-avoid-candidate 400 completed
+evaluate zephyra-b-receive-candidate 400 completed

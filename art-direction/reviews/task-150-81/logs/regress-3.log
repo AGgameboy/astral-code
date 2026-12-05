@@ -1,0 +1,4 @@
+regress normal30-fixed 12 completed
+regress gather2-fixed 12 completed
+regress outside-fixed 12 completed
+regress zephyraLower-fixed 12 completed

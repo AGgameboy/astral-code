@@ -1,0 +1,5 @@
+boss,side,max_policy,max_wins,maximum_pct,ceiling,deadline_hold
+orba,a,orba-a-wind-candidate,400,100.0,False,False
+orba,b,orba-b-nonwind-candidate,397,99.25,False,True
+zephyra,a,zephyra-a-blind-candidate,266,66.5,False,False
+zephyra,b,zephyra-b-blind-candidate,141,35.25,False,False

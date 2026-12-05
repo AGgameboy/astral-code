@@ -1,0 +1,4 @@
+regress normal1-fixed 12 completed
+regress medium-fixed 12 completed
+regress gather3-fixed 12 completed
+regress orbaLower-fixed 12 completed

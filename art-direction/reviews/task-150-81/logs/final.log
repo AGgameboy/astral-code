@@ -1,0 +1,4 @@
+{'boss': 'orba', 'side': 'a', 'max_policy': 'orba-a-wind-candidate', 'max_wins': 400, 'maximum_pct': 100.0, 'ceiling': False, 'deadline_hold': False}
+{'boss': 'orba', 'side': 'b', 'max_policy': 'orba-b-nonwind-candidate', 'max_wins': 397, 'maximum_pct': 99.25, 'ceiling': False, 'deadline_hold': True}
+{'boss': 'zephyra', 'side': 'a', 'max_policy': 'zephyra-a-blind-candidate', 'max_wins': 266, 'maximum_pct': 66.5, 'ceiling': False, 'deadline_hold': False}
+{'boss': 'zephyra', 'side': 'b', 'max_policy': 'zephyra-b-blind-candidate', 'max_wins': 141, 'maximum_pct': 35.25, 'ceiling': False, 'deadline_hold': False}

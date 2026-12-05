@@ -1,0 +1,4 @@
+regress normal1-candidate 12 completed
+regress medium-candidate 12 completed
+regress gather3-candidate 12 completed
+regress orbaLower-candidate 12 completed

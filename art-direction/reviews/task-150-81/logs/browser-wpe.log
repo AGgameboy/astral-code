@@ -1,0 +1,18 @@
+wpe-320-orba images PASS {'enemy': {'different': 38899, 'pixels': 45064, 'fraction': 0.8632}, 'hand': {'different': 5734, 'pixels': 5780, 'fraction': 0.992}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe-320-orba image readiness PASS
+wpe-320-orba trusted click PASS
+wpe-320-zephyra images PASS {'enemy': {'different': 43142, 'pixels': 45064, 'fraction': 0.9573}, 'hand': {'different': 5567, 'pixels': 5780, 'fraction': 0.9631}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe-320-zephyra image readiness PASS
+wpe-320-zephyra trusted click PASS
+wpe-390-orba images PASS {'enemy': {'different': 45169, 'pixels': 52216, 'fraction': 0.865}, 'hand': {'different': 8756, 'pixels': 9116, 'fraction': 0.9605}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe-390-orba image readiness PASS
+wpe-390-orba trusted click PASS
+wpe-390-zephyra images PASS {'enemy': {'different': 50039, 'pixels': 52216, 'fraction': 0.9583}, 'hand': {'different': 9034, 'pixels': 9116, 'fraction': 0.991}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe-390-zephyra image readiness PASS
+wpe-390-zephyra trusted click PASS
+wpe-768-orba images PASS {'enemy': {'different': 58339, 'pixels': 67900, 'fraction': 0.8592}, 'hand': {'different': 27720, 'pixels': 29722, 'fraction': 0.9326}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe-768-orba image readiness PASS
+wpe-768-orba trusted click PASS
+wpe-768-zephyra images PASS {'enemy': {'different': 66075, 'pixels': 67900, 'fraction': 0.9731}, 'hand': {'different': 29344, 'pixels': 29722, 'fraction': 0.9873}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe-768-zephyra image readiness PASS
+wpe-768-zephyra trusted click PASS

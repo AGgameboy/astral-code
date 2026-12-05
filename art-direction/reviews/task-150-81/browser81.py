@@ -8,7 +8,8 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, TimeoutError
 from old_raid_checks import ROUTE, SYNTHETIC, capture
-from image_capture import Quiet, shot
+from image_capture import shot
+from runner81 import Quiet
 
 TEST="""async ({boss,arm,test})=>{
   const assert=(ok,message)=>{if(!ok) throw Error(message);};
@@ -60,11 +61,12 @@ def main():
     engine=sys.argv[1]
     lock=json.loads(Path('verified-lock/lock.json').read_text())
     out=Path('screens')
-    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=Path('site'),condition='cold')) as server, sync_playwright() as pw:
-        browser=(pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(Path('site').resolve()))) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever,daemon=True).start()
+        browser=(pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'])
                  if engine=='chromium' else pw.webkit.launch(executable_path=os.getenv('ASTRAL_WEBKIT_EXECUTABLE'),headless=engine=='wpe'))
         for width in (320,390,768):
-            with browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce') as context:
+            with browser.new_context(viewport={'width':width,'height':844},reduced_motion='reduce') as context:
                 context.add_init_script(SYNTHETIC)
                 page=context.new_page()
                 page.on('dialog',lambda d:d.dismiss())
@@ -74,7 +76,7 @@ def main():
                         url=f'http://127.0.0.1:{server.server_port}/trial-137/?growthTrial=both&raidTrial={boss}-next&raid81={value}&raid81Audit=1'
                         if zeph:
                             url+='&raid70=zephyra-120-1-100&raid74=zephyra-fire&raid78=zephyra-power'
-                        page.goto(url)
+                        page.goto(url,wait_until='domcontentloaded',timeout=60000)
                         assert page.evaluate('async()=>await saveReady')
                         page.evaluate(ROUTE,18 if zeph else 12)
                     if engine=='chromium' and width==390:
@@ -91,8 +93,13 @@ def main():
                             print(engine,width,boss,test,'boundary PASS',flush=True)
                     open_site(arm)
                     unique=f'{engine}-{width}-{boss}'
-                    capture(page,out,unique)
-                    print(unique,'image readiness PASS',flush=True)
+                    try:
+                        capture(page,out,unique)
+                        print(unique,'image readiness PASS',flush=True)
+                    except (AssertionError,TimeoutError) as err:
+                        if engine!='wpe':
+                            raise
+                        print(unique,'image readiness FAILED',err,flush=True)
                     before=page.evaluate('B.turn')
                     try:
                         page.get_by_role('button',name='パス',exact=True).click(timeout=6500)

@@ -1,0 +1,477 @@
+{
+  "routes": {
+    "evaluate-orba-a-blind-candidate.csv.gz": {
+      "wins": 400,
+      "no_final_evade": 400,
+      "alive_with_mitigation": 0,
+      "representative": null
+    },
+    "evaluate-orba-a-nonwind-candidate.csv.gz": {
+      "wins": 400,
+      "no_final_evade": 400,
+      "alive_with_mitigation": 0,
+      "representative": null
+    },
+    "evaluate-orba-a-wind-candidate.csv.gz": {
+      "wins": 400,
+      "no_final_evade": 400,
+      "alive_with_mitigation": 0,
+      "representative": null
+    },
+    "evaluate-orba-b-blind-candidate.csv.gz": {
+      "wins": 396,
+      "no_final_evade": 396,
+      "alive_with_mitigation": 40,
+      "representative": {
+        "seed": "132031695",
+        "turns": "29",
+        "party_end_hp": "1458",
+        "lethal_without_mitigation": {
+          "turn": 25,
+          "hp": 1309,
+          "enemyHp": 55,
+          "maxHp": 3510,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 291
+        }
+      }
+    },
+    "evaluate-orba-b-nonwind-candidate.csv.gz": {
+      "wins": 397,
+      "no_final_evade": 397,
+      "alive_with_mitigation": 40,
+      "representative": {
+        "seed": "132031695",
+        "turns": "29",
+        "party_end_hp": "1458",
+        "lethal_without_mitigation": {
+          "turn": 25,
+          "hp": 1309,
+          "enemyHp": 55,
+          "maxHp": 3510,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 291
+        }
+      }
+    },
+    "evaluate-orba-b-wind-candidate.csv.gz": {
+      "wins": 396,
+      "no_final_evade": 396,
+      "alive_with_mitigation": 40,
+      "representative": {
+        "seed": "132031695",
+        "turns": "29",
+        "party_end_hp": "1458",
+        "lethal_without_mitigation": {
+          "turn": 25,
+          "hp": 1309,
+          "enemyHp": 55,
+          "maxHp": 3510,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 291
+        }
+      }
+    },
+    "evaluate-zephyra-a-avoid-candidate.csv.gz": {
+      "wins": 239,
+      "no_final_evade": 239,
+      "alive_with_mitigation": 131,
+      "representative": {
+        "seed": "136000019",
+        "turns": "20",
+        "party_end_hp": "181",
+        "lethal_without_mitigation": {
+          "turn": 16,
+          "hp": 1279,
+          "enemyHp": 1307,
+          "maxHp": 3615,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 2340,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 491
+        }
+      }
+    },
+    "evaluate-zephyra-a-blind-candidate.csv.gz": {
+      "wins": 266,
+      "no_final_evade": 266,
+      "alive_with_mitigation": 136,
+      "representative": {
+        "seed": "136000019",
+        "turns": "20",
+        "party_end_hp": "181",
+        "lethal_without_mitigation": {
+          "turn": 16,
+          "hp": 1279,
+          "enemyHp": 1307,
+          "maxHp": 3615,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 2340,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 491
+        }
+      }
+    },
+    "evaluate-zephyra-a-receive-candidate.csv.gz": {
+      "wins": 196,
+      "no_final_evade": 196,
+      "alive_with_mitigation": 161,
+      "representative": {
+        "seed": "136023776",
+        "turns": "16",
+        "party_end_hp": "650",
+        "lethal_without_mitigation": {
+          "turn": 15,
+          "hp": 1141,
+          "enemyHp": 204,
+          "maxHp": 3615,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 2340,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 491
+        }
+      }
+    },
+    "evaluate-zephyra-a-stance-candidate.csv.gz": {
+      "wins": 139,
+      "no_final_evade": 139,
+      "alive_with_mitigation": 28,
+      "representative": {
+        "seed": "136205913",
+        "turns": "23",
+        "party_end_hp": "26",
+        "lethal_without_mitigation": {
+          "turn": 20,
+          "hp": 441,
+          "enemyHp": 1702,
+          "maxHp": 3615,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 415
+        }
+      }
+    },
+    "evaluate-zephyra-b-avoid-candidate.csv.gz": {
+      "wins": 80,
+      "no_final_evade": 80,
+      "alive_with_mitigation": 66,
+      "representative": {
+        "seed": "140007938",
+        "turns": "16",
+        "party_end_hp": "88",
+        "lethal_without_mitigation": {
+          "turn": 14,
+          "hp": 379,
+          "enemyHp": 2186,
+          "maxHp": 3510,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 291
+        }
+      }
+    },
+    "evaluate-zephyra-b-blind-candidate.csv.gz": {
+      "wins": 141,
+      "no_final_evade": 141,
+      "alive_with_mitigation": 132,
+      "representative": {
+        "seed": "140007938",
+        "turns": "16",
+        "party_end_hp": "88",
+        "lethal_without_mitigation": {
+          "turn": 14,
+          "hp": 379,
+          "enemyHp": 2186,
+          "maxHp": 3510,
+          "warning": null,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": false,
+          "raw": 1386,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 291
+        }
+      }
+    },
+    "evaluate-zephyra-b-receive-candidate.csv.gz": {
+      "wins": 53,
+      "no_final_evade": 53,
+      "alive_with_mitigation": 46,
+      "representative": {
+        "seed": "140158399",
+        "turns": "17",
+        "party_end_hp": "181",
+        "lethal_without_mitigation": {
+          "turn": 14,
+          "hp": 607,
+          "enemyHp": 8942,
+          "maxHp": 3510,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 2340,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 491
+        }
+      }
+    },
+    "evaluate-zephyra-b-stance-candidate.csv.gz": {
+      "wins": 5,
+      "no_final_evade": 5,
+      "alive_with_mitigation": 4,
+      "representative": {
+        "seed": "140166318",
+        "turns": "17",
+        "party_end_hp": "177",
+        "lethal_without_mitigation": {
+          "turn": 14,
+          "hp": 545,
+          "enemyHp": 7472,
+          "maxHp": 3510,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 1755,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 368
+        }
+      }
+    },
+    "evaluate-zephyra-c-flame-free.csv.gz": {
+      "wins": 3,
+      "no_final_evade": 3,
+      "alive_with_mitigation": 1,
+      "representative": {
+        "seed": "144166318",
+        "turns": "24",
+        "party_end_hp": "73",
+        "lethal_without_mitigation": {
+          "turn": 21,
+          "hp": 441,
+          "enemyHp": 6245,
+          "maxHp": 3615,
+          "warning": 3,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 1755,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 368
+        }
+      }
+    },
+    "evaluate-zephyra-d-flame-free.csv.gz": {
+      "wins": 12,
+      "no_final_evade": 12,
+      "alive_with_mitigation": 9,
+      "representative": {
+        "seed": "148197994",
+        "turns": "21",
+        "party_end_hp": "261",
+        "lethal_without_mitigation": {
+          "turn": 18,
+          "hp": 1223,
+          "enemyHp": 3680,
+          "maxHp": 3615,
+          "warning": 2,
+          "timer": 1,
+          "attempted": true,
+          "outcome": "hit",
+          "burst": true,
+          "raw": 2340,
+          "guard": 0.7,
+          "weaken": 0.3,
+          "erosion": false,
+          "ward": false,
+          "protection": false,
+          "applied": 491
+        }
+      }
+    }
+  },
+  "archived": [
+    {
+      "source": "eval-zephyra6-a.csv.gz",
+      "seed": "74678855",
+      "turn": 15,
+      "hp": 984,
+      "enemy_hp": 11128,
+      "hand": [
+        1,
+        5,
+        5,
+        6,
+        5
+      ],
+      "seal": 2,
+      "warning": null,
+      "timer": 1,
+      "actual_skills": [
+        3,
+        11
+      ],
+      "actual_hits": [
+        1260
+      ]
+    },
+    {
+      "source": "eval-zephyra6-b.csv.gz",
+      "seed": "80080522",
+      "turn": 14,
+      "hp": 910,
+      "enemy_hp": 8374,
+      "hand": [
+        1,
+        2,
+        0,
+        5,
+        0
+      ],
+      "seal": 2,
+      "warning": null,
+      "timer": 1,
+      "actual_skills": [],
+      "actual_hits": [
+        1260
+      ]
+    },
+    {
+      "source": "eval-zephyra6-c.csv.gz",
+      "seed": "83526198",
+      "turn": 19,
+      "hp": 898,
+      "enemy_hp": 11076,
+      "hand": [
+        6,
+        3,
+        3,
+        4,
+        0
+      ],
+      "seal": 2,
+      "warning": null,
+      "timer": 1,
+      "actual_skills": [],
+      "actual_hits": [
+        1260
+      ]
+    },
+    {
+      "source": "eval-zephyra6-d.csv.gz",
+      "seed": "85688994",
+      "turn": 18,
+      "hp": 879,
+      "enemy_hp": 9551,
+      "hand": [
+        0,
+        6,
+        0,
+        3,
+        1
+      ],
+      "seal": 2,
+      "warning": null,
+      "timer": 1,
+      "actual_skills": [
+        23
+      ],
+      "actual_hits": [
+        1260
+      ]
+    }
+  ]
+}
