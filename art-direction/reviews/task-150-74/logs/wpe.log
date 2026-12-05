@@ -1,0 +1,30 @@
+wpe-390-orba images PASS {'enemy': {'different': 39740, 'pixels': 48578, 'fraction': 0.8181}, 'hand': {'different': 9000, 'pixels': 9116, 'fraction': 0.9873}, 'ally': {'different': 4920, 'pixels': 8224, 'fraction': 0.5982}}
+wpe-390-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-390-zephyra images PASS {'enemy': {'different': 35963, 'pixels': 40018, 'fraction': 0.8987}, 'hand': {'different': 8939, 'pixels': 9116, 'fraction': 0.9806}, 'ally': {'different': 4915, 'pixels': 8314, 'fraction': 0.5912}}
+wpe 390 new boundaries PASS
+wpe-320-orba images PASS {'enemy': {'different': 32824, 'pixels': 40248, 'fraction': 0.8155}, 'hand': {'different': 5724, 'pixels': 5780, 'fraction': 0.9903}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-320-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-320-zephyra images PASS {'enemy': {'different': 31428, 'pixels': 34916, 'fraction': 0.9001}, 'hand': {'different': 5533, 'pixels': 5780, 'fraction': 0.9573}, 'ally': {'different': 4890, 'pixels': 8295, 'fraction': 0.5895}}
+wpe 320 new boundaries PASS
+wpe-768-orba images PASS {'enemy': {'different': 50131, 'pixels': 60916, 'fraction': 0.823}, 'hand': {'different': 29390, 'pixels': 29722, 'fraction': 0.9888}, 'ally': {'different': 4982, 'pixels': 8251, 'fraction': 0.6038}}
+wpe-768-orba trusted click TIMEOUT Locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="パス", exact=True)
+    - locator resolved to <button onclick="resolve()" class="battle-confirm">パス</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+wpe-768-zephyra images PASS {'enemy': {'different': 43745, 'pixels': 48888, 'fraction': 0.8948}, 'hand': {'different': 29598, 'pixels': 29722, 'fraction': 0.9958}, 'ally': {'different': 4888, 'pixels': 8295, 'fraction': 0.5893}}
+wpe 768 new boundaries PASS

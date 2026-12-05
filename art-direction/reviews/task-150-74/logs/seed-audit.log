@@ -1,0 +1,6 @@
+control 96
+evaluate 2400
+regress 96
+replace 2800
+replay 1600
+tune 4400

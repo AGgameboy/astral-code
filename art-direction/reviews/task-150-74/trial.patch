@@ -1,0 +1,169 @@
+--- a/trial-137/index.html
++++ b/trial-137/index.html
+@@ -458,7 +458,7 @@
+ </dialog><dialog id="unit-info" aria-labelledby="unit-info-title">
+   <div id="unit-info-content"></div>
+   <form method="dialog"><button autofocus>閉じる</button></form>
+-</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-70"></script><script>
++</dialog></div><script src="audio.js?v=0.1.145-test"></script><script src="battle-effects.js?v=0.1.145-test"></script><script src="portrait-motion.js?v=0.1.145-test"></script><script src="roster-expansion.js?v=0.1.145-test"></script><script src="save-store.js?v=0.1.145-test"></script><script src="trial.js?v=task-150-74"></script><script>
+ const E=['炎','水','風','光','闇','無','癒'], C=['#a83c48','#2864a5','#297d65','#9a7930','#70429c','#666b80','#b65c8a'];
+ const names=[['火工兵ロイ','焔術師ミラ','赫鎧将ガルド','炎剣姫イグニス'],['水兵ノア','潮医師リネ','氷槍士カイ','蒼海のセレス'],['斥候フィン','風術師エル','嵐翼騎士レオ','疾風弓姫シルフィ'],['修道士ユリ','盾兵オル','星詠師ルナ','聖騎士アステル'],['夜盗レン','呪術師ネラ','影刃士ヴァン','冥月魔女ノクティス'],['整備士ジン','機巧師メイ','無音兵器アーク','機神人形ゼロ']];
+ const abilities=[['会心','火傷','瀕死覚醒','連撃'],['回復増幅','凍結','遅延','召喚'],['回避','追撃','防御貫通','時間拡張'],['自動回復','障壁','守護','根性'],['吸血','毒撃','侵食','呪縛'],['属性誘導','パネル変換','高速詠唱','時間支配']];
+@@ -660,6 +660,32 @@
+       hp!=='100' && (hit!=='100' || shorten!=='0')) return null;
+   return {kind,hit:Number(hit),shorten:shorten==='1',hp:Number(hp)};
+ })();
++const raid74Arm=growthTrialMode==='both' && trialSettings.get('raid74');
++function raid74(arm) {
++  if (raid74Arm!==arm || !B || B.mode!=='raid' || B.wave!==B.waves.length-1) return false;
++  return arm.startsWith('orba-') ? B.n===12 && nextRaidDesign('orba')
++    : B.n===18 && nextRaidDesign('zephyra');
++}
++function orba74Active() {
++  return raid74('orba-timing') || raid74('orba-pressure');
++}
++// Schedule on the third ordinary resolution after the threshold is available
++// at the start of a resolve. Follow-up has four intervening resolutions.
++function orba74Count() {
++  if (!orba74Active() || !B.awakened || B.enemy*5>B.emax*3) return;
++  B.orba74Count++;
++}
++function orba74Due() {
++  return orba74Active() && B.orba74Notice===B.turn &&
++    (B.orba74Count===3 || B.orba74Count===8);
++}
++function raid74Burst(base, rate) {
++  return Math.max(base,Math.min(B.max-1,Math.round(base*rate)));
++}
++function raid74Affinity(element, enemy) {
++  const normal=affinity(element,enemy);
++  return raid74('zephyra-fire') && element===0 && normal===1.5 ? 1.25 : normal;
++}
+ function raid70(kind) {
+   return raid70Settings?.kind===kind && raid70Settings.hp===100 && B?.mode==='raid' &&
+     B.n===(kind==='orba'?12:18) && B.wave===B.waves.length-1 && nextRaidDesign(kind);
+@@ -2503,6 +2529,7 @@
+   if (guide !== undefined) hand[0] = units[guide].e;
+   Object.assign(B, {
+     forecastCueCount:0,
++    orba74Count:0, orba74Notice:null,
+     orbaWindTurn:null, orbaPrevious:null, orbaBreak:null, zephyraWarning:null, zephyraSeal:null,
+     orbaFirstAt:null, orbaFirstDecided:false, orbaGapAt:null, orbaExpiryAt:null, zephyraStance:null,
+     quest, enemy:quest.hp, emax:quest.hp, hand, slots:Array.from({length:5},()=>[]),
+@@ -2560,6 +2587,7 @@
+   }
+   if (!allowsThirdPhase() || B.thirdPhase || B.enemy * 5 > B.emax) return;
+   B.thirdPhase = true;
++  if (orba74Active() && B.orba74Notice===B.turn) B.orba74Notice=null;
+   if (!id) {
+     B.sealAt = B.barrierAt = B.turn+2;
+   } else if (tactic === 'seal') {
+@@ -2699,11 +2727,23 @@
+   const seal = !dispersed && B.sealAt <= B.turn;
+   if (seal) B.zephyraSeal = {slot,turn:B.turn+1};
+   effect.zephyra = {slot,dispersed,seal};
++  if (raid74('zephyra-danger')) {
++    const danger=B.slots[slot].length>0;
++    effect.zephyra74Hit=dispersed ? 'stance' : danger ? 'occupied' : 'receive';
++    return dispersed ? B.quest.hit : raid74Burst(B.quest.burst,danger?1.25:1.20);
++  }
+   return dispersed ? B.quest.hit : raid70('zephyra')
+     ? Math.round(B.quest.burst*raid70Settings.hit/100) : B.quest.burst;
+ }
+ function raidMechanics() {
+   const cues = [];
++  if (orba74Active() && B.orba74Notice===B.turn)
++    cues.push(`共鳴強撃 ${raid74('orba-pressure')?'130':'100'}% · 今回、予定強撃が成立する場合のみ`);
++  if (raid74('zephyra-danger') && B.zephyraWarning)
++    cues.push('危険枠に配置すると125%・空けて受けると120%・構え成功で通常打撃');
++  if (raid74('zephyra-safe') && B.zephyraWarning)
++    cues.push('安全枠の等倍・非炎の通常攻撃1件を115%');
++  if (raid74('zephyra-fire')) cues.push('最終波の炎相性125%');
+   if (raid70('orba')) {
+     if (B.orbaPhaseWait===B.turn+1) cues.push('形態移行 · 次ターンに新障壁');
+     if (B.orbaClearThrough===B.turn) cues.push('連携解除 · 今回は障壁なし');
+@@ -3248,7 +3288,7 @@
+   B.skillUsedAt[id] = B.turn;
+   skillFor(u).apply(u,effect);
+   if (effect.damage !== undefined) {
+-    effect.damage = Math.floor(effect.damage * affinity(u.e, B.quest.element));
++    effect.damage = Math.floor(effect.damage * raid74Affinity(u.e, B.quest.element));
+     effect.damage = againstBarrier(effect.damage,[u.e]);
+     if (effect.drainRate) healSkill(effect, Math.floor(effect.damage * effect.drainRate));
+   }
+@@ -3274,6 +3314,7 @@
+   clearDrag();
+   const enemyBefore = B.enemy;
+   const burstWarning = B.zephyraWarning;
++  orba74Count();
+   const barrierWasActive = barrierActive();
+   const forecasts = B.slots.map((slot,i) => fieldActions(i === sealedField() ? [] : slot, activeParty()));
+   const reserved=zephyraReserve(burstWarning,forecasts);
+@@ -3289,14 +3330,19 @@
+   if (leaderHeal) heal = Math.floor(heal * (100 + leaderHeal) / 100);
+   const countsBySpecies = speciesCounts(S.party);
+   let damage = 0, bonus = 0, delay = false, bind = false, erosion = false;
+-  for (const {unit,strong} of attacks) {
++  let safeBonus=false;
++  for (const {unit,strong,field} of attacks) {
+     const ability = unit.a, atk = power(unit);
+     let amount = atk * (strong ? 3 : 1);
+     if (ability === '会心' && Math.random() < .25) amount *= 2;
+     if (ability === '連撃') amount *= 1.25;
+     if (ability === '瀕死覚醒' && B.hp <= B.max*.30) amount *= 1.5;
+     if (ability === '防御貫通' && (B.n % 5 === 0 || B.mode !== 'normal')) amount *= 1.3;
+-    amount *= affinity(unit.e, B.quest.element);
++    const matchup=raid74Affinity(unit.e,B.quest.element);
++    const getsSafeBonus=raid74('zephyra-safe') && !safeBonus && burstWarning &&
++      field!==burstWarning.slot && unit.e!==0 && matchup===1;
++    if (getsSafeBonus) safeBonus=true;
++    amount *= getsSafeBonus ? 1.15 : matchup;
+     if (ability === '吸血') heal += Math.floor(amount*.15);
+     const synergy = speciesBonus(countsBySpecies.get(speciesByUnit.get(unit.id)));
+     if (synergy) amount = amount * (100 + synergy) / 100;
+@@ -3333,6 +3379,7 @@
+   if (B.enemy <= 0) { playBattleSounds(effect); return finish(true,effect,true); }
+   if (B.turnLimited && B.consumedTurns>=trialTurnBudget) return finish(false,effect,true);
+   if (delay) B.enemyTurns++;
++  if (orba74Due()) effect.orba74='unrealized';
+   let hit = 0;
+   let burst = false;
+   if (--B.enemyTurns <= 0) {
+@@ -3348,6 +3395,10 @@
+         hit=Math.round(hit*raid70Settings.hit/100);
+         effect.raid70Empowered=true;
+       }
++      if (burst && orba74Due()) {
++        hit=raid74Burst(hit,raid74('orba-pressure')?1.30:1);
++        effect.orba74='executed';
++      }
+       if (B.awakened && (!raid70('zephyra') || !prepared || burst)) B.raidAttacks++;
+       if (raid70('zephyra') && B.awakened && raid70Settings.shorten) {
+         B.enemyTurns=Math.max(1,B.quest.interval-1);
+@@ -3374,6 +3425,7 @@
+   if (B.turn === B.sealAt) B.sealAt = B.quest.seal || B.quest.id ? 0 : B.sealAt+4;
+   if (B.zephyraSeal?.turn === B.turn) B.zephyraSeal = null;
+   B.turn++;
++  if (orba74Active()) B.orba74Notice=[2,7].includes(B.orba74Count) ? B.turn : null;
+   if (raid70('orba') && barrierActive()) B.raid70BarrierSeen=B.barrierAt;
+   announceZephyraBurst();
+   B.forecastCueCount = 0;
+--- a/trial-137/sw.js
++++ b/trial-137/sw.js
+@@ -1,6 +1,6 @@
+ importScripts('roster-expansion.js?v=0.1.145-test');
+ const lazyRaids = new URL(self.location.href).searchParams.get('raidDelivery') === 'lazy';
+-const eagerCache = 'astral-137-task-150-70-local';
++const eagerCache = 'astral-137-task-150-74-local';
+ const cacheName = lazyRaids ? eagerCache+'-lazy' : eagerCache;
+ if (lazyRaids) importScripts('raid-assets.js?v=0.1.145-test');
+ const shell = new URL('index.html', self.registration.scope).href;
+@@ -9,7 +9,7 @@
+   'task144-background.png',
+   'home-143/roy-revised-q92.webp', 'home-143/gald-q92.webp', 'home-143/raaka-q92.webp', 'home-143/trig-q92.webp', 'home-143/noah-q92.webp', 'home-143/finn-q92.webp', 'home-143/luna-q92.webp',
+   'frame.svg', 'icons.svg',
+-  'trial.js?v=task-150-70',
++  'trial.js?v=task-150-74',
+   'ui.css?v=0.1.145-test',
+   'save-store.js?v=0.1.145-test',
+   'audio.js?v=0.1.145-test',

@@ -1,0 +1,7 @@
+2400 independent (1600 A/B, 800 flame-free); 1600 historical replay; 96 excluded pairs.
+orba6 a 400 100.0 99.05 100.0 False
+orba6 b 394 98.5 96.77 99.31 False
+zephyra6 a 212 53.0 48.1 57.84 False
+zephyra6 b 93 23.25 19.38 27.63 False
+zephyra6 c 13 3.25 1.91 5.48 False
+zephyra6 d 30 7.5 5.3 10.5 False

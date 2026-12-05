@@ -1,0 +1,7 @@
+boss,side,arm,n,wins,win_pct,wilson_low,wilson_high,band,win_turn_med,loss_turn_med,max_turns,deadline,ordinary_hp,burst_hp,orba_executed,orba_unrealized,stance,occupied,receive
+orba6,a,orba-pressure,400,400,100.0,99.05,100.0,False,21.0,,28,0,0,0,91,288,0,0,0
+orba6,b,orba-pressure,400,394,98.5,96.77,99.31,False,26.0,30.0,30,6,0,0,58,589,0,0,0
+zephyra6,a,zephyra-fire,400,212,53.0,48.1,57.84,False,19.0,20.0,25,0,138,50,0,0,0,0,0
+zephyra6,b,zephyra-fire,400,93,23.25,19.38,27.63,False,17,15,20,0,87,220,0,0,0,0,0
+zephyra6,c,zephyra-fire,400,13,3.25,1.91,5.48,False,22,21,29,0,218,169,0,0,0,0,0
+zephyra6,d,zephyra-fire,400,30,7.5,5.3,10.5,False,21.5,20.0,27,0,151,219,0,0,0,0,0
