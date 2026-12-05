@@ -1,0 +1,24 @@
+Source ee4ac272ab0cc3f3454a0112b3e9d1bdb066d92a: 212 direct files validated against Git blobs.
+Registration 04050ad927ae95a1168cf1b402406ef6f38bbe79 is ancestor of lock 67e52021f1d4e4694928a10422581f23e25182b7, which is ancestor of result. Registered files and lock files unchanged.
+Pinned 172 CSV paths, 118 direct seed columns, 330 historical seeds. Control 330; tuning 200; four independent arms ×400; replacement 100. New overlap 0.
+39 778e9b2c21cb1218e65406df2c51ea3996eec02cddd0c1cae0f0e666ec5ecf21 296 ZIP + manifest + served bytes match
+47 34095ce11e4b86cdd8d260be698db061f311d42997835502131a64504fed263c 296 ZIP + manifest + served bytes match
+52 24bfec35f6943ffd822e22234730ff1617706cb6ccc5aca929abfba6cdcced73 296 ZIP + manifest + served bytes match
+47 vs 52 exactly 2 changed files, 294 match
+astral-code-task-150-59-trial.zip: OK
+296 served files match
+59 ZIP and manifest 296 match
+astral-code-task-150-65-trial.zip: OK
+65 ZIP, manifest and served bytes: 296 match
+65→70 fixed ZIPs checked: 296 entries each, exactly index.html and sw.js differ; frozen index/runner match.
+control 12 1416
+evaluate 4 1600
+regress 8 96
+replace 8 2400
+tune 26 5200
+Evaluation 1600, paired control replay 1320, unaffected pairs 96.
+orba6 a 400 400 100.0 99.05 100.0 False
+orba6 b 315 400 78.75 74.48 82.48 False
+zephyra6 a 247 400 61.75 56.9 66.38 False
+zephyra6 b 135 400 33.75 29.29 38.52 True
+Replayed result tables match exactly.
