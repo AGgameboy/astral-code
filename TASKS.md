@@ -546,3 +546,7 @@ ZIP /astral_approved_9_20261206.zip、libfile_f0b3c94f837081918ae0ef8e60d8ac28 (
 
 ## AG画像承認 — 無音兵器アーク（2026-12-06）
 AG明示正式承認：第1候補、ID22、★5、無、機械、機界自治領。生成ID 54a611e1-7769-4754-ab2a-7b43cac99668、a_clean_cutout_illustration_on_transparent_backgro.png、1024×1536 RGBA、2497587 bytes。前回検査記録SHA-256 6be7c74d2f7d3f98b763783b226b716285d4e6e97b63a339645a2f35644696bc（今回再計測なし）。Library ID libfile_d96e4c6624f8819197ba0f7013284c23、file ID file_00000000001881fab7f091e2578d91be。前回Library実体取得・SHA一致報告。alpha 0–254、完全透明50.64%、右手5本、左手一部遮蔽、関節・装甲目視上問題なし、白背景でもや目立たず、上下余白不足をAG許容。実機械モデル照合・可動域試験未実施。原画再生成・上書き禁止。正式命名・GitHub画像本体転送・実装未実施。既存9体ZIPは変更なし、アークは個別Library保全。Codex/Work制限解除待ち、TASK-150-88変更なし。次はID23機神人形ゼロ。
+
+
+## AG画像承認 — 機神人形ゼロ（2026-12-06）
+AG明示正式承認：第2候補、ID23、★6、無、機械、機界自治領。生成ID 6a93b1b6-1863-4d34-a681-81f2fd30cace、a_highly_detailed_anime_style_illustration_on_tran.png、1024×1536 RGBA、2716204 bytes。前回検査記録SHA-256 63bb35b188720297961b46805c23ec6e1f9e95be2e53f42e2eb882e7dd2997f0（今回再計測なし）。Library ID libfile_7143fa48c3a48191b8c5f427cb3b8563、file ID file_00000000e62881faaaaa5580cbbb5f98。前回Library実体再取得・SHA一致報告。側面浮遊構図、★6風格主観合格、右手一部遮蔽、左手確認不能、脚部関節目視上問題なし、白背景でもや目立たず、四辺余白不足をAG許容。alpha 0–254、完全透明40.46%。外部人体モデル直接照合未実施。第1候補は不採用扱い、削除未実施。承認原画再生成・上書き禁止。正式命名・GitHub画像本体転送・実装未実施。既存9体ZIP変更なし、ゼロ個別Library保全。Codex/Work待機、TASK-150-88変更なし。次はID35測界機オルビス。
