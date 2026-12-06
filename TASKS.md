@@ -638,3 +638,7 @@ ID29、無★6、機械、古代。AG指定により最新修正版の2枚目を
 
 ## AG正式画像承認 — 曙鐘神ルミナ（2026-12-06）
 ID33、光★6、神、古代。第4候補AG明示承認。生成ID d09767a0-fc0d-4f6e-8d5b-8752337fb490、a_highly_detailed_anime_style_fantasy_character_i.png、2922043 bytes。Library ID libfile_99d46871a8cc81918b6663767c6ad968、file ID file_00000000a7dc81fa9edbd90e44f744de（Library表示名：光輪の女神ルミナ.png）。生成原画とLibrary再取得原画のSHA-256実測一致：c08745f98a4c2fb33c7bca055c51fb1f22b39653af4ce75d2edfad3e5754f791。最終実測1024×1536 RGBA、完全透明31.71%、alpha0–254、四辺余白0px。前回検査の親指・画素差分（全体99.66%）・透過・余白の指摘をAG許容。外部人体資料照合未実施。原画再生成・上書き禁止。第1〜3候補採用対象外、削除未実施。正式命名・画像本体転送・実装未実施。既存集計に基づき56/60、古代2/6。
+
+
+## AG正式画像承認 — 沈星神オルナ（2026-12-06）
+ID43、水★6、神、古代。第2候補AG明示承認。生成ID b92af9b0-1416-4440-a1d8-f6a1ad7c0ba6、a_highly_detailed_anime_style_illustration_identic.png、2763356 bytes。Library ID libfile_00fdbc2958b88191bd1b80bea9067a54、file ID file_00000000d89081fa835d69b174a1dc01。生成原画とLibrary再取得原画のSHA-256実測一致：585497d31c7602243282df382e694a53c98d9249701d40b1b528ce10d62cec2e。前回検査報告1024×1536、完全透明36.83%、alpha0–254、上15下20左右0px、全体画素差98.57%、指定外98.55%。指・画素差分・透過・余白の指摘事項をAG許容。外部人体資料照合未実施。第1候補採用対象外、削除未実施。原画再生成・上書き禁止。正式命名・画像本体転送・実装未実施。既存集計57/60、古代3/6。
