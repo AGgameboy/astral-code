@@ -594,3 +594,7 @@ ID37、炎★4、精霊、独立。第3候補AG明示承認。生成ID 50af71dd-
 
 ## AG正式画像承認 — 鏡鱗の水守ラキ（2026-12-06）
 ID41、水★4、竜、独立。第2候補AG明示承認、余白不足許容。生成ID d46e5d87-7fd4-4c84-8ba7-90ed13f7e8d0、a_detailed_high_quality_fantasy_anime_style_illus.png、2594020 bytes、1024×1536 RGBA。Library ID libfile_1bb01dcce684819180555aabfd46911b、file ID file_00000000b77881fab4121040ff48b330。生成原画とLibrary再取得原画のSHA-256実計算一致：8c3acdc043a6cd8dd6e290efe4535b670e315028494091f24f6f4343d4c311de。alpha0–254、完全透明47.83%、非ゼロalpha境界(0,9,1004,1536)、左・下余白0px、上9px、右20px。四肢は目視で4本、外部骨格照合・実機表示検証未実施。第1候補採用対象外、削除未実施。原画再生成・上書き禁止。正式命名・画像本体転送・実装未実施。独立6/13、全47/60承認（既存集計）。Codex/Work待機、TASK-150-88変更なし。
+
+
+## AG正式画像承認 — 天架の鱗走リト（2026-12-06）
+ID46、風★4、竜、独立。第3候補AG明示承認。生成ID 51264f99-8521-4cfd-b0ac-e454d11c5399、a_detailed_high_quality_anime_style_illustration.png、2245843 bytes。Library ID libfile_762c272539d48191b58056a8d1be8e9a、file ID file_000000004dc481faa2b4e9b0a5310819。生成原画とLibrary再取得原画のSHA-256実計算一致：1bad9a3401d4878ad4e220f230d6678ed3bcb1b1acd51f098f0b84a4c33a9069。前回検査報告：1024×1536、完全透明59.06%、上28px下130px左右0px、後肢2本、骨盤接続懸念、全画素差95.47%、後肢周辺外94.95%、alpha差21.57%。AG指摘事項許容。外部骨格照合未実施。第1・2候補採用対象外、削除未実施。原画再生成・上書き禁止。正式命名・画像本体転送・実装未実施。独立7/13、全48/60承認（既存集計）。Codex/Work待機、TASK-150-88変更なし。
