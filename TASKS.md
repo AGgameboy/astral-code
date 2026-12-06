@@ -512,3 +512,7 @@ AG明示承認：ID53、★4、闇、獣、冥月領域。頭部三面図（正�
 
 ## AG画像承認 — 幻角猟士キュロ（2026-12-06）
 AG明示承認：第17候補、ID53、★4、闇、獣、冥月領域。生成ID f9c751ba-1c32-4b93-9bc7-781e16cd5f77。a_high_detail_anime_style_character_illustration_o.png、2708863 bytes、SHA-256 4d7a496be0dc89e81be881a8419f8f0ded91d90869064f4618e0542f96ec0d26（容量・ハッシュ再実測）。前回検査報告：1024×1536 RGBA、alpha 0–254、完全透明35.44%、両手5本、左手関節やや角張る、白背景で目立つもやなし、外部人体モデル直接照合未実施。AG了承。承認済み頭部三面図は別途維持。第17候補を承認原画とし再生成・上書き禁止。正式命名・バイナリ転送・実装未実施。TASK-150-88変更なし。
+
+
+## 冥月領域承認原画一括保全・転送準備（2026-12-06）
+統括が承認記録7件と原画実体7件のSHA-256・容量を全件照合し一致。レン・ノクティス・ヴェラはLibraryから復元、他4体は作業環境から確保。無加工コピーでID_moon-realm_name-original.pngに命名（moon-realm暫定slug、ren/nera/van/noctis/vera/mia/kyuro）。dark_approved_originals.zip に7 PNGとSHA256SUMS.txtを収録、展開内容7件のSHA一致・ZIP CRC検査合格。ZIP SHA-256 227a154486e71c61b8e12e268bb298f80ba1e457dce3888a3bcfb470caa426b2。キュロ頭部三面図は別資料として実体SHA一致確認、ZIP対象外。原画再生成・加工・上書きなし。ZIPは作業環境内、GitHubバイナリ転送・永続保全・実装未実施。次はWorkによる原画7点の共有ブランチ転送・remote再取得SHA照合、既存素材上書き禁止。Codex制限解除待ち、TASK-150-88変更なし。
