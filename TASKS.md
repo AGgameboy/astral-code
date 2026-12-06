@@ -570,3 +570,7 @@ ID42 水圧機ペルナ → 深界機ペルナ。AG承認。★5、水、機械�
 
 ## AG画像承認 — 深界機ペルナ（2026-12-06）
 AG明示正式承認：第1候補、ID42、★5、水、機械、機界自治領。旧名水圧機ペルナ。生成ID 9b1db668-e52a-4bd7-8ae1-f4a83dbbd66a、a_detailed_high_quality_cel_shaded_anime_sci_fi.png、1536×1024 RGBA、2301428 bytes。前回検査記録SHA-256 844e5f58107b63951f76799919690c506df6a47c758e3a01284087043b17d882（今回再計測なし）。Library ID libfile_82e288982f2881919aef74112642d77a、file ID file_00000000062c81faaa9395886e4d402c。前回Library再取得・SHA一致報告。alpha 0–254、完全透明58.64%、左余白5px、右13px。機械構造・尾部関節目視上問題なし、白背景でもや目立たず、★5主観合格。余白不足・横長規格をAG明示許容。実機械照合・耐圧試験未実施。原画再生成・上書き禁止。機界自治領8/8、六大勢力41/41承認（既存承認集計に基づく）。既存ZIP変更なし、個別Library保全。正式命名・GitHub画像本体転送・実装・名称反映未実施。Codex/Work待機、TASK-150-88変更なし。
+
+
+## 冥月領域・機界自治領16体一括保全（2026-12-06）
+全16原画をLibraryから個別取得しSHA-256を実計算、既存承認記録と16/16一致。ID45ピリカ Library ID libfile_78e19b8e22908191aafcc05738297f20、file ID file_000000008f1881faa046f169b5e88d85、2744861 bytes、SHA-256 caa477554fc3297ed1f58a63d574bd49186be284326d05ce8330b5a0a058cb66。残15体のLibrary ID・SHAは上記個別承認および9体保全記録参照。新規ZIP /astral_approved_16_20261206.zip、Library ID libfile_b57efc3c8f7c8191b8699bd7660aefc4、file ID file_000000000da481fa89c021c13c8785d8、39270344 bytes、SHA-256 43ec3237e908ff41883baea8632fe55544b6d4222e3407c269665a857c351afb。Libraryアップロード後再取得しZIP SHA一致、CRC正常。ZIP内部16 PNG＋SHA256SUMS.txt、作成時全内部SHA一致。正式命名はZIP内コピーのみ、冥月slug nocturnal-dominion、機界slug mechanist-autonomy、名前対応 16 ren,17 nera,18 van,19 noctis,28 vera,39 jara,52 mia,53 kyuro,20 jin,21 mei,22 ark,23 zero,35 orbis,38 forge,42 perna,45 pirika。原画無加工・再生成・上書きなし、既存9体ZIP維持。GitHub画像本体転送・実装・公開未実施。Codex/Work制限解除待ち、TASK-150-88変更なし。AG手動転送不要。
