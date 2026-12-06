@@ -574,3 +574,7 @@ AG明示正式承認：第1候補、ID42、★5、水、機械、機界自治領
 
 ## 冥月領域・機界自治領16体一括保全（2026-12-06）
 全16原画をLibraryから個別取得しSHA-256を実計算、既存承認記録と16/16一致。ID45ピリカ Library ID libfile_78e19b8e22908191aafcc05738297f20、file ID file_000000008f1881faa046f169b5e88d85、2744861 bytes、SHA-256 caa477554fc3297ed1f58a63d574bd49186be284326d05ce8330b5a0a058cb66。残15体のLibrary ID・SHAは上記個別承認および9体保全記録参照。新規ZIP /astral_approved_16_20261206.zip、Library ID libfile_b57efc3c8f7c8191b8699bd7660aefc4、file ID file_000000000da481fa89c021c13c8785d8、39270344 bytes、SHA-256 43ec3237e908ff41883baea8632fe55544b6d4222e3407c269665a857c351afb。Libraryアップロード後再取得しZIP SHA一致、CRC正常。ZIP内部16 PNG＋SHA256SUMS.txt、作成時全内部SHA一致。正式命名はZIP内コピーのみ、冥月slug nocturnal-dominion、機界slug mechanist-autonomy、名前対応 16 ren,17 nera,18 van,19 noctis,28 vera,39 jara,52 mia,53 kyuro,20 jin,21 mei,22 ark,23 zero,35 orbis,38 forge,42 perna,45 pirika。原画無加工・再生成・上書きなし、既存9体ZIP維持。GitHub画像本体転送・実装・公開未実施。Codex/Work制限解除待ち、TASK-150-88変更なし。AG手動転送不要。
+
+
+## AG正式画像承認 — 炉脈竜士アグナ（2026-12-06）
+ID30、炎★3、竜、独立。第3候補をAG明示承認。生成ID a4e5ca62-cd84-42f3-be1a-17463486be0e、a_detailed_high_contrast_anime_illustration_ident.png、1024×1536 RGBA、2132693 bytes。前回計測報告SHA-256 7ff358208b0a71c1b858e5433c294debd055c69deda03a6cbd34c25a0c98c811（今回再計測なし）。Library ID libfile_9740a57c639c81919abbc146c27d687b、file ID file_00000000d68481fa9d55c4de2d702147。前回検査報告：左手5本、親指改善、右手指重なりにより全5本独立確認不能、角・尾目視上問題なし、左右余白不足、完全透明10.88%、透過境界薄い色残り。AG指摘事項許容。外部骨格直接照合未実施。第1・2候補採用対象外、削除未実施。原画再生成・上書き禁止。正式命名・画像本体転送・実装未実施。独立2/13、全43/60承認（既存集計に基づく）。Codex/Work待機、TASK-150-88変更なし。
