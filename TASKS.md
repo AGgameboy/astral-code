@@ -528,3 +528,17 @@ AG明示正式承認：第1候補、ID20、★3、無、人間、機界自治領
 
 ## AG画像承認 — 機巧師メイ（2026-12-06）
 AG明示正式承認：第1候補、ID21、★4、無、人間、機界自治領。生成ID 3f6dbeba-7fba-48f4-8cda-947425c22737、a_detailed_anime_style_illustration_on_a_transpare.png、1024×1536 RGBA、2297426 bytes、前回検査記録SHA-256 5d72a7129e6aaf39ffce418ba12731e61c3bb1a47141d4f5331982aafc6af0f3（今回再計測なし）。前回検査：alpha 0–254、完全透明55.42%、右手5本、左手4本確認・親指遮蔽、端末把持・人体バランス合格、白背景でもや目立たず、上下余白不足をAG許容。外部人体モデル直接照合未実施。新規デザイン。原画再生成・上書き禁止。正式命名・バイナリ転送・実装未実施。Codex/Work制限解除待ち。次はID22無音兵器アーク。TASK-150-88変更なし。
+
+
+## 承認原画9体 Library永続保全（2026-12-06）
+Libraryから全9原画を実体取得し、容量・SHA-256を承認記録と全件照合、一致。対応Library ID（file ID）：
+- 16 レン libfile_9566e50c4cac8191a6bc56bfe6d46e0e (file_00000000554481faa6a101ca7d4db639)
+- 17 ネラ libfile_dfe1c271fffc8191b3e6ea74f7139f1b (file_00000000abb481fa81863efe53d33473)
+- 18 ヴァン libfile_ca85dd6494a88191b4d8952eb9cfbd7c (file_0000000035dc81fa8cb9cfdb8fdc6785)
+- 19 ノクティス libfile_99d7cf66cf2c81919a55eb839a0fe5a5 (file_0000000052d481fa9bec69a52e8e56de)
+- 28 ヴェラ libfile_07c3b64f4d68819197e43210664af0b5 (file_00000000914081fab5132ca13be82a26)
+- 52 ミア libfile_6f17ded4232881918ded8810269ee609 (file_0000000043a081faae32730c0d5e11ee)
+- 53 キュロ libfile_987c10f945888191b8bf213412fc44ff (file_000000008e1481fabf690cdc101eb95a)
+- 20 ジン libfile_13673cc70f0881918b79cc79ba9242cb (file_0000000086a881faa88c17a2b448b80b)
+- 21 メイ libfile_50a67297d8bc8191aec774172aec905f (file_00000000277c81faa0d1234e9e71cb3c)
+ZIP /astral_approved_9_20261206.zip、libfile_f0b3c94f837081918ae0ef8e60d8ac28 (file_00000000384881fa93b42bb5b328c83e)、21650256 bytes、作成時SHA-256 cb76695c340f8eff95d0a01dc48c297101a6eef19f6cbaff4d669f556810a790。9 PNG＋SHA256SUMS.txt、CRCと内部SHA全件一致。Libraryアップロード成功、再取得容量一致、再取得ZIP SHA計測はコンテナClientErrorにより未完了。機界slug mechanist-autonomy採用、原画無加工・上書きなし。GitHub画像本体転送未実施。Codex/Work待機、TASK-150-88変更なし。AG手動転送不要。
