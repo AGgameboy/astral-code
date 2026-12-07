@@ -666,3 +666,7 @@ AG指示。Codex制限中は制作統括が敵キャラと各キャラ専用背�
 
 ## TASK-150-90 保全先行実績（2026-12-07）
 既存16体ZIPを再取得し記録SHA一致、内部16 PNGのSHA照合成功。独立12体・古代6体（レクス2形態）を追加取得し承認SHA一致。新規35 PNG（34体）ZIP /astral_verified_35_originals_20261207.zip、87349224 bytes、SHA-256 74c9cddd3d0a458ba90c5bf4c5feafa811ab20ec55827a561687e4d45928f924、Library libfile_b5ed945fb97c8191af81e315f9027af1、file_0000000006b481faaa74cf5919f45756。アップロード後再取得SHA・cmp一致、CRC正常。ラミエLibrary libfile_4ef857f5b60c8191b9ce1255570db237、file_0000000089bc81fa9de89307cb72e037、承認SHA一致。ZIP内新規素材はID仮名、レクス29_0進化前・29_1進化後。残26体の今回実体照合・追加ZIP・GitHub画像転送未実施。原画無加工、旧ZIP維持。150-89継続。
+
+
+## TASK-150-90 保全追加実績（2026-12-07）
+翠天7・星律7の既存ZIP内部原画を最新承認SHAと照合し14/14一致、リネID5・カイID6再承認原画もLibrary取得SHA一致。既存35原画ZIPの外SHA一致、全51 PNG（50体）統合ZIP /astral_verified_51_originals_20261207.zip、127125635 bytes、SHA-256 3f639a0bc450eaed876103885484357d0fdb0c660bed15564835f4d00e5bf450、Library libfile_6580cea218d08191a9d60ee2ef3fd821、file_00000000232081fa800752cd432ca3df。CRC正常、内部全バイト一致、保存後再取得SHA/cmp一致。残ID0,1,2,3,4,7,24,25,36,40。ID1ミラincoming/mira-original.pngは404（別名存在未確定）、他9体はGitHub APIでbase64取得・blob確認、コンテナへのバイナリ橋渡し未完、直接gitはDNS失敗、独立SHA/ZIP未実施。原画無加工・旧ZIP維持、全60体完了ではない。150-89継続。
