@@ -843,3 +843,21 @@ Library /crimson_batch_23_28.zip, libfile_90f86f06412c8191849431e90a1426a0, 1088
 |27|E038|1ae9b268-7791-4932-afab-911c8f959982|40.47%|19357c2558649acd2cb17bc7c91369beb821a2468af56c7ae354575084e391eb|
 |28|E039|f2897e2c-862e-4748-8cce-08fb945ffc2c|46.46%|fa4c6530821f8d2a4fbbc119955017bd22ee3660d5f0cf1e7d831dddf715f2d0|
 全6枚alpha bbox端接触。24背景修正、拡大検査、GitHub画像転送未実施。原画不変の派生処理を後続検討。実装公開なし。次は29から単体生成。
+
+
+## TASK-150-121 最終制作台帳確定（2026-12-09）
+AG明示承認29–30。全30体デザイン承認済み（14/19/24背景修正条件付き）。設計・ID・属性・既存承認不変。実装品質確定とは別。
+全5 ZIPをローカル再検査：CRC正常、PNG30枚、SHA256全30種一意、全RGBA、alpha>0端接触28枚、alpha>=128端接触0枚。既存4 ZIPの保存時再取得コピーSHA一致、最終ZIP再取得cmp一致。
+|番号|保全ZIP|SHA256|
+|---|---|---|
+|01–10|crimson_approved_10_20261207.zip|35f11ef6dd8d5f39b9ce0e57c59e93b799ea1e908629c59af7a3b1e805176900|
+|11–16|crimson_batch_11_16.zip|03f8945f7a23212b8a7eaf1a4f7f6d2b478220a1478ac3b6c6d93a2a8108b64d|
+|17–22|crimson_batch_17_22.zip|47af655cbabc0548dd3a07d399d0e41a6c2b00a3bcddff38004c43bdc2fcb7ed|
+|23–28|crimson_batch_23_28.zip|eca2968875d02b327d8704459a860ec70560deaaac68e3b35953a4879ab77703|
+|29–30|crimson_batch_29_30.zip|4e43053791ec83b2ecac909d537b4ec2884ce038106b580ba4c270a03e45b8f8|
+最終ZIP Library libfile_a6799553ef648191b5a06ec45570d036、3132996 bytes。内部2枚は生成元ファイルとバイト一致。
+29 E040 生成ID 63641e6b-64c6-47f3-a588-e44e64374111、SHA d4a23f19aa07885394374d2a8d07b507a84d1bf5e9d890bf08614f78c1f2286a、透明55.87%、1312×1199、1590088 bytes。
+30 E041 生成ID 236a93ff-6b94-479a-98a1-9fabe97eb078、SHA 8f3efb11cdaec11ed22757713b0367d765e3501800969540f3813864c821b77c、透明52.52%、1312×1199、1622235 bytes。
+残課題：05外部もや、14/19/24背景、30上端余白（alpha>=128 bbox上6px）、全30の派生余白規格・拡大検査、既存10と17の生成ID直接照合、14初版照合、四脚台座反復の視認性比較、GitHub画像転送。原画不変、派生のみ検討。戦闘値・実装・公開未実施。
+
+制作台帳 art-direction/enemies/CRIMSON_EMPIRE_POOL.md 更新・再取得確認。Work TASK-150-116残検査は維持。次勢力設計はAG指示後。
