@@ -829,3 +829,17 @@ Library /crimson_batch_17_22.zip, libfile_08f6d02ee8c48191b20f66ec27d28559, 1115
 21 E032 バルーン 45.27% c9b864f4-0666-4a64-88d2-31c952efbe6b
 22 E033 ビーコン 57.62% 3b9d3f4b-1f58-4e30-bbbe-ccaef4e32fca
 全6枚alpha bbox端接触。拡大検査、19背景修正、GitHub画像転送未実施。実装公開なし。次は23から単体生成。
+
+
+## TASK-150-120 — 赫炎帝国23–28承認・保全（2026-12-09）
+AG明示承認：E034–E039機体デザイン6体。24は背景修正条件付き。既存22体の承認維持。原画変更なし。
+Library /crimson_batch_23_28.zip, libfile_90f86f06412c8191849431e90a1426a0, 10880506 bytes, SHA256 eca2968875d02b327d8704459a860ec70560deaaac68e3b35953a4879ab77703。CRC正常、内部6原画バイト一致、Library再取得cmp一致。個別SHA・寸法・bbox・生成IDは同梱manifest.json。全RGBA。
+|番号|ID|生成ID|完全透明率|SHA256|
+|---|---|---|---|---|
+|23|E034|f555f7ae-c780-44c8-ab13-ee81656a2081|53.03%|adb0839b411bca829ed79c9d7a9d855b08b2b6c2ca870a3fe23ac1b8d0b1d7a2|
+|24|E035|80f6653f-50b8-4f0e-8705-5c2504b9b98f|45.78%|1a9060752dc32cc685bf9a7b62158b93588e9063cb82dca5119674060be528e0|
+|25|E036|cb437133-e092-4d17-9629-bbaa9a5d55e1|51.13%|f25b00ad96341385813fdc757d46b85bfd43f97015d7e04f268dac0bdfe971a4|
+|26|E037|8a56396a-aa8c-4c0b-aff0-b367510dbcf7|50.88%|6cdf7cf268674ec6fec54ac329a8cd9e3b854b02b04b8d95f29d7988d732644f|
+|27|E038|1ae9b268-7791-4932-afab-911c8f959982|40.47%|19357c2558649acd2cb17bc7c91369beb821a2468af56c7ae354575084e391eb|
+|28|E039|f2897e2c-862e-4748-8cce-08fb945ffc2c|46.46%|fa4c6530821f8d2a4fbbc119955017bd22ee3660d5f0cf1e7d831dddf715f2d0|
+全6枚alpha bbox端接触。24背景修正、拡大検査、GitHub画像転送未実施。原画不変の派生処理を後続検討。実装公開なし。次は29から単体生成。
